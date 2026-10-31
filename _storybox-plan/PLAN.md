@@ -7,7 +7,7 @@ Decisions locked in this session
 | Platform | ESP32-S3 module build, Marelleo firmware built from source (`pio run -e boite`) |
 | Triggers | NFC figurines and NFC cards, both NTAG213 |
 | Content | Local microSD only, MP3 and M4A. No radio, no podcasts |
-| Power | Single LiPo cell, USB-C charging via Lipo Rider Plus |
+| Power | Single 3000 mAh protected LiPo cell, USB-C charging via Lipo Rider Plus |
 | Age | Under 3 |
 | Parent features | Lift to pause (built in), hard volume cap (two layers), see "Suggested extras" |
 | Docs home | New GitHub repo, this file is the seed |
@@ -42,7 +42,7 @@ Prices are rough AUD, Oct 2026. Check Core Electronics, Little Bird, Jaycar, and
 | 5 | microSD breakout, 3.3 V with level shifter | 1 | Author used one with a 74LVC125 buffer. Catalex style module is fine | 8 |
 | 6 | microSD card 8 to 32 GB, FAT32 | 1 | SanDisk or Samsung, not no-name | 15 |
 | 7 | Seeed Lipo Rider Plus | 1 | USB-C in, 5 V out, charges cell | 20 |
-| 8 | LiPo cell, protected, JST-PH 2.0, 2000 to 3000 mAh | 1 | Core Electronics or Little Bird stock these | 25 |
+| 8 | LiPo cell, protected, JST-PH 2.0, 3000 mAh | 1 | Core Electronics or Little Bird stock these. Locked in | 28 |
 | 9 | 10 k potentiometer **with switch** | 1 | Switch cuts battery, that is the power button | 5 |
 | 10 | Momentary push button | 1 | Pause / next. Big arcade style for toddler hands | 3 |
 | 11 | NTAG213 25 mm **on-metal** stickers | 20 | Author's recommendation, works on plain toys too | 15 |
