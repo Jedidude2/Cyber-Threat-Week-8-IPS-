@@ -184,4 +184,4 @@ storybox/
 
 1. Fork the Marelleo repo into your GitHub, or submodule it? Fork is simpler for the two line patch.
 2. Enclosure: print service, ply box, or buy a printer?
-3. Cell size: 2000 mAh (smaller, lighter) or 3000 mAh (longer runtime, heavier base, which helps against throwing)?
+3. Cell size: 3000 mAh, decided.
