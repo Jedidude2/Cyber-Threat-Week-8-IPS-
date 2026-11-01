@@ -10,6 +10,7 @@ Decisions locked in this session
 | Power | Single 3000 mAh protected LiPo cell, USB-C charging via Lipo Rider Plus |
 | Age | Under 3 |
 | Parent features | Lift to pause (built in), hard volume cap (two layers), see "Suggested extras" |
+| Enclosure | Self printed on a QIDI Plus5 (about $1,069 AUD) using the author's STLs. PLA, door open, chamber heater off |
 | Docs home | New GitHub repo, this file is the seed |
 
 Sources: github.com/Zebra-Rodeo/marelleo (MIT, firmware 0.7.8 at time of writing), firmware/src/main.cpp, firmware/src/version.h, firmware/src/library.h, carte/schema.md.
@@ -183,5 +184,23 @@ storybox/
 ## 11. Open questions for you
 
 1. Fork the Marelleo repo into your GitHub, or submodule it? Fork is simpler for the two line patch.
-2. Enclosure: print service, ply box, or buy a printer?
+2. Enclosure: QIDI Plus5, decided.
 3. Cell size: 3000 mAh, decided.
+
+---
+
+## 12. Next steps (as of 1 Nov 2026)
+
+| # | Step | Owner | Blocked by |
+|---|---|---|---|
+| 1 | Create GitHub repo `storybox`, add to this session, fork Zebra-Rodeo/marelleo | You | Nothing |
+| 2 | Order QIDI Plus5, PLA (EN 71-3), M3 inserts and screws, surge board | You | Nothing |
+| 3 | Order electronics in section 2, 3000 mAh protected cell | You | Nothing |
+| 4 | Install VS Code and PlatformIO, clone fork, build `boite` env to confirm toolchain | You | Nothing, can do while parts ship |
+| 5 | Apply patches: blank `MAJ_SOURCE_DEFAUT`, set `VOLUME_MAX`, enable battery gauge pins | Me, once repo exists | Step 1 |
+| 6 | Print knob first as a test piece, then base, then body | You | Step 2 delivered |
+| 7 | Breadboard bring-up, phase 1 | You | Step 3 delivered |
+| 8 | Library, figurines, lift to pause, volume measured | You | Step 7 |
+| 9 | Battery and switch, 4 hour soak | You | Step 8 |
+| 10 | Perfboard, fit to case, seal tags | You | Steps 6 and 9 |
+| 11 | Hardening checklist, SD backup, IoT SSID if Wi-Fi used | You | Step 10 |
