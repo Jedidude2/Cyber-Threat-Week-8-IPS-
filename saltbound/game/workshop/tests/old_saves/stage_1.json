@@ -1,0 +1,549 @@
+{
+	"number": 2,
+	"played": 3,
+	"bags": [
+		{
+			"kind": "bag",
+			"loot": {
+				"plastic": 9,
+				"rope": 2
+			},
+			"x": 20.0,
+			"y": 0.2,
+			"z": 15.0
+		}
+	],
+	"deck": [
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -1,
+			"y": -1
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 0,
+			"y": -1
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -1,
+			"y": 0
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 0,
+			"y": 0
+		},
+		{
+			"bites": 1,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -4,
+			"y": -3
+		},
+		{
+			"bites": 2,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -4,
+			"y": -2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -4,
+			"y": 0
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -4,
+			"y": 1
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -4,
+			"y": 2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -4,
+			"y": 3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -3,
+			"y": -3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -3,
+			"y": -2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -3,
+			"y": -1
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -3,
+			"y": 0
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -3,
+			"y": 2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -3,
+			"y": 3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -2,
+			"y": -3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -2,
+			"y": -2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -2,
+			"y": -1
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"thing": {
+				"holds": {
+					"goods": {
+						"scrap": 7,
+						"timber": 33
+					}
+				},
+				"kind": "locker",
+				"turn": 3
+			},
+			"x": -2,
+			"y": 0
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -2,
+			"y": 1
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -2,
+			"y": 2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -1,
+			"y": -3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -1,
+			"y": 1
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -1,
+			"y": 2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": -1,
+			"y": 3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 0,
+			"y": -3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 0,
+			"y": -2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 0,
+			"y": 1
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 0,
+			"y": 2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 0,
+			"y": 3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 1,
+			"y": -3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 1,
+			"y": -2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"thing": {
+				"holds": {},
+				"kind": "bunk",
+				"turn": 2
+			},
+			"x": 1,
+			"y": -1
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"thing": {
+				"holds": {
+					"full": 1.44
+				},
+				"kind": "still",
+				"turn": 1
+			},
+			"x": 1,
+			"y": 0
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 1,
+			"y": 1
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 1,
+			"y": 3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 2,
+			"y": -2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 2,
+			"y": -1
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 2,
+			"y": 0
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 2,
+			"y": 2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 2,
+			"y": 3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 3,
+			"y": -3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 3,
+			"y": -2
+		},
+		{
+			"bites": 0,
+			"guard": true,
+			"holds": {},
+			"kind": "floor",
+			"x": 3,
+			"y": 0
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 3,
+			"y": 1
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 3,
+			"y": 2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 3,
+			"y": 3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 4,
+			"y": -3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 4,
+			"y": -2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 4,
+			"y": -1
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 4,
+			"y": 0
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 4,
+			"y": 2
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {},
+			"kind": "floor",
+			"x": 4,
+			"y": 3
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {
+				"held": [
+					{
+						"kind": "plank",
+						"loot": {
+							"timber": 2
+						},
+						"x": 0.38,
+						"z": 0.38
+					},
+					{
+						"kind": "barrel",
+						"loot": {
+							"plastic": 3,
+							"scrap": 1,
+							"timber": 2
+						},
+						"x": 0.38,
+						"z": 0.38
+					},
+					{
+						"kind": "crate",
+						"loot": {
+							"plastic": 3,
+							"rope": 1,
+							"scrap": 1,
+							"timber": 3
+						},
+						"x": 0.38,
+						"z": 0.38
+					}
+				]
+			},
+			"kind": "net",
+			"x": -1,
+			"y": -4
+		},
+		{
+			"bites": 0,
+			"guard": false,
+			"holds": {
+				"held": []
+			},
+			"kind": "net",
+			"x": 0,
+			"y": -4
+		}
+	],
+	"people": [
+		{
+			"goals": {
+				"done": [],
+				"seen": {}
+			},
+			"goods": {
+				"plastic": 7,
+				"rope": 3,
+				"scrap": 1,
+				"timber": 12
+			},
+			"health": 76.3,
+			"holding": "spear",
+			"tired": 117.0,
+			"tools": [
+				"hook",
+				"spear"
+			],
+			"water": 41.8
+		}
+	],
+	"shark": {
+		"clock": 3.0,
+		"said": 0
+	},
+	"version": 1
+}

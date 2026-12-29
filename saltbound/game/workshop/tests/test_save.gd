@@ -13,6 +13,7 @@ func run() -> void:
 	check("tests save nothing unless they ask", not world.saves.save_now() and not DirAccess.dir_exists_absolute(F))
 	Saves.in_tests_too = true
 	await round_trip()
+	await from_stage_one()
 	await by_itself()
 	await three_copies()
 	await damaged()
@@ -145,6 +146,19 @@ func round_trip() -> void:
 	key(KEY_ESCAPE, false)
 	await frames(4)
 	world.menu.close()
+
+
+## A raft that was really built and saved in the first version that could save. Nobody should lose theirs to a new version.
+func from_stage_one() -> void:
+	wipe()
+	write("raft_1.json", FileAccess.get_file_as_bytes("res://workshop/tests/old_saves/stage_1.json"))
+	await reopen()
+	var things := ship.deck.things().map(func(t: Node) -> String: return String(t.get(&"kind")))
+	things.sort()
+	check("a raft from stage 1 opens whole", ship.deck.floors.size() == 56 and things == ["bunk", "locker", "still"] and said.is_empty(), "%d floors, %s" % [ship.deck.floors.size(), things])
+	check("with everything its owner had", player.pockets.goods.get(&"timber", 0) == 12 and player.pockets.goods.get(&"plastic", 0) == 7 and player.hands.has(&"hook") and player.hands.has(&"spear"), str(player.pockets.goods))
+	check("and saves as a new one", world.saves.save_now() and int(Saves.read(F + "raft_1.json").version) == Saves.VERSION)
+	wipe()
 
 
 func first_difference(a: String, b: String) -> String:
