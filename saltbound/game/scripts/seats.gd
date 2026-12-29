@@ -168,6 +168,9 @@ func _sit_down(kind: PlayerInput.Kind, controller := -1) -> void:
 		first.kind = PlayerInput.Kind.CONTROLLER
 	else:
 		first.claimed.erase(controller)
+		if first.using_controller and first.claimed.is_empty(): # they handed over the only one, so the keyboard is theirs now
+			first.using_controller = false
+			first.device_changed.emit()
 	if world.menu.visible:
 		world.menu.close()
 	world.come_in(kind, maxi(controller, 0))

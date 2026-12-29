@@ -312,6 +312,19 @@ func from_the_menu() -> void:
 	check("any button on it joins, and the game goes on", world.players.size() == 2 and not menu.visible and not get_tree().paused and world.players[1].controls.controller == PAD)
 	world.go_out()
 	await ticks(3)
+	# somebody alone with one controller, who opens the menu with it, clicks with the mouse and hands it over
+	var theirs := controls.claimed.duplicate()
+	controls.claimed.assign([PAD])
+	await press(JOY_BUTTON_START, PAD)
+	var had := controls.using_controller and menu.visible
+	menu.pad.pad = -1
+	menu.second.pressed.emit()
+	await ticks(2)
+	await press(JOY_BUTTON_A, PAD)
+	check("hand over your only controller and you are shown the keyboard's names", had and world.players.size() == 2 and controls.claimed.is_empty() and not controls.using_controller and world.players[1].controls.using_controller and player.hud.hints.text.contains("W A S D") and world.players[1].hud.hints.text.contains("Left stick"), player.hud.hints.text.get_slice("\n", 0))
+	world.go_out()
+	await ticks(3)
+	controls.claimed.assign(theirs)
 
 
 func with_the_keyboard() -> void:
