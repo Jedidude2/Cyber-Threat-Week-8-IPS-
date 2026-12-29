@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/cloth.gdshader" id="1_cpxyv"]
+[ext_resource type="Texture2D" path="res://assets/textures/cloth.webp" id="2_bt5mt"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cpxyv")
+shader_parameter/picture = ExtResource("2_bt5mt")
+shader_parameter/tint = Color(0.72, 0.2, 0.13, 1)
+shader_parameter/flutter = 0.11

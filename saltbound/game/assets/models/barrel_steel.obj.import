@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cxb3joex233ey"
+path="res://.godot/imported/barrel_steel.obj-3a07f2284f9da6f11e763d2bea5bc8ee.mesh"
+
+[deps]
+
+files=["res://.godot/imported/barrel_steel.obj-3a07f2284f9da6f11e763d2bea5bc8ee.mesh"]
+
+source_file="res://assets/models/barrel_steel.obj"
+dest_files=["res://.godot/imported/barrel_steel.obj-3a07f2284f9da6f11e763d2bea5bc8ee.mesh", "res://.godot/imported/barrel_steel.obj-3a07f2284f9da6f11e763d2bea5bc8ee.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

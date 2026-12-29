@@ -1,0 +1,223 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world.gd" id="1_f17e3"]
+[ext_resource type="Environment" path="res://materials/above_water.tres" id="2_x2olw"]
+[ext_resource type="Environment" path="res://materials/below_water.tres" id="3_817gm"]
+[ext_resource type="Material" path="res://materials/sea_bed.tres" id="4_ggc52"]
+[ext_resource type="PackedScene" path="res://scenes/home_island.tscn" id="5_l8ah6"]
+[ext_resource type="Material" path="res://materials/town.tres" id="6_e75v4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/town.obj" id="7_8u370"]
+[ext_resource type="Material" path="res://materials/town_lights.tres" id="8_rga7q"]
+[ext_resource type="ArrayMesh" path="res://assets/models/town_lights.obj" id="9_6oujy"]
+[ext_resource type="PackedScene" path="res://scenes/raft.tscn" id="10_hi6a0"]
+[ext_resource type="Script" path="res://scripts/ship.gd" id="11_eo1xk"]
+[ext_resource type="Script" path="res://scripts/floater.gd" id="12_18clu"]
+[ext_resource type="Material" path="res://materials/barrel_blue.tres" id="13_4wdv8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/barrel_blue.obj" id="14_d46x8"]
+[ext_resource type="Material" path="res://materials/crate_wood.tres" id="15_3l05q"]
+[ext_resource type="ArrayMesh" path="res://assets/models/crate_wood.obj" id="16_x28ej"]
+[ext_resource type="Material" path="res://materials/lifebuoy.tres" id="17_1jxku"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lifebuoy.obj" id="18_1dgkn"]
+[ext_resource type="Material" path="res://materials/barrel_steel.tres" id="19_e68xj"]
+[ext_resource type="ArrayMesh" path="res://assets/models/barrel_steel.obj" id="20_5hglh"]
+[ext_resource type="Material" path="res://materials/buoy.tres" id="21_qg546"]
+[ext_resource type="ArrayMesh" path="res://assets/models/buoy.obj" id="22_pf35h"]
+[ext_resource type="Material" path="res://materials/tyre.tres" id="23_iexy4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tyre.obj" id="24_npbic"]
+[ext_resource type="Material" path="res://materials/sea.tres" id="25_e6ckp"]
+[ext_resource type="Script" path="res://scripts/ocean.gd" id="26_mvg0v"]
+[ext_resource type="Material" path="res://materials/ink_outline.tres" id="27_h3odw"]
+[ext_resource type="Material" path="res://materials/ink_leaves.tres" id="28_5hl1e"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="29_66tox"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="30_pq8jk"]
+[ext_resource type="Script" path="res://scripts/ambience.gd" id="31_q57r8"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="32_4kmvx"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="33_myjip"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="34_5nedk"]
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="35_40xph"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8lgfd"]
+size = Vector2(6000, 6000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dyafi"]
+size = Vector3(700, 2, 700)
+
+[sub_resource type="QuadMesh" id="QuadMesh_r5yoc"]
+size = Vector2(2, 2)
+
+[node name="World" type="Node3D" unique_id=46893625 node_paths=PackedStringArray("player", "ship", "hud", "menu", "sun")]
+script = ExtResource("1_f17e3")
+player = NodePath("Player")
+ship = NodePath("Raft")
+hud = NodePath("Screen/Hud")
+menu = NodePath("Screen/PauseMenu")
+sun = NodePath("Sun")
+above = ExtResource("2_x2olw")
+below = ExtResource("3_817gm")
+
+[node name="Air" type="WorldEnvironment" parent="." unique_id=1080753974]
+environment = ExtResource("2_x2olw")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1683469033]
+transform = Transform3D(-0.46947154, -0.34499508, 0.81275755, 0, 0.9205048, 0.39073113, -0.88294756, 0.18343714, -0.43215084, 0, 0, 0)
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 1.35
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 1.0
+directional_shadow_split_1 = 0.07
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 90.0
+
+[node name="SeaBed" type="MeshInstance3D" parent="." unique_id=67984263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.03, 0)
+material_override = ExtResource("4_ggc52")
+mesh = SubResource("PlaneMesh_8lgfd")
+
+[node name="SeaBedFloor" type="StaticBody3D" parent="." unique_id=1299406212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.03, 0)
+collision_layer = 17
+
+[node name="Shape" type="CollisionShape3D" parent="SeaBedFloor" unique_id=1348230785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_dyafi")
+
+[node name="HomeIsland" type="Node3D" parent="." unique_id=1239296437 instance=ExtResource("5_l8ah6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0, -50)
+
+[node name="ContainerTown" type="Node3D" parent="." unique_id=931532915]
+transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, 262, 0, -476)
+
+[node name="Town" type="MeshInstance3D" parent="ContainerTown" unique_id=887879124]
+material_override = ExtResource("6_e75v4")
+cast_shadow = 0
+mesh = ExtResource("7_8u370")
+
+[node name="TownLights" type="MeshInstance3D" parent="ContainerTown" unique_id=287970814]
+material_override = ExtResource("8_rga7q")
+cast_shadow = 0
+mesh = ExtResource("9_6oujy")
+
+[node name="Raft" type="AnimatableBody3D" parent="." unique_id=1560735034 instance=ExtResource("10_hi6a0")]
+collision_layer = 2
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("11_eo1xk")
+
+[node name="Adrift" type="Node3D" parent="." unique_id=599427791]
+
+[node name="BarrelBlue1" type="Node3D" parent="Adrift" unique_id=705592213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -9)
+script = ExtResource("12_18clu")
+sits_at = 0.02
+
+[node name="Picture" type="MeshInstance3D" parent="Adrift/BarrelBlue1" unique_id=1468086510]
+transform = Transform3D(0.09052426, -0.8612812, 0.5, 0.9945219, 0.10452842, 0, -0.05226421, 0.49726096, 0.8660254, 0, 0, 0)
+material_override = ExtResource("13_4wdv8")
+mesh = ExtResource("14_d46x8")
+
+[node name="CrateWood2" type="Node3D" parent="Adrift" unique_id=853971866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 7)
+script = ExtResource("12_18clu")
+sits_at = -0.28
+
+[node name="Picture" type="MeshInstance3D" parent="Adrift/CrateWood2" unique_id=1046541949]
+transform = Transform3D(0.9398975, -0.029885888, 0.3401465, 0.06937434, 0.99209934, -0.104528464, -0.3343352, 0.12184347, 0.9345449, 0, 0, 0)
+material_override = ExtResource("15_3l05q")
+mesh = ExtResource("16_x28ej")
+
+[node name="Lifebuoy3" type="Node3D" parent="Adrift" unique_id=1668274798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 3.5)
+script = ExtResource("12_18clu")
+sits_at = 0.02
+
+[node name="Picture" type="MeshInstance3D" parent="Adrift/Lifebuoy3" unique_id=1447526672]
+transform = Transform3D(1, 0, 0, 0, 0.06975651, -0.9975641, 0, 0.9975641, 0.06975651, 0, 0, 0)
+material_override = ExtResource("17_1jxku")
+mesh = ExtResource("18_1dgkn")
+
+[node name="BarrelSteel4" type="Node3D" parent="Adrift" unique_id=1830056966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -7)
+script = ExtResource("12_18clu")
+sits_at = -0.3
+
+[node name="Picture" type="MeshInstance3D" parent="Adrift/BarrelSteel4" unique_id=1026740362]
+transform = Transform3D(0.98768836, -0.15643448, 0, 0.1517877, 0.9583498, -0.2419219, 0.037844926, 0.23894344, 0.9702957, 0, 0, 0)
+material_override = ExtResource("19_e68xj")
+mesh = ExtResource("20_5hglh")
+
+[node name="Buoy5" type="Node3D" parent="Adrift" unique_id=1556702463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -30)
+script = ExtResource("12_18clu")
+sits_at = -0.5
+
+[node name="Picture" type="MeshInstance3D" parent="Adrift/Buoy5" unique_id=26310769]
+transform = Transform3D(0.9986295, -0.05233596, 0, 0.05233596, 0.9986295, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("21_qg546")
+mesh = ExtResource("22_pf35h")
+
+[node name="Buoy6" type="Node3D" parent="Adrift" unique_id=516102373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, -118)
+script = ExtResource("12_18clu")
+sits_at = -0.5
+
+[node name="Picture" type="MeshInstance3D" parent="Adrift/Buoy6" unique_id=1709625541]
+transform = Transform3D(0.3418118, -0.011936331, 0.9396926, 0.034899496, 0.99939084, 0, -0.9391202, 0.0327948, 0.34202015, 0, 0, 0)
+material_override = ExtResource("21_qg546")
+mesh = ExtResource("22_pf35h")
+
+[node name="Tyre7" type="Node3D" parent="Adrift" unique_id=1683602844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 12)
+script = ExtResource("12_18clu")
+
+[node name="Picture" type="MeshInstance3D" parent="Adrift/Tyre7" unique_id=494707127]
+transform = Transform3D(1, 0, 0, 0, 0.10452842, -0.9945219, 0, 0.9945219, 0.10452842, 0, 0, 0)
+material_override = ExtResource("23_iexy4")
+mesh = ExtResource("24_npbic")
+
+[node name="Ocean" type="MeshInstance3D" parent="." unique_id=2047446069 node_paths=PackedStringArray("ship")]
+material_override = ExtResource("25_e6ckp")
+script = ExtResource("26_mvg0v")
+ship = NodePath("../Raft")
+
+[node name="InkOutline" type="MeshInstance3D" parent="." unique_id=1800373670]
+material_override = ExtResource("27_h3odw")
+cast_shadow = 0
+custom_aabb = AABB(-5000, -5000, -5000, 10000, 10000, 10000)
+mesh = SubResource("QuadMesh_r5yoc")
+
+[node name="InkLeaves" type="MeshInstance3D" parent="." unique_id=1543229898]
+material_override = ExtResource("28_5hl1e")
+cast_shadow = 0
+custom_aabb = AABB(-5000, -5000, -5000, 10000, 10000, 10000)
+mesh = SubResource("QuadMesh_r5yoc")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=2110488566 groups=["players"] instance=ExtResource("29_66tox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0.5, 1.75)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("30_pq8jk")
+
+[node name="Ambience" type="Node" parent="." unique_id=1301639628 node_paths=PackedStringArray("player", "ship", "island")]
+script = ExtResource("31_q57r8")
+player = NodePath("../Player")
+ship = NodePath("../Raft")
+island = NodePath("../HomeIsland")
+
+[node name="Screen" type="CanvasLayer" parent="." unique_id=1518739098]
+
+[node name="Hud" type="Control" parent="Screen" unique_id=297008889 node_paths=PackedStringArray("player") instance=ExtResource("32_4kmvx")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("33_myjip")
+player = NodePath("../../Player")
+
+[node name="PauseMenu" type="Control" parent="Screen" unique_id=1401971452 instance=ExtResource("34_5nedk")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("35_40xph")

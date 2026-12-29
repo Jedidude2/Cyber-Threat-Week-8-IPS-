@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/crate_yellow.tres" id="1_g86rp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/crate_yellow.obj" id="2_yh3it"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r381l"]
+size = Vector3(0.51, 0.25, 0.41)
+
+[node name="CrateYellow" type="StaticBody3D" unique_id=1954872406]
+
+[node name="Picture" type="MeshInstance3D" parent="." unique_id=98982062]
+material_override = ExtResource("1_g86rp")
+mesh = ExtResource("2_yh3it")
+
+[node name="CrateYellowShape" type="CollisionShape3D" parent="." unique_id=1278533607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+shape = SubResource("BoxShape3D_r381l")

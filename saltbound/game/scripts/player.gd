@@ -1,0 +1,457 @@
+class_name Player
+extends CharacterBody3D
+## A person. Walks, jumps, swims, dives and climbs, on land or on a moving ship.
+
+signal stepped(ground: StringName)
+signal jumped
+signal landed(speed: float)
+signal splashed(speed: float)
+signal climbed
+signal looking_at(thing: Node)
+
+enum Mode { WALK, SWIM, CLIMB }
+
+const STAND_HEIGHT := 1.75
+const CROUCH_HEIGHT := 1.15
+const GROUND := 16 ## the layer for the land and the sea bed, without rocks, trees or ships
+
+@export_group("Walking")
+@export var walk_speed := 3.5
+@export var sprint_speed := 5.9
+@export var crouch_speed := 1.8
+@export var grip := 12.0 ## how sharply you start and stop
+@export var jump_height := 1.0
+@export var gravity := 17.0 ## heavier than real life so jumps feel snappy
+@export var weight := 80.0 ## leans the deck under you
+
+@export_group("Swimming")
+@export var swim_speed := 2.8
+@export var fast_swim_speed := 4.2
+@export var float_line := 1.40 ## how far up your body the water comes when you float
+
+@export_group("Climbing")
+@export var reach := 1.40 ## highest ledge you can climb, measured from your feet
+@export var reach_from_water := 1.05 ## highest ledge you can climb when swimming, measured from the water
+@export var climb_time := 0.55
+
+@export_group("Looking")
+@export var eyes := 1.62
+@export var crouched_eyes := 1.02
+@export var use_distance := 2.6
+
+var mode := Mode.WALK
+var ship: Ship = null ## the ship you are aboard, if any
+var yaw := 0.0 ## which way you face. Measured from the ship's bow while you are aboard
+var pitch := 0.0
+var crouching := false
+var depth := 0.0 ## how far your feet are below the water. Negative when you are above it
+var eyes_under := false
+
+@onready var controls: PlayerInput = $Controls
+@onready var camera: Camera3D = $Camera
+@onready var shape: CollisionShape3D = $Shape
+@onready var use_ray: RayCast3D = $Camera/UseRay
+
+var _capsule: CapsuleShape3D
+var _was_on_floor := false
+var _since_floor := 0.0
+var _fall_speed := 0.0
+var _crouch_locked := false # a controller tap crouches until the next tap
+var _sprint_locked := false
+var _eye_height := 1.62
+var _dip := 0.0
+var _dip_speed := 0.0
+var _walked := 0.0
+var _push_time := 0.0
+var _last_water := 0.0
+var _last_water_known := false
+var _climb_from := Vector3.ZERO
+var _climb_to := Vector3.ZERO
+var _climb_clock := 0.0
+var _climb_after := false # crouch once up, if there is no room to stand
+var _start := Transform3D.IDENTITY
+var _target: Node = null
+var _until_check := 0.0
+
+
+func _ready() -> void:
+	process_physics_priority = 0
+	_capsule = shape.shape.duplicate()
+	shape.shape = _capsule
+	platform_floor_layers = 0 # the ship carries us itself, exactly
+	platform_wall_layers = 0
+	floor_snap_length = 0.35
+	floor_max_angle = deg_to_rad(50.0)
+	camera.top_level = true
+	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	yaw = global_rotation.y
+	global_rotation = Vector3.ZERO
+	_start = global_transform
+	use_ray.add_exception(self)
+
+
+# ---------------------------------------------------------------- every frame: looking around
+
+func _process(delta: float) -> void:
+	var turn := controls.take_look(delta)
+	yaw = wrapf(yaw - turn.x, -PI, PI)
+	pitch = clampf(pitch - turn.y, -1.52, 1.52)
+
+	var want := crouched_eyes if crouching else eyes
+	_eye_height = lerpf(_eye_height, want, 1.0 - exp(-13.0 * delta))
+	_dip_speed += (-_dip * 210.0 - _dip_speed * 21.0) * delta
+	_dip += _dip_speed * delta
+
+	var feet := get_global_transform_interpolated().origin
+	var facing := yaw + (ship.smooth_yaw() if ship else 0.0)
+	var stride := sin(_walked * TAU / 1.9) * 0.018 if mode == Mode.WALK else 0.0
+	camera.global_transform = Transform3D(Basis.from_euler(Vector3(pitch, facing, 0.0)), feet + Vector3.UP * (_eye_height + _dip + stride))
+	eyes_under = camera.global_position.y < Sea.height_at(camera.global_position.x, camera.global_position.z) - 0.02
+
+
+# ---------------------------------------------------------------- every physics step: moving
+
+func _physics_process(delta: float) -> void:
+	depth = Sea.height_at(global_position.x, global_position.z) - global_position.y
+	match mode:
+		Mode.WALK: _walk(delta)
+		Mode.SWIM: _swim(delta)
+		Mode.CLIMB: _climb(delta)
+	_until_check -= delta
+	if _until_check <= 0.0:
+		_until_check = 0.4
+		_get_out_of_the_ground()
+	_look_for_things()
+
+
+## A safety net. The land is only a thin skin, so anyone who somehow got under it would be stuck there.
+## If there is ground overhead, lift them back on top. Land with caves in it will need something cleverer.
+func _get_out_of_the_ground() -> void:
+	if ship or mode == Mode.CLIMB:
+		return
+	var feet := global_position
+	var from := Vector3(feet.x, maxf(feet.y, 0.0) + 60.0, feet.z)
+	var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, feet + Vector3.UP * 0.5, GROUND))
+	if hit.is_empty():
+		return
+	global_position = (hit.position as Vector3) + Vector3.UP * 0.05
+	velocity = Vector3.ZERO
+	mode = Mode.WALK
+	_last_water_known = false
+	reset_physics_interpolation()
+
+
+func _walk(delta: float) -> void:
+	_choose_crouch()
+	var push := controls.move()
+	var sprinting := _choose_sprint(push)
+	var speed := crouch_speed if crouching else (sprint_speed if sprinting else walk_speed)
+	speed *= lerpf(1.0, 0.45, clampf((depth - 0.3) / 0.9, 0.0, 1.0)) # wading is slow
+	var want := _facing() * Vector3(push.x, 0.0, -push.y) * speed
+
+	var flat := Vector3(velocity.x, 0.0, velocity.z)
+	if is_on_floor():
+		flat = flat.lerp(want, 1.0 - exp(-grip * delta))
+	elif push != Vector2.ZERO:
+		flat = flat.move_toward(want, 11.0 * delta)
+	velocity.x = flat.x
+	velocity.z = flat.z
+
+	_since_floor = 0.0 if is_on_floor() else _since_floor + delta
+	if is_on_floor():
+		velocity.y = 0.0
+	else:
+		velocity.y = maxf(velocity.y - gravity * delta, -28.0)
+
+	if controls.take(&"jump"):
+		var ledge := _find_ledge(global_position.y + 0.45, global_position.y + reach)
+		if not ledge.is_empty() and push.y > 0.1:
+			_start_climb(ledge)
+			return
+		if _since_floor < 0.12 and not crouching:
+			velocity.y = sqrt(2.0 * gravity * jump_height) + (ship.velocity_at(global_position).y if ship else 0.0)
+			_since_floor = 1.0
+			jumped.emit()
+		elif crouching:
+			_crouch_locked = false
+	elif not is_on_floor() and velocity.y < 1.5 and push.y > 0.3 and controls.held(&"jump"):
+		# holding jump grabs a ledge on the way past
+		var ledge := _find_ledge(global_position.y + 0.45, global_position.y + reach)
+		if not ledge.is_empty():
+			_start_climb(ledge)
+			return
+
+	_fall_speed = -velocity.y
+	move_and_slide()
+	_ride()
+	_feet(delta)
+
+	if depth > float_line - 0.08:
+		_enter_water()
+
+
+func _swim(delta: float) -> void:
+	var push := controls.move()
+	var sinking := controls.held(&"crouch")
+	var rising := controls.held(&"jump")
+	var too_deep := depth - float_line # above 0 means lower than you would float
+	var look_down := pitch < -0.35 and push.y > 0.1
+	var under := too_deep > 0.45
+
+	var way := _facing()
+	if under or look_down:
+		way = way * Basis(Vector3.RIGHT, pitch)
+	var want := way * Vector3(push.x, 0.0, -push.y)
+	if sinking:
+		want.y -= 0.9
+	if rising and too_deep > 0.0:
+		want.y += 0.9
+	var speed := fast_swim_speed if _choose_sprint(push) else swim_speed
+	want = want.limit_length(1.0) * speed
+
+	var ease_in := 1.0 - exp(-3.6 * delta)
+	velocity.x = lerpf(velocity.x, want.x, ease_in)
+	velocity.z = lerpf(velocity.z, want.z, ease_in)
+	if too_deep < 0.7 and want.y > -0.4:
+		# close to the surface: bob up to it and follow the waves
+		var water := (Sea.height_at(global_position.x, global_position.z) - _last_water) / delta if _last_water_known else 0.0
+		velocity.y = lerpf(velocity.y, clampf(too_deep * 5.0, -4.0, 2.6) + clampf(water, -2.0, 2.0), 1.0 - exp(-7.0 * delta))
+	else:
+		velocity.y = lerpf(velocity.y, want.y + (0.12 if want == Vector3.ZERO else 0.0), ease_in)
+		if too_deep < 0.0:
+			velocity.y = minf(velocity.y, 0.0)
+	_last_water = Sea.height_at(global_position.x, global_position.z)
+	_last_water_known = true
+
+	move_and_slide()
+
+	# Climb out: swim against something low enough, or press jump beside it.
+	var surface := global_position.y + depth
+	if too_deep < 0.9 and push.y > 0.3:
+		var ledge := _find_ledge(surface - 0.35, surface + reach_from_water, true)
+		_push_time = _push_time + delta if not ledge.is_empty() else 0.0
+		if not ledge.is_empty() and (_push_time > 0.16 or controls.take(&"jump", 0.4)):
+			_start_climb(ledge)
+			return
+	else:
+		_push_time = 0.0
+
+	# Walk out: the bottom has come up to meet your feet.
+	depth = _last_water - global_position.y
+	if depth < float_line - 0.22 and (is_on_floor() or test_move(global_transform, Vector3.DOWN * 0.25)):
+		_leave_water()
+
+
+func _climb(delta: float) -> void:
+	_climb_clock += delta / climb_time
+	var t := minf(_climb_clock, 1.0)
+	var up := smoothstep(0.0, 0.70, t)
+	var over := smoothstep(0.35, 1.0, t)
+	var p := Vector3(lerpf(_climb_from.x, _climb_to.x, over), lerpf(_climb_from.y, _climb_to.y, up), lerpf(_climb_from.z, _climb_to.z, over))
+	global_position = ship.global_transform * p if ship else p
+	velocity = Vector3.ZERO
+	if t >= 1.0:
+		mode = Mode.WALK
+		_since_floor = 0.0
+		_was_on_floor = true
+		if _climb_after:
+			_crouch_locked = true
+
+
+# ---------------------------------------------------------------- being carried by a ship
+
+## Moves you along with the deck. Your own walking is worked out first, against the deck where it was,
+## then this puts you exactly where the deck went. That is why you never slide or jitter.
+func _ride() -> void:
+	if is_on_floor():
+		var under := move_and_collide(Vector3.DOWN * 0.3, true)
+		if under:
+			_board(under.get_collider() as Ship)
+	if ship == null:
+		return
+	if is_on_floor():
+		ship.add_weight(global_position, weight)
+		global_position = ship.carry(global_position)
+	elif ship.is_over_deck(global_position):
+		global_position += ship.slide(global_position) # in the air: keep up with the ship, but rise and fall normally
+	else:
+		_board(null)
+
+
+func _board(other: Ship) -> void:
+	if other == ship:
+		return
+	if ship:
+		yaw += ship.global_rotation.y
+		velocity += ship.velocity_at(global_position)
+	if other:
+		yaw -= other.global_rotation.y
+		var v := other.velocity_at(global_position)
+		velocity -= Vector3(v.x, 0.0, v.z)
+	yaw = wrapf(yaw, -PI, PI)
+	ship = other
+
+
+# ---------------------------------------------------------------- water
+
+func _enter_water() -> void:
+	_board(null)
+	mode = Mode.SWIM
+	_stand_up_shape(true)
+	_last_water_known = false
+	_push_time = 0.0
+	splashed.emit(absf(velocity.y))
+	velocity.y *= 0.45
+	velocity.x *= 0.7
+	velocity.z *= 0.7
+
+
+func _leave_water() -> void:
+	mode = Mode.WALK
+	_since_floor = 0.0
+	velocity.y = 0.0
+
+
+# ---------------------------------------------------------------- climbing
+
+## Looks for a top just ahead, between two heights, with room to stand on it. Empty if there is none.
+## Coming out of the water you can reach further, and a steep bank will do.
+func _find_ledge(lowest: float, highest: float, wet := false) -> Dictionary:
+	var space := get_world_3d().direct_space_state
+	var ahead := _facing() * Vector3.FORWARD
+	var over_head := Vector3(global_position.x, highest + 0.12, global_position.z)
+	var flattest := cos(floor_max_angle) + 0.01 if wet else 0.72
+	for distance: float in ([0.42, 0.58, 0.76, 0.96, 1.18] if wet else [0.42, 0.58, 0.76]):
+		var top := over_head + ahead * distance
+		var clear := PhysicsRayQueryParameters3D.create(over_head, top, collision_mask, [get_rid()])
+		if not space.intersect_ray(clear).is_empty():
+			return {}
+		var down := PhysicsRayQueryParameters3D.create(top, Vector3(top.x, lowest, top.z), collision_mask, [get_rid()])
+		var hit := space.intersect_ray(down)
+		if hit.is_empty() or hit.normal.y < flattest:
+			continue
+		# step a little further on if the top carries on, so you do not balance on the edge
+		var spot: Vector3 = hit.position
+		var level: float = hit.normal.y
+		var on := spot + ahead * 0.34
+		var deeper := space.intersect_ray(PhysicsRayQueryParameters3D.create(on + Vector3.UP * 0.3, on - Vector3.UP * 0.2, collision_mask, [get_rid()]))
+		if not deeper.is_empty() and deeper.normal.y > flattest:
+			spot = deeper.position
+			level = deeper.normal.y
+		for tall: float in [STAND_HEIGHT, CROUCH_HEIGHT]:
+			if _has_room(spot, tall, level):
+				return {"spot": spot, "on": hit.collider, "low": tall < STAND_HEIGHT}
+	return {}
+
+
+## "level" is how upright the ground is: 1 is flat. On a slope the round end of your body sits a little higher.
+func _has_room(feet: Vector3, tall: float, level := 1.0) -> bool:
+	var body := CapsuleShape3D.new()
+	body.radius = _capsule.radius * 0.9
+	body.height = tall - 0.08
+	feet.y += body.radius * (1.0 / maxf(level, 0.5) - 1.0)
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = body
+	q.transform = Transform3D(Basis.IDENTITY, feet + Vector3.UP * (tall * 0.5 + 0.07))
+	q.collision_mask = collision_mask
+	q.exclude = [get_rid()]
+	return get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty()
+
+
+func _start_climb(ledge: Dictionary) -> void:
+	_board(ledge.on as Ship)
+	mode = Mode.CLIMB
+	_climb_clock = 0.0
+	_climb_after = ledge.low
+	_push_time = 0.0
+	var spot: Vector3 = ledge.spot + Vector3.UP * 0.02
+	# The ledge was measured against the deck where it was at the start of this step.
+	_climb_from = ship.to_local(ship.carry(global_position)) if ship else global_position
+	_climb_to = ship.to_local(ship.carry(spot)) if ship else spot
+	climbed.emit()
+
+
+# ---------------------------------------------------------------- small things
+
+## Your heading as a rotation.
+func _facing() -> Basis:
+	return Basis(Vector3.UP, yaw + (ship.global_rotation.y if ship else 0.0))
+
+
+func _choose_sprint(push: Vector2) -> bool:
+	if controls.using_controller:
+		if controls.take(&"sprint", 0.3):
+			_sprint_locked = true
+		if push.y < 0.5:
+			_sprint_locked = false
+		return _sprint_locked
+	return controls.held(&"sprint") and push.y > 0.1
+
+
+func _choose_crouch() -> void:
+	var want := false
+	if controls.using_controller:
+		if controls.take(&"crouch", 0.3):
+			_crouch_locked = not _crouch_locked
+		want = _crouch_locked
+	else:
+		_crouch_locked = _crouch_locked and not _has_room(global_position, STAND_HEIGHT)
+		want = controls.held(&"crouch") or _crouch_locked
+	if want != crouching and (want or _has_room(global_position, STAND_HEIGHT)):
+		_stand_up_shape(not want)
+
+
+func _stand_up_shape(standing: bool) -> void:
+	crouching = not standing
+	_capsule.height = STAND_HEIGHT if standing else CROUCH_HEIGHT
+	shape.position.y = _capsule.height * 0.5
+
+
+func _feet(delta: float) -> void:
+	if is_on_floor():
+		if not _was_on_floor and _fall_speed > 1.5:
+			_dip_speed -= clampf(_fall_speed * 0.16, 0.0, 1.5)
+			landed.emit(_fall_speed)
+			if ship:
+				ship.thump(global_position, _fall_speed)
+		var before := floorf(_walked / 0.95)
+		_walked += Vector2(velocity.x, velocity.z).length() * delta
+		if floorf(_walked / 0.95) > before:
+			stepped.emit(ground())
+	_was_on_floor = is_on_floor()
+
+
+## What you are standing on. Decides the sound of your steps.
+func ground() -> StringName:
+	if ship:
+		return &"wood"
+	if depth > 0.05:
+		return &"water"
+	return &"grass" if depth < -1.75 else &"sand"
+
+
+func _look_for_things() -> void:
+	var found: Node = null
+	if use_ray.is_colliding():
+		var n := use_ray.get_collider() as Node
+		if n and n.has_method(&"use"):
+			found = n
+	if found != _target:
+		_target = found
+		looking_at.emit(found)
+	if _target and controls.take(&"interact"):
+		_target.call(&"use", self)
+
+
+## Puts you back where you started. Used by the menu, and if something goes badly wrong.
+func go_home(at: Transform3D) -> void:
+	_board(null)
+	mode = Mode.WALK
+	velocity = Vector3.ZERO
+	global_position = at.origin
+	yaw = at.basis.get_euler().y
+	pitch = 0.0
+	_last_water_known = false
+	_since_floor = 0.0
+	reset_physics_interpolation()
+	controls.forget_everything()

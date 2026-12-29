@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/barrel_red.tres" id="1_1jhtd"]
+[ext_resource type="ArrayMesh" path="res://assets/models/barrel_red.obj" id="2_bajh0"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_l0k8f"]
+height = 0.88
+radius = 0.28
+
+[node name="BarrelRed" type="StaticBody3D" unique_id=1030465508]
+
+[node name="Picture" type="MeshInstance3D" parent="." unique_id=894773888]
+material_override = ExtResource("1_1jhtd")
+mesh = ExtResource("2_bajh0")
+
+[node name="BarrelRedShape" type="CollisionShape3D" parent="." unique_id=922812974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+shape = SubResource("CylinderShape3D_l0k8f")

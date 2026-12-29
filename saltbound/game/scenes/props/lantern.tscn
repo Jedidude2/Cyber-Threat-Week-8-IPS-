@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lantern.gd" id="1_62r4v"]
+[ext_resource type="Material" path="res://materials/lantern.tres" id="2_1bldi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lantern.obj" id="3_tpyyu"]
+[ext_resource type="Shader" path="res://shaders/glass.gdshader" id="4_hjam0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lantern_glass.obj" id="5_ybigy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mlgcp"]
+render_priority = 0
+shader = ExtResource("4_hjam0")
+shader_parameter/burn = 1.0
+shader_parameter/flame = Color(1, 0.72, 0.32, 1)
+shader_parameter/cold = Color(0.3, 0.36, 0.36, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fakxs"]
+radius = 0.24
+
+[node name="Lantern" type="Area3D" unique_id=1364583304 node_paths=PackedStringArray("light", "glass")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_62r4v")
+light = NodePath("Light")
+glass = NodePath("Glass")
+
+[node name="Picture" type="MeshInstance3D" parent="." unique_id=155719579]
+material_override = ExtResource("2_1bldi")
+mesh = ExtResource("3_tpyyu")
+
+[node name="Glass" type="MeshInstance3D" parent="." unique_id=682655468]
+material_override = SubResource("ShaderMaterial_mlgcp")
+cast_shadow = 0
+mesh = ExtResource("5_ybigy")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1242278642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+light_color = Color(1, 0.7, 0.36, 1)
+light_energy = 1.6
+omni_range = 7.5
+omni_attenuation = 1.3
+
+[node name="UseShape" type="CollisionShape3D" parent="." unique_id=103995001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+shape = SubResource("SphereShape3D_fakxs")

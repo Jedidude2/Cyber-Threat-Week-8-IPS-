@@ -1,0 +1,76 @@
+class_name PlayerSounds
+extends Node
+## What one player hears of themselves: footsteps, landings, splashes, swimming.
+
+const FOLDER := "res://assets/audio/"
+const KINDS := {
+	"step_wood": 5, "step_sand": 5, "step_grass": 5, "step_water": 4, "land_wood": 2, "land_sand": 2,
+	"splash_big": 2, "splash_small": 2, "swim": 4, "climb": 2,
+} ## name: how many versions there are
+
+@onready var player: Player = get_parent()
+
+var _voices: Array[AudioStreamPlayer] = []
+var _next := 0
+var _streams := {}
+var _last := {}
+var _stroke := 0.0
+
+
+func _ready() -> void:
+	for kind: String in KINDS:
+		_streams[kind] = []
+		for i: int in KINDS[kind]:
+			_streams[kind].append(load("%s%s_%d.ogg" % [FOLDER, kind, i + 1]))
+	for i in 8:
+		var v := AudioStreamPlayer.new()
+		add_child(v)
+		_voices.append(v)
+	player.stepped.connect(_on_stepped)
+	player.jumped.connect(func() -> void: _on_stepped(player.ground(), -4.0))
+	player.landed.connect(_on_landed)
+	player.splashed.connect(func(speed: float) -> void:
+		play("splash_big" if speed > 3.0 else "splash_small", clampf(-14.0 + speed * 1.6, -12.0, -3.0)))
+	player.climbed.connect(func() -> void: play("climb", -8.0))
+
+
+func _process(delta: float) -> void:
+	if player.mode != Player.Mode.SWIM:
+		_stroke = 0.7
+		return
+	var speed := player.velocity.length()
+	if speed > 0.6:
+		_stroke += delta * clampf(speed / 2.8, 0.6, 1.5)
+		if _stroke > 1.15:
+			_stroke = 0.0
+			play("swim", -19.0 if player.eyes_under else -11.0, 0.1)
+
+
+## Plays one version of a sound, never the same one twice in a row.
+func play(kind: String, loud := 0.0, spread := 0.07) -> void:
+	var list: Array = _streams[kind]
+	var n := randi() % list.size()
+	if list.size() > 1 and n == _last.get(kind, -1):
+		n = (n + 1) % list.size()
+	_last[kind] = n
+	var v := _voices[_next]
+	_next = (_next + 1) % _voices.size()
+	v.stream = list[n]
+	v.volume_db = loud
+	v.pitch_scale = randf_range(1.0 - spread, 1.0 + spread)
+	v.play()
+
+
+func _on_stepped(ground: StringName, louder := 0.0) -> void:
+	var speed := Vector2(player.velocity.x, player.velocity.z).length()
+	var loud := -13.0 + clampf((speed - player.walk_speed) * 2.2, -8.0, 5.0) + louder
+	play("step_" + ground, loud - (3.0 if ground == &"grass" else 0.0))
+
+
+func _on_landed(speed: float) -> void:
+	var ground := player.ground()
+	var loud := clampf(-15.0 + speed * 1.7, -13.0, -1.0)
+	if ground == &"water":
+		play("splash_small", loud)
+	else:
+		play("land_wood" if ground == &"wood" else "land_sand", loud)

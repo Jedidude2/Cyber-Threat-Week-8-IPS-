@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/foliage.gdshader" id="1_gwvnp"]
+[ext_resource type="Texture2D" path="res://assets/textures/fern.webp" id="2_4diul"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_gwvnp")
+shader_parameter/picture = ExtResource("2_4diul")
+shader_parameter/drawn_leaf = false
+shader_parameter/fresh = Color(1.15, 1.15, 1, 1)
+shader_parameter/dry = Color(0.7, 0.55, 0.25, 1)
+shader_parameter/cut = 0.5
+shader_parameter/sway = 0.05
+shader_parameter/sway_speed = 1.1
+shader_parameter/glow_through = 0.45
+shader_parameter/sway_from_height = true

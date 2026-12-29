@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/lifebuoy.tres" id="1_svdr7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lifebuoy.obj" id="2_3fawp"]
+
+[node name="Lifebuoy" type="MeshInstance3D" unique_id=957870649]
+material_override = ExtResource("1_svdr7")
+mesh = ExtResource("2_3fawp")

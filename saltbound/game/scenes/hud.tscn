@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_oo0fn"]
+[ext_resource type="Shader" path="res://shaders/under.gdshader" id="2_5ysmq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6fi6k"]
+shader = ExtResource("2_5ysmq")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uo2fv"]
+bg_color = Color(0.97, 0.95, 0.88, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.04, 0.05, 0.07, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Hud" type="Control" unique_id=297008889]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_oo0fn")
+
+[node name="Under" type="ColorRect" parent="." unique_id=1174993545]
+visible = false
+material = SubResource("ShaderMaterial_6fi6k")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Dot" type="Panel" parent="." unique_id=914920998]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uo2fv")
+
+[node name="Use" type="Label" parent="." unique_id=213949922]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = 46.0
+offset_right = 400.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+
+[node name="Hints" type="Label" parent="." unique_id=149607009]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -340.0
+offset_right = 600.0
+offset_bottom = -36.0
+theme_override_font_sizes/font_size = 28
+vertical_alignment = 2
+
+[node name="Message" type="Label" parent="." unique_id=456632165]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -600.0
+offset_top = 90.0
+offset_right = 600.0
+offset_bottom = 150.0
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1

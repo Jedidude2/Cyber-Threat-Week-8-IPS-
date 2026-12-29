@@ -1,0 +1,22 @@
+SALTBOUND, STAGE 0
+
+Double-click Saltbound.exe. There is nothing to install.
+
+Windows will warn that it does not recognise the app, because the file is not
+signed. Choose "More info", then "Run anyway".
+
+                          Keyboard and mouse    Controller
+  Move                    W A S D               Left stick
+  Look                    Mouse                 Right stick
+  Jump, swim up, climb    Space                 A
+  Sprint                  Shift                 Click the left stick
+  Crouch or dive          C                     B
+  Use                     E                     X
+  Menu                    Escape                Menu button
+
+If it runs slowly, open the menu and change Graphics.
+
+To remove it, delete this folder and the settings in
+%APPDATA%\Godot\app_userdata\Saltbound
+
+Who made what is in Credits.txt.

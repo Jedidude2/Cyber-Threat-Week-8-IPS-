@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/crate_wood.tres" id="1_y7a7o"]
+[ext_resource type="ArrayMesh" path="res://assets/models/crate_wood.obj" id="2_bo8x2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4jtdo"]
+size = Vector3(0.53, 0.46, 1.17)
+
+[node name="CrateWood" type="StaticBody3D" unique_id=860383911]
+
+[node name="Picture" type="MeshInstance3D" parent="." unique_id=234848360]
+material_override = ExtResource("1_y7a7o")
+mesh = ExtResource("2_bo8x2")
+
+[node name="CrateWoodShape" type="CollisionShape3D" parent="." unique_id=1403763507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+shape = SubResource("BoxShape3D_4jtdo")

@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/terrain.gdshader" id="1_yl0ol"]
+[ext_resource type="Texture2D" path="res://assets/textures/sand.webp" id="2_26x61"]
+[ext_resource type="Texture2D" path="res://assets/textures/soil.webp" id="3_317h2"]
+[ext_resource type="Texture2D" path="res://assets/textures/sea.png" id="4_3qde7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_yl0ol")
+shader_parameter/sand = ExtResource("2_26x61")
+shader_parameter/soil = ExtResource("3_317h2")
+shader_parameter/strokes = ExtResource("4_3qde7")
+shader_parameter/sand_tint = Color(1, 1, 1, 1)
+shader_parameter/soil_tint = Color(1, 1, 1, 1)
+shader_parameter/grass = Color(0.34, 0.44, 0.16, 1)
+shader_parameter/tile = 3.2
+shader_parameter/soil_amount = 1.0

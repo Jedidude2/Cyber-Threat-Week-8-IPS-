@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/container_red.tres" id="1_vhely"]
+[ext_resource type="ArrayMesh" path="res://assets/models/container.obj" id="2_0f52j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xyyv6"]
+size = Vector3(6.06, 2.57, 2.44)
+
+[node name="Container" type="StaticBody3D" unique_id=577621244]
+
+[node name="Picture" type="MeshInstance3D" parent="." unique_id=1356747705]
+material_override = ExtResource("1_vhely")
+mesh = ExtResource("2_0f52j")
+
+[node name="ContainerShape" type="CollisionShape3D" parent="." unique_id=58718022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.285, 0)
+shape = SubResource("BoxShape3D_xyyv6")

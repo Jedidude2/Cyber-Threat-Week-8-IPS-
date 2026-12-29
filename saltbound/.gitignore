@@ -1,0 +1,8 @@
+# Godot rebuilds this folder by itself
+.godot/
+
+# Made by export.sh
+builds/
+
+__pycache__/
+*.tmp

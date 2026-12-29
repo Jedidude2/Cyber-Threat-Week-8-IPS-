@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/toolbox.tres" id="1_p5cw1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/toolbox.obj" id="2_aoird"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qmuni"]
+size = Vector3(0.4, 0.28, 0.27)
+
+[node name="Toolbox" type="StaticBody3D" unique_id=560236677]
+
+[node name="Picture" type="MeshInstance3D" parent="." unique_id=918308753]
+material_override = ExtResource("1_p5cw1")
+mesh = ExtResource("2_aoird")
+
+[node name="ToolboxShape" type="CollisionShape3D" parent="." unique_id=603298256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+shape = SubResource("BoxShape3D_qmuni")

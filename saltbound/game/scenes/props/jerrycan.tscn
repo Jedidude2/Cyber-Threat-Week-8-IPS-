@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/jerrycan.tres" id="1_qbhfd"]
+[ext_resource type="ArrayMesh" path="res://assets/models/jerrycan.obj" id="2_hxsy0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vk0pl"]
+size = Vector3(0.34, 0.45, 0.17)
+
+[node name="Jerrycan" type="StaticBody3D" unique_id=447536039]
+
+[node name="Picture" type="MeshInstance3D" parent="." unique_id=1482704905]
+material_override = ExtResource("1_qbhfd")
+mesh = ExtResource("2_hxsy0")
+
+[node name="JerrycanShape" type="CollisionShape3D" parent="." unique_id=423087142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("BoxShape3D_vk0pl")

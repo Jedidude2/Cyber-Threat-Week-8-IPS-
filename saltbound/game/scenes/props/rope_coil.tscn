@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/rope.tres" id="1_p0wid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rope_coil.obj" id="2_ey041"]
+
+[node name="RopeCoil" type="MeshInstance3D" unique_id=1714623696]
+material_override = ExtResource("1_p0wid")
+mesh = ExtResource("2_ey041")

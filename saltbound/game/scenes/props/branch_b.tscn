@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/branch.tres" id="1_i6rgs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/branch_b.obj" id="2_w8st5"]
+
+[node name="BranchB" type="MeshInstance3D" unique_id=662757226]
+material_override = ExtResource("1_i6rgs")
+mesh = ExtResource("2_w8st5")

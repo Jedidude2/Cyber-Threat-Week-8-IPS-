@@ -1,0 +1,85 @@
+extends SceneTree
+## Writes the project settings and the controls into project.godot.
+## Run:  godot --headless --path game --script res://workshop/setup_project.gd
+
+
+func _init() -> void:
+	var s := {
+		"application/config/name": "Saltbound",
+		"application/config/version": "0.1.0",
+		"application/config/description": "A game about living at sea.",
+		"application/run/main_scene": "res://scenes/world.tscn",
+		"application/config/icon": "res://assets/icon.png",
+		"application/boot_splash/bg_color": Color(0.055, 0.13, 0.155),
+		"application/boot_splash/image": "res://assets/splash.png",
+		"application/boot_splash/stretch_mode": 1,
+		"application/run/max_fps": 0,
+		"autoload/Sea": "*res://scripts/sea.gd",
+		"autoload/Settings": "*res://scripts/settings.gd",
+		"display/window/size/viewport_width": 1920,
+		"display/window/size/viewport_height": 1080,
+		"display/window/size/mode": 2,
+		"display/window/size/window_width_override": 1280,
+		"display/window/size/window_height_override": 720,
+		"display/window/stretch/mode": "canvas_items",
+		"display/window/stretch/aspect": "expand",
+		"gui/theme/custom": "res://assets/theme.tres",
+		"physics/3d/physics_engine": "Jolt Physics",
+		"physics/common/physics_interpolation": true,
+		"physics/common/physics_jitter_fix": 0.0,
+		"rendering/renderer/rendering_method": "forward_plus",
+		"rendering/renderer/rendering_method.web": "gl_compatibility",
+		"rendering/rendering_device/driver.windows": "vulkan",
+		"rendering/anti_aliasing/quality/msaa_3d": 2,
+		"rendering/textures/default_filters/anisotropic_filtering_level": 3,
+		"rendering/lights_and_shadows/directional_shadow/size": 4096,
+		"rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality": 2,
+		"rendering/environment/defaults/default_clear_color": Color(0.055, 0.13, 0.155),
+		"importer_defaults/texture": {"compress/mode": 1, "compress/lossy_quality": 0.92, "mipmaps/generate": true, "detect_3d/compress_to": 0},
+		"layer_names/3d_physics/layer_1": "world",
+		"layer_names/3d_physics/layer_2": "ship",
+		"layer_names/3d_physics/layer_3": "players",
+		"layer_names/3d_physics/layer_4": "things to use",
+		"layer_names/3d_physics/layer_5": "ground",
+		"shader_globals/sea_waves_a": {"type": "mat4", "value": Projection.IDENTITY},
+		"shader_globals/sea_waves_b": {"type": "mat4", "value": Projection.IDENTITY},
+		"shader_globals/sea_shelter": {"type": "vec4", "value": Vector4(-24, -44, 30, 95)},
+		"shader_globals/sea_shelter_floor": {"type": "float", "value": 0.16},
+		"shader_globals/sun_direction": {"type": "vec3", "value": Vector3(0.5, 0.5, 0.5)},
+	}
+	for key: String in s:
+		ProjectSettings.set_setting(key, s[key])
+
+	# The controls. Movement and looking on a controller are read straight from the sticks in player_input.gd.
+	action("move_forward", [key_event(KEY_W), key_event(KEY_UP)])
+	action("move_back", [key_event(KEY_S), key_event(KEY_DOWN)])
+	action("move_left", [key_event(KEY_A), key_event(KEY_LEFT)])
+	action("move_right", [key_event(KEY_D), key_event(KEY_RIGHT)])
+	action("sprint", [key_event(KEY_SHIFT), pad(JOY_BUTTON_LEFT_STICK)])
+	action("jump", [key_event(KEY_SPACE), pad(JOY_BUTTON_A)])
+	action("crouch", [key_event(KEY_C), key_event(KEY_CTRL), pad(JOY_BUTTON_B)])
+	action("interact", [key_event(KEY_E), pad(JOY_BUTTON_X)])
+	action("torch", [key_event(KEY_F), pad(JOY_BUTTON_DPAD_RIGHT)])
+	action("pause", [key_event(KEY_ESCAPE), key_event(KEY_P), pad(JOY_BUTTON_START)])
+
+	var err := ProjectSettings.save()
+	print("project settings saved: ", error_string(err))
+	quit(0 if err == OK else 1)
+
+
+func action(title: String, events: Array[InputEvent]) -> void:
+	ProjectSettings.set_setting("input/" + title, {"deadzone": 0.3, "events": events})
+
+
+func key_event(code: Key) -> InputEvent:
+	var e := InputEventKey.new()
+	e.physical_keycode = code
+	e.device = -1
+	return e
+
+
+func pad(button: JoyButton) -> InputEvent:
+	var e := InputEventJoypadButton.new()
+	e.button_index = button
+	e.device = -1
+	return e

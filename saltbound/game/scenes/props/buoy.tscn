@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/buoy.tres" id="1_3tu3f"]
+[ext_resource type="ArrayMesh" path="res://assets/models/buoy.obj" id="2_vluf7"]
+
+[node name="Buoy" type="MeshInstance3D" unique_id=914173031]
+material_override = ExtResource("1_3tu3f")
+mesh = ExtResource("2_vluf7")

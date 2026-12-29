@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/bark.tres" id="1_ydw8p"]
+[ext_resource type="ArrayMesh" path="res://assets/models/palm_c.obj" id="2_vo3gf"]
+[ext_resource type="Material" path="res://materials/palm.tres" id="3_piesh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/crown_a.obj" id="4_i7k7m"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_f3sdr"]
+height = 2.23576
+radius = 0.15
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3ptsr"]
+height = 1.985804
+radius = 0.15
+
+[node name="PalmC" type="StaticBody3D" unique_id=2077213152]
+
+[node name="Trunk" type="MeshInstance3D" parent="." unique_id=1412252885]
+material_override = ExtResource("1_ydw8p")
+mesh = ExtResource("2_vo3gf")
+
+[node name="Leaves" type="MeshInstance3D" parent="." unique_id=1987901000]
+transform = Transform3D(-0.8081357, 0, -0.29413733, 0, 0.86, 0, 0.29413733, 0, -0.8081357, -0.592, 3.8, 0.386)
+material_override = ExtResource("3_piesh")
+mesh = ExtResource("4_i7k7m")
+
+[node name="TrunkShape2" type="CollisionShape3D" parent="." unique_id=529040412]
+transform = Transform3D(0.996623, -0.08208395, 0.0022019038, 0.08208395, 0.9951873, -0.05352095, 0.0022019038, 0.05352095, 0.9985643, -0.09176, 0.8125, 0.059830002)
+shape = SubResource("CylinderShape3D_f3sdr")
+
+[node name="TrunkShape3" type="CollisionShape3D" parent="." unique_id=772092434]
+transform = Transform3D(0.9785148, -0.20570002, 0.0140089225, 0.20570002, 0.9693806, -0.134122, 0.0140089225, 0.134122, 0.9908658, -0.38776, 2.8874998, 0.25283)
+shape = SubResource("CylinderShape3D_3ptsr")

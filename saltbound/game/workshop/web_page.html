@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Saltbound</title>
+<meta name="claude:search" content="Saltbound, Stage 0: a small first person game that plays in the browser. You start on a floating raft in a comic book style sea, then walk, jump, swim, dive and climb your way to a tropical island with a lagoon. Bold ink outlines, painted clouds, teal water. An early build of an ocean survival and crafting game, in the vein of Raft and Stranded Deep.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="index.icon.png">
+<style>
+@font-face { font-family: "Marker"; src: url("marker.woff2") format("woff2"); font-display: swap }
+@font-face { font-family: "Label"; src: url("label.woff2") format("woff2"); font-display: swap }
+* { box-sizing: border-box; min-width: 0 }
+html, body { height: 100% }
+body { margin: 0; background: #0b2a33; color: #f4efe0; font: 20px/1.35 "Label", "Arial Narrow", sans-serif; overflow: hidden; color-scheme: dark }
+canvas { position: fixed; inset: 0; display: block; outline: none }
+#cover { position: fixed; inset: 0; overflow: auto; background: #0b2a33 url("title.jpg") 62% 50% / cover no-repeat; transition: opacity .5s }
+#cover::before { content: ""; position: fixed; inset: 0; background: linear-gradient(90deg, rgba(5, 24, 31, .88) 0, rgba(5, 24, 31, .70) 32%, rgba(5, 24, 31, 0) 66%) }
+.playing #cover { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .5s, visibility 0s .5s }
+main { position: relative; min-height: 100%; width: 100%; max-width: 640px; padding: 28px clamp(20px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 16px }
+h1 { margin: 0; font: 400 clamp(56px, 9vw, 104px)/1 "Marker", "Arial Black", sans-serif; color: #fab842; paint-order: stroke fill; -webkit-text-stroke: 14px #0a0d12; margin-left: -4px }
+p { margin: 0; max-width: 34em }
+#go { display: flex; flex-wrap: wrap; gap: 12px; min-height: 58px }
+button { font: 26px/1 "Label", "Arial Narrow", sans-serif; min-height: 58px; padding: 0 28px; color: #0a0d12; background: #fab842; border: 4px solid #0a0d12; transform: skewX(-4deg); cursor: pointer }
+button.second { color: #f4efe0; background: #1a4a54 }
+button:hover { filter: brightness(1.12) }
+button:focus-visible { outline: 4px solid #f4efe0; outline-offset: 2px }
+#load { align-self: center; width: 100% }
+#load div { height: 22px; border: 4px solid #0a0d12; background: #0a0d12; transform: skewX(-4deg) }
+#load i { display: block; height: 100%; width: 0; background: #fab842 }
+#load span { display: block; margin-top: 6px }
+table { border-collapse: collapse; width: 100% }
+th, td { text-align: left; padding: 4px 14px 4px 0; font-weight: 400; vertical-align: top }
+thead th { color: #fab842 }
+tbody th { color: #b9d3d1 }
+[hidden] { display: none !important }
+@media (max-width: 1000px) { #cover::before { background: rgba(5, 24, 31, .72) } }
+@media (max-width: 560px) { body { font-size: 18px } }
+@media (max-height: 720px) { body { font-size: 18px } th, td { padding-block: 2px } }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Saltbound, the game"></canvas>
+<div id="cover">
+<main>
+<h1>Saltbound</h1>
+<p>Stage 0. A raft, a sea and the island that will be home. Swim over, have a look around, and find the fish in the lagoon.</p>
+<div id="go">
+<div id="load"><div role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div><span>Loading</span></div>
+<button id="play" hidden>Play</button>
+<button id="full" class="second" hidden>Play full screen</button>
+<button id="anyway" class="second" hidden>Load it anyway</button>
+</div>
+<p id="note" hidden></p>
+<table>
+<thead><tr><th></th><th>Keyboard and mouse</th><th>Controller</th></tr></thead>
+<tbody>
+<tr><th>Move</th><td>W A S D</td><td>Left stick</td></tr>
+<tr><th>Look</th><td>Mouse</td><td>Right stick</td></tr>
+<tr><th>Jump, swim up, climb</th><td>Space</td><td>A</td></tr>
+<tr><th>Sprint</th><td>Shift</td><td>Click left stick</td></tr>
+<tr><th>Crouch or dive</th><td>C</td><td>B</td></tr>
+<tr><th>Use</th><td>E</td><td>X</td></tr>
+<tr><th>Menu</th><td>Escape</td><td>Menu button</td></tr>
+</tbody>
+</table>
+</main>
+</div>
+<script src="$GODOT_URL"></script>
+<script>
+{
+const config = $GODOT_CONFIG;
+const el = id => document.getElementById(id);
+const canvas = el('canvas'), load = el('load'), note = el('note');
+const say = text => { note.textContent = text; note.hidden = false; };
+
+function fail(problem) {
+	console.error(problem);
+	load.hidden = true;
+	say('The game could not start in this browser. ' + (problem && problem.message ? problem.message : problem || '') + ' Try the latest Chrome, Edge or Firefox on a computer.');
+}
+
+// The game's own data. It travels as text in rows, because some hosts only pass on kinds of file they know.
+// export.sh makes game.json out of the .pck file that Godot writes.
+async function fetchData(progress, tries = 4) {
+	try {
+		const answer = await fetch('game.json');
+		if (!answer.ok) throw new Error(`The game data did not load (${answer.status}).`);
+		const reader = answer.body.getReader(), parts = [];
+		for (let got = 0; ;) {
+			const { done, value } = await reader.read();
+			if (done) break;
+			parts.push(value);
+			progress((got += value.length) * 0.75); // four letters carry three bytes
+		}
+		const rows = JSON.parse(await new Blob(parts).text());
+		return await new Blob(rows.map(row => Uint8Array.from(atob(row), c => c.charCodeAt(0)))).arrayBuffer();
+	} catch (problem) {
+		if (tries <= 1) throw problem;
+		await new Promise(done => setTimeout(done, 1000));
+		return fetchData(progress, tries - 1);
+	}
+}
+
+function start() {
+	el('anyway').hidden = true;
+	load.hidden = false;
+	const missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
+	if (missing.length) return fail('It needs: ' + missing.join(', ') + '.');
+	const bar = load.querySelector('i'), words = load.querySelector('span'), track = load.querySelector('div');
+	const pack = config.executable + '.pck', all = config.fileSizes[pack] + config.fileSizes[config.executable + '.wasm'];
+	let code = 0, data = 0;
+	const show = () => {
+		const now = Math.min(code + data, all), part = now / all;
+		bar.style.width = part * 100 + '%';
+		track.setAttribute('aria-valuenow', Math.round(part * 100));
+		words.textContent = part < 0.999 ? `Loading, ${(now / 1048576).toFixed(0)} of ${(all / 1048576).toFixed(0)} MB` : 'Getting the sea ready';
+	};
+	const engine = new Engine({ ...config, canvas, args: ['--main-pack', pack], onProgress(now) { code = now; show(); } });
+	Promise.all([
+		engine.init(config.executable),
+		fetchData(now => { data = now; show(); }).then(bytes => engine.preloadFile(bytes, pack)),
+	]).then(() => engine.start()).then(() => {
+		load.hidden = true;
+		el('play').hidden = false;
+		el('full').hidden = !document.fullscreenEnabled;
+	}, fail);
+}
+
+// The mouse has to be asked for inside the click itself. If the browser says no, the game copes: hold the left button to look.
+function lock() {
+	try {
+		const answer = canvas.requestPointerLock();
+		if (answer && answer.catch) answer.catch(() => {});
+	} catch (e) {}
+}
+
+function play() {
+	document.body.className = 'playing';
+	canvas.focus();
+}
+
+el('play').onclick = () => { play(); lock(); };
+el('full').onclick = () => {
+	play();
+	const answer = document.documentElement.requestFullscreen();
+	if (answer && answer.then) answer.then(lock, lock); else lock();
+};
+el('anyway').onclick = start;
+
+// A phone has no keyboard, so do not spend 50 MB of someone's data without asking.
+if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
+	load.hidden = true;
+	el('anyway').hidden = false;
+	say('This needs a keyboard and mouse, or a controller, so open it on a computer to play.');
+} else start();
+}
+</script>
+</body>
+</html>
