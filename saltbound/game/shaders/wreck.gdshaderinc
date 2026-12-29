@@ -75,7 +75,9 @@ vec3 wreck_air(vec3 n, float reach) {
 #ifdef SCREEN_COLOURS
 	return air * mix(pow(max(reach, 0.0), 1.0 / 2.2), reach, flat_light); // the browser adds light up as screen colours, except in the evening
 #else
-	return air * reach;
+	// A dry room high above the water, like the bridge with its windows all round, keeps more of the day.
+	float dry = smoothstep(2.6, 4.2, spot.y) * (1.0 - smoothstep(0.25, 0.6, reach));
+	return air * mix(reach, 0.22 + 0.9 * pow(max(reach, 0.0), 0.58), dry);
 #endif
 }
 

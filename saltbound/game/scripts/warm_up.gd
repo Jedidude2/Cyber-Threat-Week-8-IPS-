@@ -6,7 +6,8 @@ extends Node3D
 ## for half a second, just as you put your first net down, so it is better to get it over with before anyone is playing.
 ## Each kind of paint has to be made ready four times: with the lantern's light on it and without, above water and below.
 ## There are hundreds of them, so it goes in small lots with a line of words that says how far it is. The lots get bigger by
-## themselves on a quick computer, or when the graphics card still knows them all from last time.
+## themselves on a quick computer, or when the graphics card still knows them all from last time. Somebody who has watched
+## that for a while may start without the rest.
 ## ./test.sh hitch  shows whether anything was forgotten.
 
 const FOLDERS: Array[String] = ["pieces", "adrift", "house", "catch", "loose", "treasure"] ## everything in these is drawn once
@@ -14,6 +15,7 @@ const PICTURES := 2 ## how many pictures to draw it in, each way
 const LOT := 6 ## how many things to draw in the first lot
 const QUICK := 110 ## milliseconds longer than with nothing new. After a quicker lot than this, the next one is twice as big
 const SLOW := 380 ## and after a slower one it is half as big, or the words on the screen would hardly move
+const PATIENCE := 20.0 ## seconds that somebody watches the words before any button starts the game without the rest
 const ANYWHERE := 9999.0 ## makes it count as in view, and in the light, wherever it is
 const AHEAD := 25.0 ## metres in front of the camera, well out of the lantern's light
 
@@ -25,6 +27,8 @@ var _unlit := Node3D.new()
 var _seen := {} # kinds of paint that have had their turn
 var _waiting: Array[Array] = [] # what is still to be drawn: the thing, and whose child it becomes
 var _words := Label.new()
+var _watched := 0.0 # for how many seconds somebody has been able to see the words
+var _enough := false
 
 @onready var world: World = get_parent()
 
@@ -73,11 +77,16 @@ func _ready() -> void:
 	await _draw([])
 	var usual := await _draw([]) # how long it takes on this computer with nothing new in it
 	var all := _waiting.size()
+	_waiting.reverse() # lots are taken off the end. What you see first, the sea, your hands and the island, goes first
 	var lot := LOT
-	while not _waiting.is_empty():
+	var page: Variant = JavaScriptBridge.get_interface("document") if OS.has_feature("web") else null
+	while not _waiting.is_empty() and not _enough:
 		var now := _waiting.slice(maxi(0, _waiting.size() - lot))
 		_waiting.resize(_waiting.size() - now.size())
-		var longer := await _draw(now) - usual
+		var took := await _draw(now)
+		var longer := took - usual
+		if page == null or page.body.className == "playing": # the title page is not in front of it any more
+			_watched += took / 1000.0
 		if longer < maxi(QUICK, usual):
 			lot *= 2
 		elif longer > maxi(SLOW, usual * 2):
@@ -86,7 +95,8 @@ func _ready() -> void:
 	world.player.camera.environment = null
 	hud.under.hide()
 	hud.hurt.hide()
-	await _open_the_bag()
+	if not _enough:
+		await _open_the_bag()
 	world.set_process(true)
 	hud.set_process(true)
 	_words.queue_free()
@@ -94,6 +104,13 @@ func _ready() -> void:
 	queue_free()
 	at_work = false
 	hud.fade(0.0, 0.5)
+
+
+func _input(event: InputEvent) -> void:
+	if _watched > PATIENCE and event.is_pressed() and not event.is_echo() \
+			and (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton):
+		_enough = true
+		get_viewport().set_input_as_handled()
 
 
 ## The person on the page for clothes stands in a light of their own. Nobody sees or hears this.
@@ -146,6 +163,8 @@ func _draw(things: Array) -> int:
 
 func _say(part: float) -> void:
 	_words.text = "Getting everything ready, %d%%\nThis takes longest the first time" % roundi(part * 100.0)
+	if _watched > PATIENCE:
+		_words.text += "\n\nPress any button to start now\nNew things may stutter the first time you see them"
 
 
 func _copy_scene(path: String) -> void:

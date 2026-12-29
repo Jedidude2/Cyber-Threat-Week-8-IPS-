@@ -31,7 +31,8 @@ menu and choose Second player. Either of you can leave and come back whenever
 you like, and your things are kept.
 
 The first start takes the longest, while the game gets ready for your graphics
-card. If it runs slowly, open the menu and change Graphics.
+card. After 20 seconds you can press any button to start without the rest. If
+it runs slowly, open the menu and change Graphics.
 
 The game saves by itself. The save, and two older copies of it, are in
 %APPDATA%\Godot\app_userdata\Saltbound\saves
