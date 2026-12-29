@@ -13,6 +13,7 @@ signed. Choose "More info", then "Run anyway".
   Crouch or dive          C                     B
   Use                     E                     X
   Menu                    Escape                Menu button
+  In the menu             Arrows and Enter      Left stick or D-pad, A and B
 
 If it runs slowly, open the menu and change Graphics.
 

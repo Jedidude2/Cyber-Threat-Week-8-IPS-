@@ -1,12 +1,14 @@
 class_name PlayerSounds
 extends Node
 ## What one player hears of themselves: footsteps, landings, splashes, swimming.
+## Every file is equally loud to the ear (tools/make_sounds.py sees to that), so the numbers here set the balance.
 
 const FOLDER := "res://assets/audio/"
 const KINDS := {
-	"step_wood": 5, "step_sand": 5, "step_grass": 5, "step_water": 4, "land_wood": 2, "land_sand": 2,
-	"splash_big": 2, "splash_small": 2, "swim": 4, "climb": 2,
+	"step_wood": 7, "step_sand": 8, "step_grass": 8, "step_water": 6, "land_wood": 3, "land_sand": 3,
+	"splash_big": 3, "splash_small": 4, "swim": 5, "climb": 2,
 } ## name: how many versions there are
+const STEP := {&"wood": -14.0, &"sand": -14.0, &"grass": -15.0, &"water": -15.0} ## decibels, at a walk
 
 @onready var player: Player = get_parent()
 
@@ -15,6 +17,7 @@ var _next := 0
 var _streams := {}
 var _last := {}
 var _stroke := 0.0
+var _left_foot := false
 
 
 func _ready() -> void:
@@ -27,11 +30,11 @@ func _ready() -> void:
 		add_child(v)
 		_voices.append(v)
 	player.stepped.connect(_on_stepped)
-	player.jumped.connect(func() -> void: _on_stepped(player.ground(), -4.0))
+	player.jumped.connect(func() -> void: _on_stepped(player.ground(), -3.0))
 	player.landed.connect(_on_landed)
 	player.splashed.connect(func(speed: float) -> void:
-		play("splash_big" if speed > 3.0 else "splash_small", clampf(-14.0 + speed * 1.6, -12.0, -3.0)))
-	player.climbed.connect(func() -> void: play("climb", -8.0))
+		play("splash_big" if speed > 3.0 else "splash_small", clampf(-14.0 + speed * 0.9, -13.0, -5.0)))
+	player.climbed.connect(func() -> void: play("climb", -12.0))
 
 
 func _process(delta: float) -> void:
@@ -43,11 +46,11 @@ func _process(delta: float) -> void:
 		_stroke += delta * clampf(speed / 2.8, 0.6, 1.5)
 		if _stroke > 1.15:
 			_stroke = 0.0
-			play("swim", -19.0 if player.eyes_under else -11.0, 0.1)
+			play("swim", -23.0 if player.eyes_under else -16.0, 0.1)
 
 
 ## Plays one version of a sound, never the same one twice in a row.
-func play(kind: String, loud := 0.0, spread := 0.07) -> void:
+func play(kind: String, loud := 0.0, spread := 0.07, pitch := 1.0) -> void:
 	var list: Array = _streams[kind]
 	var n := randi() % list.size()
 	if list.size() > 1 and n == _last.get(kind, -1):
@@ -57,19 +60,21 @@ func play(kind: String, loud := 0.0, spread := 0.07) -> void:
 	_next = (_next + 1) % _voices.size()
 	v.stream = list[n]
 	v.volume_db = loud
-	v.pitch_scale = randf_range(1.0 - spread, 1.0 + spread)
+	v.pitch_scale = pitch * randf_range(1.0 - spread, 1.0 + spread)
 	v.play()
 
 
+## One foot always lands a little heavier than the other, and no two steps are quite the same.
 func _on_stepped(ground: StringName, louder := 0.0) -> void:
+	_left_foot = not _left_foot
 	var speed := Vector2(player.velocity.x, player.velocity.z).length()
-	var loud := -13.0 + clampf((speed - player.walk_speed) * 2.2, -8.0, 5.0) + louder
-	play("step_" + ground, loud - (3.0 if ground == &"grass" else 0.0))
+	var loud: float = STEP[ground] + clampf((speed - player.walk_speed) * 1.4, -7.0, 3.5) + louder
+	play("step_" + ground, loud + randf_range(-1.5, 0.5) - (1.0 if _left_foot else 0.0), 0.05, 0.96 if _left_foot else 1.02)
 
 
 func _on_landed(speed: float) -> void:
 	var ground := player.ground()
-	var loud := clampf(-15.0 + speed * 1.7, -13.0, -1.0)
+	var loud := clampf(-17.0 + speed * 1.2, -15.0, -5.0)
 	if ground == &"water":
 		play("splash_small", loud)
 	else:

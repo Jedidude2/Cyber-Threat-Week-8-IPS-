@@ -3,7 +3,7 @@ extends SceneTree
 
 
 func _initialize() -> void:
-	for word in OS.get_cmdline_user_args():
-		var test: Node = (load("res://workshop/tests/%s.gd" % (word if word == "demo" else "test_" + word)) as GDScript).new()
+	for word in OS.get_cmdline_user_args().slice(0, 1 if "listen" in OS.get_cmdline_user_args() else 99):
+		var test: Node = (load("res://workshop/tests/%s.gd" % (word if word in ["demo", "listen"] else "test_" + word)) as GDScript).new()
 		test.name = "Test"
 		root.add_child.call_deferred(test)

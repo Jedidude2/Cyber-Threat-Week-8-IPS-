@@ -729,6 +729,13 @@ func make_menu() -> void:
 	list.add_child(button("Graphics", "Graphics:  Automatic"))
 	list.add_child(button("Home", "Back to the raft"))
 	list.add_child(button("Quit", "Quit"))
+	var help := words("Help", "", 28)
+	help.unique_name_in_owner = true
+	list.add_child(help)
+	var pad := MenuPad.new()
+	pad.name = "MenuPad"
+	m.add_child(pad)
+	pad.first = list.get_node("Resume")
 	pack(m, "res://scenes/pause_menu.tscn")
 
 

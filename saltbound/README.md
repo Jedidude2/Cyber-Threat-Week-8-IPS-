@@ -31,7 +31,7 @@ The very first time, Godot prints a few red lines about a font. It is looking fo
 | `game/shaders` | The comic look: ink lines, stepped light, the sea and the sky |
 | `game/assets` | Models, textures, sounds and fonts |
 | `game/workshop` | The scene builder, the tests and the browser page. Never shipped with the game |
-| `tools` | The Python scripts that made the art and the sounds |
+| `tools` | The Python scripts that made the art and cut the sounds out of real recordings |
 
 ## Easy things to change
 
@@ -41,6 +41,7 @@ The very first time, Godot prints a few red lines about a font. It is looking fo
 | How fast you move and how high you jump | Click the player in `player.tscn`, then look in the Inspector | `Walk Speed`, `Sprint Speed`, `Jump Height` |
 | How heavy the raft feels | Click the raft in `raft.tscn` | `Bounce` and `Swing` |
 | How many fish are in the lagoon | Click `LagoonFish` in `home_island.tscn` | `Shoals` and `Each` |
+| How loud your steps are | `game/scripts/player_sounds.gd` | `STEP`: one number for each kind of ground. 10 less sounds about half as loud |
 
 ## Scripts for building and testing
 
@@ -48,8 +49,9 @@ These need Linux with Python, ffmpeg and xvfb. Set `GODOT` to where the Godot pr
 
 | Command | What it does |
 | --- | --- |
-| `./test.sh` | Plays the game by itself and checks 48 things: standing still on a moving deck, falling in from every side, climbing back out, coming ashore, controller buttons |
+| `./test.sh` | Plays the game by itself and checks 76 things: standing still on a moving deck, falling in from every side, climbing back out, coming ashore, every menu with a controller, and a very slow computer |
 | `./test.sh horizon` | Sweeps the camera round and looks for glitches in the picture |
+| `./listen.sh` | Records what you hear in ten places and checks that none of them is too loud or too quiet. Also needs numpy |
 | `./export.sh` | Makes the Windows and browser versions in `builds` |
 | `./record.sh tour.mp4` | Records a short tour |
 | `./build.sh` | Rebuilds the scenes from `game/workshop/build_scenes.gd` |

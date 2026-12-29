@@ -61,7 +61,8 @@ var _sprint_locked := false
 var _eye_height := 1.62
 var _dip := 0.0
 var _dip_speed := 0.0
-var _walked := 0.0
+var _steps := 0.0 # counts up by one for each step, wherever you are in it
+var _bob := 0.0
 var _push_time := 0.0
 var _last_water := 0.0
 var _last_water_known := false
@@ -99,13 +100,20 @@ func _process(delta: float) -> void:
 
 	var want := crouched_eyes if crouching else eyes
 	_eye_height = lerpf(_eye_height, want, 1.0 - exp(-13.0 * delta))
-	_dip_speed += (-_dip * 210.0 - _dip_speed * 21.0) * delta
-	_dip += _dip_speed * delta
+	# Your knees bend as you land. This is a spring, and a spring worked out in big steps flies apart,
+	# so on a slow computer it is worked out several times for each picture.
+	var left := minf(delta, 0.25)
+	while left > 0.0:
+		var d := minf(left, 1.0 / 60.0)
+		_dip_speed += (-_dip * 210.0 - _dip_speed * 21.0) * d
+		_dip += _dip_speed * d
+		left -= d
 
 	var feet := get_global_transform_interpolated().origin
 	var facing := yaw + (ship.smooth_yaw() if ship else 0.0)
-	var stride := sin(_walked * TAU / 1.9) * 0.018 if mode == Mode.WALK else 0.0
-	camera.global_transform = Transform3D(Basis.from_euler(Vector3(pitch, facing, 0.0)), feet + Vector3.UP * (_eye_height + _dip + stride))
+	# Your head is lowest as each foot lands, which is also when it makes its sound.
+	_bob = lerpf(_bob, -cos(_steps * TAU) * 0.014 if mode == Mode.WALK else 0.0, 1.0 - exp(-18.0 * delta))
+	camera.global_transform = Transform3D(Basis.from_euler(Vector3(pitch, facing, 0.0)), feet + Vector3.UP * (_eye_height + _dip + _bob))
 	eyes_under = camera.global_position.y < Sea.height_at(camera.global_position.x, camera.global_position.z) - 0.02
 
 
@@ -412,11 +420,18 @@ func _feet(delta: float) -> void:
 		if not _was_on_floor and _fall_speed > 1.5:
 			_dip_speed -= clampf(_fall_speed * 0.16, 0.0, 1.5)
 			landed.emit(_fall_speed)
+			_steps = floorf(_steps) + 0.4
 			if ship:
 				ship.thump(global_position, _fall_speed)
-		var before := floorf(_walked / 0.95)
-		_walked += Vector2(velocity.x, velocity.z).length() * delta
-		if floorf(_walked / 0.95) > before:
+		# Going faster makes your steps longer more than it makes them quicker, as in real life:
+		# 1.9 a second crouched, 2.4 at a walk and 2.9 at a sprint.
+		var speed := Vector2(velocity.x, velocity.z).length()
+		var before := floorf(_steps)
+		if speed > 0.3:
+			_steps += pow(speed, 0.35) / 0.65 * delta
+		elif speed < 0.05:
+			_steps = before + 0.55 # so the first step comes soon after setting off
+		if floorf(_steps) > before:
 			stepped.emit(ground())
 	_was_on_floor = is_on_floor()
 

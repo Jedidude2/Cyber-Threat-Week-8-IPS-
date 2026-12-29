@@ -61,6 +61,9 @@ func _init() -> void:
 	action("interact", [key_event(KEY_E), pad(JOY_BUTTON_X)])
 	action("torch", [key_event(KEY_F), pad(JOY_BUTTON_DPAD_RIGHT)])
 	action("pause", [key_event(KEY_ESCAPE), key_event(KEY_P), pad(JOY_BUTTON_START)])
+	# Menus. Godot has no controller button for these two until you choose one. MenuPad does the moving about.
+	action("ui_accept", [menu_key(KEY_ENTER), menu_key(KEY_KP_ENTER), menu_key(KEY_SPACE), pad(JOY_BUTTON_A)])
+	action("ui_cancel", [menu_key(KEY_ESCAPE), pad(JOY_BUTTON_B)])
 
 	var err := ProjectSettings.save()
 	print("project settings saved: ", error_string(err))
@@ -74,6 +77,13 @@ func action(title: String, events: Array[InputEvent]) -> void:
 func key_event(code: Key) -> InputEvent:
 	var e := InputEventKey.new()
 	e.physical_keycode = code
+	e.device = -1
+	return e
+
+
+func menu_key(code: Key) -> InputEvent:
+	var e := InputEventKey.new()
+	e.keycode = code
 	e.device = -1
 	return e
 

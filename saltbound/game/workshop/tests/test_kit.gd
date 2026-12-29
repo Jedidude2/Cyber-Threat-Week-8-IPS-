@@ -23,19 +23,31 @@ func _start() -> void:
 	settings.set("mouse_speed", 1.0)
 	settings.set("stick_speed", 1.0)
 	settings.set("invert_look", false)
+	await open_world()
+	await seconds(1.0)
+	await run()
+	print("%s: %d passed, %d failed" % [(get_script() as Script).resource_path.get_file().get_basename(), passed, failed])
+	get_tree().quit(1 if failed > 0 else 0)
+
+
+## Starts the game from the beginning. held_still: freeze it before its first step, the way a slow browser can.
+func open_world(held_still := false) -> void:
+	get_tree().paused = held_still
+	if get_tree().current_scene is World:
+		get_tree().current_scene.free()
 	get_tree().change_scene_to_file("res://scenes/world.tscn")
 	while not get_tree().current_scene is World:
 		await get_tree().process_frame
 	await get_tree().process_frame
+	if held_still:
+		for i in 20:
+			await get_tree().process_frame
+		get_tree().paused = false
 	sea = get_node("/root/Sea")
 	world = get_tree().current_scene
 	player = world.player
 	ship = world.ship
 	controls = player.controls
-	await seconds(1.0)
-	await run()
-	print("%s: %d passed, %d failed" % [(get_script() as Script).resource_path.get_file().get_basename(), passed, failed])
-	get_tree().quit(1 if failed > 0 else 0)
 
 
 func run() -> void:
@@ -82,17 +94,17 @@ func let_go() -> void:
 		key(k, false)
 
 
-func stick(axis: JoyAxis, value: float) -> void:
+func stick(axis: JoyAxis, value: float, pad := 0) -> void:
 	var e := InputEventJoypadMotion.new()
-	e.device = 0
+	e.device = pad
 	e.axis = axis
 	e.axis_value = value
 	Input.parse_input_event(e)
 
 
-func button(b: JoyButton, down: bool) -> void:
+func button(b: JoyButton, down: bool, pad := 0) -> void:
 	var e := InputEventJoypadButton.new()
-	e.device = 0
+	e.device = pad
 	e.button_index = b
 	e.pressed = down
 	Input.parse_input_event(e)

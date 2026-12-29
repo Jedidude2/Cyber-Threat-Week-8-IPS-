@@ -1,22 +1,23 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_myx47"]
-[ext_resource type="FontFile" path="res://assets/fonts/marker.woff2" id="2_kukqi"]
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_kukqi"]
+[ext_resource type="FontFile" path="res://assets/fonts/marker.woff2" id="2_5d2l8"]
+[ext_resource type="Script" path="res://scripts/menu_pad.gd" id="3_7l7mv"]
 
-[node name="PauseMenu" type="Control" unique_id=1401971452]
+[node name="PauseMenu" type="Control" unique_id=2051214869]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("1_myx47")
+script = ExtResource("1_kukqi")
 
-[node name="Shade" type="ColorRect" parent="." unique_id=807418190]
+[node name="Shade" type="ColorRect" parent="." unique_id=827013259]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.02, 0.06, 0.08, 0.62)
 
-[node name="List" type="VBoxContainer" parent="." unique_id=24976698]
+[node name="List" type="VBoxContainer" parent="." unique_id=1755240233]
 layout_mode = 0
 anchor_top = 0.5
 anchor_bottom = 0.5
@@ -27,31 +28,31 @@ offset_bottom = 430.0
 theme_override_constants/separation = 14
 alignment = 1
 
-[node name="Title" type="Label" parent="List" unique_id=913836760]
+[node name="Title" type="Label" parent="List" unique_id=503480479]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_kukqi")
+theme_override_fonts/font = ExtResource("2_5d2l8")
 theme_override_font_sizes/font_size = 104
 theme_override_colors/font_color = Color(0.98, 0.72, 0.26, 1)
 theme_override_constants/outline_size = 22
 text = "Saltbound"
 
-[node name="Resume" type="Button" parent="List" unique_id=911465498]
+[node name="Resume" type="Button" parent="List" unique_id=934749947]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Resume"
 alignment = 0
 
-[node name="MouseSpeedRow" type="HBoxContainer" parent="List" unique_id=1064868128]
+[node name="MouseSpeedRow" type="HBoxContainer" parent="List" unique_id=1442143950]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="MouseSpeedLabel" type="Label" parent="List/MouseSpeedRow" unique_id=1346000709]
+[node name="MouseSpeedLabel" type="Label" parent="List/MouseSpeedRow" unique_id=411318963]
 custom_minimum_size = Vector2(190, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Mouse speed"
 
-[node name="MouseSpeed" type="HSlider" parent="List/MouseSpeedRow" unique_id=798305291]
+[node name="MouseSpeed" type="HSlider" parent="List/MouseSpeedRow" unique_id=184936632]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
@@ -62,17 +63,17 @@ max_value = 3.0
 step = 0.05
 value = 0.2
 
-[node name="StickSpeedRow" type="HBoxContainer" parent="List" unique_id=1443634764]
+[node name="StickSpeedRow" type="HBoxContainer" parent="List" unique_id=99556832]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="StickSpeedLabel" type="Label" parent="List/StickSpeedRow" unique_id=114031452]
+[node name="StickSpeedLabel" type="Label" parent="List/StickSpeedRow" unique_id=213735999]
 custom_minimum_size = Vector2(190, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Stick speed"
 
-[node name="StickSpeed" type="HSlider" parent="List/StickSpeedRow" unique_id=2064833967]
+[node name="StickSpeed" type="HSlider" parent="List/StickSpeedRow" unique_id=2098569415]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
@@ -83,17 +84,17 @@ max_value = 3.0
 step = 0.05
 value = 0.2
 
-[node name="VolumeRow" type="HBoxContainer" parent="List" unique_id=1873982862]
+[node name="VolumeRow" type="HBoxContainer" parent="List" unique_id=1164816283]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="VolumeLabel" type="Label" parent="List/VolumeRow" unique_id=775537902]
+[node name="VolumeLabel" type="Label" parent="List/VolumeRow" unique_id=599457470]
 custom_minimum_size = Vector2(190, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Sound"
 
-[node name="Volume" type="HSlider" parent="List/VolumeRow" unique_id=720112892]
+[node name="Volume" type="HSlider" parent="List/VolumeRow" unique_id=1864653756]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
@@ -102,32 +103,41 @@ size_flags_vertical = 4
 max_value = 1.0
 step = 0.05
 
-[node name="Invert" type="Button" parent="List" unique_id=2038774521]
+[node name="Invert" type="Button" parent="List" unique_id=430104421]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Invert look:  Off"
 alignment = 0
 
-[node name="Fullscreen" type="Button" parent="List" unique_id=212002428]
+[node name="Fullscreen" type="Button" parent="List" unique_id=1572507346]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Full screen:  Off"
 alignment = 0
 
-[node name="Graphics" type="Button" parent="List" unique_id=1608135714]
+[node name="Graphics" type="Button" parent="List" unique_id=1028670442]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Graphics:  Automatic"
 alignment = 0
 
-[node name="Home" type="Button" parent="List" unique_id=342942218]
+[node name="Home" type="Button" parent="List" unique_id=258499591]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Back to the raft"
 alignment = 0
 
-[node name="Quit" type="Button" parent="List" unique_id=989990689]
+[node name="Quit" type="Button" parent="List" unique_id=315767580]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Quit"
 alignment = 0
+
+[node name="Help" type="Label" parent="List" unique_id=1716932888]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+
+[node name="MenuPad" type="Node" parent="." unique_id=976177442 node_paths=PackedStringArray("first")]
+script = ExtResource("3_7l7mv")
+first = NodePath("../List/Resume")

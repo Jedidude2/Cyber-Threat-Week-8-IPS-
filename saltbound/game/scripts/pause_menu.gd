@@ -14,6 +14,8 @@ signal go_home_pressed
 @onready var graphics: Button = %Graphics
 @onready var fullscreen: Button = %Fullscreen
 @onready var quit: Button = %Quit
+@onready var help: Label = %Help
+@onready var pad: MenuPad = $MenuPad
 
 const GRAPHICS_NAMES: Array[String] = ["Automatic", "Low", "Medium", "High"]
 
@@ -36,13 +38,16 @@ func _ready() -> void:
 	volume.value_changed.connect(func(v: float) -> void: _set_option(&"volume", v))
 	invert.pressed.connect(func() -> void: _set_option(&"invert_look", not Settings.invert_look))
 	fullscreen.pressed.connect(func() -> void: _set_option(&"fullscreen", not Settings.fullscreen))
-	graphics.pressed.connect(func() -> void:
-		_set_option(&"graphics", (Settings.graphics + 1) % GRAPHICS_NAMES.size()))
+	graphics.pressed.connect(func() -> void: _step_graphics(1))
+	pad.sideways.connect(_on_sideways)
+	pad.device_changed.connect(_show_help)
 
 
-func open() -> void:
+## controller: the number of the controller that asked for the menu, or -1 for the keyboard and mouse.
+func open(controller := -1) -> void:
 	if visible:
 		return
+	pad.pad = controller
 	_filling = true
 	mouse_speed.value = Settings.mouse_speed
 	stick_speed.value = Settings.stick_speed
@@ -51,7 +56,8 @@ func open() -> void:
 	_filling = false
 	visible = true
 	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if controller < 0 else Input.MOUSE_MODE_HIDDEN
+	_show_help()
 	first.grab_focus()
 	opened.emit()
 
@@ -69,6 +75,25 @@ func _unhandled_input(event: InputEvent) -> void:
 	if visible and (event.is_action_pressed(&"pause") or event.is_action_pressed(&"ui_cancel")):
 		get_viewport().set_input_as_handled()
 		close()
+
+
+## Left and right change an option, the same as pressing it.
+func _on_sideways(line: Control, way: int) -> void:
+	if line == graphics:
+		_step_graphics(way)
+	elif line == invert or line == fullscreen:
+		(line as Button).pressed.emit()
+
+
+func _step_graphics(way: int) -> void:
+	_set_option(&"graphics", posmod(Settings.graphics + way, GRAPHICS_NAMES.size()))
+
+
+func _show_help() -> void:
+	if pad.pad < 0:
+		help.text = "Enter  select      Escape  back"
+	else:
+		help.text = "%s  select      %s  back" % [PlayerInput.pad_name(JOY_BUTTON_A, pad.pad), PlayerInput.pad_name(JOY_BUTTON_B, pad.pad)]
 
 
 func _set_option(option: StringName, value: Variant) -> void:

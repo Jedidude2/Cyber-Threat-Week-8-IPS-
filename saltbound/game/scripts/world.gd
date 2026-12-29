@@ -27,9 +27,12 @@ func _ready() -> void:
 		above.fog_light_color = Color(0.39, 0.46, 0.44)
 	else:
 		$InkLeaves.hide()
+	player.go_home(home_spot()) # the raft is riding the waves by now, so stand on it where it really is
 	menu.opened.connect(hud.hide)
 	menu.closed.connect(hud.show)
 	menu.closed.connect(_catch_mouse)
+	menu.closed.connect(player.controls.start_fresh)
+	menu.opened.connect(func() -> void: _was_captured = false) # or a browser would open it again as soon as it closed
 	menu.go_home_pressed.connect(func() -> void:
 		player.go_home(home_spot())
 		menu.close())
@@ -38,8 +41,21 @@ func _ready() -> void:
 		for e in InputMap.action_get_events(&"crouch"):
 			if e is InputEventKey and (e as InputEventKey).physical_keycode == KEY_CTRL:
 				InputMap.action_erase_event(&"crouch", e)
+		_wait_for_play()
 	else:
 		_catch_mouse() # in a browser this has to wait for a click
+
+
+## The web page shows its title until someone presses Play. Moving a stick or a mouse before then should do nothing.
+func _wait_for_play() -> void:
+	var page: Variant = JavaScriptBridge.get_interface("document")
+	if page == null:
+		return
+	player.controls.asleep = true
+	while page.body.className != "playing":
+		await get_tree().process_frame
+	player.controls.asleep = false
+	player.controls.start_fresh()
 
 
 func home_spot() -> Transform3D:
@@ -73,7 +89,7 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"pause"):
 		get_viewport().set_input_as_handled()
-		menu.open()
+		menu.open(event.device if event is InputEventJoypadButton else -1)
 	elif event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
 		_clicks += 1
 		_catch_mouse()

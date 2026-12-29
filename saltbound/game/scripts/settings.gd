@@ -8,7 +8,7 @@ const FILE := "user://settings.cfg"
 var mouse_speed := 1.0
 var stick_speed := 1.0
 var invert_look := false
-var volume := 0.8
+var volume := 0.7
 var graphics := 0 ## 0 automatic, 1 low, 2 medium, 3 high
 var fullscreen := false
 
@@ -19,6 +19,7 @@ var _settle := 4.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	AudioServer.add_bus_effect(0, AudioEffectHardLimiter.new()) # with the slider at the top, a big splash must not crackle
 	load_all()
 	apply()
 
@@ -30,7 +31,7 @@ func load_all() -> void:
 	mouse_speed = clampf(f.get_value("look", "mouse_speed", mouse_speed), 0.2, 3.0)
 	stick_speed = clampf(f.get_value("look", "stick_speed", stick_speed), 0.2, 3.0)
 	invert_look = f.get_value("look", "invert", invert_look)
-	volume = clampf(f.get_value("sound", "volume", volume), 0.0, 1.0)
+	volume = clampf(f.get_value("sound", "level", volume), 0.0, 1.0) # was "volume" before the sounds were made quieter
 	graphics = clampi(f.get_value("picture", "graphics", graphics), 0, 3)
 	fullscreen = f.get_value("picture", "fullscreen", fullscreen)
 
@@ -40,14 +41,14 @@ func save_all() -> void:
 	f.set_value("look", "mouse_speed", mouse_speed)
 	f.set_value("look", "stick_speed", stick_speed)
 	f.set_value("look", "invert", invert_look)
-	f.set_value("sound", "volume", volume)
+	f.set_value("sound", "level", volume)
 	f.set_value("picture", "graphics", graphics)
 	f.set_value("picture", "fullscreen", fullscreen)
 	f.save(FILE)
 
 
 func apply() -> void:
-	AudioServer.set_bus_volume_linear(0, volume)
+	AudioServer.set_bus_volume_linear(0, volume * volume * 2.0) # squared, so each notch sounds like the same change. 0.7 is as mixed
 	var view := get_viewport()
 	var shadow_size := 4096
 	match graphics:

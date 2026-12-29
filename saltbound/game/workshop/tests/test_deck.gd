@@ -3,11 +3,23 @@ extends "res://workshop/tests/test_kit.gd"
 
 
 func run() -> void:
+	await starts_aboard()
 	for rough: float in [1.0, 2.2]:
 		sea.set("roughness", rough)
 		await stand(rough)
 		await jumps(rough)
 		await laps(rough)
+
+
+func starts_aboard() -> void:
+	for held_still: bool in [false, true]:
+		await open_world(held_still)
+		var lowest := on_deck().y
+		for i in 40:
+			await get_tree().physics_frame
+			lowest = minf(lowest, on_deck().y)
+		check("the game starts with you on the deck" + (", even after a freeze" if held_still else ""),
+			lowest > -0.005 and player.ship == ship and absf(on_deck().y) < 0.01, "lowest %.1f cm" % (lowest * 100.0))
 
 
 func stand(rough: float) -> void:

@@ -91,39 +91,118 @@ func buttons() -> void:
 
 func menu() -> void:
 	player.pitch = 0.0
-	button(JOY_BUTTON_START, true)
-	await get_tree().process_frame
-	button(JOY_BUTTON_START, false)
-	await get_tree().process_frame
-	check("Start opens the menu and stops the game", world.menu.visible and get_tree().paused)
-	var focus := get_viewport().gui_get_focus_owner()
-	check("something is selected straight away", focus != null and focus.name == "Resume", str(focus))
-	var upside: bool = get_node("/root/Settings").get("invert_look")
-	world.menu.invert.pressed.emit()
-	check("the options change when pressed", get_node("/root/Settings").get("invert_look") != upside and world.menu.invert.text.ends_with("On"), world.menu.invert.text)
-	world.menu.invert.pressed.emit()
-	var seen := {}
-	for i in 9: # go down through the list with the D-pad, and round to the top again
-		button(JOY_BUTTON_DPAD_DOWN, true)
-		await get_tree().process_frame
-		button(JOY_BUTTON_DPAD_DOWN, false)
-		await get_tree().process_frame
-		var f := get_viewport().gui_get_focus_owner()
-		if f:
-			seen[f.name] = true
-	check("the D-pad reaches every option and wraps round", seen.size() == 9, str(seen.keys()))
-	button(JOY_BUTTON_DPAD_UP, true)
-	await get_tree().process_frame
-	button(JOY_BUTTON_DPAD_UP, false)
-	await get_tree().process_frame
-	check("up from the top goes to the bottom", get_viewport().gui_get_focus_owner() == world.menu.quit, str(get_viewport().gui_get_focus_owner()))
-	button(JOY_BUTTON_START, true)
-	await get_tree().process_frame
-	button(JOY_BUTTON_START, false)
-	await get_tree().process_frame
+	var settings := get_node("/root/Settings")
+	for pad: int in [0, 4]: # a computer can number its controllers any way it likes
+		var who := " (controller number %d)" % pad
+		await press(JOY_BUTTON_START, pad)
+		check("Start opens the menu and stops the game" + who, world.menu.visible and get_tree().paused)
+		check("something is selected straight away" + who, picked() == "Resume", picked())
+		var seen := {}
+		for i in 9: # go down through the list with the D-pad, and round to the top again
+			await press(JOY_BUTTON_DPAD_DOWN, pad)
+			seen[picked()] = true
+		check("the D-pad reaches every option and wraps round" + who, seen.size() == 9 and picked() == "Resume", str(seen.keys()))
+		await press(JOY_BUTTON_DPAD_UP, pad)
+		check("up from the top goes to the bottom" + who, picked() == "Quit", picked())
+		await go_to("Invert", pad)
+		var was: bool = settings.get("invert_look")
+		await press(JOY_BUTTON_A, pad)
+		check("A presses the selected option" + who, settings.get("invert_look") != was and world.menu.visible, world.menu.invert.text)
+		await press(JOY_BUTTON_A, pad)
+		check("A again puts it back" + who, settings.get("invert_look") == was, world.menu.invert.text)
+		await press(JOY_BUTTON_B, pad)
+		check("B goes back to the game" + who, not world.menu.visible and not get_tree().paused)
+		await seconds(0.4)
+		check("closing with B does not make you crouch" + who, not player.crouching)
+		await press(JOY_BUTTON_START, pad)
+		await go_to("Resume", pad)
+		await press(JOY_BUTTON_A, pad)
+		check("A on Resume goes back to the game" + who, not world.menu.visible and not get_tree().paused)
+		var high := 0.0
+		for i in 30:
+			await get_tree().physics_frame
+			high = maxf(high, on_deck().y)
+		check("closing with A does not make you jump" + who, high < 0.1, "%.2f m" % high)
+	await menu_with_the_stick(settings)
+	await press(JOY_BUTTON_START)
+	await press(JOY_BUTTON_START)
 	check("Start closes it again", not world.menu.visible and not get_tree().paused)
 	await seconds(0.5)
 	check("no leftover jump or crouch after the menu", player.is_on_floor() and not player.crouching)
+
+
+## A real stick sends a burst of small steps, several of them between two pictures.
+func menu_with_the_stick(settings: Node) -> void:
+	await press(JOY_BUTTON_START)
+	await go_to("Resume")
+	for v: float in [0.3, 0.55, 0.7, 0.9, 1.0]:
+		stick(JOY_AXIS_LEFT_Y, v)
+	await frames(8)
+	stick(JOY_AXIS_LEFT_Y, 0.0)
+	await frames(3)
+	check("one push of the stick moves one line", picked() == "MouseSpeed", picked())
+	stick(JOY_AXIS_LEFT_Y, 1.0)
+	var steps := 0
+	var last := picked()
+	for i in 72:
+		await get_tree().process_frame
+		if picked() != last:
+			steps += 1
+			last = picked()
+	stick(JOY_AXIS_LEFT_Y, 0.0)
+	await frames(3)
+	check("holding the stick keeps moving", steps >= 4 and steps <= 12, "%d lines in 1.2 seconds" % steps)
+	await go_to("Volume")
+	settings.set("volume", 0.5)
+	world.menu.volume.value = 0.5
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	var one: float = settings.get("volume")
+	check("right on the D-pad turns the sound up one notch", is_equal_approx(one, 0.55), "%.2f" % one)
+	stick(JOY_AXIS_LEFT_X, -1.0)
+	await frames(72)
+	stick(JOY_AXIS_LEFT_X, 0.0)
+	await frames(3)
+	check("holding left turns it down a long way", settings.get("volume") < 0.3, "%.2f" % settings.get("volume"))
+	check("sliding does not change the line", picked() == "Volume", picked())
+	get_viewport().gui_release_focus() # what a mouse click on nothing does
+	await frames(2)
+	await press(JOY_BUTTON_DPAD_DOWN)
+	check("the selection comes back after a mouse click on nothing", picked() != "nothing", picked())
+	await press(JOY_BUTTON_B)
+	# opening the menu while walking must not run off down the list
+	stick(JOY_AXIS_LEFT_Y, 1.0)
+	await frames(4)
+	await press(JOY_BUTTON_START)
+	await frames(60)
+	check("a stick that was already held does nothing until it is let go", picked() == "Resume", picked())
+	stick(JOY_AXIS_LEFT_Y, 0.0)
+	await frames(2)
+	await press(JOY_BUTTON_START)
+
+
+func picked() -> String:
+	var f := get_viewport().gui_get_focus_owner()
+	return str(f.name) if f else "nothing"
+
+
+func go_to(line: String, pad := 0) -> void:
+	for i in 12:
+		if picked() == line:
+			return
+		await press(JOY_BUTTON_DPAD_DOWN, pad)
+
+
+## Press and let go, the way a thumb does: down for a few pictures, then up.
+func press(b: JoyButton, pad := 0) -> void:
+	button(b, true, pad)
+	await frames(3)
+	button(b, false, pad)
+	await frames(3)
+
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
 
 
 func wrong_controller() -> void:
