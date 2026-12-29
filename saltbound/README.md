@@ -22,7 +22,10 @@ The very first time, Godot prints a few red lines about a font. It is looking fo
 | Throw the hook, stab, build | Left click, or F | RT |
 | Bring the hook back, turn a piece | Right click, or R | LT |
 | Use, grab, drink | E | X |
-| Make something | Tab | Y |
+| Your bag, making things and what you wear | Tab | Y |
+| Turn a page in the bag | Q and E | LB and RB |
+| In the bag: do it, take half, drop it | Space, right click, G | A, LT, X |
+| Put on a bandage | H | D-pad right |
 | Build mode, on and off | B | D-pad up |
 | Take a piece apart, in build mode | Hold E | Hold X |
 | Change tool or piece | Wheel, or Z and X | LB and RB |
@@ -43,7 +46,9 @@ The very first time, Godot prints a few red lines about a font. It is looking fo
 
 | To change | Where | Setting |
 | --- | --- | --- |
-| What things cost, and how much you can carry | `game/scripts/catalogue.gd` | One line for each thing you can make |
+| What things cost | `game/scripts/catalogue.gd` | One line for each thing you can make |
+| How much you can carry | `game/scripts/pockets.gd` | The numbers at the top |
+| What clothes and armour do | `game/scripts/outfit.gd` | One line for each thing you can wear |
 | How much drifts past | Click `Drift` in `world.tscn` | `Every`, `Reach` and `Patch Every` |
 | How fast you get thirsty, and how fast you heal | `game/scripts/needs.gd` | The numbers at the top |
 | How keen the shark is | `game/scripts/shark.gd` | The numbers at the top |

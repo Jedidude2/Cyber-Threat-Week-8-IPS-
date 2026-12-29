@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood.tres" id="1_hwlmp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/post_a.obj" id="2_tg5ft"]
+[ext_resource type="ArrayMesh" path="res://assets/models/post_b.obj" id="3_fc7xi"]
+
+[node name="Post" type="Node3D" unique_id=361177833]
+
+[node name="Look1" type="Node3D" parent="." unique_id=598126841]
+
+[node name="PostA" type="MeshInstance3D" parent="Look1" unique_id=1301645243]
+material_override = ExtResource("1_hwlmp")
+mesh = ExtResource("2_tg5ft")
+
+[node name="Look2" type="Node3D" parent="." unique_id=517069699]
+visible = false
+
+[node name="PostB" type="MeshInstance3D" parent="Look2" unique_id=1201300325]
+material_override = ExtResource("1_hwlmp")
+mesh = ExtResource("3_fc7xi")

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/shop_body_gear.tres" id="1_0cp5c"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_guards_r.res" id="2_mmwhe"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_guards_l.res" id="3_2bug6"]
+
+[node name="TyreGuards" type="Node3D" unique_id=649682724]
+
+[node name="tyre_guards_R" type="MeshInstance3D" parent="." unique_id=189186607]
+material_override = ExtResource("1_0cp5c")
+mesh = ExtResource("2_mmwhe")
+
+[node name="tyre_guards_L" type="MeshInstance3D" parent="." unique_id=1787514303]
+material_override = ExtResource("1_0cp5c")
+mesh = ExtResource("3_2bug6")

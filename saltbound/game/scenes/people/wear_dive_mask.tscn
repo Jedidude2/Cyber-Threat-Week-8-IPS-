@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/shop_body_gear.tres" id="1_phx5i"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_dive_mask.res" id="2_t7v2w"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_dive_mask_glass.res" id="3_rm5jo"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_dive_mask_strap.res" id="4_k61ea"]
+
+[node name="DiveMask" type="Node3D" unique_id=993780810]
+
+[node name="dive_mask" type="MeshInstance3D" parent="." unique_id=877587949]
+material_override = ExtResource("1_phx5i")
+mesh = ExtResource("2_t7v2w")
+
+[node name="dive_mask_glass" type="MeshInstance3D" parent="." unique_id=1473922257]
+material_override = ExtResource("1_phx5i")
+mesh = ExtResource("3_rm5jo")
+
+[node name="dive_mask_strap" type="MeshInstance3D" parent="." unique_id=190230898]
+material_override = ExtResource("1_phx5i")
+mesh = ExtResource("4_k61ea")

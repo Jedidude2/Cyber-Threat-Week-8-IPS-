@@ -1,6 +1,7 @@
 class_name Ocean
 extends MeshInstance3D
 ## The sheet of water you can see. It follows the camera, with small squares up close and big ones far away.
+## With two players there are two of these, and each person sees only their own.
 
 const NEAR_CELL := 0.5 ## size of the smallest squares, in metres
 const NEAR_CELLS := 64 ## how many of them across
@@ -9,6 +10,8 @@ const SNAP := 8.0 ## it moves in jumps this big, so the water itself never appea
 
 @export var ship: Ship
 
+var who: Player = null ## whose picture this is for. Nobody with one player, and then it follows whatever is looking
+
 var _paint: ShaderMaterial
 
 
@@ -16,15 +19,34 @@ func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	process_priority = 100 # after the cameras have moved
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mesh = _build()
+	if mesh == null:
+		mesh = _build()
 	custom_aabb = AABB(Vector3(-5000, -20, -5000), Vector3(10000, 40, 10000))
 	_paint = material_override as ShaderMaterial
 	if ship:
 		_paint.set_shader_parameter(&"ship_cells", ship.deck.map)
 
 
+## Another sheet of the same water. It still has to go into the world.
+func twin() -> Ocean:
+	var other := Ocean.new()
+	other.name = "Ocean2"
+	other.ship = ship
+	other.mesh = mesh
+	other.material_override = material_override
+	return other
+
+
+## From now on only this person sees it. With nobody, everyone does. A twin that belongs to nobody goes away.
+func belong_to(person: Player) -> void:
+	who = person
+	layers = who.own_layer if who else 1
+	if who == null and name == &"Ocean2":
+		queue_free()
+
+
 func _process(_delta: float) -> void:
-	var camera := get_viewport().get_camera_3d()
+	var camera := who.camera if who else get_viewport().get_camera_3d()
 	if camera:
 		var p := camera.global_position
 		global_position = Vector3(snappedf(p.x, SNAP), 0.0, snappedf(p.z, SNAP))

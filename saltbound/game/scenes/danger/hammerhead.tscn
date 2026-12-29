@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hammerhead.gd" id="1_otkvx"]
+[ext_resource type="Material" path="res://materials/hammerhead.tres" id="2_wc3b7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hammerhead.obj" id="3_1hary"]
+
+[node name="Hammerhead" type="Node3D" unique_id=316718845]
+script = ExtResource("1_otkvx")
+kind = &"hammerhead"
+mouth = Vector3(0, -0.0941, -1.386)
+nose_at = -1.68
+tail_at = 2.3200000000000003
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1364858126]
+material_override = ExtResource("2_wc3b7")
+cast_shadow = 0
+custom_aabb = AABB(-1.4312999, -1.3342, -2.4929, 2.8627, 3.0781999, 5.6129)
+mesh = ExtResource("3_1hary")

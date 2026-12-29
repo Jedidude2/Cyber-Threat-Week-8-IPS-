@@ -367,21 +367,21 @@ func with_a_controller() -> void:
 
 func full_pockets() -> void:
 	await ready_on_deck()
-	player.pockets.goods = {&"timber": 19} as Dictionary[StringName, int]
+	full_bag({&"timber": 1})
 	var told := []
 	player.pockets.no_room.connect(func(kind: StringName) -> void: told.append(kind))
 	var f := afloat(&"pallet", 7.0)
 	await throw_at(f)
 	await reel()
 	await seconds(0.6)
-	check("pockets hold 20 of a thing and no more", player.pockets.goods[&"timber"] == Catalogue.CARRY and told.has(&"timber"), "%d timber" % player.pockets.goods[&"timber"])
+	check("a full bag takes what fits and no more", player.pockets.goods[&"timber"] == Pockets.PILE and told.has(&"timber"), "%d timber" % player.pockets.goods[&"timber"])
 	clear_the_sea()
 	# when nothing in it fits, it is not thrown away
 	f = afloat(&"plank", 7.0)
 	await throw_at(f)
 	await reel()
 	await seconds(0.6)
-	check("what you have no room for at all stays in the sea", is_instance_valid(f) and f.state == Flotsam.State.ADRIFT and player.pockets.goods[&"timber"] == Catalogue.CARRY)
+	check("what you have no room for at all stays in the sea", is_instance_valid(f) and f.state == Flotsam.State.ADRIFT and player.pockets.goods[&"timber"] == Pockets.PILE)
 	player.pockets.goods.clear()
 	clear_the_sea()
 

@@ -4,6 +4,7 @@ extends Node3D
 ## It copies the look of the real thing from its scene, so new pieces need nothing extra.
 
 var kind := &""
+var seen_by := 1 ## the picture layer it is on. The drawing is only for whoever is building
 
 var _sides: Array[Node3D] = [] # an edge guard hangs on every open side, so there is one copy for each
 var _good := true
@@ -42,19 +43,17 @@ func colour(good: bool) -> void:
 
 
 func _copy(what: StringName, home: Node3D) -> void:
-	var real: Node3D = (load("res://scenes/pieces/%s.tscn" % what) as PackedScene).instantiate()
-	for n: MeshInstance3D in real.find_children("*", "MeshInstance3D", true, false):
-		var at := n.transform
-		var up := n.get_parent()
-		while up != real:
-			at = (up as Node3D).transform * at
-			up = up.get_parent()
+	var parts: Array = Crowd.looks_of(what)[0].duplicate()
+	if what.begins_with("doorway"): # with its door in it
+		for one: Array in Crowd.looks_of(StringName("door" + what.trim_prefix("doorway")))[0]:
+			parts.append([one[0], one[1], Transform3D(Basis.IDENTITY, Vector3(-Door.WIDE * 0.5, 0, 0)) * (one[2] as Transform3D)])
+	for one: Array in parts:
 		var m := MeshInstance3D.new()
-		m.mesh = n.mesh
-		m.transform = at
+		m.mesh = one[0]
+		m.transform = one[2]
+		m.layers = seen_by
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		home.add_child(m)
-	real.free()
 
 
 func _paint() -> void:

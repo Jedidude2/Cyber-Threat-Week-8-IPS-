@@ -5,6 +5,7 @@ shader_type canvas_item;
 uniform float quick = 0.0; // the small motor: many fine strokes that shiver
 uniform float slow = 0.0; // the big one: fewer thick ones that reach further in
 uniform float shuffle = 0.0; // a new number a few times a second, so no two drawings are the same
+uniform float aspect = 1.778; // the shape of this person's picture, width over height
 
 const vec3 ink = vec3(0.04, 0.05, 0.07);
 const vec3 paper = vec3(0.97, 0.95, 0.88);
@@ -26,13 +27,12 @@ vec2 strokes(float turned, float out_from_middle, float many, float reach, float
 
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
-	float wide = SCREEN_PIXEL_SIZE.y / max(SCREEN_PIXEL_SIZE.x, 0.000001);
-	float turned = atan(p.y, p.x * max(wide, 0.01)) / TAU + 0.5;
+	float turned = atan(p.y, p.x * max(aspect, 0.01)) / TAU + 0.5;
 	float edge = max(abs(p.x), abs(p.y));
-	vec2 fine = strokes(turned, edge, 170.0, 0.05 + 0.16 * quick, 0.42, shuffle * 0.31 + 1.0);
-	vec2 thick = strokes(turned, edge, 74.0, 0.06 + 0.34 * slow, 0.46, floor(shuffle * 0.5) * 0.17 + 5.0);
+	vec2 fine = strokes(turned, edge, 170.0, 0.03 + 0.13 * quick, 0.34, shuffle * 0.31 + 1.0);
+	vec2 thick = strokes(turned, edge, 74.0, 0.03 + 0.26 * slow, 0.38, floor(shuffle * 0.5) * 0.17 + 5.0);
 	fine.x *= smoothstep(0.05, 0.30, quick);
 	thick.x *= smoothstep(0.08, 0.40, slow);
-	vec3 c = mix(mix(ink, paper, step(0.55, fine.y)), mix(ink, paper, step(0.70, thick.y)), step(fine.x, thick.x));
-	COLOR = vec4(c, max(fine.x, thick.x) * 0.80);
+	vec3 c = mix(mix(ink, paper, step(0.30, fine.y)), mix(ink, paper, step(0.45, thick.y)), step(fine.x, thick.x));
+	COLOR = vec4(c, max(fine.x, thick.x) * (0.30 + 0.45 * max(quick, slow)));
 }

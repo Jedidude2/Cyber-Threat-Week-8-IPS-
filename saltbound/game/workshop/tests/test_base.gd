@@ -105,7 +105,9 @@ func tools() -> void:
 	await ticks(3)
 	check("a number with nothing behind it does nothing", player.hands.holding == &"spear")
 	check("a tool nobody has made yet harms nothing", player.hands.tool_named(&"nothing") == null)
-	check("only you see your hands", (player.hands.find_children("*", "VisualInstance3D", true, false) as Array).all(func(v: VisualInstance3D) -> bool: return v.layers == player.own_layer))
+	var in_hands := func(v: Node) -> bool: return player.hands.right.is_ancestor_of(v) or player.hands.left.is_ancestor_of(v)
+	check("only you see your hands", (player.hands.find_children("*", "VisualInstance3D", true, false) as Array).all(func(v: VisualInstance3D) -> bool:
+		return v.layers == player.own_layer or (v.layers == 1 and not in_hands.call(v)))) # a line in the water is there for everyone
 	check("and you never see your own body", player.camera.cull_mask & player.body_layer == 0 and player.camera.cull_mask & player.own_layer != 0 and player.camera.cull_mask & 1 != 0)
 
 

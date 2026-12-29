@@ -40,6 +40,15 @@ func run() -> void:
 	player.pockets.add_all({&"timber": 20, &"plastic": 20, &"rope": 20, &"scrap": 20}, true)
 	await look("the list", func() -> void: (world.hud.get_node("CraftList") as CraftList).show_list(), 8)
 	await look("the list closing", func() -> void: (world.hud.get_node("CraftList") as CraftList).close())
+	var bag := BagScreen.of(player)
+	await look("the bag", func() -> void: bag.open_at(&"bag"), 8)
+	await look("what you wear", func() -> void: bag.open_at(&"wear"), 90)
+	await look("the bag closing", func() -> void: bag.close())
+	await look("a sack at your feet", func() -> void: Sack.drop_from(player, {&"timber": 3}))
+	await look("a bandage", func() -> void:
+		player.needs.health = 40.0
+		player.pockets.add(&"bandage", 1)
+		player.first_aid.bind_up(), 90)
 	for kind: StringName in Builder.pieces():
 		await look("the drawing of a %s" % kind, func() -> void: player.builder.leave(); player.builder.start(kind))
 	player.builder.leave()

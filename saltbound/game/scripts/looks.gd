@@ -19,7 +19,9 @@ static func colour(what: Node, look: Dictionary) -> void:
 		if not own.has(paint):
 			var copy := paint.duplicate() as ShaderMaterial
 			copy.set_shader_parameter(&"skin", look.skin)
-			copy.set_shader_parameter(&"cloth", look.shirt)
+			var what_cloth: String = paint.get_meta(&"from", paint.resource_path.get_file()) # a copy has no file of its own
+			copy.set_meta(&"from", what_cloth)
+			copy.set_shader_parameter(&"cloth", look.hair if what_cloth.contains("hair") else (look.trousers if what_cloth.contains("legs") else look.shirt))
 			copy.set_shader_parameter(&"leather", look.leather)
 			own[paint] = copy
 		m.material_override = own[paint]

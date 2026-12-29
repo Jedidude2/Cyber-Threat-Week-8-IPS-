@@ -335,6 +335,14 @@ func come_to(point: Vector3, seconds := 5.0) -> void:
 	_resting = false
 
 
+## Keeps it in one spot, facing this way. For a big one that has hardly room to turn. Measured like the water it lives in.
+func hang(facing: float) -> void:
+	_resting = true
+	_until = INF
+	_look = facing
+	_yaw = facing
+
+
 ## Forgets what it was looking at.
 func forget() -> void:
 	_asked = 0.0

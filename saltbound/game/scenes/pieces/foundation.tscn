@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/floor_piece.gd" id="1_foy56"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_3lbtq"]
+[ext_resource type="ArrayMesh" path="res://assets/models/deck_a.obj" id="3_imprp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/foundation_frame.obj" id="4_prkpi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/post_a.obj" id="5_nl8il"]
+[ext_resource type="ArrayMesh" path="res://assets/models/post_b.obj" id="6_w37n4"]
+
+[node name="Foundation" type="Node3D" unique_id=1548534974]
+script = ExtResource("1_foy56")
+
+[node name="Boards" type="MeshInstance3D" parent="." unique_id=614759317]
+material_override = ExtResource("2_3lbtq")
+mesh = ExtResource("3_imprp")
+
+[node name="Frame" type="MeshInstance3D" parent="." unique_id=1645875184]
+material_override = ExtResource("2_3lbtq")
+mesh = ExtResource("4_prkpi")
+
+[node name="Posts" type="Node3D" parent="." unique_id=1556516857]
+
+[node name="Post1" type="MeshInstance3D" parent="Posts" unique_id=265073532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, -0.75)
+material_override = ExtResource("2_3lbtq")
+mesh = ExtResource("5_nl8il")
+
+[node name="Post2" type="MeshInstance3D" parent="Posts" unique_id=871872270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 0.75)
+material_override = ExtResource("2_3lbtq")
+mesh = ExtResource("6_w37n4")
+
+[node name="Post3" type="MeshInstance3D" parent="Posts" unique_id=1832027772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, -0.75)
+material_override = ExtResource("2_3lbtq")
+mesh = ExtResource("6_w37n4")
+
+[node name="Post4" type="MeshInstance3D" parent="Posts" unique_id=756327142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0.75)
+material_override = ExtResource("2_3lbtq")
+mesh = ExtResource("5_nl8il")

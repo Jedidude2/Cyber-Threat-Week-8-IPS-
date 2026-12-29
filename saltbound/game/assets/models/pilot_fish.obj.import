@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cp8m5v57ga7c2"
+path="res://.godot/imported/pilot_fish.obj-08cf926630b6a6cdcd56deeff62b0eaf.mesh"
+
+[deps]
+
+files=["res://.godot/imported/pilot_fish.obj-08cf926630b6a6cdcd56deeff62b0eaf.mesh"]
+
+source_file="res://assets/models/pilot_fish.obj"
+dest_files=["res://.godot/imported/pilot_fish.obj-08cf926630b6a6cdcd56deeff62b0eaf.mesh", "res://.godot/imported/pilot_fish.obj-08cf926630b6a6cdcd56deeff62b0eaf.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

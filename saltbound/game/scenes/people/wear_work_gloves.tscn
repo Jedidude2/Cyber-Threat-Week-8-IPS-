@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/shop_arm_gear.tres" id="1_5hpq6"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_work_gloves.res" id="2_q2wnb"]
+
+[node name="WorkGloves" type="Node3D" unique_id=581639133]
+
+[node name="work_gloves" type="MeshInstance3D" parent="." unique_id=1461917470]
+material_override = ExtResource("1_5hpq6")
+mesh = ExtResource("2_q2wnb")

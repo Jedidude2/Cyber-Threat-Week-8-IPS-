@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood.tres" id="1_586cl"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pillar_wood.obj" id="2_l5o4s"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="3_sdpby"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pillar_rope.obj" id="4_e50h8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_det3l"]
+size = Vector3(0.17, 2.35, 0.17)
+
+[node name="Pillar" type="Node3D" unique_id=350788147]
+
+[node name="Look1" type="Node3D" parent="." unique_id=1877316525]
+
+[node name="PillarWood" type="MeshInstance3D" parent="Look1" unique_id=1181045251]
+material_override = ExtResource("1_586cl")
+mesh = ExtResource("2_l5o4s")
+
+[node name="PillarRope" type="MeshInstance3D" parent="Look1" unique_id=1637514468]
+material_override = ExtResource("3_sdpby")
+mesh = ExtResource("4_e50h8")
+
+[node name="Solid" type="Node3D" parent="." unique_id=883747535]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=2099089190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("BoxShape3D_det3l")

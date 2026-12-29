@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/shark.gdshader" id="1_i1hm3"]
+[ext_resource type="Texture2D" path="res://assets/textures/bull_shark.webp" id="2_8k2ko"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_i1hm3")
+shader_parameter/picture = ExtResource("2_8k2ko")
+shader_parameter/metres = 2.6
+shader_parameter/nose = -1.144
+shader_parameter/sway = Vector4(0.012, -0.08, 0.18, 0.85)
+shader_parameter/flutter = 0.2
+shader_parameter/shoulder = Vector3(0.18154, -0.12701, -0.52468)
+shader_parameter/hinge = Vector3(0, -0.0735, -0.8918)
+shader_parameter/opens = Vector2(0.80285144, 0.2617994)
+shader_parameter/tooth = 0.0273
+shader_parameter/shine = 0.22
+shader_parameter/swim = 0.0
+shader_parameter/effort = 1.0
+shader_parameter/gape = 0.0
+shader_parameter/sting = 0.0
+shader_parameter/bend = 0.0
+shader_parameter/sweep = 0.0
+shader_parameter/hunch = 0.0
+shader_parameter/limp = 0.0

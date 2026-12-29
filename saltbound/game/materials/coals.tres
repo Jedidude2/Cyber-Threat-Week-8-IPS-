@@ -13,5 +13,5 @@ shader_parameter/shine = 0.0
 shader_parameter/done = 0.0
 shader_parameter/ready = Color(0.93, 0.55, 0.22, 1)
 shader_parameter/bars = 0.0
-shader_parameter/heat = 0.0
+shader_parameter/heat = 0.6
 shader_parameter/cracks = 1.0

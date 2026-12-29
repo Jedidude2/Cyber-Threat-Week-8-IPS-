@@ -1,0 +1,304 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/visitor.gd" id="1_ym6sv"]
+[ext_resource type="Script" path="res://scripts/deck.gd" id="2_ychsr"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="3_ni5rn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/catamaran_scuffed.obj" id="4_delsi"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="5_m3ah5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/catamaran_wood.obj" id="6_nqbsk"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="7_8btws"]
+[ext_resource type="ArrayMesh" path="res://assets/models/catamaran_rope.obj" id="8_wphij"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="9_ujvl0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/catamaran_iron.obj" id="10_2d8xw"]
+[ext_resource type="Material" path="res://materials/boat_signs.tres" id="11_5ypkn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/catamaran_signs.obj" id="12_7yobc"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="13_hp3xk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/catamaran_fabric.obj" id="14_t8nij"]
+[ext_resource type="Material" path="res://materials/boat_cloth.tres" id="15_p33ic"]
+[ext_resource type="ArrayMesh" path="res://assets/models/catamaran_cloth.obj" id="16_dwh0j"]
+[ext_resource type="Shader" path="res://shaders/boat_lamp.gdshader" id="17_itask"]
+[ext_resource type="ArrayMesh" path="res://assets/models/catamaran_lamps.obj" id="18_053uq"]
+[ext_resource type="Shader" path="res://shaders/wake.gdshader" id="19_86e70"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/boat_wake.res" id="20_cl6hh"]
+[ext_resource type="Script" path="res://scripts/trader.gd" id="21_2i6bf"]
+[ext_resource type="Script" path="res://scripts/skipper.gd" id="22_a15c0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/jasper_leg_l.obj" id="23_w3tj0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/jasper_leg_r.obj" id="24_7g3tx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/jasper_body.obj" id="25_nxqie"]
+[ext_resource type="ArrayMesh" path="res://assets/models/jasper_head.obj" id="26_yshfe"]
+[ext_resource type="ArrayMesh" path="res://assets/models/jasper_eyes.obj" id="27_24l61"]
+[ext_resource type="ArrayMesh" path="res://assets/models/jasper_mouth.obj" id="28_px51u"]
+[ext_resource type="ArrayMesh" path="res://assets/models/jasper_arm_l.obj" id="29_n83tc"]
+[ext_resource type="ArrayMesh" path="res://assets/models/jasper_fore_l.obj" id="30_ofc4a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/jasper_arm_r.obj" id="31_d1rm7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/jasper_fore_r.obj" id="32_6d02a"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="33_rq3d6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oe4xc"]
+render_priority = 0
+shader = ExtResource("17_itask")
+shader_parameter/burn = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wusmo"]
+render_priority = 5
+shader = ExtResource("19_86e70")
+shader_parameter/amount = 1.0
+shader_parameter/churn = 0.0
+shader_parameter/foam = Color(0.9, 0.94, 0.9, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vklru"]
+size = Vector3(3.9, 0.12, 5.7)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yixxr"]
+points = PackedVector3Array(-2.28, 0.6, 3.15, -1.52, 0.6, 3.15, -2.3, 0.61, -0.4, -1.5, 0.61, -0.4, -2.22, 0.66, -3, -1.58, 0.66, -3, -1.9, 0.92, -4.85, -1.9, -0.46, 3, -1.9, -0.46, -1.8, -1.9, -0.2, -4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j43f6"]
+size = Vector3(0.68, 0.34, 1.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xhxyq"]
+size = Vector3(0.5, 0.16, 0.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aqpq2"]
+size = Vector3(0.06, 1, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6ogcs"]
+points = PackedVector3Array(1.52, 0.6, 3.15, 2.28, 0.6, 3.15, 1.5, 0.61, -0.4, 2.3, 0.61, -0.4, 1.58, 0.66, -3, 2.22, 0.66, -3, 1.9, 0.92, -4.85, 1.9, -0.46, 3, 1.9, -0.46, -1.8, 1.9, -0.2, -4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fpajy"]
+size = Vector3(0.68, 0.34, 1.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_na22n"]
+size = Vector3(0.5, 0.16, 0.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u0wpt"]
+size = Vector3(0.06, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sn6t2"]
+size = Vector3(3.2, 0.06, 1.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e3n4w"]
+size = Vector3(2.04, 1.92, 1.68)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w2sx6"]
+size = Vector3(0.17, 3, 0.17)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y1mqc"]
+size = Vector3(0.78, 0.8, 1.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kxsdk"]
+size = Vector3(0.12, 1.45, 1.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b33wp"]
+size = Vector3(0.75, 1.9, 0.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ilp5r"]
+size = Vector3(0.95, 0.75, 1.2)
+
+[node name="Catamaran" type="AnimatableBody3D" unique_id=1573359509 node_paths=PackedStringArray("boat_lamps", "boat_wake", "boat_sail", "deck")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_ym6sv")
+long = 9.3
+wide = 4.7
+deck_height = 0.72
+boat_lamps = NodePath("Lamps")
+boat_wake = NodePath("Wake")
+boat_sail = NodePath("Cloth")
+engine_at = Vector3(0, 0.4, 3.4)
+engine_loud = -26.0
+deck = NodePath("Deck")
+
+[node name="Deck" type="Node3D" parent="." unique_id=1180760475]
+script = ExtResource("2_ychsr")
+
+[node name="Scuffed" type="MeshInstance3D" parent="." unique_id=2121464153]
+material_override = ExtResource("3_ni5rn")
+mesh = ExtResource("4_delsi")
+
+[node name="Wood" type="MeshInstance3D" parent="." unique_id=5831647]
+material_override = ExtResource("5_m3ah5")
+mesh = ExtResource("6_nqbsk")
+
+[node name="Rope" type="MeshInstance3D" parent="." unique_id=1765001684]
+material_override = ExtResource("7_8btws")
+mesh = ExtResource("8_wphij")
+
+[node name="Iron" type="MeshInstance3D" parent="." unique_id=1710696669]
+material_override = ExtResource("9_ujvl0")
+mesh = ExtResource("10_2d8xw")
+
+[node name="Signs" type="MeshInstance3D" parent="." unique_id=144028930]
+material_override = ExtResource("11_5ypkn")
+mesh = ExtResource("12_7yobc")
+
+[node name="Fabric" type="MeshInstance3D" parent="." unique_id=893263659]
+material_override = ExtResource("13_hp3xk")
+mesh = ExtResource("14_t8nij")
+
+[node name="Cloth" type="MeshInstance3D" parent="." unique_id=165665911]
+material_override = ExtResource("15_p33ic")
+mesh = ExtResource("16_dwh0j")
+
+[node name="Lamps" type="MeshInstance3D" parent="." unique_id=1185303234]
+material_override = SubResource("ShaderMaterial_oe4xc")
+cast_shadow = 0
+mesh = ExtResource("18_053uq")
+
+[node name="Wake" type="MeshInstance3D" parent="." unique_id=1587490260]
+transform = Transform3D(1.3428571, 0, 0, 0, 1, 0, 0, 0, 0.9029126, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_wusmo")
+cast_shadow = 0
+mesh = ExtResource("20_cl6hh")
+
+[node name="Deck1" type="CollisionShape3D" parent="." unique_id=449288876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0.33)
+shape = SubResource("BoxShape3D_vklru")
+
+[node name="LeftHull" type="CollisionShape3D" parent="." unique_id=862697969]
+shape = SubResource("ConvexPolygonShape3D_yixxr")
+
+[node name="LeftStep" type="CollisionShape3D" parent="." unique_id=197020898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0.17, 3.8)
+shape = SubResource("BoxShape3D_j43f6")
+
+[node name="LeftTread" type="CollisionShape3D" parent="." unique_id=1423124363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, 0.46, 3.24)
+shape = SubResource("BoxShape3D_xhxyq")
+
+[node name="LeftGrab" type="CollisionShape3D" parent="." unique_id=2131290311]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.18, 0.85, 3.65)
+shape = SubResource("BoxShape3D_aqpq2")
+
+[node name="RightHull" type="CollisionShape3D" parent="." unique_id=1138903470]
+shape = SubResource("ConvexPolygonShape3D_6ogcs")
+
+[node name="RightStep" type="CollisionShape3D" parent="." unique_id=1883203373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.17, 3.8)
+shape = SubResource("BoxShape3D_fpajy")
+
+[node name="RightTread" type="CollisionShape3D" parent="." unique_id=616331252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.86, 0.46, 3.24)
+shape = SubResource("BoxShape3D_na22n")
+
+[node name="RightGrab" type="CollisionShape3D" parent="." unique_id=416440375]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.18, 0.85, 3.65)
+shape = SubResource("BoxShape3D_u0wpt")
+
+[node name="Net" type="CollisionShape3D" parent="." unique_id=581175190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -3.32)
+shape = SubResource("BoxShape3D_sn6t2")
+
+[node name="Hut" type="CollisionShape3D" parent="." unique_id=534589728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.68, 1.98)
+shape = SubResource("BoxShape3D_e3n4w")
+
+[node name="Mast" type="CollisionShape3D" parent="." unique_id=1008434236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -0.35)
+shape = SubResource("BoxShape3D_w2sx6")
+
+[node name="Table" type="CollisionShape3D" parent="." unique_id=613935212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.38, 1.1, -0.01)
+shape = SubResource("BoxShape3D_y1mqc")
+
+[node name="Rack" type="CollisionShape3D" parent="." unique_id=1081719004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.62, 1.45, 0.31)
+shape = SubResource("BoxShape3D_kxsdk")
+
+[node name="Trade" type="Node3D" parent="." unique_id=1229268482 node_paths=PackedStringArray("boat", "skipper")]
+script = ExtResource("21_2i6bf")
+kind = &"jasper"
+boat = NodePath("..")
+skipper = NodePath("Skipper")
+stands = PackedVector3Array(0.45, 0.72, -1.1, -1.7, 0.72, -1.35, 0.66, 0.72, -0.12, 1.7, 0.72, -1.35)
+facings = PackedFloat32Array(0, 1.5707964, -1.5707964, -1.5707964)
+
+[node name="Skipper" type="Node3D" parent="Trade" unique_id=258992787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.72, -1.1)
+script = ExtResource("22_a15c0")
+hip_height = 0.975
+
+[node name="LegL" type="MeshInstance3D" parent="Trade/Skipper" unique_id=2140838974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.076, 0.975, 0)
+material_override = ExtResource("3_ni5rn")
+mesh = ExtResource("23_w3tj0")
+
+[node name="LegR" type="MeshInstance3D" parent="Trade/Skipper" unique_id=716067344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.076, 0.975, 0)
+material_override = ExtResource("3_ni5rn")
+mesh = ExtResource("24_7g3tx")
+
+[node name="Body" type="MeshInstance3D" parent="Trade/Skipper" unique_id=1512167282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+material_override = ExtResource("3_ni5rn")
+mesh = ExtResource("25_nxqie")
+
+[node name="Head" type="MeshInstance3D" parent="Trade/Skipper/Body" unique_id=1412469088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, 0)
+material_override = ExtResource("3_ni5rn")
+mesh = ExtResource("26_yshfe")
+
+[node name="Eyes" type="MeshInstance3D" parent="Trade/Skipper/Body/Head" unique_id=589151342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.139, -0.096)
+material_override = ExtResource("3_ni5rn")
+mesh = ExtResource("27_24l61")
+
+[node name="Mouth" type="MeshInstance3D" parent="Trade/Skipper/Body/Head" unique_id=1574518222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.066, -0.108)
+material_override = ExtResource("3_ni5rn")
+mesh = ExtResource("28_px51u")
+
+[node name="ArmL" type="MeshInstance3D" parent="Trade/Skipper/Body" unique_id=640307931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.166, 0.424, 0)
+material_override = ExtResource("3_ni5rn")
+mesh = ExtResource("29_n83tc")
+
+[node name="ForeL" type="MeshInstance3D" parent="Trade/Skipper/Body/ArmL" unique_id=953544138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.275, 0)
+material_override = ExtResource("3_ni5rn")
+mesh = ExtResource("30_ofc4a")
+
+[node name="ArmR" type="MeshInstance3D" parent="Trade/Skipper/Body" unique_id=1876164945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.166, 0.424, 0)
+material_override = ExtResource("3_ni5rn")
+mesh = ExtResource("31_d1rm7")
+
+[node name="ForeR" type="MeshInstance3D" parent="Trade/Skipper/Body/ArmR" unique_id=1350035897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.275, 0)
+material_override = ExtResource("3_ni5rn")
+mesh = ExtResource("32_6d02a")
+
+[node name="Person" type="Area3D" parent="Trade/Skipper" unique_id=1196044638 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("33_rq3d6")
+of = NodePath("../..")
+
+[node name="Shape" type="CollisionShape3D" parent="Trade/Skipper/Person" unique_id=1973433538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("BoxShape3D_b33wp")
+
+[node name="Stall" type="Area3D" parent="Trade" unique_id=374648122 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("33_rq3d6")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Trade/Stall" unique_id=1505299634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.38, 1.55, -0.01)
+shape = SubResource("BoxShape3D_ilp5r")
+
+[node name="Lamp" type="OmniLight3D" parent="Trade" unique_id=1813836693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.28, 0.05)
+visible = false
+light_color = Color(1, 0.72, 0.38, 1)
+light_energy = 1.5
+omni_range = 6.5
+omni_attenuation = 1.1
+
+[node name="Lamp2" type="OmniLight3D" parent="Trade" unique_id=1419579024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -2.3)
+visible = false
+light_color = Color(1, 0.78, 0.46, 1)
+omni_attenuation = 1.1

@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rain_barrel.gd" id="1_hg40q"]
+[ext_resource type="Material" path="res://materials/barrel_open.tres" id="2_p4fmi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/barrel_open.obj" id="3_6q27m"]
+[ext_resource type="Material" path="res://materials/water.tres" id="4_ceixs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/barrel_water.obj" id="5_ojlef"]
+[ext_resource type="Script" path="res://scripts/bench_spot.gd" id="6_j2ntj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4rs27"]
+size = Vector3(0.62, 0.8, 0.62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fnrgr"]
+size = Vector3(0.76, 0.88, 0.76)
+
+[node name="RainBarrel" type="Node3D" unique_id=612666320]
+process_physics_priority = 2
+script = ExtResource("1_hg40q")
+kind = &"rain_barrel"
+
+[node name="Solid" type="Node3D" parent="." unique_id=954552387]
+
+[node name="Barrel" type="CollisionShape3D" parent="Solid" unique_id=657281017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.34)
+shape = SubResource("BoxShape3D_4rs27")
+
+[node name="Barrel" type="MeshInstance3D" parent="." unique_id=1046979201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.34)
+material_override = ExtResource("2_p4fmi")
+mesh = ExtResource("3_6q27m")
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=326032698]
+transform = Transform3D(0.61, 0, 0, 0, 0.61, 0, 0, 0, 0.61, 0, 0.6, -0.34)
+material_override = ExtResource("4_ceixs")
+cast_shadow = 0
+mesh = ExtResource("5_ojlef")
+
+[node name="Use" type="Area3D" parent="." unique_id=1104140406 node_paths=PackedStringArray("of")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, -0.34)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_j2ntj")
+part = &"barrel"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=1262947940]
+shape = SubResource("BoxShape3D_fnrgr")

@@ -44,6 +44,7 @@ func _ready() -> void:
 	# These are drawn many at a time, which is different again. Bursts give each bit a colour of its own.
 	_show_many(_keep("res://scenes/bits/drops.res") as Mesh, null, true, true)
 	_show_many(_keep("res://scenes/bits/chips.res") as Mesh, null, true, true)
+	_show_many(_keep("res://scenes/bits/dust.res") as Mesh, null, true, true)
 	for i in PICTURES:
 		await get_tree().process_frame
 	var hud := world.hud

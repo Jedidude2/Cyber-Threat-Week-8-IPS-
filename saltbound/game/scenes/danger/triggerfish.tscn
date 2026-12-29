@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/triggerfish.gd" id="1_803v1"]
+[ext_resource type="Material" path="res://materials/triggerfish.tres" id="2_0gbrp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/triggerfish.obj" id="3_g6se2"]
+[ext_resource type="Material" path="res://materials/trigger_spine.tres" id="4_l8qlc"]
+[ext_resource type="ArrayMesh" path="res://assets/models/trigger_spine.obj" id="5_dou5n"]
+
+[node name="Triggerfish" type="Node3D" unique_id=1473391865]
+script = ExtResource("1_803v1")
+
+[node name="Fish" type="Node3D" parent="." unique_id=2029636246]
+
+[node name="Body" type="MeshInstance3D" parent="Fish" unique_id=23229540]
+material_override = ExtResource("2_0gbrp")
+cast_shadow = 0
+custom_aabb = AABB(-0.2004, -0.3156, -0.4298, 0.4008, 0.6276, 0.8498)
+mesh = ExtResource("3_g6se2")
+
+[node name="Spine" type="MeshInstance3D" parent="Fish" unique_id=469767197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1205, -0.118)
+material_override = ExtResource("4_l8qlc")
+cast_shadow = 0
+mesh = ExtResource("5_dou5n")

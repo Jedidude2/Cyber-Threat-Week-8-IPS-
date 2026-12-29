@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dd0tfq4hh1qsm"
+path="res://.godot/imported/helm_rope.obj-9ea21b943e52d704869b21923d058ce1.mesh"
+
+[deps]
+
+files=["res://.godot/imported/helm_rope.obj-9ea21b943e52d704869b21923d058ce1.mesh"]
+
+source_file="res://assets/models/helm_rope.obj"
+dest_files=["res://.godot/imported/helm_rope.obj-9ea21b943e52d704869b21923d058ce1.mesh", "res://.godot/imported/helm_rope.obj-9ea21b943e52d704869b21923d058ce1.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

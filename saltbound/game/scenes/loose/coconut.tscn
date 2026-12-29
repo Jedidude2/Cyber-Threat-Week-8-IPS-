@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/handful.gd" id="1_x1wsr"]
+[ext_resource type="Material" path="res://materials/husk.tres" id="2_eha8y"]
+[ext_resource type="ArrayMesh" path="res://assets/models/coconut_husk.obj" id="3_babsl"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rk2cy"]
+radius = 0.098
+
+[node name="Coconut" type="RigidBody3D" unique_id=1168245893]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 0.1
+angular_damp = 1.4
+script = ExtResource("1_x1wsr")
+goods = &"coconut"
+kind = &"coconut"
+title = "coconut"
+size = Vector3(0.2, 0.2, 0.22)
+density = 0.72
+
+[node name="Picture" type="MeshInstance3D" parent="." unique_id=30200057]
+material_override = ExtResource("2_eha8y")
+mesh = ExtResource("3_babsl")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1820065597]
+shape = SubResource("SphereShape3D_rk2cy")

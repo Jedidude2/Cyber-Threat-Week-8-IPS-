@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/big_fish.gd" id="1_4oawu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kwu88"]
+size = Vector3(0.3, 0.15, 0.8)
+
+[node name="BigFish" type="RigidBody3D" unique_id=409777931]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_4oawu")
+kind = &"big_fish"
+size = Vector3(0.3, 0.15, 0.9)
+density = 0.96
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=849967647]
+shape = SubResource("BoxShape3D_kwu88")

@@ -1,6 +1,7 @@
 class_name Drift
 extends Node3D
 ## The current. It brings things past the ship for as long as you play, and now and then a whole patch of them at once.
+## They come from up current while the ship is at anchor, and from ahead when it travels. The current goes round the land.
 
 @export var ship: Ship
 @export var way := Vector2(0.94, -0.34) ## which way it flows, x and z
@@ -16,6 +17,7 @@ const LUCK: Dictionary[StringName, int] = {
 }
 
 const IDLE := 45 ## seconds that something can sit still beside the ship before it sinks
+const BEND := 9.0 ## from this many metres off the land the current starts to turn away from it
 
 var flow := Vector2.ZERO
 var all: Array[Flotsam] = []
@@ -38,6 +40,16 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	_until_patch = patch_every * 0.6
+	_begin()
+	ship.moved_far.connect(func() -> void: # the raft is back where it was saved, so what drifted by has to be there too
+		for f in all:
+			if is_instance_valid(f) and not f.is_bag():
+				f.queue_free()
+		all = all.filter(func(f: Flotsam) -> bool: return is_instance_valid(f) and f.is_bag())
+		_begin())
+
+
+func _begin() -> void:
 	# The first throw should be an easy one, so start with a few things close by and more on the way.
 	for spot: Array in [[&"plank", -5.0, 5.5], [&"can", -8.5, 4.2], [&"rope", -13.0, 6.5], [&"box", -11.0, -6.0], [&"plank", -17.0, 3.0], [&"barrel", -24.0, 5.0]]:
 		_put(make(spot[0]), spot[1], spot[2])
@@ -47,8 +59,35 @@ func _ready() -> void:
 		along -= every * speed * randf_range(0.6, 1.4)
 
 
+## Which way the current runs at one spot, in metres a second. Close to land it runs along it.
+func flow_at(at: Vector2) -> Vector2:
+	var out := flow
+	for id in Places.ALL:
+		var place: Dictionary = Places.ALL[id]
+		var from := at - (place.at as Vector2)
+		var far := from.length()
+		var wide: float = place.wide
+		if far > wide + BEND or far < 0.1:
+			continue
+		var away := from / far
+		var near := 1.0 - smoothstep(wide + 1.0, wide + BEND, far)
+		out -= (away * 2.0 * flow.dot(away) - flow) * near
+		if out.length() < speed * 0.5: # dead ahead of the land and right behind it there would be no current at all
+			var along := Vector2(-away.y, away.x)
+			out = flow * 0.5 if flow.dot(away) > 0.0 else along * speed * (0.5 if along.dot(flow) >= 0.0 else -0.5)
+		if far < wide:
+			out += away * minf((wide - far) * 0.2, 0.8)
+	return out
+
+
+## The same as seen from the ship, which may be on the move itself.
+func passing() -> Vector2:
+	return flow_at(Vector2(ship.global_position.x, ship.global_position.z)) - ship.velocity
+
+
 func _physics_process(delta: float) -> void:
-	_until_next -= delta
+	# What counts is how much water goes by. A ship that travels meets more, but not so many that they get in each other's way.
+	_until_next -= delta * clampf(passing().length() / speed, 0.35, 2.0)
 	_until_patch -= delta
 	if _until_patch <= 0.0:
 		_until_patch = patch_every * randf_range(0.8, 1.2)
@@ -59,25 +98,32 @@ func _physics_process(delta: float) -> void:
 		if _patch_left > 0:
 			_patch_left -= 1
 			_until_next = randf_range(0.7, 1.5)
-			_put(make(), -upstream, _patch_side + randf_range(-5.0, 5.0))
+			_send(make(), _patch_side + randf_range(-5.0, 5.0))
 		else:
 			_until_next = every * randf_range(0.5, 1.5)
-			_put(make(), -upstream, randf_range(-reach, reach))
+			_send(make(), randf_range(-reach, reach))
 	_until_tidy -= delta
 	if _until_tidy <= 0.0:
 		_until_tidy = 1.0
-		var here: Array[Flotsam] = []
-		for f in all:
-			if not is_instance_valid(f) or f.is_queued_for_deletion():
+		_tidy()
+
+
+## Whatever is far behind goes, and so does what is stuck.
+func _tidy() -> void:
+	var on := passing().normalized()
+	var here: Array[Flotsam] = []
+	for f in all:
+		if not is_instance_valid(f) or f.is_queued_for_deletion():
+			continue
+		if f.state == Flotsam.State.ADRIFT and not f.is_bag():
+			var off := Vector2(f.global_position.x - ship.global_position.x, f.global_position.z - ship.global_position.z)
+			if off.dot(on) > upstream or off.length() > upstream + 10.0:
+				f.queue_free()
 				continue
-			if f.state == Flotsam.State.ADRIFT and not f.is_bag():
-				if _along(f.global_position) > upstream:
-					f.queue_free()
-					continue
-				if f.idle_for() > IDLE: # caught in a corner of the ship. It fills with water in the end, or they would pile up
-					f.sink()
-			here.append(f)
-		all = here
+			if f.idle_for() > IDLE: # caught in a corner of the ship. It fills with water in the end, or they would pile up
+				f.sink()
+		here.append(f)
+	all = here
 
 
 ## A new thing, not yet anywhere in particular. No name means pick one by luck.
@@ -171,7 +217,8 @@ func keep_off(at: Vector3, wide: float, delta: float) -> Vector3:
 		return at
 	var cell := Deck.cell_at(p)
 	var reach := Deck.CELL * 0.5 + wide
-	var most := 2.0 * delta
+	var going := ship.velocity_at(at)
+	var most := (2.0 + Vector2(going.x, going.z).length() * 1.5) * delta
 	var push := Vector2.ZERO # out of the way of each piece it touches, by whichever side is nearest
 	for x: int in [-1, 0, 1]:
 		for y: int in [-1, 0, 1]:
@@ -189,7 +236,7 @@ func keep_off(at: Vector3, wide: float, delta: float) -> Vector3:
 				push.x = clampf(over.x * way.x, -most, most)
 			elif open_y:
 				push.y = clampf(over.y * way.y, -most, most)
-	var flow_here := ship.global_basis.inverse() * Vector3(flow.x, 0.0, flow.y)
+	var flow_here := ship.global_basis.inverse() * Vector3(flow.x - going.x, 0.0, flow.y - going.z)
 	if push == Vector2.ZERO:
 		if not deck.is_solid(cell):
 			return at
@@ -209,13 +256,31 @@ func keep_off(at: Vector3, wide: float, delta: float) -> Vector3:
 ## Puts something so far along the current from the ship (minus is upstream) and so far to the side.
 func _put(f: Flotsam, along: float, side: float) -> void:
 	var d := way.normalized()
-	var at := Vector2(ship.position.x, ship.position.z) + d * along + Vector2(-d.y, d.x) * side
+	_lay(f, Vector2(ship.global_position.x, ship.global_position.z) + d * along + Vector2(-d.y, d.x) * side)
+
+
+## Puts something far off, where the water that will come past the ship is now. "side" is by how much it will miss the ship.
+func _send(f: Flotsam, side: float) -> void:
+	var here := Vector2(ship.global_position.x, ship.global_position.z)
+	var on := passing()
+	if ship.velocity.length() > 0.7:
+		on = on.normalized() if on.length() > 0.1 else way.normalized()
+		_lay(f, here - on * upstream + Vector2(-on.y, on.x) * side)
+		return
+	on = on.normalized()
+	var at := here + Vector2(-on.y, on.x) * side
+	for i in 34: # back along the current, and round the land if there is any
+		at -= flow_at(at).normalized() * upstream / 34.0
+	_lay(f, at)
+
+
+func _lay(f: Flotsam, at: Vector2) -> void:
+	for id in Places.ALL: # never on land
+		var from := at - (Places.ALL[id].at as Vector2)
+		if from.length() < float(Places.ALL[id].wide) + 2.0:
+			at = Places.ALL[id].at + from.normalized() * (float(Places.ALL[id].wide) + 2.0)
 	f.global_position = Vector3(at.x, 0.0, at.y)
 	f.settle()
-
-
-func _along(at: Vector3) -> float:
-	return Vector2(at.x - ship.global_position.x, at.z - ship.global_position.z).dot(way.normalized())
 
 
 func pack() -> Array:

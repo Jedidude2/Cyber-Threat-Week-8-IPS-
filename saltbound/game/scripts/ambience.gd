@@ -19,6 +19,7 @@ var _hull: AudioStreamPlayer3D
 var _creak: AudioStreamPlayer3D
 var _creaks: Array[AudioStream] = []
 var _wet := 0.0
+var _wets: Dictionary[int, float] = {} # for each person
 var _until_creak := 4.0
 var _lean := Vector3.UP
 
@@ -68,15 +69,29 @@ func _spot(title: String, size: float, farthest: float) -> AudioStreamPlayer3D:
 
 func _process(delta: float) -> void:
 	_let_the_mixer_finish()
-	_wet = move_toward(_wet, 1.0 if player.eyes_under else 0.0, delta * 6.0)
-	var dry := 1.0 - _wet
-	var ear := player.camera.global_position
-	var high := clampf(ear.y / 6.0, 0.0, 1.0)
-	var out := Vector2(ear.x - island.global_position.x, ear.z - island.global_position.z)
-	var ashore := 1.0 - smoothstep(0.55, 1.05, (out / ISLAND_SIZE).length()) # 1 in the middle of the island, 0 on the water
-	_sea.volume_db = _db(dry * clampf(0.6 + 0.4 * Sea.calm_at(ear.x, ear.z), 0.0, 1.0) * (1.0 - 0.8 * ashore) * (1.0 - 0.3 * high), -11.0)
-	_wind.volume_db = _db(dry * (0.6 + 0.4 * high) * lerpf(0.8, 1.5, clampf(Sea.roughness - 0.8, 0.0, 1.0)), -19.0)
+	var people: Array[Player] = [player]
+	if player.mate and player.mate.other: # two people hear out of the same speakers, so each gets an equal share
+		people.append(player.mate.other)
+	var under := 0.0
+	var sea := 0.0
+	var wind := 0.0
+	for who in people:
+		var wet := move_toward(_wets.get(who.number, 0.0), 1.0 if who.eyes_under else 0.0, delta * 6.0)
+		_wets[who.number] = wet
+		var place := who.camera.global_position
+		var high := clampf(place.y / 6.0, 0.0, 1.0)
+		var ashore := 1.0 - smoothstep(0.55, 1.05, (Vector2(place.x - island.global_position.x, place.z - island.global_position.z) / ISLAND_SIZE).length()) # 1 in the middle of the island, 0 on the water
+		var dryness := 1.0 - wet
+		under += pow(wet, 2.0)
+		sea += pow(dryness * clampf(0.6 + 0.4 * Sea.calm_at(place.x, place.z), 0.0, 1.0) * (1.0 - 0.8 * ashore) * (1.0 - 0.3 * high), 2.0)
+		wind += pow(dryness * (0.6 + 0.4 * high), 2.0)
+	_wet = sqrt(under / people.size())
+	var dry := 1.0 - _wets[0] if people.size() == 1 else sqrt((pow(1.0 - _wets[0], 2.0) + pow(1.0 - _wets[1], 2.0)) * 0.5)
+	_sea.volume_db = _db(sqrt(sea / people.size()), -11.0)
+	_wind.volume_db = _db(sqrt(wind / people.size()) * lerpf(0.8, 1.5, clampf(Sea.roughness - 0.8, 0.0, 1.0)), -19.0)
 	_under.volume_db = _db(_wet, -10.0)
+	var ear := people[-1 if people.size() > 1 and people[1].camera.global_position.distance_to(island.global_position) < player.camera.global_position.distance_to(island.global_position) else 0].camera.global_position # whoever is closer to the beach
+	var out := Vector2(ear.x - island.global_position.x, ear.z - island.global_position.z)
 
 	# Waves come from the closest bit of beach.
 	var way := (out / ISLAND_SIZE).normalized() if out.length() > 0.5 else Vector2.RIGHT

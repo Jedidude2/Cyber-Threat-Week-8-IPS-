@@ -9,6 +9,14 @@ Powered by Poly Haven.
 | Model | Made by |
 | --- | --- |
 | [Barrel 02](https://polyhaven.com/a/Barrel_02) | Jorge Camacho |
+| [Stone Fire Pit](https://polyhaven.com/a/stone_fire_pit) | Sebastian Platen |
+| [Pot Enamel 01](https://polyhaven.com/a/pot_enamel_01) | Kuutti Siitonen |
+| [Bench Vice 01](https://polyhaven.com/a/bench_vice_01) | Antanas Kep, Yann Kervran |
+| [Cross Pein Hammer](https://polyhaven.com/a/cross_pein_hammer) | Tics |
+| [Handsaw Wood](https://polyhaven.com/a/handsaw_wood) | Konrad Szałankiewicz |
+| [Fish Knife](https://polyhaven.com/a/fish_knife) | Mateusz Sadek |
+| [Wine Barrel 01](https://polyhaven.com/a/wine_barrel_01) | James Ray Cock |
+| [Wooden Cutting Board](https://polyhaven.com/a/wooden_cutting_board) | Kuutti Siitonen |
 | [Barrel 03](https://polyhaven.com/a/barrel_03) | Serhii Khromov |
 | [Barrel 01](https://polyhaven.com/a/Barrel_01) | Jorge Camacho |
 | [Calathea Orbifolia 01](https://polyhaven.com/a/calathea_orbifolia_01) | Rob Tuytel, Rico Cilliers |
@@ -41,8 +49,11 @@ Powered by Poly Haven.
 | [Rusty Metal 04](https://polyhaven.com/a/rusty_metal_04) | Amal Kumar |
 | [Rusty Metal 05](https://polyhaven.com/a/rusty_metal_05) | Amal Kumar |
 | [Rusty Painted Metal](https://polyhaven.com/a/rusty_painted_metal) | Amal Kumar |
+| [Blue Painted Planks](https://polyhaven.com/a/blue_painted_planks) | Rob Tuytel |
+| [Thatch Roof Angled](https://polyhaven.com/a/thatch_roof_angled) | Rob Tuytel, Dimitrios Savva |
 | [Weathered Brown Planks](https://polyhaven.com/a/weathered_brown_planks) | Dimitrios Savva, Rico Cilliers |
 | [Weathered Planks](https://polyhaven.com/a/weathered_planks) | Dario Barresi, Dimitrios Savva |
+| [Worn Corrugated Iron](https://polyhaven.com/a/worn_corrugated_iron) | Jenelle van Heerden, Dimitrios Savva |
 
 | Sky | Made by |
 | --- | --- |

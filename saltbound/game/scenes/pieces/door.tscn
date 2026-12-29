@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood.tres" id="1_hdy5w"]
+[ext_resource type="ArrayMesh" path="res://assets/models/door.obj" id="2_x558h"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="3_0eutd"]
+[ext_resource type="ArrayMesh" path="res://assets/models/door_iron.obj" id="4_5dhk4"]
+
+[node name="Door" type="Node3D" unique_id=1809669210]
+
+[node name="Look1" type="Node3D" parent="." unique_id=1713284312]
+
+[node name="Door" type="MeshInstance3D" parent="Look1" unique_id=1634461264]
+material_override = ExtResource("1_hdy5w")
+mesh = ExtResource("2_x558h")
+
+[node name="DoorIron" type="MeshInstance3D" parent="Look1" unique_id=866803517]
+material_override = ExtResource("3_0eutd")
+mesh = ExtResource("4_5dhk4")

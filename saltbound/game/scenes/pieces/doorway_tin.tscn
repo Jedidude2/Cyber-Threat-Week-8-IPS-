@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/tin.tres" id="1_3fvj4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/doorway_tin.obj" id="2_o1dh0"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="3_6hfcj"]
+[ext_resource type="ArrayMesh" path="res://assets/models/doorway_tin_wood.obj" id="4_4wefg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i2eio"]
+size = Vector3(0.22, 2.35, 0.11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j8maq"]
+size = Vector3(0.22, 2.35, 0.11)
+
+[node name="DoorwayTin" type="Node3D" unique_id=415049259]
+
+[node name="Look1" type="Node3D" parent="." unique_id=2041930335]
+
+[node name="DoorwayTin" type="MeshInstance3D" parent="Look1" unique_id=1231843131]
+material_override = ExtResource("1_3fvj4")
+mesh = ExtResource("2_o1dh0")
+
+[node name="DoorwayTinWood" type="MeshInstance3D" parent="Look1" unique_id=1218420091]
+material_override = ExtResource("3_6hfcj")
+mesh = ExtResource("4_4wefg")
+
+[node name="Solid" type="Node3D" parent="." unique_id=1570464329]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=2108801903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 1.25, 0)
+shape = SubResource("BoxShape3D_i2eio")
+
+[node name="Box2" type="CollisionShape3D" parent="Solid" unique_id=57920629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 1.25, 0)
+shape = SubResource("BoxShape3D_j8maq")

@@ -226,7 +226,6 @@ func make_paint() -> void:
 	special("water", "surface", {"picture": tex("scuffed"), "tint": Color(0.13, 0.60, 0.72), "hatching": 0.0, "shine": 0.3})
 	special("ghost", "ghost", {})
 	special("ghost_no", "ghost", {"pen": Color(1.0, 0.34, 0.22)})
-	special("shark", "shark", {"scars": tex("scuffed")})
 	leaf("palm", "leaf.png", true, {"fresh": Color(0.40, 0.56, 0.18), "dry": Color(0.72, 0.55, 0.26), "sway": 0.20})
 	leaf("grass", "leaf.png", true, {"fresh": Color(0.45, 0.58, 0.20), "dry": Color(0.80, 0.68, 0.34), "sway": 0.10, "sway_speed": 1.9})
 	leaf("fern", "fern", false, {"fresh": Color(1.15, 1.15, 1.0), "sway": 0.05, "sway_from_height": true})

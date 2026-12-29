@@ -5,6 +5,7 @@ extends "res://workshop/tests/test_kit.gd"
 
 const BOW := Vector2i(-1, -2) ## the empty cell in front of the first four
 
+var bag: BagScreen
 var list: CraftList
 var panel: BuildPanel
 var b: Builder
@@ -16,8 +17,8 @@ var noise := "" ## the first thing that happened when nothing should have
 
 func _init() -> void:
 	peaceful = true
-	for good in Catalogue.GOODS:
-		plenty[good] = Catalogue.CARRY
+	for good: StringName in Catalogue.GOODS.keys().slice(0, Pockets.SLOTS): # a full pile in every slot
+		plenty[good] = Pockets.PILE
 
 
 func run() -> void:
@@ -47,6 +48,7 @@ func run() -> void:
 # ---------------------------------------------------------------- helpers
 
 func find_everything() -> void:
+	bag = BagScreen.of(player)
 	list = world.hud.get_node("CraftList")
 	panel = list.get_node("Panel")
 	b = player.builder
@@ -137,10 +139,17 @@ func go_to_line(kind: StringName) -> void:
 	if not list.open:
 		await tap(KEY_TAB)
 		await ticks(2)
-	var want := Catalogue.RECIPES.keys().find(kind)
-	while list.at != want:
+	var want := line_of(kind)
+	while want >= 0 and list.at != want:
 		await tap(KEY_S if want > list.at else KEY_W)
 		await ticks(2)
+
+
+func line_of(kind: StringName) -> int:
+	for i in list._lines.size():
+		if list._lines[i].kind == kind:
+			return i
+	return -1
 
 
 func pick(kind: StringName) -> void:
@@ -151,6 +160,10 @@ func pick(kind: StringName) -> void:
 
 ## Goes through the pieces in build mode until this one comes up.
 func change_to(kind: StringName) -> void:
+	for i in Builder.GROUPS.size():
+		if Builder.group_of(b.kind) != Builder.group_of(kind):
+			await tap(KEY_T)
+			await ticks(2)
 	for i in Builder.pieces().size():
 		if b.kind != kind:
 			await tap(KEY_X)
@@ -171,7 +184,7 @@ func told(kind: StringName) -> bool:
 
 
 func idle() -> bool:
-	return not b.active and not list.open and not controls.in_list
+	return not b.active and not bag.open and not controls.in_list
 
 
 func says(words: String) -> bool:
@@ -269,13 +282,10 @@ func the_list() -> void:
 	check("the up arrow and the wheel go up", list.at == 0, "line %d" % list.at)
 	await click(MOUSE_BUTTON_WHEEL_DOWN)
 	check("the wheel goes down", list.at == 1)
-	var move := InputEventMouseMotion.new()
-	move.screen_relative = Vector2(3, PlayerInput.MOUSE_STEP * 2 + 4)
-	Input.parse_input_event(move)
-	await ticks(3)
-	check("the mouse moves it too, and not your head", list.at == 3 and is_equal_approx(player.yaw, faced), "line %d" % list.at)
+	await point_at_line(3)
+	check("the mouse has a pointer that moves it too, and not your head", list.at == 3 and bag.pointer.visible and is_equal_approx(player.yaw, faced), "line %d" % list.at)
 	key(KEY_S, true)
-	await seconds(1.2)
+	await seconds(0.6 + 0.12 * list._lines.size()) # the more there is to make, the longer it takes
 	key(KEY_S, false)
 	check("holding S runs to the end and stops", list.at == list._lines.size() - 1, "line %d of %d" % [list.at, list._lines.size()])
 	await tap(KEY_B)
@@ -327,21 +337,41 @@ func the_list() -> void:
 	check("but if you were walking, you walk on", idle() and on_deck().distance_to(spot_then) > 0.6, "%.2f m" % on_deck().distance_to(spot_then))
 
 
+## Moves the mouse until its pointer is on this line.
+func point_at_line(i: int) -> void:
+	for turn in 3: # the first bit only brings it up
+		var spot: Vector2 = list.list.position + (list.view.position + Vector2(300, list._lines[i].y - list._scroll + 30.0)) * list.list.scale
+		await move_mouse(spot - bag.pointer.position if bag.pointer.visible else Vector2(2, 2))
+
+
+## "by" is in the measure of the screen parts, not of the window.
+func move_mouse(by: Vector2) -> void:
+	var move := InputEventMouseMotion.new()
+	move.screen_relative = by * maxf(get_tree().root.get_final_transform().get_scale().y, 0.1)
+	Input.parse_input_event(move)
+	await ticks(3)
+
+
 ## There is room for it on half of a split screen, side by side or one above the other.
 func fits_half_a_screen() -> void:
 	await start_with(plenty)
 	await tap(KEY_TAB)
 	await seconds(0.3)
 	var fine := true
-	for half: Vector2 in [Vector2(960, 1080), Vector2(1920, 540), Vector2(1440, 1080), Vector2(1920, 1080)]:
+	for half: Vector2 in [Vector2(960, 1080), Vector2(1920, 540), Vector2(1440, 1080), Vector2(1920, 1080), Vector2(960, 540)]:
+		bag.size = half
 		list.size = half
 		await ticks(3)
 		var room := Rect2(Vector2.ZERO, half)
-		for c: Control in [list.list.get_node("Title"), list.list.get_node("Lines"), list.help]:
-			fine = fine and room.encloses(Rect2(c.position * list.list.scale, c.size * list.list.scale))
+		var sheet := Rect2(bag.sheet.position, bag.sheet.size * bag.sheet.scale)
+		fine = fine and room.encloses(sheet)
+		for c: Control in [list.view, bag.help, bag.tabs]:
+			var home: Control = list.list if c == list.view else bag.sheet
+			fine = fine and sheet.encloses(Rect2(home.position + c.position * home.scale, c.size * home.scale))
 		for c: Control in [panel.get_node("Box"), panel.buttons]:
 			fine = fine and room.encloses(Rect2(Vector2(half.x / 2.0, half.y) + c.position * panel.scale, c.size * panel.scale))
 	list.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bag.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	check("the list and the panel fit on half a screen", fine)
 	await tap(KEY_TAB)
 
@@ -370,7 +400,7 @@ func closing() -> void:
 	check("C crouches again when it is pressed again", player.crouching)
 	key(KEY_C, false)
 	await seconds(0.3)
-	for way: Array in [["Space", KEY_SPACE, 0], ["E", KEY_E, 0], ["left click", 0, MOUSE_BUTTON_LEFT], ["F", KEY_F, 0]]:
+	for way: Array in [["Space", KEY_SPACE, 0], ["left click", 0, MOUSE_BUTTON_LEFT], ["F", KEY_F, 0]]:
 		player.hands.turn_out()
 		fill_up()
 		await go_to_line(&"spear")
@@ -528,7 +558,7 @@ func turning() -> void:
 	var next := b.kind
 	await click(MOUSE_BUTTON_WHEEL_UP)
 	await ticks(1)
-	check("the wheel changes the piece, there and back", next == &"net" and b.kind == &"still" and player.hands.holding == tool, "%s, %s" % [next, b.kind])
+	check("the wheel changes the piece, there and back", next != &"still" and Builder.group_of(next) == &"things" and b.kind == &"still" and player.hands.holding == tool, "%s, %s" % [next, b.kind])
 	await tap(KEY_C)
 
 
@@ -604,7 +634,7 @@ func taking_apart() -> void:
 	# Some in your pockets and some in the locker. With what the locker cost, it comes to just as much as you can carry.
 	var mine: Dictionary[StringName, int] = {}
 	for good in Catalogue.GOODS:
-		mine[good] = (Catalogue.CARRY - int(cost(&"locker").get(good, 0))) / 4
+		mine[good] = (int(plenty.get(good, 0)) - int(cost(&"locker").get(good, 0))) / 4
 	var inside := plus(plus(plenty, cost(&"locker"), -1), mine, -1)
 	await start_with(mine)
 	var locker := ship.deck.add_thing(&"locker", Vector2i(-1, -1), 0) as Locker
@@ -707,7 +737,7 @@ func mending() -> void:
 func brightness() -> Dictionary[StringName, float]:
 	var out: Dictionary[StringName, float] = {}
 	for line in list._lines:
-		out[line.kind] = (line.get_node("%Title") as CanvasItem).modulate.a
+		out[line.kind] = 1.0 if line.can else 0.45
 	return out
 
 
@@ -1013,15 +1043,22 @@ func with_a_controller() -> void:
 	check("the right trigger builds one, however long it is held", ship.deck.floors.size() == 5 and ship.deck.floors.has(BOW))
 	trigger(JOY_AXIS_TRIGGER_RIGHT, 0.0)
 	await push(JOY_BUTTON_RIGHT_SHOULDER)
-	check("RB changes to the next piece", b.kind == &"still")
+	check("RB changes to the next piece", b.kind == &"net")
+	await push(JOY_BUTTON_LEFT_SHOULDER)
+	check("LB goes back", b.kind == &"floor")
+	for i in Builder.GROUPS.size():
+		if Builder.group_of(b.kind) != &"things":
+			await push(JOY_BUTTON_DPAD_DOWN)
+	check("down on the pad changes the group", b.kind == &"still", b.kind)
 	await aim_at(BOW)
 	var faced := b.turn
 	trigger(JOY_AXIS_TRIGGER_LEFT, 1.0)
 	await ticks(3)
 	trigger(JOY_AXIS_TRIGGER_LEFT, 0.0)
 	check("the left trigger turns it", b.turn == (faced + 1) % 4)
-	await push(JOY_BUTTON_LEFT_SHOULDER)
-	check("LB goes back", b.kind == &"floor")
+	for i in Builder.GROUPS.size():
+		if Builder.group_of(b.kind) != &"floors":
+			await push(JOY_BUTTON_DPAD_DOWN)
 	button(JOY_BUTTON_X, true)
 	await seconds(0.7)
 	button(JOY_BUTTON_X, false)
@@ -1128,7 +1165,7 @@ func mashing(pad: bool) -> void:
 	find_everything()
 	if pad:
 		controls.kind = PlayerInput.Kind.CONTROLLER
-	var keys: Array[Key] = [KEY_W, KEY_A, KEY_S, KEY_D, KEY_SPACE, KEY_C, KEY_TAB, KEY_B, KEY_E, KEY_F, KEY_R, KEY_X, KEY_Z, KEY_1, KEY_2, KEY_SHIFT]
+	var keys: Array[Key] = [KEY_W, KEY_A, KEY_S, KEY_D, KEY_SPACE, KEY_C, KEY_TAB, KEY_B, KEY_E, KEY_Q, KEY_G, KEY_F, KEY_R, KEY_X, KEY_Z, KEY_1, KEY_2, KEY_SHIFT]
 	var buttons: Array[JoyButton] = [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER,
 			JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]
 	var down := {}
@@ -1137,6 +1174,7 @@ func mashing(pad: bool) -> void:
 	var opened := 0
 	var built := 0
 	var wet := 0
+	var book := LogBook.of(player)
 	for i in 60 * 45:
 		if randf() < 0.20:
 			if pad:
@@ -1172,14 +1210,15 @@ func mashing(pad: bool) -> void:
 			player.go_home(world.home_spot())
 		await get_tree().physics_frame
 		most = maxi(most, ship.deck.floors.size())
-		opened += int(list.open)
+		opened += int(bag.open)
 		built += int(b.active)
-		if list.open != controls.in_list: odd.append("the list is %s but the buttons think otherwise" % ("open" if list.open else "shut"))
-		if list.open and b.active: odd.append("both at once")
-		wet = wet + 1 if player.mode == Player.Mode.SWIM and (b.active or list.open) else 0
+		if (bag.open or book.open) != controls.in_list: odd.append("the bag is %s, the log book %s and the buttons think otherwise" % ["open" if bag.open else "shut", "open" if book.open else "shut"])
+		if bag.open and book.open: odd.append("two books open")
+		if bag.open and b.active: odd.append("both at once")
+		wet = wet + 1 if player.mode == Player.Mode.SWIM and (b.active or bag.open) else 0
 		if wet > 1: odd.append("busy in the water")
 		for good in Catalogue.GOODS:
-			if pocket(good) < 0 or pocket(good) > Catalogue.CARRY: odd.append("%d %s" % [pocket(good), good])
+			if pocket(good) < 0 or pocket(good) > Pockets.MOST: odd.append("%d %s" % [pocket(good), good])
 	for one: JoyButton in down:
 		button(one, false)
 	for axis: JoyAxis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:

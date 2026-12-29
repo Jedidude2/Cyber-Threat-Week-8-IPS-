@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/felled_log.gd" id="1_dwdk7"]
+[ext_resource type="Material" path="res://materials/log_wood.tres" id="2_huoe7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/log.obj" id="3_ptxv3"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="4_6tdk4"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="5_4dpki"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="6_47um4"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7rvyw"]
+height = 1.35
+radius = 0.12
+
+[sub_resource type="MultiMesh" id="MultiMesh_yr080"]
+mesh = ExtResource("5_4dpki")
+
+[node name="Log" type="RigidBody3D" unique_id=437291248]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+angular_damp = 0.5
+script = ExtResource("1_dwdk7")
+kind = &"log"
+title = "log"
+size = Vector3(0.24, 0.24, 1.45)
+density = 0.62
+slows = 0.45
+
+[node name="Picture" type="MeshInstance3D" parent="." unique_id=396753154]
+material_override = ExtResource("2_huoe7")
+mesh = ExtResource("3_ptxv3")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1303602634]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_7rvyw")
+
+[node name="Rope" type="MultiMeshInstance3D" parent="." unique_id=578771499]
+material_override = ExtResource("4_6tdk4")
+multimesh = SubResource("MultiMesh_yr080")
+script = ExtResource("6_47um4")

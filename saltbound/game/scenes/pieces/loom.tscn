@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/loom.gd" id="1_pqh5v"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_ddia0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/loom_wood.obj" id="3_gyb5o"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="4_1wm5n"]
+[ext_resource type="ArrayMesh" path="res://assets/models/loom_rope.obj" id="5_faxmn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/loom_threads.obj" id="6_i4265"]
+[ext_resource type="Material" path="res://materials/goods.tres" id="7_r0hh1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cloth_roll.obj" id="8_qaewv"]
+[ext_resource type="ArrayMesh" path="res://assets/models/loom_cloth.obj" id="9_lf0qe"]
+[ext_resource type="ArrayMesh" path="res://assets/models/loom_beater.obj" id="10_rgu34"]
+[ext_resource type="ArrayMesh" path="res://assets/models/shuttle.obj" id="11_smcj0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/shuttle_twine.obj" id="12_2od45"]
+[ext_resource type="ArrayMesh" path="res://assets/models/loom_twist.obj" id="13_13aca"]
+[ext_resource type="Script" path="res://scripts/bench_spot.gd" id="14_j5rpn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ip5c7"]
+size = Vector3(1.04, 1.5, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ulueq"]
+size = Vector3(1.1, 1.1, 0.26)
+
+[node name="Loom" type="Node3D" unique_id=1709882436]
+process_physics_priority = 2
+script = ExtResource("1_pqh5v")
+kind = &"loom"
+
+[node name="Solid" type="Node3D" parent="." unique_id=1650638318]
+
+[node name="Frame" type="CollisionShape3D" parent="Solid" unique_id=1796018920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.5)
+shape = SubResource("BoxShape3D_ip5c7")
+
+[node name="Frame" type="MeshInstance3D" parent="." unique_id=1984305261]
+material_override = ExtResource("2_ddia0")
+mesh = ExtResource("3_gyb5o")
+
+[node name="Lashings" type="MeshInstance3D" parent="." unique_id=990516968]
+material_override = ExtResource("4_1wm5n")
+mesh = ExtResource("5_faxmn")
+
+[node name="Threads" type="MeshInstance3D" parent="." unique_id=511877226]
+material_override = ExtResource("4_1wm5n")
+mesh = ExtResource("6_i4265")
+
+[node name="Roll" type="MeshInstance3D" parent="." unique_id=997875844]
+transform = Transform3D(0.98, 0, 0, 0, 0.98, 0, 0, 0, 0.98, 0, 0.345, -0.485)
+material_override = ExtResource("7_r0hh1")
+mesh = ExtResource("8_qaewv")
+
+[node name="Cloth" type="MeshInstance3D" parent="." unique_id=103584198]
+transform = Transform3D(1, 0, 0, 0, 0.34, 0, 0, 0, 1, 0, 0.4, -0.446)
+material_override = ExtResource("7_r0hh1")
+mesh = ExtResource("9_lf0qe")
+
+[node name="Beater" type="MeshInstance3D" parent="." unique_id=1409300832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.452)
+material_override = ExtResource("2_ddia0")
+mesh = ExtResource("10_rgu34")
+
+[node name="Shuttle" type="Node3D" parent="." unique_id=632935806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.47, -0.445)
+
+[node name="Boat" type="MeshInstance3D" parent="Shuttle" unique_id=2123407544]
+material_override = ExtResource("2_ddia0")
+mesh = ExtResource("11_smcj0")
+
+[node name="Spool" type="MeshInstance3D" parent="Shuttle" unique_id=766431332]
+material_override = ExtResource("4_1wm5n")
+mesh = ExtResource("12_2od45")
+
+[node name="Rope" type="MeshInstance3D" parent="." unique_id=603171480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 1.02, -0.415)
+visible = false
+material_override = ExtResource("4_1wm5n")
+mesh = ExtResource("13_13aca")
+
+[node name="Use" type="Area3D" parent="." unique_id=134379506 node_paths=PackedStringArray("of")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, -0.43)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("14_j5rpn")
+part = &"loom"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=1603284521]
+shape = SubResource("BoxShape3D_ulueq")

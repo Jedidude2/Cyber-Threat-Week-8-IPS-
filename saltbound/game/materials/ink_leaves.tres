@@ -8,5 +8,6 @@ shader = ExtResource("1_jxohk")
 shader_parameter/ink = Color(0.035, 0.035, 0.05, 1)
 shader_parameter/strength = 0.95
 shader_parameter/width = 1.6
+shader_parameter/part = 1.0
 shader_parameter/fade_start = 60.0
 shader_parameter/fade_end = 260.0

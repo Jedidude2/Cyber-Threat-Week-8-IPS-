@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/shop_body_gear.tres" id="1_ply4g"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit.res" id="2_nk3q6"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit_r.res" id="3_vhmvs"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit_l.res" id="4_m6y4m"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit_leg_r.res" id="5_j7qa8"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit_leg_l.res" id="6_42r2e"]
+
+[node name="SharkSuit" type="Node3D" unique_id=665131226]
+
+[node name="shark_suit" type="MeshInstance3D" parent="." unique_id=4362853]
+material_override = ExtResource("1_ply4g")
+mesh = ExtResource("2_nk3q6")
+
+[node name="shark_suit_R" type="MeshInstance3D" parent="." unique_id=1874447637]
+material_override = ExtResource("1_ply4g")
+mesh = ExtResource("3_vhmvs")
+
+[node name="shark_suit_L" type="MeshInstance3D" parent="." unique_id=1069843199]
+material_override = ExtResource("1_ply4g")
+mesh = ExtResource("4_m6y4m")
+
+[node name="shark_suit_leg_R" type="MeshInstance3D" parent="." unique_id=1309436536]
+material_override = ExtResource("1_ply4g")
+mesh = ExtResource("5_j7qa8")
+
+[node name="shark_suit_leg_L" type="MeshInstance3D" parent="." unique_id=296713120]
+material_override = ExtResource("1_ply4g")
+mesh = ExtResource("6_42r2e")

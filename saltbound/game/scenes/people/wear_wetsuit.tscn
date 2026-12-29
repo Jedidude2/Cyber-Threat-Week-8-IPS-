@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/shop_body_gear.tres" id="1_rqqcu"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit.res" id="2_53e3q"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit_r.res" id="3_4a3ga"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit_l.res" id="4_i1evt"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit_leg_r.res" id="5_xjh72"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit_leg_l.res" id="6_sahrq"]
+
+[node name="Wetsuit" type="Node3D" unique_id=973572852]
+
+[node name="wetsuit" type="MeshInstance3D" parent="." unique_id=985286274]
+material_override = ExtResource("1_rqqcu")
+mesh = ExtResource("2_53e3q")
+
+[node name="wetsuit_R" type="MeshInstance3D" parent="." unique_id=1742525908]
+material_override = ExtResource("1_rqqcu")
+mesh = ExtResource("3_4a3ga")
+
+[node name="wetsuit_L" type="MeshInstance3D" parent="." unique_id=586402563]
+material_override = ExtResource("1_rqqcu")
+mesh = ExtResource("4_i1evt")
+
+[node name="wetsuit_leg_R" type="MeshInstance3D" parent="." unique_id=1439163978]
+material_override = ExtResource("1_rqqcu")
+mesh = ExtResource("5_xjh72")
+
+[node name="wetsuit_leg_L" type="MeshInstance3D" parent="." unique_id=65318589]
+material_override = ExtResource("1_rqqcu")
+mesh = ExtResource("6_sahrq")

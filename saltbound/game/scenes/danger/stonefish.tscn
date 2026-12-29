@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stonefish.gd" id="1_s3dj1"]
+[ext_resource type="Material" path="res://materials/stonefish.tres" id="2_k3c06"]
+[ext_resource type="ArrayMesh" path="res://assets/models/stonefish.obj" id="3_roxw6"]
+
+[node name="Stonefish" type="Node3D" unique_id=182894780]
+script = ExtResource("1_s3dj1")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1056037751]
+material_override = ExtResource("2_k3c06")
+cast_shadow = 0
+custom_aabb = AABB(-0.2152, -0.126, -0.2295, 0.4304, 0.29180002, 0.45350003)
+mesh = ExtResource("3_roxw6")

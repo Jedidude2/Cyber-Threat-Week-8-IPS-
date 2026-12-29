@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/tin.tres" id="1_cgnm5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/door_tin.obj" id="2_2klc6"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="3_t8f8v"]
+[ext_resource type="ArrayMesh" path="res://assets/models/door_tin_wood.obj" id="4_i1o46"]
+
+[node name="DoorTin" type="Node3D" unique_id=1081339380]
+
+[node name="Look1" type="Node3D" parent="." unique_id=595878701]
+
+[node name="DoorTin" type="MeshInstance3D" parent="Look1" unique_id=1104883888]
+material_override = ExtResource("1_cgnm5")
+mesh = ExtResource("2_2klc6")
+
+[node name="DoorTinWood" type="MeshInstance3D" parent="Look1" unique_id=822551099]
+material_override = ExtResource("3_t8f8v")
+mesh = ExtResource("4_i1o46")

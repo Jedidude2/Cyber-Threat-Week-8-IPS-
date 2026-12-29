@@ -425,6 +425,36 @@ def shirt_sleeve(arm):
     return tube(arm, s, far, GEAR["shirt"], CLOTH, 26)
 
 
+def mesh_glove(arm):
+    """Steel rings on the back, rubber on the palm, and a wide cuff."""
+    which = (arm.row < 200) | np.isin(arm.set, (PB.HAND, 84)) | ((arm.fore > 0) & (arm.fore < 4))
+    uvs, _ = arm.fit(which, SUIT["mitt"])
+    piece = finish_shell(arm, shell(arm, which, 0.0030, 4), PLAIN, uvs)
+    h = [0.0060, 0.0050, 0.0100, 0.0260, 0.0420, 0.0580, 0.0700, 0.0705, 0.0600]
+    f = [0.0030, 0.0060, 0.0078, 0.0100, 0.0130, 0.0165, 0.0200, 0.0170, 0.0120]
+    return piece + tube(arm, h, f, SUIT["cuff"], PLAIN, 24)
+
+
+def suit_sleeve(arm, thick, box):
+    """Neoprene to the wrist, with a few soft creases at the elbow."""
+    h = np.array([0.0150, 0.0140, 0.0180, 0.035, 0.055, 0.075, 0.095, 0.115, 0.135, 0.152, 0.167, 0.180, 0.192, 0.204, 0.216, 0.228, 0.241, 0.256, 0.275, 0.300, 0.335, 0.375, 0.415, 0.460])
+    a = -np.pi + 2 * np.pi * np.arange(27) / 26
+    far = np.array([0.0006, thick * 0.8] + [thick] * (len(h) - 2))[:, None] + SHIRT(h[:, None], a[None]) * 0.28 * (h[:, None] > 0.15)
+    return tube(arm, h, far, SUIT[box], PLAIN, 26)
+
+
+def tyre_guard(arm):
+    """A strip of old tyre tied round the forearm."""
+    h, f = [0.0480, 0.0470], [0.0010, 0.0080]
+    for k in range(9):
+        at = 0.050 + k * 0.0158
+        h += [at, at + 0.0105, at + 0.0115, at + 0.0150]
+        f += [0.0125, 0.0125, 0.0085, 0.0085]
+    h += [0.1930, 0.1940]
+    f += [0.0080, 0.0010]
+    return tube(arm, h, f, SUIT["tyre"], PLAIN, 24)
+
+
 # ---------------------------------------------------------------- worn on the wrist
 
 def hard(v, f, uv, colour, w, limit=38):
@@ -546,6 +576,11 @@ GEAR = {  # left, bottom, right, top on the picture of gear
     "case": (0.52, 0.300, 0.985, 0.360), "dial": (0.70, 0.10, 0.88, 0.28), "steel": (0.90, 0.22, 0.98, 0.28), "cord": (0.52, 0.030, 0.985, 0.085), "knot": (0.52, 0.10, 0.68, 0.20),
 }
 
+SUIT = {  # and on the one of diving things and armour
+    "mitt": {0: (0.012, 0.560, 0.500, 0.990), 1: (0.012, 0.120, 0.500, 0.550), 2: (0.012, 0.012, 0.500, 0.108)},
+    "cuff": (0.52, 0.86, 0.985, 0.985), "wetsuit": (0.52, 0.56, 0.985, 0.84), "shark_suit": (0.52, 0.28, 0.985, 0.54), "tyre": (0.52, 0.015, 0.985, 0.26),
+}
+
 
 # ---------------------------------------------------------------- how the hand holds things
 
@@ -599,7 +634,8 @@ def grips(arm):
 
 
 def arms(arm, out):
-    parts = {**skin(arm), "work_gloves": work_glove(arm), "work_shirt": shirt_sleeve(arm), "Watch": watch(arm), "Cord": cord(arm)}
+    parts = {**skin(arm), "work_gloves": work_glove(arm), "work_shirt": shirt_sleeve(arm), "Watch": watch(arm), "Cord": cord(arm),
+             "mesh_gloves": mesh_glove(arm), "wetsuit": suit_sleeve(arm, 0.0035, "wetsuit"), "shark_suit": suit_sleeve(arm, 0.0055, "shark_suit"), "tyre_vest": tyre_guard(arm)}
     K.write_glb(os.path.join(out, "workshop", "models", "arm.glb"), arm.bones, parts)
     for n, p in parts.items():
         print("  %-14s %5d points %5d triangles" % (n, len(p.v), len(p.tris)))
@@ -613,7 +649,7 @@ if __name__ == "__main__":
     right = Arm(source)
     if "grips" in jobs:
         _, _, book = grips(right)
-        book["rest_frame"] = {"up_fore": right.up_fore.tolist(), "up_upper": right.up_upper.tolist()}
+        book["rest_frame"] = {"up_fore": right.up_fore.tolist(), "up_upper": right.up_upper.tolist(), "turn": [round(float(x), 6) for x in right.turn.ravel()]}
         with open(os.path.join(game, "workshop", "models", "grips.json"), "w") as f:
             json.dump(book, f, separators=(",", ":"))
     if "arms" in jobs:

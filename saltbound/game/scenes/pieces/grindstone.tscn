@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/grindstone.gd" id="1_l24nl"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_0slie"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grind_wood.obj" id="3_yajfc"]
+[ext_resource type="Material" path="res://materials/grindstone.tres" id="4_0lgaq"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grind_wheel.obj" id="5_30fb8"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="6_yc7j4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grind_iron.obj" id="7_ojhiq"]
+[ext_resource type="Script" path="res://scripts/bench_spot.gd" id="8_ujqwv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mniyp"]
+size = Vector3(0.46, 0.96, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pg6un"]
+size = Vector3(0.6, 0.72, 0.72)
+
+[node name="Grindstone" type="Node3D" unique_id=1942093842]
+process_physics_priority = 2
+script = ExtResource("1_l24nl")
+kind = &"grindstone"
+
+[node name="Solid" type="Node3D" parent="." unique_id=2047195875]
+
+[node name="Stand" type="CollisionShape3D" parent="Solid" unique_id=2121154818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, -0.38)
+shape = SubResource("BoxShape3D_mniyp")
+
+[node name="Stand" type="MeshInstance3D" parent="." unique_id=285916679]
+material_override = ExtResource("2_0slie")
+mesh = ExtResource("3_yajfc")
+
+[node name="Wheel" type="Node3D" parent="." unique_id=1235730785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.38)
+
+[node name="Stone" type="MeshInstance3D" parent="Wheel" unique_id=990295112]
+material_override = ExtResource("4_0lgaq")
+mesh = ExtResource("5_30fb8")
+
+[node name="Crank" type="MeshInstance3D" parent="Wheel" unique_id=1215256703]
+material_override = ExtResource("6_yc7j4")
+mesh = ExtResource("7_ojhiq")
+
+[node name="Use" type="Area3D" parent="." unique_id=1274590502 node_paths=PackedStringArray("of")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, -0.36)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_ujqwv")
+part = &"stone"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=192793521]
+shape = SubResource("BoxShape3D_pg6un")

@@ -8,6 +8,7 @@
 
 #include "ink.gdshaderinc"
 #ifndef HELD
+#include "bend.gdshaderinc"
 #include "caustics.gdshaderinc"
 varying vec3 place; // where this is in the world
 varying float net; // the moving light that waves throw on its back
@@ -115,8 +116,11 @@ void vertex() {
 	place = (MODEL_MATRIX * vec4(p, 1.0)).xyz;
 #endif
 
-	// THE BEND OF LIGHT GOES HERE. p is where this corner of the fish really is, in its own space, after all the moving about above.
-	// Change p and the fish is seen somewhere else, which is how it looks shallower from over the water.
+#ifndef HELD
+	if (PROJECTION_MATRIX[3][3] < 0.5) { // but its shadow falls from where it is
+		p = bend_light(p, MODEL_MATRIX, CAMERA_POSITION_WORLD); // from over the water it looks less deep than it is
+	}
+#endif
 
 	VERTEX = p;
 	NORMAL = n;

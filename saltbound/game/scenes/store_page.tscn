@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/store_page.gd" id="1_r4gi3"]
+[ext_resource type="PackedScene" path="res://scenes/slot_grid.tscn" id="2_sfylk"]
+[ext_resource type="Script" path="res://scripts/slot_grid.gd" id="3_cksc8"]
+[ext_resource type="PackedScene" path="res://scenes/bag_card.tscn" id="4_3gyhx"]
+[ext_resource type="Script" path="res://scripts/bag_card.gd" id="5_6kkry"]
+
+[node name="StorePage" type="Control" unique_id=997176747]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_r4gi3")
+
+[node name="Mine" type="Control" parent="." unique_id=157975601 instance=ExtResource("2_sfylk")]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("3_cksc8")
+
+[node name="Theirs" type="Control" parent="." unique_id=1221966798 instance=ExtResource("2_sfylk")]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("3_cksc8")
+
+[node name="Card" type="Control" parent="." unique_id=1986461681 instance=ExtResource("4_3gyhx")]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("5_6kkry")

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/shop_body_legs.tres" id="1_17r4n"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_trousers_r.res" id="2_xu1xj"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_trousers_l.res" id="3_tn8rp"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_legs_top.res" id="4_55t8d"]
+
+[node name="WorkTrousers" type="Node3D" unique_id=677343527]
+
+[node name="work_trousers_R" type="MeshInstance3D" parent="." unique_id=1366791159]
+material_override = ExtResource("1_17r4n")
+mesh = ExtResource("2_xu1xj")
+
+[node name="work_trousers_L" type="MeshInstance3D" parent="." unique_id=1560845580]
+material_override = ExtResource("1_17r4n")
+mesh = ExtResource("3_tn8rp")
+
+[node name="legs_top" type="MeshInstance3D" parent="." unique_id=1521638817]
+material_override = ExtResource("1_17r4n")
+mesh = ExtResource("4_55t8d")

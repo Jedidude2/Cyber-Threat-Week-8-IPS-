@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tiger_shark.gd" id="1_cd72k"]
+[ext_resource type="Material" path="res://materials/tiger_shark.tres" id="2_xobv0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tiger_shark.obj" id="3_cyck7"]
+
+[node name="TigerShark" type="Node3D" unique_id=1637869287]
+script = ExtResource("1_cd72k")
+mouth = Vector3(0, -0.0989, -1.4459)
+nose_at = -1.672
+tail_at = 2.128
+thick = 0.36
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=460454497]
+material_override = ExtResource("2_xobv0")
+cast_shadow = 0
+custom_aabb = AABB(-1.4681001, -1.2371, -2.435, 2.9362001, 2.6697001, 5.323)
+mesh = ExtResource("3_cyck7")

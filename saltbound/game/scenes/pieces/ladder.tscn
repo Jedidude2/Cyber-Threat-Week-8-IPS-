@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood.tres" id="1_8302a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ladder_wood.obj" id="2_woptg"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="3_juals"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ladder_rope.obj" id="4_winno"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qtx2r"]
+size = Vector3(0.5, 2.3, 0.12)
+
+[node name="Ladder" type="Node3D" unique_id=1701216970]
+
+[node name="Look1" type="Node3D" parent="." unique_id=916643656]
+
+[node name="LadderWood" type="MeshInstance3D" parent="Look1" unique_id=240570981]
+material_override = ExtResource("1_8302a")
+mesh = ExtResource("2_woptg")
+
+[node name="LadderRope" type="MeshInstance3D" parent="Look1" unique_id=501661467]
+material_override = ExtResource("3_juals")
+mesh = ExtResource("4_winno")
+
+[node name="Solid" type="Node3D" parent="." unique_id=1567818111]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=1998884872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.62)
+shape = SubResource("BoxShape3D_qtx2r")

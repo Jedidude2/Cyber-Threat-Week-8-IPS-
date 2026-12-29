@@ -5,23 +5,56 @@ extends Node
 ##
 ## The files are assets/audio/<name>_<number>.ogg, or <name>.ogg for a loop. How many of each there are is counted here,
 ## and a name with no file is simply silent.
+##
+## All of it, and most of what PlayerSounds plays, goes through a bus of its own that is muffled while your ears are under
+## water. In a browser a bus can't take the top off a sound, so there it is only softer.
 
 const FOLDER := "res://assets/audio/"
-const VOICES := 20 ## how many can sound at once
+const VOICES := 24 ## how many can sound at once
+const WORLD := &"World" ## the bus that the water muffles
+const MUFFLED := 850.0 ## hertz. Above this a sound is lost under water
+const SIZE := Vector2(5.0, 70.0) ## how big an ordinary sound is and how far off it can be heard, in metres
+## Big things carry further.
+const BIG: Dictionary[StringName, Vector2] = {
+	&"thunder": Vector2(80.0, 1200.0), &"boat_horn": Vector2(28.0, 400.0), &"ship_bell": Vector2(8.0, 140.0),
+	&"tree_fall": Vector2(13.0, 180.0), &"tree_crack": Vector2(9.0, 130.0), &"tree_creak": Vector2(6.0, 90.0), &"thud_big": Vector2(8.0, 110.0),
+	&"anvil": Vector2(6.0, 100.0), &"metal_door": Vector2(6.0, 90.0), &"generator_start": Vector2(6.0, 90.0), &"growl_low": Vector2(8.0, 90.0),
+}
+## Water leaves these alone: they were made for ears under water, or they belong to the book, the bag and your own body.
+const CLEAR: Array[StringName] = [
+	&"bubbles", &"breath_in", &"gasp", &"heartbeat", &"hurt", &"eat", &"drink", &"tug", &"growl_low", &"bite_snap", &"sting",
+	&"band_stretch", &"spear_shot", &"spear_hit_fish", &"spear_hit_rock", &"line_zip",
+	&"tick", &"page", &"undo", &"cant", &"done", &"craft", &"pop", &"stow", &"new_catch", &"coins", &"ready", &"bag_open", &"bag_close",
+	&"item_move", &"item_put", &"wear", &"wear_heavy",
+]
 
 static var _one: WorldSounds
 static var _kept: Dictionary[String, AudioStream] = {}
 static var _counts: Dictionary[StringName, int] = {}
+static var _last: Dictionary[StringName, int] = {}
 
 var _voices: Array[AudioStreamPlayer3D] = []
-var _next := 0
+var _over := PackedInt64Array() ## when each voice will have finished, in thousandths
+var _waiting: Array[String] = []
+var _wet := 0.0
 
 
 func _enter_tree() -> void:
 	_one = self
+	if AudioServer.get_bus_index(WORLD) < 0:
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(AudioServer.bus_count - 1, WORLD)
+		var water := AudioEffectLowPassFilter.new()
+		water.db = AudioEffectFilter.FILTER_12DB
+		AudioServer.add_bus_effect(AudioServer.bus_count - 1, water)
+	_muffle(0.0)
+	get_tree().process_frame.connect(_load_some)
 
 
 func _exit_tree() -> void:
+	_muffle(0.0)
+	if get_tree().process_frame.is_connected(_load_some):
+		get_tree().process_frame.disconnect(_load_some)
 	if _one == self:
 		_one = null
 
@@ -29,13 +62,39 @@ func _exit_tree() -> void:
 func _ready() -> void:
 	for kind in _count():
 		for i in _counts[kind]:
-			sound("%s_%d" % [kind, i + 1])
+			_waiting.append("%s_%d" % [kind, i + 1])
 	for i in VOICES:
 		var v := AudioStreamPlayer3D.new()
-		v.unit_size = 5.0
-		v.max_distance = 70.0
+		v.bus = WORLD
 		add_child(v)
 		_voices.append(v)
+	_over.resize(VOICES)
+
+
+## Goes under when every pair of ears is under. On a shared screen somebody may still be up on deck.
+func _process(delta: float) -> void:
+	var ears := get_tree().get_nodes_in_group(&"players")
+	var under := not ears.is_empty() and ears.all(func(p: Player) -> bool: return p.eyes_under)
+	var wet := move_toward(_wet, 1.0 if under else 0.0, delta * 6.0)
+	if wet != _wet:
+		_muffle(wet)
+
+
+func _muffle(wet: float) -> void:
+	_wet = wet
+	var bus := AudioServer.get_bus_index(WORLD)
+	(AudioServer.get_bus_effect(bus, 0) as AudioEffectLowPassFilter).cutoff_hz = MUFFLED * pow(20.0, 1.0 - wet)
+	AudioServer.set_bus_effect_enabled(bus, 0, wet > 0.0)
+	AudioServer.set_bus_volume_db(bus, wet * -3.0)
+
+
+## Reads a few files each frame until all of them are in, so that the start isn't slow and nothing is read in the middle of play.
+func _load_some() -> void:
+	var from := Time.get_ticks_msec()
+	while not _waiting.is_empty() and Time.get_ticks_msec() - from < 4:
+		sound(_waiting.pop_back())
+	if _waiting.is_empty():
+		get_tree().process_frame.disconnect(_load_some)
 
 
 ## How many versions there are of each short sound.
@@ -69,19 +128,47 @@ static func sound(title: String) -> AudioStream:
 static func play_at(kind: StringName, where: Vector3, loud := -12.0, pitch := 1.0) -> void:
 	if _one == null or versions(kind) == 0:
 		return
-	var v := _one._voices[_one._next]
-	_one._next = (_one._next + 1) % _one._voices.size()
-	v.stream = sound("%s_%d" % [kind, randi_range(1, versions(kind))])
+	var i := next_voice(_one._over)
+	var v := _one._voices[i]
+	v.stream = sound("%s_%d" % [kind, pick(kind, _last)])
+	v.bus = bus_of(kind)
 	v.global_position = where
-	v.volume_db = loud
+	v.unit_size = BIG.get(kind, SIZE).x
+	v.max_distance = BIG.get(kind, SIZE).y
+	v.volume_db = loud + randf_range(-1.5, 0.5)
 	v.pitch_scale = pitch * randf_range(0.94, 1.06)
 	v.play()
+	_one._over[i] = Time.get_ticks_msec() + int(v.stream.get_length() / v.pitch_scale * 1000.0)
+
+
+## One of the versions of a sound, from 1, and never the one that was picked last time.
+static func pick(kind: StringName, last: Dictionary[StringName, int]) -> int:
+	var many := versions(kind)
+	var n := randi_range(1, many)
+	if n == last.get(kind, 0):
+		n = n % many + 1
+	last[kind] = n
+	return n
+
+
+## A voice that is free, or else the one that will be free soonest, so that a rush of chips never cuts off a falling tree.
+static func next_voice(over: PackedInt64Array) -> int:
+	var best := 0
+	for i in over.size():
+		if over[i] < over[best]:
+			best = i
+	return best
+
+
+static func bus_of(kind: StringName) -> StringName:
+	return &"Master" if CLEAR.has(kind) else WORLD
 
 
 ## A loop that comes from a thing and goes where it goes. Set volume_db or stop() on what you get back, and free it
 ## when you are done, or let it go with the thing. "size" is how big the thing sounds, "reach" how far off you can hear it.
 static func loop(kind: StringName, on: Node3D, loud := -14.0, size := 4.0, reach := 40.0) -> AudioStreamPlayer3D:
 	var v := AudioStreamPlayer3D.new()
+	v.bus = WORLD
 	v.unit_size = size
 	v.max_distance = reach
 	v.volume_db = loud

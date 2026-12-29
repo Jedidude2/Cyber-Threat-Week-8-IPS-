@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/boat_wood.tres" id="1_2cdr3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dinghy.obj" id="2_sdlwt"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="3_wgn5f"]
+[ext_resource type="ArrayMesh" path="res://assets/models/outboard.obj" id="4_5uje7"]
+
+[node name="RaidersBoat" type="Node3D" unique_id=1324127353]
+
+[node name="Dinghy" type="MeshInstance3D" parent="." unique_id=2082678579]
+transform = Transform3D(-5.0268095e-08, 0, 1.15, 0, 1.05, 0, -1.15, 0, -5.0268095e-08, 0, -0.2, 0)
+material_override = ExtResource("1_2cdr3")
+mesh = ExtResource("2_sdlwt")
+
+[node name="Outboard" type="MeshInstance3D" parent="." unique_id=2089161486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 1.82)
+material_override = ExtResource("3_wgn5f")
+mesh = ExtResource("4_5uje7")

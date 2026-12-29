@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bd33owb47t06b"
+path="res://.godot/imported/steps.obj-afd40e68a39e847d2ae13827528dbc8b.mesh"
+
+[deps]
+
+files=["res://.godot/imported/steps.obj-afd40e68a39e847d2ae13827528dbc8b.mesh"]
+
+source_file="res://assets/models/steps.obj"
+dest_files=["res://.godot/imported/steps.obj-afd40e68a39e847d2ae13827528dbc8b.mesh", "res://.godot/imported/steps.obj-afd40e68a39e847d2ae13827528dbc8b.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

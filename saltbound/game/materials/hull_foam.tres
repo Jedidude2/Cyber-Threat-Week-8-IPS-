@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/hull_foam.gdshader" id="1_y86b3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_y86b3")
+shader_parameter/foam = Color(0.9, 0.94, 0.9, 1)

@@ -113,7 +113,8 @@ func save_now() -> bool:
 		problem = "Your raft can't be saved. The disk may be full"
 		if not _said_problem:
 			_said_problem = true
-			world.hud.say(problem, 8.0)
+			for who in world.players:
+				who.say(problem, 8.0)
 	saved.emit(fine)
 	return fine
 
@@ -157,7 +158,12 @@ static func parts_of(who: Player) -> Array[Node]:
 func remember(which: int, person: Dictionary) -> void:
 	while _away.size() <= which:
 		_away.append({})
-	_away[which] = person
+	_away[which] = as_from_a_file(person)
+
+
+## The same person as they would be after saving and loading, so that nothing depends on whether that has happened.
+static func as_from_a_file(person: Dictionary) -> Dictionary:
+	return _clean_people([JSON.parse_string(JSON.stringify(person))])[0]
 
 
 ## The last that is known about person number "which". Nothing if they have never played.
@@ -287,29 +293,48 @@ static func read(path: String) -> Dictionary:
 
 
 static func _clean_deck(from: Array) -> Array:
+	return clean_deck(from, false)
+
+
+## The pieces of the raft, or of a building on land, with everything in them checked.
+static func clean_deck(from: Array, on_land: bool) -> Array:
 	var found: Dictionary[Vector2i, Dictionary] = {}
+	var above: Dictionary[Vector4i, Dictionary] = {} # floors further up, walls and all the rest of a house
 	for one: Variant in from:
 		if not one is Dictionary:
 			continue
 		var d: Dictionary = one
 		var kind := word(d, "kind")
 		var cell := Vector2i(roundi(number(d, "x", 999, -999, 999)), roundi(number(d, "y", 999, -999, 999)))
-		if kind not in ["floor", "net"] or found.has(cell) or not Deck.in_reach(cell):
+		var storey := int(number(d, "storey", 0, 0, Deck.STOREYS - 1))
+		if maxi(absi(cell.x), absi(cell.y)) > (40 if on_land else Deck.FARTHEST + 1):
 			continue
-		var first := Deck.FIRST.has(cell)
-		var piece := {"x": cell.x, "y": cell.y, "kind": "floor" if first else kind, "guard": yes(d, "guard"),
-			"bites": 0 if first else int(number(d, "bites", 0, 0, FloorPiece.BITES - 1)), "holds": {}}
+		if kind == "upper" and storey > 0:
+			var piece := {"x": cell.x, "y": cell.y, "kind": kind, "storey": storey}
+			_clean_things(d, piece)
+			above[Vector4i(cell.x, cell.y, -1, storey)] = piece
+			continue
+		if Frame.is_part(StringName(kind)):
+			var spot := int(number(d, "place", -1, -1, Frame.Place.SIDE + 3))
+			if Frame.fits(StringName(kind), spot):
+				above[Vector4i(cell.x, cell.y, spot, storey)] = {"x": cell.x, "y": cell.y, "kind": kind, "place": spot, "storey": storey, "turn": int(number(d, "turn", 0, 0, 3)), "open": yes(d, "open")}
+			continue
+		if kind not in (["floor"] if on_land else ["floor", "net"]) or found.has(cell) or not (on_land or Deck.in_reach(cell)):
+			continue
+		var first := Deck.FIRST.has(cell) and not on_land
+		var piece := {"x": cell.x, "y": cell.y, "kind": "floor" if first else kind, "guard": yes(d, "guard") and not on_land,
+			"bites": 0 if first or on_land else int(number(d, "bites", 0, 0, FloorPiece.BITES - 1)), "holds": {}}
 		if piece.kind == "net":
 			var caught := []
 			for f: Variant in list(part(d, "holds"), "held").slice(0, CatchNet.ROOM):
 				if f is Dictionary and Drift.LUCK.has(StringName(word(f, "kind"))):
 					caught.append({"kind": word(f, "kind"), "loot": clean_goods(part(f, "loot"), 99), "x": number(f, "x", 0, -0.4, 0.4), "z": number(f, "z", 0, -0.4, 0.4)})
 			piece.holds = {"held": caught}
-		elif part(d, "thing").has("kind"):
-			var thing := _clean_thing(part(d, "thing"))
-			if not thing.is_empty():
-				piece["thing"] = thing
+		else:
+			_clean_things(d, piece)
 		found[cell] = piece
+	if on_land:
+		return found.values() + above.values()
 	# Only what still hangs together with the middle of the raft.
 	var seen: Dictionary[Vector2i, bool] = {}
 	var todo: Array[Vector2i] = Deck.FIRST.duplicate()
@@ -321,19 +346,36 @@ static func _clean_deck(from: Array) -> Array:
 		for side in Deck.SIDES:
 			if found.has(cell + side):
 				todo.append(cell + side)
-	return found.keys().filter(func(cell: Vector2i) -> bool: return seen.has(cell)).map(func(cell: Vector2i) -> Dictionary: return found[cell])
+	return found.keys().filter(func(cell: Vector2i) -> bool: return seen.has(cell)).map(func(cell: Vector2i) -> Dictionary: return found[cell]) + above.values()
 
 
-static func _clean_thing(d: Dictionary) -> Dictionary:
+## What stands on one floor piece.
+static func _clean_things(d: Dictionary, piece: Dictionary) -> void:
+	if part(d, "thing").has("kind"):
+		var thing := _clean_thing(part(d, "thing"))
+		if not thing.is_empty():
+			piece["thing"] = thing
+	var small := []
+	for one: Variant in list(d, "small").slice(0, 5):
+		if one is Dictionary:
+			var thing := _clean_thing(one, [&"small", &"flat"])
+			if not thing.is_empty():
+				thing["corner"] = int(number(one, "corner", 0, 0, 3))
+				small.append(thing)
+	if not small.is_empty():
+		piece["small"] = small
+
+
+static func _clean_thing(d: Dictionary, goes: Array = [&"on"]) -> Dictionary:
 	var kind := word(d, "kind")
 	var holds := part(d, "holds")
 	var clean := {}
 	match kind:
 		"still": clean = {"full": number(holds, "full", 0, 0, 3)}
-		"locker": clean = {"goods": clean_goods(part(holds, "goods"), Catalogue.LOCKER)}
+		"locker": clean = {"goods": clean_goods(part(holds, "goods"), Catalogue.LOCKER), "piles": list(holds, "piles")}
 		"bunk": pass
 		_:
-			if Catalogue.RECIPES.get(StringName(kind), {}).get("goes", &"") != &"on" or not ResourceLoader.exists("res://scenes/pieces/%s.tscn" % kind):
+			if Catalogue.RECIPES.get(StringName(kind), {}).get("goes", &"") not in goes or not ResourceLoader.exists("res://scenes/pieces/%s.tscn" % kind):
 				return {}
 			clean = holds # its own script reads this, and has to cope with anything in it
 	return {"kind": kind, "turn": posmod(roundi(number(d, "turn", 0, -99, 99)), 4), "holds": clean}
@@ -344,7 +386,7 @@ static func _clean_bags(from: Array) -> Array:
 	for one: Variant in from.slice(0, MOST_BAGS):
 		if not one is Dictionary:
 			continue
-		var loot := clean_goods(part(one, "loot"), 99)
+		var loot := clean_goods(part(one, "loot"), Pockets.MOST)
 		var tools := _clean_tools(list(part(one, "loot"), "tools"))
 		tools.erase("hook")
 		if not tools.is_empty():
@@ -363,7 +405,7 @@ static func _clean_people(from: Array) -> Array:
 		if not tools.has("hook"):
 			tools.push_front("hook")
 		out.append({
-			"goods": clean_goods(part(d, "goods"), Catalogue.CARRY), "fish": _clean_fish(list(d, "fish")), "tools": tools,
+			"goods": clean_goods(part(d, "goods"), Pockets.MOST), "fish": clean_fish(list(d, "fish"), Pockets.STRING), "tools": tools,
 			"holding": word(d, "holding") if tools.has(word(d, "holding")) else "hook",
 			"health": number(d, "health", 100, LEAST_HEALTH, 100), "water": number(d, "water", 75, LEAST_WATER, 100), "food": number(d, "food", 85, LEAST_WATER, 100), "tired": number(d, "tired", 0, 0, Needs.AWAKE_FOR),
 			"goals": part(d, "goals"), "parts": part(d, "parts"),
@@ -371,9 +413,9 @@ static func _clean_people(from: Array) -> Array:
 	return out if not out.is_empty() else _clean_people([{}])
 
 
-static func _clean_fish(from: Array) -> Array:
+static func clean_fish(from: Array, most: int) -> Array:
 	var out := []
-	for one: Variant in from.slice(0, Pockets.STRING):
+	for one: Variant in from.slice(0, most):
 		if one is Dictionary and Species.ALL.has(StringName(word(one, "kind"))):
 			var k: Vector3 = Species.ALL[StringName(word(one, "kind"))].kilos
 			out.append({"kind": StringName(word(one, "kind")), "kilos": number(one, "kilos", k.y, k.x * 0.5, k.z * 1.5)})

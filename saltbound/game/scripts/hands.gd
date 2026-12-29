@@ -14,6 +14,7 @@ extends Node3D
 ##   pinch   finger and thumb, the thing runs along z                 rest   relaxed, fingers along -z, palm in
 ##   open    flat, fingers along -z, palm in, 0 is the palm           cradle palm up, fingers along -z, 0 is on the palm
 ##   none    out of the picture
+## Your elbows take care of themselves: arm.gd keeps them below the edge of the picture, however wide or tall it is.
 
 signal swapped(tool: StringName)
 
@@ -81,6 +82,12 @@ func has(tool: StringName) -> bool:
 	return tools.has(tool)
 
 
+## How much harder a tool bites because it has been on the grindstone, 1.0 to 1.35. Ask once for each hit, because every
+## hit takes a little off the edge. See edges.gd.
+func edge(tool: StringName) -> float:
+	return Edges.of(player).spend(tool)
+
+
 func give(tool: StringName) -> void:
 	if not tools.has(tool):
 		tools.append(tool)
@@ -134,12 +141,19 @@ func ready_to_use() -> bool:
 	return _up > 0.9 and _shown == _wanted()
 
 
-## What should be in your hands: a tool, the hammer, "load" for something big, or nothing when you need them to climb and swim.
+## What should be in your hands: a tool, the hammer, a bandage, "load" for something big, or nothing when you need them to
+## climb and swim.
 func _wanted() -> StringName:
 	if player.carrying:
 		return &"load"
+	if player.holding_on:
+		return &"helm"
 	if player.mode == Player.Mode.CLIMB:
 		return &"climb"
+	if player.mode == Player.Mode.DOWN:
+		return &"nothing"
+	if player.first_aid.busy > 0.0:
+		return &"bandage"
 	if player.mode == Player.Mode.SWIM and not _can_work():
 		return &"swim"
 	return &"hammer" if player.builder.active else holding
@@ -161,7 +175,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if player.builder.active or not _can_work():
 		drop_everything()
-	if player.builder.active:
+	if player.builder.active or player.holding_on:
 		return
 	var way := int(c.take(&"next_tool")) - int(c.take(&"last_tool"))
 	if way != 0 and tools.size() > 1:
@@ -175,7 +189,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	var out := _shown == _wanted() and not player.controls.asleep
+	var out := _shown == _wanted() and not player.controls.asleep and player.mode != Player.Mode.DOWN
 	_up = move_toward(_up, 1.0 if out else 0.0, delta * (9.0 if player.mode == Player.Mode.CLIMB else 5.0))
 	if _up <= 0.0 and _shown != _wanted():
 		_show(_wanted())
@@ -210,6 +224,8 @@ func _process(delta: float) -> void:
 	right_arm.visible = grip[0] != &"none"
 	left_arm.visible = left.visible and grip[1] != &"none"
 	if visible:
+		right_arm.edge = tan(deg_to_rad(player.camera.fov * 0.5))
+		left_arm.edge = right_arm.edge
 		if right_arm.visible:
 			right_arm.hold_on(right.transform, grip[0], delta)
 		if left_arm.visible:
@@ -220,6 +236,8 @@ func _process(delta: float) -> void:
 func _grips() -> Array[StringName]:
 	if _shown == &"load" and player.carrying:
 		return player.carrying.grips()
+	if _shown == &"helm" and is_instance_valid(player.holding_on):
+		return player.holding_on.call(&"grips")
 	var now := tool_named(_shown)
 	if now:
 		return now.grips()
@@ -231,6 +249,8 @@ func _grips() -> Array[StringName]:
 func _pose() -> Array[Transform3D]:
 	if _shown == &"load" and player.carrying:
 		return player.carrying.pose()
+	if _shown == &"helm" and is_instance_valid(player.holding_on):
+		return player.holding_on.call(&"pose", player)
 	var now := tool_named(_shown)
 	if now:
 		return now.pose()

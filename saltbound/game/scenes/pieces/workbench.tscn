@@ -1,0 +1,208 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/workbench.gd" id="1_1iqp3"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_4jux3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bench_wood.obj" id="3_6yxdk"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="4_mwls6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bench_iron.obj" id="5_t4sqe"]
+[ext_resource type="Material" path="res://materials/vice.tres" id="6_hifny"]
+[ext_resource type="ArrayMesh" path="res://assets/models/vice.obj" id="7_ff6ls"]
+[ext_resource type="Material" path="res://materials/bench_saw.tres" id="8_bikyf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bench_saw.obj" id="9_rncwh"]
+[ext_resource type="Material" path="res://materials/bench_hammer.tres" id="10_5xmhp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bench_hammer.obj" id="11_us7ff"]
+[ext_resource type="Material" path="res://materials/board.tres" id="12_y4sdu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/board.obj" id="13_4rnrg"]
+[ext_resource type="Material" path="res://materials/bench_knife.tres" id="14_lq8i2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bench_knife.obj" id="15_jiq6p"]
+[ext_resource type="Material" path="res://materials/bar.tres" id="16_yqfkg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bar.obj" id="17_r4c7f"]
+[ext_resource type="ArrayMesh" path="res://assets/models/split_log.obj" id="18_0c6eg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/one_coal.obj" id="19_sx0ms"]
+[ext_resource type="Material" path="res://materials/tyre_bit.tres" id="20_iub3t"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="21_p13xg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/adrift_rope.obj" id="22_dnn5y"]
+[ext_resource type="Material" path="res://materials/goods.tres" id="23_ivccl"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cloth_roll.obj" id="24_jxf0t"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pane.obj" id="25_evb58"]
+[ext_resource type="Material" path="res://materials/bottle.tres" id="26_chwhg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bottle.obj" id="27_ustam"]
+[ext_resource type="Material" path="res://materials/wire.tres" id="28_o8oxt"]
+[ext_resource type="Material" path="res://materials/boulder_d.tres" id="29_2bjpi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boulder_d.obj" id="30_tkk4r"]
+[ext_resource type="Material" path="res://materials/fish_raw.tres" id="31_s5obh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fillet.obj" id="32_mkd3o"]
+[ext_resource type="ArrayMesh" path="res://assets/models/weed_dry.obj" id="33_46xsn"]
+[ext_resource type="Texture2D" path="res://assets/icons/metal.png" id="34_oq058"]
+[ext_resource type="Script" path="res://scripts/bench_spot.gd" id="35_hh7id"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_junf8"]
+size = Vector3(1.32, 0.88, 0.62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n72gg"]
+size = Vector3(1.3, 0.26, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u83i6"]
+size = Vector3(1.4, 0.42, 0.7)
+
+[node name="Workbench" type="Node3D" unique_id=1502428208]
+process_physics_priority = 2
+script = ExtResource("1_1iqp3")
+kind = &"workbench"
+
+[node name="Solid" type="Node3D" parent="." unique_id=1458494869]
+
+[node name="Table" type="CollisionShape3D" parent="Solid" unique_id=578726898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, -0.41)
+shape = SubResource("BoxShape3D_junf8")
+
+[node name="Back" type="CollisionShape3D" parent="Solid" unique_id=2106003752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99, -0.72)
+shape = SubResource("BoxShape3D_n72gg")
+
+[node name="Table" type="MeshInstance3D" parent="." unique_id=1416935974]
+material_override = ExtResource("2_4jux3")
+mesh = ExtResource("3_6yxdk")
+
+[node name="Rail" type="MeshInstance3D" parent="." unique_id=2052408786]
+material_override = ExtResource("4_mwls6")
+mesh = ExtResource("5_t4sqe")
+
+[node name="Vice" type="MeshInstance3D" parent="." unique_id=1241206701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.862, -0.235)
+material_override = ExtResource("6_hifny")
+mesh = ExtResource("7_ff6ls")
+
+[node name="Saw" type="MeshInstance3D" parent="." unique_id=1456286292]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.16, 1.035, -0.688)
+material_override = ExtResource("8_bikyf")
+mesh = ExtResource("9_rncwh")
+
+[node name="Hammer" type="MeshInstance3D" parent="." unique_id=1912860989]
+transform = Transform3D(-9.517268e-09, -0.2177297, -0.87326616, 0.9, -3.934025e-08, 0, -3.8171677e-08, -0.87326616, 0.2177297, 0.1, 0.884, -0.165)
+material_override = ExtResource("10_5xmhp")
+mesh = ExtResource("11_us7ff")
+
+[node name="Board" type="MeshInstance3D" parent="." unique_id=602629524]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -0.42, 0.862, -0.3)
+material_override = ExtResource("12_y4sdu")
+mesh = ExtResource("13_4rnrg")
+
+[node name="Knife" type="MeshInstance3D" parent="." unique_id=1115838840]
+transform = Transform3D(-2.1855692e-08, -0.49999997, 0.86602545, 1, -4.371139e-08, 0, 3.7855173e-08, 0.86602545, 0.49999997, -0.36, 0.905, -0.24)
+material_override = ExtResource("14_lq8i2")
+mesh = ExtResource("15_jiq6p")
+
+[node name="Work" type="Node3D" parent="." unique_id=1541250719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.967, -0.36)
+
+[node name="Bar" type="MeshInstance3D" parent="Work" unique_id=1016335234]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
+visible = false
+material_override = ExtResource("16_yqfkg")
+mesh = ExtResource("17_r4c7f")
+
+[node name="Parts" type="Node3D" parent="Work" unique_id=397929576]
+
+[node name="Timber" type="MeshInstance3D" parent="Work/Parts" unique_id=429537528]
+transform = Transform3D(0.13891858, 0, 0.7878462, 0, 0.8, 0, -0.7878462, 0, 0.13891858, 0, 0.026, 0)
+visible = false
+material_override = ExtResource("2_4jux3")
+mesh = ExtResource("18_0c6eg")
+
+[node name="Metal" type="MeshInstance3D" parent="Work/Parts" unique_id=2027703703]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 0, 0, 0)
+visible = false
+material_override = ExtResource("16_yqfkg")
+mesh = ExtResource("17_r4c7f")
+
+[node name="Scrap" type="MeshInstance3D" parent="Work/Parts" unique_id=157737369]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 0, 0, 0)
+visible = false
+material_override = ExtResource("4_mwls6")
+mesh = ExtResource("19_sx0ms")
+
+[node name="Rubber" type="MeshInstance3D" parent="Work/Parts" unique_id=79689189]
+transform = Transform3D(0.54999995, 0, 0.952628, 0, 1.1, 0, -0.952628, 0, 0.54999995, 0, 0, 0)
+visible = false
+material_override = ExtResource("20_iub3t")
+mesh = ExtResource("19_sx0ms")
+
+[node name="Rope" type="MeshInstance3D" parent="Work/Parts" unique_id=1954302676]
+transform = Transform3D(0.32, 0, 0, 0, 0.32, 0, 0, 0, 0.32, 0, 0, 0)
+visible = false
+material_override = ExtResource("21_p13xg")
+mesh = ExtResource("22_dnn5y")
+
+[node name="Twine" type="MeshInstance3D" parent="Work/Parts" unique_id=2146628714]
+transform = Transform3D(0.16852978, 0, 0.14141327, 0, 0.22, 0, -0.14141327, 0, 0.16852978, 0, 0, 0)
+visible = false
+material_override = ExtResource("21_p13xg")
+mesh = ExtResource("22_dnn5y")
+
+[node name="Cloth" type="MeshInstance3D" parent="Work/Parts" unique_id=584691588]
+transform = Transform3D(0.10395583, 0, 0.4890738, 0, 0.5, 0, -0.4890738, 0, 0.10395583, 0, 0.03, 0)
+visible = false
+material_override = ExtResource("23_ivccl")
+mesh = ExtResource("24_jxf0t")
+
+[node name="Glass" type="MeshInstance3D" parent="Work/Parts" unique_id=523411555]
+transform = Transform3D(0.55, 0, 0, 0, -2.4041263e-08, 0.55, 0, -0.55, -2.4041263e-08, 0, 0.006, 0)
+visible = false
+material_override = ExtResource("23_ivccl")
+mesh = ExtResource("25_evb58")
+
+[node name="Plastic" type="MeshInstance3D" parent="Work/Parts" unique_id=1127823785]
+transform = Transform3D(0.12155376, 0.6893654, -3.013312e-08, 0, -3.059797e-08, -0.7, -0.6893654, 0.12155376, -5.313283e-09, 0, 0.03, 0)
+visible = false
+material_override = ExtResource("26_chwhg")
+mesh = ExtResource("27_ustam")
+
+[node name="Wires" type="MeshInstance3D" parent="Work/Parts" unique_id=1285445790]
+transform = Transform3D(-9.616506e-09, 0, 0.22, 0, 0.22, 0, -0.22, 0, -9.616506e-09, 0, 0, 0)
+visible = false
+material_override = ExtResource("28_o8oxt")
+mesh = ExtResource("22_dnn5y")
+
+[node name="Stone" type="MeshInstance3D" parent="Work/Parts" unique_id=1622034927]
+transform = Transform3D(0.055, 0, 0, 0, 0.055, 0, 0, 0, 0.055, 0, 0, 0)
+visible = false
+material_override = ExtResource("29_2bjpi")
+mesh = ExtResource("30_tkk4r")
+
+[node name="Fish" type="MeshInstance3D" parent="Work/Parts" unique_id=1143111028]
+transform = Transform3D(-5.9010375e-08, 0, 1.35, 0, 1.35, 0, -1.35, 0, -5.9010375e-08, 0, 0, 0)
+visible = false
+material_override = ExtResource("31_s5obh")
+mesh = ExtResource("32_mkd3o")
+
+[node name="Charcoal" type="MeshInstance3D" parent="Work/Parts" unique_id=1853721070]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 0, 0, 0)
+visible = false
+material_override = ExtResource("23_ivccl")
+mesh = ExtResource("19_sx0ms")
+
+[node name="PalmLeaf" type="MeshInstance3D" parent="Work/Parts" unique_id=136683059]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.02, 0)
+visible = false
+material_override = ExtResource("23_ivccl")
+mesh = ExtResource("33_46xsn")
+
+[node name="Card" type="Sprite3D" parent="." unique_id=1232738480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.34)
+visible = false
+pixel_size = 0.0014
+billboard = 1
+texture = ExtResource("34_oq058")
+
+[node name="Use" type="Area3D" parent="." unique_id=469684861 node_paths=PackedStringArray("of")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, -0.4)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("35_hh7id")
+part = &"top"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=604961846]
+shape = SubResource("BoxShape3D_u83i6")

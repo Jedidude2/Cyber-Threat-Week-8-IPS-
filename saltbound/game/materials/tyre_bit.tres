@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/surface.gdshader" id="1_nbi8a"]
+[ext_resource type="Texture2D" path="res://assets/textures/goods.webp" id="2_km6qe"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_nbi8a")
+shader_parameter/picture = ExtResource("2_km6qe")
+shader_parameter/tint = Color(0.62, 0.6, 0.62, 1)
+shader_parameter/texture_scale = 1.0
+shader_parameter/hatching = 0.5
+shader_parameter/hatch_gap = 0.035
+shader_parameter/shine = 0.0

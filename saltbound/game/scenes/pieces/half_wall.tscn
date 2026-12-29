@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood.tres" id="1_poaby"]
+[ext_resource type="ArrayMesh" path="res://assets/models/half_wall.obj" id="2_dv7s8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_licor"]
+size = Vector3(1.38, 0.98, 0.11)
+
+[node name="HalfWall" type="Node3D" unique_id=1707317273]
+
+[node name="Look1" type="Node3D" parent="." unique_id=778211751]
+
+[node name="HalfWall" type="MeshInstance3D" parent="Look1" unique_id=1984562110]
+material_override = ExtResource("1_poaby")
+mesh = ExtResource("2_dv7s8")
+
+[node name="Solid" type="Node3D" parent="." unique_id=859226297]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=605251995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_licor")

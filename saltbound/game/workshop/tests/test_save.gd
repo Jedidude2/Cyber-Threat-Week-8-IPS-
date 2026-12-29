@@ -283,7 +283,7 @@ func rubbish() -> void:
 	var still := ship.deck.floors[Vector2i(0, 0)].thing as Still
 	check("numbers are brought back into range", ship.deck.floors.size() == 5 and ship.deck.floors[Vector2i(1, 0)].bites == FloorPiece.BITES - 1 and ship.deck.floors[Vector2i(0, 0)].bites == 0 and still and still.full == 3.0 and still.turn == 1,
 		"%d pieces" % ship.deck.floors.size())
-	check("and things this version doesn't know are left out", player.pockets.goods.get(&"timber", 0) == Catalogue.CARRY and player.hands.tools == [&"hook", &"spear"] and player.hands.holding == &"hook"
+	check("and things this version doesn't know are left out", player.pockets.goods.get(&"timber", 0) == Pockets.MOST and player.hands.tools == [&"hook", &"spear"] and player.hands.holding == &"hook"
 		and player.needs.health == Saves.LEAST_HEALTH and player.needs.water == 75.0 and world.drift.bags().size() == 1, "%s %s" % [player.pockets.goods, player.hands.tools])
 	wipe()
 
@@ -314,7 +314,7 @@ func impossible(d: Dictionary) -> String:
 		if who.health < 1.0 or who.health > 100.0 or who.water < 0.0 or who.water > 100.0 or not who.tools.has("hook"):
 			return "person %s" % who
 		for kind: Variant in who.goods:
-			if who.goods[kind] < 0 or who.goods[kind] > Catalogue.CARRY:
+			if who.goods[kind] < 0 or who.goods[kind] > Pockets.MOST:
 				return "goods %s" % who.goods
 	for bag: Dictionary in d.bags:
 		if not is_finite(bag.x) or absf(bag.x) > 500.0:

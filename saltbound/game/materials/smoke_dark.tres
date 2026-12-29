@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/smoke.gdshader" id="1_vcv46"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_vcv46")
+shader_parameter/tone = Color(0.42, 0.42, 0.44, 1)
+shader_parameter/rate = 0.8
+shader_parameter/rise = 1.5
+shader_parameter/size = 0.2
+shader_parameter/going = 1.0
+shader_parameter/way = Vector3(0, 0, 0)

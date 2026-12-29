@@ -8,6 +8,7 @@ uniform sampler2D normal_picture : hint_normal_roughness_texture, repeat_disable
 uniform vec3 ink : source_color = vec3(0.035, 0.035, 0.05);
 uniform float strength : hint_range(0.0, 1.0) = 0.95;
 uniform float width = 1.6; // in pixels on a 1080 line screen, up close
+uniform float part = 1.0; // how much of the height of the screen this picture has. Half, with one player above the other
 uniform float fade_start = 60.0;
 uniform float fade_end = 260.0;
 
@@ -33,7 +34,7 @@ float pair(float c, float a, float b, float low, float high, float spare) {
 
 void fragment() {
 	vec2 px = 1.0 / VIEWPORT_SIZE;
-	float scale = max(VIEWPORT_SIZE.y / 1080.0, 0.6);
+	float scale = max(VIEWPORT_SIZE.y / part / 1080.0, 0.6);
 	float c = nearness(SCREEN_UV, INV_PROJECTION_MATRIX);
 	float far = 1.0 / max(c, 0.00001);
 	float r = scale * width * mix(1.55, 0.8, smoothstep(1.5, 22.0, far));

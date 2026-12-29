@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/trade_page.gd" id="1_ptul5"]
+[ext_resource type="Script" path="res://scripts/slot_grid.gd" id="2_3cuwy"]
+[ext_resource type="Script" path="res://scripts/bag_card.gd" id="3_6qv4l"]
+
+[node name="TradePage" type="Control" unique_id=1107018392]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_ptul5")
+
+[node name="Mine" type="Control" parent="." unique_id=164156742]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_3cuwy")
+
+[node name="Theirs" type="Control" parent="." unique_id=215721870]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_3cuwy")
+
+[node name="Card" type="Control" parent="." unique_id=1091238757]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("3_6qv4l")
+
+[node name="Tags" type="Control" parent="." unique_id=1500980140]
+anchors_preset = 0
+mouse_filter = 2

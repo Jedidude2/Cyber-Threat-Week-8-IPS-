@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d2wfxx3fyos8p"
+path="res://.godot/imported/barge_engine_scuffed.obj-e5d7aa83e177e6550ec3615b3912109c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/barge_engine_scuffed.obj-e5d7aa83e177e6550ec3615b3912109c.mesh"]
+
+source_file="res://assets/models/barge_engine_scuffed.obj"
+dest_files=["res://.godot/imported/barge_engine_scuffed.obj-e5d7aa83e177e6550ec3615b3912109c.mesh", "res://.godot/imported/barge_engine_scuffed.obj-e5d7aa83e177e6550ec3615b3912109c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

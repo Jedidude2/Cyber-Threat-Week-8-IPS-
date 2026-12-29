@@ -156,4 +156,5 @@ static func raft(b: SceneTree) -> void:
 	pole.shape = can
 	pole.position.y = 1.5
 	ship.add_child(pole)
+	b.ask(&"on_raft", [b, ship])
 	b.pack(ship, "res://scenes/raft.tscn")

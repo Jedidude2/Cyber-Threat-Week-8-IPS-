@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/live_well.gd" id="1_cr12a"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_xrpsw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/well_wood.obj" id="3_2hgjk"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="4_thkoq"]
+[ext_resource type="ArrayMesh" path="res://assets/models/well_liner.obj" id="5_ojbsy"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="6_uuhnp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/well_rope.obj" id="7_cebdj"]
+[ext_resource type="ArrayMesh" path="res://assets/models/well_pipe.obj" id="8_mejfc"]
+[ext_resource type="Material" path="res://materials/still_water.tres" id="9_3pk3f"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/well_water.res" id="10_2j2wu"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="11_0ja7h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ux0r3"]
+size = Vector3(1.46, 0.55, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sd3qw"]
+size = Vector3(1.52, 0.62, 1.06)
+
+[node name="LiveWell" type="Node3D" unique_id=1011717468]
+script = ExtResource("1_cr12a")
+kind = &"live_well"
+
+[node name="Box" type="MeshInstance3D" parent="." unique_id=1737092900]
+material_override = ExtResource("2_xrpsw")
+mesh = ExtResource("3_2hgjk")
+
+[node name="Liner" type="MeshInstance3D" parent="." unique_id=1951575305]
+material_override = ExtResource("4_thkoq")
+mesh = ExtResource("5_ojbsy")
+
+[node name="Rope" type="MeshInstance3D" parent="." unique_id=2010294504]
+material_override = ExtResource("6_uuhnp")
+mesh = ExtResource("7_cebdj")
+
+[node name="Pipe" type="MeshInstance3D" parent="." unique_id=2016354742]
+material_override = ExtResource("4_thkoq")
+mesh = ExtResource("8_mejfc")
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=1564503504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.455, -0.245)
+material_override = ExtResource("9_3pk3f")
+cast_shadow = 0
+mesh = ExtResource("10_2j2wu")
+
+[node name="Solid" type="Node3D" parent="." unique_id=590312307]
+
+[node name="Box" type="CollisionShape3D" parent="Solid" unique_id=886621856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, -0.245)
+shape = SubResource("BoxShape3D_ux0r3")
+
+[node name="Use" type="Area3D" parent="." unique_id=1351647404 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("11_0ja7h")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=695955704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, -0.245)
+shape = SubResource("BoxShape3D_sd3qw")

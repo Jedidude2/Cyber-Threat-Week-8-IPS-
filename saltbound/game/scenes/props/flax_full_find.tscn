@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/forage.gd" id="1_de0j5"]
+[ext_resource type="Material" path="res://materials/flax.tres" id="2_vneb2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/flax_full.obj" id="3_hxmgj"]
+[ext_resource type="ArrayMesh" path="res://assets/models/flax_cut.obj" id="4_gxte0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rv5vi"]
+size = Vector3(0.75, 0.95, 0.75)
+
+[node name="FlaxFull" type="Area3D" unique_id=369216709]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_de0j5")
+kind = &"flax"
+
+[node name="Whole" type="Node3D" parent="." unique_id=70323652]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 0, 0, 0)
+
+[node name="FlaxFull" type="MeshInstance3D" parent="Whole" unique_id=1688332144]
+material_override = ExtResource("2_vneb2")
+mesh = ExtResource("3_hxmgj")
+
+[node name="Cut" type="Node3D" parent="." unique_id=1195376383]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 0, 0, 0)
+visible = false
+
+[node name="FlaxCut" type="MeshInstance3D" parent="Cut" unique_id=1726593142]
+material_override = ExtResource("2_vneb2")
+mesh = ExtResource("4_gxte0")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=745471768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+shape = SubResource("BoxShape3D_rv5vi")

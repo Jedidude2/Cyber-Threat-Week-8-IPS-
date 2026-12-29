@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/swirl.gdshader" id="1_thv87"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_thv87")
+shader_parameter/age = 0.0
+shader_parameter/foam = Color(0.9, 0.94, 0.9, 1)

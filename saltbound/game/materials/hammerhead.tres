@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/shark.gdshader" id="1_pwtvc"]
+[ext_resource type="Texture2D" path="res://assets/textures/hammerhead.webp" id="2_n3bvr"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_pwtvc")
+shader_parameter/picture = ExtResource("2_n3bvr")
+shader_parameter/metres = 4.0
+shader_parameter/nose = -1.68
+shader_parameter/sway = Vector4(0.012, -0.085, 0.19, 0.95)
+shader_parameter/flutter = 0.3
+shader_parameter/shoulder = Vector3(0.19475, -0.146, -0.8388)
+shader_parameter/hinge = Vector3(0, -0.09708, -1.336)
+shader_parameter/opens = Vector2(0.7679449, 0.17453292)
+shader_parameter/tooth = 0.0248
+shader_parameter/shine = 0.24
+shader_parameter/swim = 0.0
+shader_parameter/effort = 1.0
+shader_parameter/gape = 0.0
+shader_parameter/sting = 0.0
+shader_parameter/bend = 0.0
+shader_parameter/sweep = 0.0
+shader_parameter/hunch = 0.0
+shader_parameter/limp = 0.0

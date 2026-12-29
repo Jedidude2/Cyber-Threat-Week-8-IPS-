@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/forage.gd" id="1_1q6gc"]
+[ext_resource type="Material" path="res://materials/stone_b.tres" id="2_au1ea"]
+[ext_resource type="ArrayMesh" path="res://assets/models/stone_b.obj" id="3_wh8ke"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ldsfv"]
+size = Vector3(0.42, 0.36, 0.42)
+
+[node name="StoneB" type="Area3D" unique_id=1593981998]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_1q6gc")
+
+[node name="Whole" type="Node3D" parent="." unique_id=1869552494]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
+
+[node name="StoneB" type="MeshInstance3D" parent="Whole" unique_id=733574972]
+material_override = ExtResource("2_au1ea")
+mesh = ExtResource("3_wh8ke")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=16235968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+shape = SubResource("BoxShape3D_ldsfv")

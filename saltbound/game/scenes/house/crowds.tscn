@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood.tres" id="1_qcceb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wall_a.obj" id="2_uscq1"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="3_gv6ok"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pillar_rope.obj" id="4_d62di"]
+[ext_resource type="Material" path="res://materials/tin.tres" id="5_sfcsw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wall_tin_a.obj" id="6_4xxkw"]
+[ext_resource type="Material" path="res://materials/pane.tres" id="7_lmqw8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/window_glass.obj" id="8_amgof"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="9_02bxs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/door_iron.obj" id="10_mxsrw"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_i0io2"]
+transform_format = 1
+use_colors = true
+instance_count = 1
+mesh = ExtResource("2_uscq1")
+buffer = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="MultiMesh" id="MultiMesh_6shdg"]
+transform_format = 1
+use_colors = true
+instance_count = 1
+mesh = ExtResource("4_d62di")
+buffer = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="MultiMesh" id="MultiMesh_6y4ju"]
+transform_format = 1
+use_colors = true
+instance_count = 1
+mesh = ExtResource("6_4xxkw")
+buffer = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="MultiMesh" id="MultiMesh_kriaw"]
+transform_format = 1
+use_colors = true
+instance_count = 1
+mesh = ExtResource("8_amgof")
+buffer = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="MultiMesh" id="MultiMesh_ofljt"]
+transform_format = 1
+use_colors = true
+instance_count = 1
+mesh = ExtResource("10_mxsrw")
+buffer = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="Crowds" type="Node3D" unique_id=2033285636]
+
+[node name="WallA" type="MultiMeshInstance3D" parent="." unique_id=2014341695]
+material_override = ExtResource("1_qcceb")
+multimesh = SubResource("MultiMesh_i0io2")
+
+[node name="PillarRope" type="MultiMeshInstance3D" parent="." unique_id=1563055887]
+material_override = ExtResource("3_gv6ok")
+multimesh = SubResource("MultiMesh_6shdg")
+
+[node name="WallTinA" type="MultiMeshInstance3D" parent="." unique_id=571202411]
+material_override = ExtResource("5_sfcsw")
+multimesh = SubResource("MultiMesh_6y4ju")
+
+[node name="WindowGlass" type="MultiMeshInstance3D" parent="." unique_id=1849438535]
+material_override = ExtResource("7_lmqw8")
+multimesh = SubResource("MultiMesh_kriaw")
+
+[node name="DoorIron" type="MultiMeshInstance3D" parent="." unique_id=2048855366]
+material_override = ExtResource("9_02bxs")
+multimesh = SubResource("MultiMesh_ofljt")

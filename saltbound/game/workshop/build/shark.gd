@@ -10,6 +10,11 @@ static func make(b: SceneTree) -> void:
 	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	body.extra_cull_margin = 0.8 # the tail swings further than the mesh knows
 	s.add_child(body)
+	for i in 3:
+		var pilot: MeshInstance3D = b.shown("pilot_fish", "pilot_fish", "Pilot%d" % (i + 1))
+		pilot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		pilot.visibility_range_end = 30.0
+		s.add_child(pilot)
 	var foam := ShaderMaterial.new()
 	foam.shader = load("res://shaders/wake.gdshader")
 	foam.render_priority = 5 # after the water

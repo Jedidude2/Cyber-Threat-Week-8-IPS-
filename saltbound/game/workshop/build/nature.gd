@@ -390,6 +390,7 @@ static func sandbar(b: SceneTree) -> void:
 	var land := StaticBody3D.new()
 	land.name = "Land"
 	land.collision_layer = 1 | 16 # 16 is "ground". See Player._get_out_of_the_ground
+	land.set_script(load("res://scripts/wet_sand.gd")) # you can dig there
 	land.add_child(b.shown("sandbar", "bright_sand", "Ground"))
 	var c := CollisionShape3D.new()
 	c.name = "GroundShape"

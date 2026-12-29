@@ -15,7 +15,12 @@ static func splinters(near: Node, where: Vector3, size := 1.0) -> void:
 	_burst(near, where, &"chips", int(14 * size), 2.6 + size, 0.085, 0.9)
 
 
-static func _burst(near: Node, where: Vector3, kind: StringName, amount: int, speed: float, size: float, long: float) -> void:
+## A puff of dust, from a hammer blow or something set down hard.
+static func dust(near: Node, where: Vector3, size := 1.0) -> void:
+	_burst(near, where, &"dust", int(4 + 8 * size), 0.7 + 0.5 * size, 0.10 + 0.10 * size, 0.7, -0.4)
+
+
+static func _burst(near: Node, where: Vector3, kind: StringName, amount: int, speed: float, size: float, long: float, fall := -8.5) -> void:
 	var p := CPUParticles3D.new()
 	p.one_shot = true
 	p.emitting = true
@@ -26,7 +31,7 @@ static func _burst(near: Node, where: Vector3, kind: StringName, amount: int, sp
 	p.spread = 48.0
 	p.initial_velocity_min = speed * 0.45
 	p.initial_velocity_max = speed
-	p.gravity = Vector3(0, -8.5, 0)
+	p.gravity = Vector3(0, fall, 0)
 	p.angular_velocity_min = -400.0
 	p.angular_velocity_max = 400.0
 	p.angle_max = 360.0

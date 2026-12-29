@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bag_screen.gd" id="1_ukbu5"]
+[ext_resource type="Script" path="res://scripts/pouch_page.gd" id="2_j2ucp"]
+[ext_resource type="PackedScene" path="res://scenes/slot_grid.tscn" id="3_ghjuk"]
+[ext_resource type="Script" path="res://scripts/slot_grid.gd" id="4_4y2mu"]
+[ext_resource type="PackedScene" path="res://scenes/bag_card.tscn" id="5_lfjq1"]
+[ext_resource type="Script" path="res://scripts/bag_card.gd" id="6_g3mro"]
+[ext_resource type="Script" path="res://scripts/wear_page.gd" id="7_l5j2a"]
+[ext_resource type="Script" path="res://scripts/body_view.gd" id="8_qn56c"]
+
+[node name="BagScreen" type="Control" unique_id=1721492125]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_ukbu5")
+
+[node name="Sheet" type="Control" parent="." unique_id=1686683601]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Pouch" type="Control" parent="Sheet" unique_id=1895645945]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_j2ucp")
+
+[node name="Goods" type="Control" parent="Sheet/Pouch" unique_id=157975601 instance=ExtResource("3_ghjuk")]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_4y2mu")
+
+[node name="Tools" type="Control" parent="Sheet/Pouch" unique_id=1631220274 instance=ExtResource("3_ghjuk")]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_4y2mu")
+
+[node name="Fish" type="Control" parent="Sheet/Pouch" unique_id=481832025 instance=ExtResource("3_ghjuk")]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_4y2mu")
+
+[node name="Card" type="Control" parent="Sheet/Pouch" unique_id=1986461681 instance=ExtResource("5_lfjq1")]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("6_g3mro")
+
+[node name="Fingers" type="Control" parent="Sheet/Pouch" unique_id=105777048]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Wear" type="Control" parent="Sheet" unique_id=1537825056]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("7_l5j2a")
+
+[node name="Left" type="Control" parent="Sheet/Wear" unique_id=1350925952 instance=ExtResource("3_ghjuk")]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_4y2mu")
+
+[node name="Right" type="Control" parent="Sheet/Wear" unique_id=65361669 instance=ExtResource("3_ghjuk")]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_4y2mu")
+
+[node name="Choices" type="Control" parent="Sheet/Wear" unique_id=1873758728 instance=ExtResource("3_ghjuk")]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_4y2mu")
+
+[node name="Card" type="Control" parent="Sheet/Wear" unique_id=171842271 instance=ExtResource("5_lfjq1")]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("6_g3mro")
+
+[node name="Bars" type="Control" parent="Sheet/Wear" unique_id=2005804297 instance=ExtResource("5_lfjq1")]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("6_g3mro")
+
+[node name="Body" type="Control" parent="Sheet/Wear" unique_id=732747341]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("8_qn56c")
+
+[node name="Tabs" type="Control" parent="Sheet" unique_id=251620902]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Help" type="Label" parent="Sheet" unique_id=1019631374]
+layout_mode = 0
+theme_override_font_sizes/font_size = 27
+theme_override_constants/outline_size = 9
+clip_text = true
+
+[node name="Pointer" type="Control" parent="." unique_id=1618487259]
+z_index = 2
+anchors_preset = 0
+mouse_filter = 2

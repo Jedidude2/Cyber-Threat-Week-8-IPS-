@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/eel.gdshader" id="1_qb8on"]
+[ext_resource type="Texture2D" path="res://assets/textures/moray.webp" id="2_wnxen"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qb8on")
+shader_parameter/picture = ExtResource("2_wnxen")
+shader_parameter/metres = 1.8
+shader_parameter/nose = -0.9
+shader_parameter/hinge = Vector3(0, -0.0063, -0.7956)
+shader_parameter/opens = Vector2(0.6632251, 0.20943952)
+shader_parameter/shine = 0.3
+shader_parameter/deep = 0.34

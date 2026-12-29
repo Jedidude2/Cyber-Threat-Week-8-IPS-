@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 		return
 	until_tired = maxf(until_tired - delta, 0.0)
 	var busy := player.mode == Player.Mode.SWIM or player.velocity.length() > player.walk_speed + 0.5
-	water = maxf(water - PER_MINUTE / 60.0 * (HARD_WORK if busy else 1.0) * delta, 0.0)
+	water = maxf(water - PER_MINUTE / 60.0 * (HARD_WORK if busy else 1.0) * player.outfit.thirst() * delta, 0.0)
 	food = maxf(food - HUNGER_PER_MINUTE / 60.0 * (HARD_WORK if busy else 1.0) * delta, 0.0)
 	_since_hurt += delta
 	if water <= 0.0 or food <= 0.0:
@@ -167,7 +167,7 @@ func _pound(delta: float) -> void:
 		_until_beat += lerpf(1.05, 0.42, short)
 		beat = 1.0
 		player.sounds.play("heartbeat", lerpf(-20.0, -7.0, short), 0.02, lerpf(0.95, 1.10, short))
-		player.controls.rumble(0.0, lerpf(0.18, 0.55, short), 0.10)
+		Feel.play(player, &"heartbeat", lerpf(0.45, 1.15, short))
 
 
 # ---------------------------------------------------------------- the torch
@@ -194,10 +194,8 @@ func drink(amount: float) -> void:
 
 ## Eats one of these out of your pockets. False if there isn't one. What each food does is in catalogue.gd.
 func eat(kind: StringName) -> bool:
-	if not Catalogue.FOOD.has(kind) or player.pockets.goods.get(kind, 0) < 1:
+	if not Catalogue.FOOD.has(kind) or not player.pockets.use_up(kind):
 		return false
-	player.pockets.goods[kind] -= 1
-	player.pockets.changed.emit()
 	var what := Catalogue.FOOD[kind]
 	food = clampf(food + float(what.get("food", 0)), 0.0, 100.0)
 	water = clampf(water + float(what.get("water", 0)), 0.0, 100.0)
@@ -214,11 +212,16 @@ func can_rest() -> bool:
 	return until_tired <= 0.0 or health <= 60.0
 
 
-## from: bite, sting, cut, knock, fall, sick, air or nothing. What you wear softens some of them.
-func harm(amount: float, from := &"") -> void:
+## from: bite, sting, cut, knock, fall, sick, air or nothing. where: head, legs, feet or hands, if you know it.
+## What you wear softens some of them.
+func harm(amount: float, from := &"", where := &"") -> void:
 	if _out:
 		return
-	amount = player.outfit.softens(amount, from)
+	var whole := amount
+	amount = player.outfit.softens(amount, from, where)
+	player.outfit.took(whole, amount, from)
+	if amount <= 0.0:
+		return
 	if player.eyes_under and from in [&"bite", &"sting", &"knock", &"cut"]: # it takes your breath away
 		give_air(-amount * KNOCKED_OUT)
 		breathe_out(clampf(amount / 25.0, 0.3, 1.0))

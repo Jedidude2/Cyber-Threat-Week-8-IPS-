@@ -16,6 +16,7 @@ var state := State.IN_HAND
 var power := 0.0
 var pulling := false
 var caught: Array[Flotsam] = []
+var load_on: Carried = null ## something too heavy to pull out of the water, such as a log. It is towed instead
 
 @onready var head: Node3D = $Head
 @onready var line: RopeLine = $Line
@@ -29,6 +30,7 @@ var _back := 0.0
 var _from := Vector3.ZERO
 var _until_tug := 0.0
 var _pulls := 0.0 # hand over hand
+var _stuck_for := 0.0 # seconds that a log has not come any nearer
 
 
 func _ready() -> void:
@@ -85,7 +87,7 @@ func _throw() -> void:
 	look = look.rotated(player.camera.global_basis.x, up)
 	_speed = look * lerpf(SLOWEST, FASTEST, power)
 	if player.ship:
-		_speed += player.ship.velocity_at(player.global_position) * 0.5
+		_speed += player.ship.velocity_at(player.global_position) * Vector3(1.0, 0.5, 1.0) # it leaves your hand with the speed of the deck
 	head.global_position = player.camera.global_position + player.camera.global_basis * Vector3(0.16, 0.05, -0.35)
 	head.show()
 	head.reset_physics_interpolation()
@@ -131,6 +133,9 @@ func _land() -> void:
 
 
 func _lie(delta: float) -> void:
+	if load_on:
+		_tow_it(delta)
+		return
 	var at := head.global_position
 	if _aboard:
 		at = _aboard.carry(at)
@@ -142,6 +147,8 @@ func _lie(delta: float) -> void:
 			return
 		var heavy := maxf(1.0 - 0.06 * caught.size(), 0.62)
 		at += way.normalized() * PULL * heavy * player.needs.pace() * delta
+		if _aboard == null:
+			at += _towed() * delta # the rope is tight, so it comes along with the ship you stand on
 		_pulls += delta / 0.92 * heavy
 		_turn_head(-way)
 		_until_tug -= delta
@@ -152,6 +159,9 @@ func _lie(delta: float) -> void:
 		var drift := Drift.of(self)
 		if drift:
 			at += Vector3(drift.flow.x, 0.0, drift.flow.y) * 0.4 * delta
+		if way.length() > LONGEST and _towed() != Vector3.ZERO: # the ship sails off with the end of the rope in your hands
+			at += way.normalized() * (way.length() - LONGEST)
+			way = way.limit_length(LONGEST)
 	if way.length() > LONGEST + 2.0:
 		put_away()
 		return
@@ -180,7 +190,53 @@ func _lie(delta: float) -> void:
 			f.tow(f.global_position.lerp(at + beside + Vector3.UP * (f.sits_at + 0.04 * i), 1.0 - exp(-13.0 * delta)))
 
 
+## Hauls a log along on the end of the rope. It is let go beside you, ready to be picked up.
+func _tow_it(delta: float) -> void:
+	if not is_instance_valid(load_on) or load_on.state != Carried.State.TOWED:
+		load_on = null
+		_pull_back()
+		return
+	var hand := _hand()
+	var way := Vector3(hand.x - load_on.global_position.x, 0.0, hand.z - load_on.global_position.z)
+	if pulling:
+		load_on.tow(hand, PULL * 0.5 * player.needs.pace())
+		_until_tug -= delta
+		if _until_tug <= 0.0:
+			_until_tug = 0.62
+			player.sounds.play("tug", -20.0, 0.08, 0.8)
+			player.controls.rumble(0.0, 0.35, 0.12)
+	# up against the side of the raft is as near as it gets
+	_stuck_for = _stuck_for + delta if pulling and way.length() < 4.5 and load_on.linear_velocity.length() < 0.3 else 0.0
+	if way.length() > LONGEST + 3.0:
+		put_away()
+	elif pulling and (way.length() < load_on.size.z * 0.5 + 0.75 or _stuck_for > 0.8):
+		put_away()
+	else: # the prongs hold on to the near end
+		var along := load_on.global_basis.z * (1.0 if load_on.global_basis.z.dot(way) >= 0.0 else -1.0)
+		head.global_position = load_on.global_position + along * load_on.size.z * 0.42 + Vector3.UP * load_on.size.y * 0.5
+		_turn_head(-way)
+
+
+func _catch_big(at: Vector3, radius: float) -> void:
+	if load_on or not caught.is_empty() or Loose.of(self) == null:
+		return
+	for thing in Loose.of(self).all():
+		if thing.hookable and thing.state == Carried.State.LOOSE:
+			var p := thing.global_transform.affine_inverse() * at
+			p.z -= clampf(p.z, -thing.size.z * 0.5, thing.size.z * 0.5)
+			if p.length() < radius:
+				load_on = thing
+				_stuck_for = 0.0
+				thing.state = Carried.State.TOWED
+				_land()
+				WorldSounds.play_at(&"stab_hit", at, -13.0, 0.8)
+				Bits.splash(self, at, 0.4)
+				player.controls.rumble(0.6, 0.6, 0.16)
+				return
+
+
 func _catch_near(at: Vector3, radius: float) -> void:
+	_catch_big(at, radius)
 	var drift := Drift.of(self)
 	if drift == null:
 		return
@@ -195,7 +251,7 @@ func _catch_near(at: Vector3, radius: float) -> void:
 
 
 func _arrive() -> void:
-	var room := player.pockets.room()
+	var room := player.pockets.spare()
 	var order := 0
 	for f in caught:
 		if not is_instance_valid(f):
@@ -210,6 +266,11 @@ func _arrive() -> void:
 	_pull_back()
 
 
+## How fast the ship you stand on is taking your end of the rope along.
+func _towed() -> Vector3:
+	return player.ship.travel_at(player.global_position) if player.ship and player.ship.speed() > 0.3 else Vector3.ZERO
+
+
 ## Drops whatever it had and comes straight back.
 func put_away() -> void:
 	power = 0.0
@@ -222,6 +283,9 @@ func put_away() -> void:
 		if is_instance_valid(f):
 			f.let_go()
 	caught.clear()
+	if is_instance_valid(load_on) and load_on.state == Carried.State.TOWED:
+		load_on.state = Carried.State.LOOSE
+	load_on = null
 	_pull_back()
 
 

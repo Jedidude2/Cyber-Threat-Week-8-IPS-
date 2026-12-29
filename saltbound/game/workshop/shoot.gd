@@ -107,7 +107,8 @@ func _run() -> void:
 		await RenderingServer.frame_post_draw
 		var image := root.get_texture().get_image()
 		image.save_png("%s/%s.png" % [_folder, s[0]])
-		print("saved ", s[0], " ", image.get_size())
+		print("saved %s %s, %d draws, %d things, %.2f million triangles" % [s[0], image.get_size(), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6])
 		_draw(false)
 	_draw(true)
 	quit()

@@ -1,0 +1,242 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/grill.gd" id="1_show0"]
+[ext_resource type="Material" path="res://materials/hearth.tres" id="2_5ninp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hearth.obj" id="3_vg6k0"]
+[ext_resource type="Material" path="res://materials/ash.tres" id="4_naybp"]
+[ext_resource type="CylinderMesh" path="res://scenes/bits/ash.res" id="5_yuqwl"]
+[ext_resource type="Material" path="res://materials/coals.tres" id="6_dxc14"]
+[ext_resource type="ArrayMesh" path="res://assets/models/coals.obj" id="7_exrhr"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="8_g2uth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grill_iron.obj" id="9_vwo7s"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="10_h56i3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/split_log.obj" id="11_yiysu"]
+[ext_resource type="PackedScene" path="res://scenes/bits/fire.tscn" id="12_fkg0s"]
+[ext_resource type="Script" path="res://scripts/fire.gd" id="13_mwb2y"]
+[ext_resource type="Material" path="res://materials/fish_raw.tres" id="14_lw5fo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fillet.obj" id="15_qf12y"]
+[ext_resource type="Material" path="res://materials/crab_raw.tres" id="16_niakr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/claw.obj" id="17_38dfo"]
+[ext_resource type="Material" path="res://materials/pot.tres" id="18_hcf52"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pot.obj" id="19_rl1st"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pot_lid.obj" id="20_giqb8"]
+[ext_resource type="Material" path="res://materials/goods.tres" id="21_0300q"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pot_soup.obj" id="22_1rsov"]
+[ext_resource type="QuadMesh" path="res://scenes/bits/steam.res" id="23_a2og4"]
+[ext_resource type="Script" path="res://scripts/bench_spot.gd" id="24_yw0dq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1rvwo"]
+size = Vector3(0.88, 0.5, 0.86)
+
+[sub_resource type="Curve" id="Curve_smiuv"]
+_data = [Vector2(0, 0.25), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ayk1c"]
+size = Vector3(0.74, 0.16, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u1cy7"]
+size = Vector3(0.98, 0.46, 0.98)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_otwu4"]
+size = Vector3(0.42, 0.28, 0.27)
+
+[node name="Grill" type="Node3D" unique_id=410619842]
+process_physics_priority = 2
+script = ExtResource("1_show0")
+kind = &"grill"
+
+[node name="Solid" type="Node3D" parent="." unique_id=1082264715]
+
+[node name="Stones" type="CollisionShape3D" parent="Solid" unique_id=288342593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.28)
+shape = SubResource("BoxShape3D_1rvwo")
+
+[node name="Stones" type="MeshInstance3D" parent="." unique_id=874134969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.28)
+material_override = ExtResource("2_5ninp")
+mesh = ExtResource("3_vg6k0")
+
+[node name="MoreStones" type="MeshInstance3D" parent="." unique_id=160696705]
+transform = Transform3D(0.6410785, 0, 0.68747246, 0, 0.94, 0, -0.68747246, 0, 0.6410785, 0, 0.15, -0.28)
+material_override = ExtResource("2_5ninp")
+mesh = ExtResource("3_vg6k0")
+
+[node name="Ash" type="MeshInstance3D" parent="." unique_id=919481011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.095, -0.28)
+material_override = ExtResource("4_naybp")
+mesh = ExtResource("5_yuqwl")
+
+[node name="Coals" type="MeshInstance3D" parent="." unique_id=181286007]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0.185, -0.28)
+material_override = ExtResource("6_dxc14")
+mesh = ExtResource("7_exrhr")
+
+[node name="Grate" type="MeshInstance3D" parent="." unique_id=509845576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.28)
+material_override = ExtResource("8_g2uth")
+mesh = ExtResource("9_vwo7s")
+
+[node name="Logs" type="Node3D" parent="." unique_id=1627427798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.265, -0.28)
+
+[node name="Log1" type="MeshInstance3D" parent="Logs" unique_id=492024032]
+transform = Transform3D(0.99254614, -0.12186935, 0, 0.12186935, 0.99254614, 0, 0, 0, 1, 0.02, 0, 0)
+material_override = ExtResource("10_h56i3")
+mesh = ExtResource("11_yiysu")
+
+[node name="Log2" type="MeshInstance3D" parent="Logs" unique_id=1769699494]
+transform = Transform3D(0.46768513, -0.040917143, 0.88294756, 0.08715574, 0.9961947, 0, -0.8795877, 0.07695395, 0.4694716, -0.011770022, 0.018, 0.016169928)
+material_override = ExtResource("10_h56i3")
+mesh = ExtResource("11_yiysu")
+
+[node name="Log3" type="MeshInstance3D" parent="Logs" unique_id=1011436166]
+transform = Transform3D(-0.55842644, 0.029265894, 0.8290376, 0.05233596, 0.9986295, 0, -0.8279014, 0.04338848, -0.55919284, -0.0061466573, 0.036, -0.01903204)
+material_override = ExtResource("10_h56i3")
+mesh = ExtResource("11_yiysu")
+
+[node name="Log4" type="MeshInstance3D" parent="Logs" unique_id=1356593312]
+transform = Transform3D(-0.99437046, 0.0173568, -0.104528435, 0.017452406, 0.9998477, 0, 0.10451251, -0.0018242727, -0.9945219, 0.019004652, 0, 0.0062308274)
+material_override = ExtResource("10_h56i3")
+mesh = ExtResource("11_yiysu")
+
+[node name="Log5" type="MeshInstance3D" parent="Logs" unique_id=968818251]
+transform = Transform3D(-0.37454975, -0.0065377895, -0.9271838, -0.017452406, 0.9998477, 0, 0.9270426, 0.016181588, -0.3746068, -0.01622186, 0.018, 0.011698344)
+material_override = ExtResource("10_h56i3")
+mesh = ExtResource("11_yiysu")
+
+[node name="Log6" type="MeshInstance3D" parent="Logs" unique_id=1486450788]
+transform = Transform3D(0.64190656, 0.033640902, -0.7660445, -0.05233596, 0.9986295, 0, 0.7649946, 0.040091675, 0.6427875, 8.851396e-05, 0.036, -0.019999804)
+material_override = ExtResource("10_h56i3")
+mesh = ExtResource("11_yiysu")
+
+[node name="Fire" type="Node3D" parent="." unique_id=39682344 instance=ExtResource("12_fkg0s")]
+transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0, 0.235, -0.28)
+script = ExtResource("13_mwb2y")
+smoke_from = Vector3(0, 0.62, -0.72)
+
+[node name="Food" type="Node3D" parent="." unique_id=1908182236]
+
+[node name="Place1" type="Node3D" parent="Food" unique_id=1873616545]
+transform = Transform3D(0.08370781, 0, 1.1970769, 0, 1.2, 0, -1.1970769, 0, 0.08370781, -0.243, 0.514, -0.135)
+
+[node name="raw_fish" type="MeshInstance3D" parent="Food/Place1" unique_id=1011537116]
+material_override = ExtResource("14_lw5fo")
+mesh = ExtResource("15_qf12y")
+
+[node name="crab_meat" type="MeshInstance3D" parent="Food/Place1" unique_id=1396669196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0, 0)
+visible = false
+material_override = ExtResource("16_niakr")
+mesh = ExtResource("17_38dfo")
+
+[node name="Place2" type="Node3D" parent="Food" unique_id=1964117380]
+transform = Transform3D(-0.08370778, 0, 1.1970769, 0, 1.2, 0, -1.1970769, 0, -0.08370778, -0.081, 0.514, -0.135)
+
+[node name="raw_fish" type="MeshInstance3D" parent="Food/Place2" unique_id=1486542498]
+material_override = ExtResource("14_lw5fo")
+mesh = ExtResource("15_qf12y")
+
+[node name="crab_meat" type="MeshInstance3D" parent="Food/Place2" unique_id=465228433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0, 0)
+visible = false
+material_override = ExtResource("16_niakr")
+mesh = ExtResource("17_38dfo")
+
+[node name="Place3" type="Node3D" parent="Food" unique_id=1694909870]
+transform = Transform3D(0.08370781, 0, 1.1970769, 0, 1.2, 0, -1.1970769, 0, 0.08370781, 0.081, 0.514, -0.135)
+
+[node name="raw_fish" type="MeshInstance3D" parent="Food/Place3" unique_id=1412261608]
+visible = false
+material_override = ExtResource("14_lw5fo")
+mesh = ExtResource("15_qf12y")
+
+[node name="crab_meat" type="MeshInstance3D" parent="Food/Place3" unique_id=698540384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0, 0)
+visible = false
+material_override = ExtResource("16_niakr")
+mesh = ExtResource("17_38dfo")
+
+[node name="Place4" type="Node3D" parent="Food" unique_id=133651464]
+transform = Transform3D(-0.08370778, 0, 1.1970769, 0, 1.2, 0, -1.1970769, 0, -0.08370778, 0.243, 0.514, -0.135)
+
+[node name="raw_fish" type="MeshInstance3D" parent="Food/Place4" unique_id=1200428077]
+visible = false
+material_override = ExtResource("14_lw5fo")
+mesh = ExtResource("15_qf12y")
+
+[node name="crab_meat" type="MeshInstance3D" parent="Food/Place4" unique_id=978474347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0, 0)
+material_override = ExtResource("16_niakr")
+mesh = ExtResource("17_38dfo")
+
+[node name="Pot" type="Node3D" parent="." unique_id=353758782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.512, -0.43)
+
+[node name="Body" type="MeshInstance3D" parent="Pot" unique_id=73097471]
+material_override = ExtResource("18_hcf52")
+mesh = ExtResource("19_rl1st")
+
+[node name="Lid" type="MeshInstance3D" parent="Pot" unique_id=1606459443]
+material_override = ExtResource("18_hcf52")
+mesh = ExtResource("20_giqb8")
+
+[node name="Soup" type="MeshInstance3D" parent="Pot" unique_id=1857303052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+material_override = ExtResource("21_0300q")
+mesh = ExtResource("22_1rsov")
+
+[node name="Steam" type="CPUParticles3D" parent="Pot" unique_id=845289215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+cast_shadow = 0
+emitting = false
+amount = 7
+lifetime = 1.8
+mesh = ExtResource("23_a2og4")
+emission_shape = 1
+emission_sphere_radius = 0.05
+direction = Vector3(0, 1, 0)
+spread = 14.0
+gravity = Vector3(0.1, 0.25, 0.04)
+initial_velocity_min = 0.315
+initial_velocity_max = 0.45
+angle_max = 360.0
+scale_amount_min = 0.12
+scale_amount_max = 0.26
+scale_amount_curve = SubResource("Curve_smiuv")
+
+[node name="Use" type="Area3D" parent="." unique_id=1258574401 node_paths=PackedStringArray("of")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, -0.13)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("24_yw0dq")
+part = &"grate"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=536903474]
+shape = SubResource("BoxShape3D_ayk1c")
+
+[node name="UseFire" type="Area3D" parent="." unique_id=948486630 node_paths=PackedStringArray("of")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, -0.28)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("24_yw0dq")
+part = &"fire"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="UseFire" unique_id=1681583812]
+shape = SubResource("BoxShape3D_u1cy7")
+
+[node name="UsePot" type="Area3D" parent="." unique_id=2077856305 node_paths=PackedStringArray("of")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, -0.43)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("24_yw0dq")
+part = &"pot"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="UsePot" unique_id=1148329921]
+shape = SubResource("BoxShape3D_otwu4")

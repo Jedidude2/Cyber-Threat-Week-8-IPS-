@@ -11,6 +11,7 @@ const ELBOW := Vector3(0.36, -0.40, -0.06) ## where the elbow likes to be, measu
 const SHOULDER := Vector3(0.30, -0.52, 0.06) ## lower than a real one, so your upper arm never gets in the way of what you see
 const OUTWARDS := Vector3(-0.85, -0.30, -0.1) ## the way a hand comes in when the handle points straight along the arm
 const LONG := 0.2333 ## metres from the elbow to the wrist
+const LONGEST := 1.45 ## how many times as long it can get, see _reach()
 const ROUND: Array[StringName] = [&"hold", &"thick", &"fist"] ## the fist can go any way round these
 const MOST_OUT := 26.0 ## degrees the wrist can bend towards the little finger
 const MOST_IN := 16.0 ## and towards the thumb
@@ -25,8 +26,12 @@ const FLIP := Basis(Vector3(-1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1))
 
 @onready var bones: Skeleton3D = $Bones
 
+var edge := 0.6745 ## where the bottom of the picture is, for every metre ahead of the eyes. hands.gd keeps it right
+var hand_at := Transform3D.IDENTITY ## where the hand is, seen from this node. Bodies copy it, see body.gd
+
 var _turns: Array[Quaternion] = []
 var _seat := Transform3D.IDENTITY
+var _sits := Transform3D.IDENTITY # the same, with the hand rolled round the handle
 var _wrist := Vector3(0.28, -0.24, -0.36)
 var _which: Array[int] = []
 var _part := {}
@@ -58,40 +63,100 @@ func hold_on(handle: Transform3D, grip: StringName, delta: float) -> void:
 		handle = Transform3D(FLIP * handle.basis * FLIP, FLIP * handle.origin)
 	handle = handle.orthonormalized()
 	var quick := 1.0 if _new else 1.0 - exp(-16.0 * delta)
+	if _new:
+		_wrist = handle.origin + Vector3(0.05, -0.03, 0.06)
 	_new = false
 	var hand: Transform3D
-	var way: Vector3 # of the forearm, from the elbow to the wrist
+	var way: Array # of the forearm: see _aim()
+	var stretch := 1.0
 	if grip in ROUND:
 		var ahead := -handle.basis.z
-		var from := (_wrist - ELBOW).normalized()
-		var angle := rad_to_deg(ahead.angle_to(from))
-		var over := (from - ahead * from.dot(ahead)) + (OUTWARDS - ahead * OUTWARDS.dot(ahead)) * 0.3
-		over = over.normalized()
 		# a handle can lie more or less across the palm, which saves the wrist from bending too far
 		var sorts: Array = [grips["hold_0"], grips["hold_1"], grips["hold_2"]] if grip == &"hold" else [grips[String(grip)]]
 		var widest := _opens(sorts[0][0])
 		var least := _opens(sorts[-1][0])
-		angle = _soft(angle, least - MOST_OUT, widest + MOST_IN)
-		var lean := 0.0 if sorts.size() == 1 else clampf(inverse_lerp(widest, least, clampf(angle + 8.0, least, widest)), 0.0, 1.0) * (sorts.size() - 1)
+		way = _way(ahead, _wrist, least - MOST_OUT, widest + MOST_IN)
+		stretch = _reach(_wrist, way)
+		var lean := 0.0 if sorts.size() == 1 else clampf(inverse_lerp(widest, least, clampf(way[2] + 8.0, least, widest)), 0.0, 1.0) * (sorts.size() - 1)
 		var a := int(minf(lean, sorts.size() - 1))
 		var b := mini(a + 1, sorts.size() - 1)
 		_bend(sorts[a], sorts[b], lean - a, quick)
 		var knuckles := _seat.basis * Vector3.FORWARD
-		var want := handle.basis.inverse() * over.rotated(ahead, -BACK)
+		var want := handle.basis.inverse() * (way[1] as Vector3).rotated(ahead, -BACK)
 		var turn := atan2(want.y, want.x) - atan2(knuckles.y, knuckles.x)
-		hand = handle * Transform3D(Basis(Vector3.BACK, turn), Vector3.ZERO) * _seat
-		way = ahead * cos(deg_to_rad(angle)) + over * sin(deg_to_rad(angle))
+		_sits = Transform3D(Basis(Vector3.BACK, turn), Vector3.ZERO) * _seat
+		hand = handle * _sits
 	else:
 		var one: Array = grips.get(String(grip), grips["rest"])
 		_bend(one, one, 0.0, quick)
+		_sits = _seat
 		hand = handle * _seat
-		var ahead := hand.basis * Vector3.FORWARD
-		way = (hand.origin - ELBOW).normalized()
-		var bent := ahead.angle_to(way)
-		if bent > 0.85:
-			way = ahead.slerp(way, 0.85 / bent).normalized()
-	_wrist = hand.origin
-	_place(hand, -way)
+		_wrist = hand.origin
+		way = _way(hand.basis * Vector3.FORWARD, _wrist, -1.0, 54.0)
+		stretch = _reach(_wrist, way)
+	_wrist = _wrist.lerp(hand.origin, 0.5) # the hand turns with the elbow and the elbow follows the hand, so not too quick
+	hand_at = hand
+	_place(hand, -way[0], LONG * stretch)
+
+
+# ---------------------------------------------------------------- nobody may ever see where an arm ends
+
+## The way of the forearm. The elbow stays where it likes to be if it is out of the picture there, or else it goes down,
+## just as far as it has to. So a tool can put your hands anywhere.
+func _way(ahead: Vector3, wrist: Vector3, low: float, high: float) -> Array:
+	var from := (wrist - ELBOW).normalized()
+	var way := _aim(ahead, from, low, high)
+	if _seen(wrist - way[0] * LONG) <= 0.0:
+		return way
+	var best := Vector3(-0.12, 1.0, -edge).normalized() # straight out over the bottom edge
+	var furthest := _aim(ahead, best, low, high)
+	if _seen(wrist - furthest[0] * LONG) >= 0.0:
+		return furthest
+	var a := 0.0
+	var b := 1.0
+	for i in 9:
+		var middle := (a + b) * 0.5
+		way = _aim(ahead, from.slerp(best, middle), low, high)
+		if _seen(wrist - way[0] * LONG) > 0.0:
+			a = middle
+		else:
+			b = middle
+	return way
+
+
+## Where a forearm can go that wants to go one way, for a wrist that only bends so far.
+## Returns the way, which side of the handle it is on, and the angle between them in degrees.
+func _aim(ahead: Vector3, from: Vector3, low: float, high: float) -> Array:
+	if low < 0.0: # the hand is where it is, and the arm can be anywhere round it
+		var bent := rad_to_deg(ahead.angle_to(from))
+		return [ahead.slerp(from, high / bent).normalized() if bent > high else from, Vector3.ZERO, bent]
+	var over := (from - ahead * from.dot(ahead)) + (OUTWARDS - ahead * OUTWARDS.dot(ahead)) * 0.3
+	over = over.normalized()
+	var angle := _soft(rad_to_deg(ahead.angle_to(from)), low, high)
+	return [ahead * cos(deg_to_rad(angle)) + over * sin(deg_to_rad(angle)), over, angle]
+
+
+## An arm that is held far out has its elbow in the picture wherever that goes. Then the forearm is a little longer.
+func _reach(wrist: Vector3, way: Array) -> float:
+	if _seen(wrist - way[0] * LONG) <= 0.0:
+		return 1.0
+	var falls: float = way[0].y - way[0].z * edge
+	return clampf(_seen(wrist) / maxf(falls, 0.01) / LONG, 1.0, LONGEST)
+
+
+## How far above the bottom edge of the picture a place is, in metres, with a bit to spare for the thickness of an arm.
+func _seen(spot: Vector3) -> float:
+	return spot.y + edge * maxf(-spot.z, 0.0) + 0.045
+
+
+## How one finger bone is bent now, in the order of "fingers".
+func bent(i: int) -> Quaternion:
+	return _turns[i]
+
+
+## Where the hand is on the handle now: takes the hand to the handle.
+func seat_now() -> Transform3D:
+	return _sits
 
 
 ## How wide the angle is between the handle and the back of the hand.
@@ -114,9 +179,9 @@ func _bend(a: Array, b: Array, part: float, quick: float) -> void:
 		bones.set_bone_pose_rotation(_which[i], _turns[i])
 
 
-## Sets the bones from the hand, and the way from the wrist back to the elbow.
-func _place(hand: Transform3D, back: Vector3) -> void:
-	var elbow := hand.origin + back * LONG
+## Sets the bones from the hand, and the way and the distance from the wrist back to the elbow.
+func _place(hand: Transform3D, back: Vector3, long: float) -> void:
+	var elbow := hand.origin + back * long
 	var at_wrist := _between(hand.basis * fore, back) * hand.basis # turned with the hand, but in line with the arm
 	# The twist of the forearm is shared out between the elbow, which can't turn, and the wrist.
 	var side := (SHOULDER - elbow)
@@ -130,8 +195,9 @@ func _place(hand: Transform3D, back: Vector3) -> void:
 	var elbow_rest := bones.get_bone_global_rest(_part["Forearm"]).origin
 	var shoulder_rest := bones.get_bone_global_rest(_part["UpperArm"]).origin
 	bones.set_bone_global_pose(_part["UpperArm"], Transform3D(up, elbow + up * (shoulder_rest - elbow_rest)))
-	bones.set_bone_global_pose(_part["Forearm"], Transform3D(at_elbow, elbow))
-	bones.set_bone_global_pose(_part["Twist"], Transform3D(Basis(back, -twist * 0.5) * at_wrist, hand.origin + back * LONG * 0.5))
+	var longer := _along(fore, long / LONG)
+	bones.set_bone_global_pose(_part["Forearm"], Transform3D(at_elbow * longer, elbow))
+	bones.set_bone_global_pose(_part["Twist"], Transform3D(Basis(back, -twist * 0.5) * at_wrist * longer, hand.origin + back * long * 0.5))
 	bones.set_bone_global_pose(_part["Wrist"], Transform3D(at_wrist, hand.origin))
 	bones.set_bone_global_pose(_part["Hand"], hand)
 

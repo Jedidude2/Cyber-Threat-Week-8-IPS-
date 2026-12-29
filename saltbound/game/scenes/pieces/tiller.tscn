@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tiller.gd" id="1_pse5h"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_rrdw3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tiller_wood.obj" id="3_5hjb3"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="4_wqiat"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tiller_rope.obj" id="5_ih8ee"]
+[ext_resource type="ArrayMesh" path="res://assets/models/helm_wood.obj" id="6_jbscb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/helm_rope.obj" id="7_gooux"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="8_4kb3g"]
+[ext_resource type="ArrayMesh" path="res://assets/models/helm_iron.obj" id="9_ka5bk"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="10_3lkpe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_88tg4"]
+size = Vector3(0.66, 0.8, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hhjvu"]
+size = Vector3(0.9, 0.75, 1.25)
+
+[node name="Tiller" type="Node3D" unique_id=1789531478]
+script = ExtResource("1_pse5h")
+kind = &"tiller"
+
+[node name="TillerWood" type="MeshInstance3D" parent="." unique_id=1814847798]
+material_override = ExtResource("2_rrdw3")
+mesh = ExtResource("3_5hjb3")
+
+[node name="TillerRope" type="MeshInstance3D" parent="." unique_id=701194495]
+material_override = ExtResource("4_wqiat")
+mesh = ExtResource("5_ih8ee")
+
+[node name="Helm" type="Node3D" parent="." unique_id=934361293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.885)
+
+[node name="HelmWood" type="MeshInstance3D" parent="Helm" unique_id=1008713842]
+material_override = ExtResource("2_rrdw3")
+mesh = ExtResource("6_jbscb")
+
+[node name="HelmRope" type="MeshInstance3D" parent="Helm" unique_id=877220501]
+material_override = ExtResource("4_wqiat")
+mesh = ExtResource("7_gooux")
+
+[node name="HelmIron" type="MeshInstance3D" parent="Helm" unique_id=656636913]
+material_override = ExtResource("8_4kb3g")
+mesh = ExtResource("9_ka5bk")
+
+[node name="Solid" type="Node3D" parent="." unique_id=136668650]
+
+[node name="Frame" type="CollisionShape3D" parent="Solid" unique_id=744766753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.62)
+shape = SubResource("BoxShape3D_88tg4")
+
+[node name="Use" type="Area3D" parent="." unique_id=1685238006 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("10_3lkpe")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=1764765463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.25)
+shape = SubResource("BoxShape3D_hhjvu")

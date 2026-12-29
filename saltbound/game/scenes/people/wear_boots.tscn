@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/shop_body_wear.tres" id="1_btfva"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_boots_r.res" id="2_d43kx"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_boots_l.res" id="3_kccvf"]
+
+[node name="Boots" type="Node3D" unique_id=1295012341]
+
+[node name="boots_R" type="MeshInstance3D" parent="." unique_id=423328392]
+material_override = ExtResource("1_btfva")
+mesh = ExtResource("2_d43kx")
+
+[node name="boots_L" type="MeshInstance3D" parent="." unique_id=922456134]
+material_override = ExtResource("1_btfva")
+mesh = ExtResource("3_kccvf")

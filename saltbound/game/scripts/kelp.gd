@@ -42,7 +42,7 @@ func cut(who: Player) -> bool:
 	if who:
 		who.sounds.play("cut_plant", -10.0)
 		who.controls.rumble(0.2, 0.3, 0.12)
-		who.pockets.add(&"seaweed", GIVES)
+		who.pockets.add_or_drop({&"seaweed": GIVES})
 	return true
 
 

@@ -17,11 +17,12 @@ signal rested(bunk: Bunk)
 signal said(text: String, seconds: float) ## a line for your own screen
 signal took_up(thing: Carried) ## you have something big in your arms, or nothing any more
 
-enum Mode { WALK, SWIM, CLIMB }
+enum Mode { WALK, SWIM, CLIMB, DOWN } ## DOWN is on your back: out of health and waiting for your mate, or lying on a bunk
 
 const STAND_HEIGHT := 1.75
 const CROUCH_HEIGHT := 1.15
 const FLAT_HEIGHT := 1.0 ## how much room you need lying flat in the water
+const LYING_EYES := 0.36 ## how high your eyes are over the ground when you lie on your back
 const GROUND := 16 ## the layer for the land and the sea bed, without rocks, trees or ships
 
 @export_group("Walking")
@@ -54,6 +55,7 @@ const GROUND := 16 ## the layer for the land and the sea bed, without rocks, tre
 
 var hud: Hud = null ## your own screen
 var carrying: Carried = null ## something big that you have in your arms or on your shoulder
+var holding_on: Node = null ## something aboard that you have hold of: the tiller, the winch, a boom. See take_hold()
 var own_layer := 0 ## the picture layer that only you see, for your hands and the marks on your own screen
 var body_layer := 0 ## the picture layer of your body, which everyone sees but you
 var mode := Mode.WALK
@@ -74,8 +76,11 @@ var flat := 0.0 ## 0 is upright in the water and 1 is stretched out along it. Yo
 @onready var builder: Builder = $Builder
 @onready var goals: Goals = $Goals
 @onready var outfit: Outfit = $Outfit
+@onready var first_aid: FirstAid = $FirstAid
+@onready var mate: Mate = $Mate
 @onready var hands: Hands = $Camera/Hands
-@onready var camera: Camera3D = $Camera
+@onready var head: Camera3D = $Camera ## where your eyes are. Hang things on this one: your hands and lamps are there
+@onready var camera: Camera3D = $Camera ## the one that draws your picture. With two players that is another one, in your half of the screen. See views.gd
 @onready var shape: CollisionShape3D = $Shape
 @onready var use_ray: RayCast3D = $Camera/UseRay
 
@@ -97,11 +102,13 @@ var _climb_from := Vector3.ZERO
 var _climb_to := Vector3.ZERO
 var _climb_clock := 0.0
 var _climb_after := false # crouch once up, if there is no room to stand
+var _down_after := false # or lie down again, if somebody pulled you up like that
 var _target: Node = null
 var _until_check := 0.0
 var _shake := 0.0
 var _shake_clock := 0.0
 var _pace := 0.0 # how fast you are walking just now, 1 is a normal walk
+var _since_jump := 0.0 # seconds before you can take hold of a ladder again
 var _flat_before := 0.0
 var _roll := 0.0 # how far you lean into a turn under water
 var _turn_speed := 0.0
@@ -116,14 +123,14 @@ func _ready() -> void:
 	platform_wall_layers = 0
 	floor_snap_length = 0.35
 	floor_max_angle = deg_to_rad(50.0)
-	camera.top_level = true
-	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	head.top_level = true
+	head.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	yaw = global_rotation.y
 	global_rotation = Vector3.ZERO
 	use_ray.add_exception(self)
 	own_layer = 1 << (10 + number)
 	body_layer = 1 << (12 + number)
-	camera.cull_mask = 0xFFFFF & ~(body_layer | (0b11 << 10)) | own_layer # everything but your own body and what is meant for the other one
+	head.cull_mask = 0xFFFFF & ~(body_layer | (0b11 << 10)) | own_layer # everything but your own body and what is meant for the other one
 	only_mine(hands)
 
 
@@ -143,6 +150,8 @@ func _process(delta: float) -> void:
 	pitch = clampf(pitch - turn.y, -1.52, 1.52)
 
 	var want := crouched_eyes if crouching else eyes
+	if mode == Mode.DOWN:
+		want = LYING_EYES
 	_eye_height = lerpf(_eye_height, want, 1.0 - exp(-13.0 * delta))
 	var lying := lerpf(_flat_before, flat, Engine.get_physics_interpolation_fraction()) * (eyes - flat_eyes)
 	_lean_into_it(turn.x, delta)
@@ -163,8 +172,21 @@ func _process(delta: float) -> void:
 	_shake_clock += delta
 	var rattle := _shake * _shake * 0.07
 	var turned := Vector3(pitch + sin(_shake_clock * 41.0) * rattle, facing + sin(_shake_clock * 33.0 + 1.0) * rattle, _roll + sin(_shake_clock * 37.0 + 2.0) * rattle * 0.8)
-	camera.global_transform = Transform3D(Basis.from_euler(turned), feet + Vector3.UP * (_eye_height - lying + _dip + _bob))
+	head.global_transform = Transform3D(Basis.from_euler(turned), feet + Vector3.UP * (_eye_height - lying + _dip + _bob))
+	if camera != head:
+		camera.global_transform = head.global_transform
 	eyes_under = camera.global_position.y < Sea.height_at(camera.global_position.x, camera.global_position.z) - 0.02
+
+
+## Which camera draws your picture from now on. Nothing is the one in your own head, as with one player.
+func look_through(eye: Camera3D) -> void:
+	camera = eye if eye else head
+	if eye:
+		eye.near = head.near
+		eye.far = head.far
+		eye.cull_mask = head.cull_mask
+		eye.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		eye.global_transform = head.global_transform
 
 
 ## Under water you roll a little into a turn, and sway as you hang there.
@@ -180,12 +202,15 @@ func _lean_into_it(turned: float, delta: float) -> void:
 # ---------------------------------------------------------------- every physics step: moving
 
 func _physics_process(delta: float) -> void:
+	if holding_on and (mode != Mode.WALK or ship == null or carrying or builder.active or not is_instance_valid(holding_on)):
+		let_go()
 	depth = Sea.height_at(global_position.x, global_position.z) - global_position.y
 	_flat_before = flat
 	match mode:
 		Mode.WALK: _walk(delta)
 		Mode.SWIM: _swim(delta)
 		Mode.CLIMB: _climb(delta)
+		Mode.DOWN: _lie(delta)
 	_until_check -= delta
 	if _until_check <= 0.0:
 		_until_check = 0.4
@@ -213,6 +238,8 @@ func _get_out_of_the_ground() -> void:
 func _walk(delta: float) -> void:
 	_choose_crouch()
 	var push := controls.move()
+	if holding_on:
+		push = holding_on.call(&"walk", self, push)
 	var sprinting := _choose_sprint(push)
 	var speed := crouch_speed if crouching else (sprint_speed if sprinting else walk_speed)
 	var wading := 0.0 if ship else clampf((depth - 0.3) / 0.9, 0.0, 1.0) # the sea can stand higher than the boards of a big ship
@@ -230,7 +257,9 @@ func _walk(delta: float) -> void:
 	velocity.z = flat.z
 
 	_since_floor = 0.0 if is_on_floor() else _since_floor + delta
-	if is_on_floor():
+	if _hold_the_ladder(want):
+		pass
+	elif is_on_floor():
 		velocity.y = 0.0
 	else:
 		velocity.y = maxf(velocity.y - gravity * delta, -28.0)
@@ -243,6 +272,7 @@ func _walk(delta: float) -> void:
 		if _since_floor < 0.12 and not crouching:
 			velocity.y = sqrt(2.0 * gravity * jump_height) + (ship.velocity_at(global_position).y if ship else 0.0)
 			_since_floor = 1.0
+			_since_jump = 0.5
 			jumped.emit()
 		elif crouching:
 			_crouch_locked = false
@@ -305,6 +335,7 @@ func _swim(delta: float) -> void:
 		velocity.y = lerpf(velocity.y, want.y + lift, ease_in)
 		if too_deep < 0.0:
 			velocity.y = minf(velocity.y, 0.0)
+	velocity.y = outfit.pulls(velocity.y, too_deep, delta)
 	_last_water = Sea.height_at(global_position.x, global_position.z)
 	_last_water_known = true
 
@@ -368,11 +399,81 @@ func _climb(delta: float) -> void:
 	global_position = ship.global_transform * p if ship else p
 	velocity = Vector3.ZERO
 	if t >= 1.0:
-		mode = Mode.WALK
+		mode = Mode.DOWN if _down_after else Mode.WALK
+		_down_after = false
 		_since_floor = 0.0
 		_was_on_floor = true
 		if _climb_after:
 			_crouch_locked = true
+
+
+## Walk into a ladder and you go up it. Step back and you go down. Stand still and you hang on. Jump to let go.
+func _hold_the_ladder(want: Vector3) -> bool:
+	if _since_jump > 0.0:
+		_since_jump -= get_physics_process_delta_time()
+		return false
+	var rungs := Ladder.at(self)
+	if rungs == null:
+		return false
+	var up := want.dot(rungs.ahead())
+	if is_on_floor() and up < 0.3:
+		return false
+	velocity.y = Ladder.PACE * (1.0 if up > 0.3 else (-1.0 if up < -0.3 else 0.0))
+	if up < -0.3: # stay on it on the way down
+		velocity.x = 0.0
+		velocity.z = 0.0
+	if not is_on_floor():
+		_since_floor = 0.0 # so that you can jump off it
+	return true
+
+
+# ---------------------------------------------------------------- on your back
+
+## You go down where you are, and can only look about until get_up().
+func lie_down() -> void:
+	builder.leave()
+	hands.drop_everything()
+	put_down()
+	mode = Mode.DOWN
+	flat = 0.0
+	_flat_before = 0.0
+	effort = 0.0
+	_stand_up_shape(false)
+	pitch = maxf(pitch, 0.5)
+
+
+func get_up() -> void:
+	if mode != Mode.DOWN and not _down_after:
+		return
+	_down_after = false
+	if mode == Mode.DOWN:
+		mode = Mode.WALK # and in deep water that turns into swimming by itself
+	_stand_up_shape(true)
+	_since_floor = 0.0
+	_last_water_known = false
+
+
+## You lie where you fell. In the water you come up and float on your back.
+func _lie(delta: float) -> void:
+	velocity.x = lerpf(velocity.x, 0.0, 1.0 - exp(-2.5 * delta))
+	velocity.z = lerpf(velocity.z, 0.0, 1.0 - exp(-2.5 * delta))
+	if ship == null and depth > 0.15:
+		velocity.y = lerpf(velocity.y, clampf((depth - 0.16) * 5.0, -2.5, 2.6), 1.0 - exp(-7.0 * delta))
+		if is_on_ceiling(): # under a raft. Slide out from there
+			var out := global_position - Drift.of(self).ship.global_position
+			velocity += Vector3(out.x, 0.0, out.z).normalized() * 6.0 * delta
+	else:
+		velocity.y = 0.0 if is_on_floor() else maxf(velocity.y - gravity * delta, -28.0)
+	move_and_slide()
+	_ride()
+	_was_on_floor = is_on_floor()
+
+
+## Somebody pulls you up to a spot beside them, on a ship or on land.
+func be_pulled_up(spot: Vector3, on: Ship) -> void:
+	var was_down := mode == Mode.DOWN
+	_start_climb({"spot": spot, "on": on, "low": false})
+	_down_after = was_down
 
 
 # ---------------------------------------------------------------- being carried by a ship
@@ -386,6 +487,7 @@ func _ride() -> void:
 			_board(under.get_collider() as Ship)
 	if ship == null:
 		return
+	velocity = velocity.rotated(Vector3.UP, ship.turned()) # or a jump would drift off to one side while it turns
 	if is_on_floor():
 		ship.add_weight(global_position, weight)
 		global_position = ship.carry(global_position)
@@ -467,6 +569,11 @@ func _find_ledge(lowest: float, highest: float, wet := false) -> Dictionary:
 			if _has_room(spot, tall, level):
 				return {"spot": spot, "on": hit.collider, "low": tall < STAND_HEIGHT}
 	return {}
+
+
+## Could someone stand here?
+func has_room(feet: Vector3) -> bool:
+	return _has_room(feet, STAND_HEIGHT)
 
 
 ## "level" is how upright the ground is: 1 is flat. On a slope the round end of your body sits a little higher.
@@ -578,6 +685,24 @@ func ground() -> StringName:
 	return &"grass" if depth < -1.75 else &"sand"
 
 
+## Takes hold of something that is part of a ship. Your tools are away until you let go. It needs these functions:
+## walk(who, push) -> Vector2 gets your steps first and gives back what is left of them, words(who) is the hint on your
+## screen, pose(who) and grips() are your hands, as in HandTool. If it has let_go(who), that is called when you let go.
+func take_hold(of: Node) -> void:
+	if holding_on == of or carrying or mode != Mode.WALK:
+		return
+	let_go()
+	hands.drop_everything()
+	holding_on = of
+
+
+func let_go() -> void:
+	var was := holding_on
+	holding_on = null
+	if is_instance_valid(was) and was.has_method(&"let_go"):
+		was.call(&"let_go", self)
+
+
 ## Takes something big in your arms. Your tools are away until you put it down.
 func take_up(thing: Carried) -> void:
 	if carrying or builder.active or not (mode == Mode.WALK or (mode == Mode.SWIM and thing.swims)):
@@ -616,10 +741,14 @@ func hand_over() -> Carried:
 
 func _look_for_things() -> void:
 	var found: Node = null
-	if use_ray.is_colliding() and not builder.active: # the same button takes things apart while you build
+	if use_ray.is_colliding() and not builder.active and holding_on == null: # the same button takes things apart while you build
 		var n := use_ray.get_collider() as Node
 		if n and n != carrying and n.has_method(&"use") and (not n.has_method(&"usable") or n.call(&"usable", self)):
 			found = n
+	elif mode == Mode.WALK and not builder.active: # somebody on a boat beside you, close enough to call across to
+		for n in get_tree().get_nodes_in_group(&"hailable"):
+			if n.call(&"can_hail", self):
+				found = n
 	if found != _target:
 		_target = found
 		looking_at.emit(found)
@@ -642,6 +771,12 @@ func say(text: String, seconds := 4.0) -> void:
 	said.emit(text, seconds)
 
 
+## A reminder on your own screen. Call it again and again for as long as it is true.
+func hint(text: String) -> void:
+	if hud:
+		hud.hint(text)
+
+
 func rest(bunk: Bunk) -> void:
 	rested.emit(bunk)
 
@@ -649,6 +784,8 @@ func rest(bunk: Bunk) -> void:
 ## Puts you somewhere, standing still. Used to start, to wake up, and if something goes badly wrong.
 func go_home(at: Transform3D) -> void:
 	put_down()
+	let_go()
+	_down_after = false
 	_board(null)
 	mode = Mode.WALK
 	flat = 0.0

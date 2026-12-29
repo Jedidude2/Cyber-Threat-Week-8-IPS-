@@ -4,6 +4,8 @@ extends Node
 signal changed
 
 const FILE := "user://settings.cfg"
+const SIDE_BY_SIDE := 0
+const STACKED := 1
 
 var mouse_speed := 1.0
 var stick_speed := 1.0
@@ -12,9 +14,12 @@ var volume := 0.7
 var graphics := 0 ## 0 automatic, 1 low, 2 medium, 3 high
 var fullscreen := false
 var rumble := 2 ## how hard controllers shake: 0 off, 1 soft, 2 full. See feel.gd
+var split := SIDE_BY_SIDE ## how two players share the screen
 
 var _slow_for := 0.0
 var _auto_scale := 1.0
+var _scale_alone := 1.0 # what it was before a second player came
+var _two := false
 var _settle := 4.0
 var _until_save := 0.0
 
@@ -37,6 +42,7 @@ func load_all() -> void:
 	graphics = clampi(f.get_value("picture", "graphics", graphics), 0, 3)
 	fullscreen = f.get_value("picture", "fullscreen", fullscreen)
 	rumble = clampi(f.get_value("controller", "rumble", rumble), 0, 2)
+	split = clampi(f.get_value("picture", "split", split), SIDE_BY_SIDE, STACKED)
 
 
 ## Saves in a moment, so that dragging a slider doesn't write the file a hundred times.
@@ -59,11 +65,21 @@ func save_all() -> void:
 	f.set_value("picture", "graphics", graphics)
 	f.set_value("picture", "fullscreen", fullscreen)
 	f.set_value("controller", "rumble", rumble)
+	f.set_value("picture", "split", split)
 	f.save(FILE)
 
 
 func apply() -> void:
 	AudioServer.set_bus_volume_linear(0, volume * volume * 2.0) # squared, so each notch sounds like the same change. 0.7 is as mixed
+	var halves := get_tree().get_nodes_in_group(&"views")
+	if _two == halves.is_empty(): # give the new way a moment, and go back to the old sharpness afterwards
+		_two = not _two
+		_settle = 4.0
+		_slow_for = 0.0
+		if _two:
+			_scale_alone = _auto_scale
+		else:
+			_auto_scale = _scale_alone
 	var view := get_viewport()
 	var shadow_size := 4096
 	match graphics:
@@ -80,7 +96,11 @@ func apply() -> void:
 		_:
 			view.scaling_3d_scale = _auto_scale
 			view.msaa_3d = Viewport.MSAA_4X if _auto_scale > 0.95 else Viewport.MSAA_2X
+	if _two: # two pictures are twice the work. Views makes the shadows shorter as well
+		shadow_size /= 2
 	RenderingServer.directional_shadow_atlas_set_size(shadow_size, true)
+	for half: Viewport in halves:
+		_like_the_window(half, view)
 	if DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 		var now := DisplayServer.window_get_mode()
 		var is_full := now == DisplayServer.WINDOW_MODE_FULLSCREEN or now == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
@@ -89,6 +109,15 @@ func apply() -> void:
 		elif not fullscreen and is_full:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
 	changed.emit()
+
+
+## Half a screen is drawn the same way as the whole window would be, only with simpler shapes far away.
+func _like_the_window(half: Viewport, window: Viewport) -> void:
+	for option: StringName in [&"scaling_3d_mode", &"scaling_3d_scale", &"msaa_3d", &"screen_space_aa", &"use_taa", &"use_debanding", &"use_hdr_2d", &"use_occlusion_culling",
+			&"texture_mipmap_bias", &"anisotropic_filtering_level", &"positional_shadow_atlas_size", &"positional_shadow_atlas_16_bits", &"positional_shadow_atlas_quad_0",
+			&"positional_shadow_atlas_quad_1", &"positional_shadow_atlas_quad_2", &"positional_shadow_atlas_quad_3"]:
+		half.set(option, window.get(option))
+	half.mesh_lod_threshold = window.mesh_lod_threshold * 2.0
 
 
 func _process(delta: float) -> void:

@@ -19,6 +19,7 @@ const STILL_FOR := 0.35 ## seconds it has to lie still on a ship before it count
 @export_range(0.0, 0.9) var slows := 0.25 ## how much slower you walk with it
 @export var swims := false ## you can pick it up and keep hold of it in the water
 @export var precious := false ## it is never tidied away, however many things lie about
+@export var hookable := false ## it floats and is too heavy to pull out of the water, so the hook tows it
 
 var state := State.LOOSE
 var holder: Player = null
@@ -172,11 +173,22 @@ func _physics_process(delta: float) -> void:
 	match state:
 		State.ABOARD:
 			aboard.add_weight(global_position, mass)
-		State.LOOSE:
+		State.LOOSE, State.TOWED:
 			_float()
-			_watch_for_deck(delta)
+			if state == State.LOOSE:
+				_watch_for_deck(delta)
 			if global_position.y < -60.0:
 				queue_free()
+
+
+## It is on the end of a rope: pulled along flat towards this point, at this many metres a second. Set state to TOWED first, call
+## this every physics step, and set it back to LOOSE when the rope is let go.
+func tow(to: Vector3, pace: float) -> void:
+	var way := Vector3(to.x - global_position.x, 0.0, to.z - global_position.z)
+	var want := way.limit_length(1.0) * pace
+	var push := (want - Vector3(linear_velocity.x, 0.0, linear_velocity.z)).limit_length(2.0) * mass * 3.2
+	apply_central_force(push + Vector3.UP * mass * 1.2) # a rope pulls up a little as well, so it rides over the lip of the sand
+	sleeping = false
 
 
 ## The water pushes up on both ends and the middle by as much as is under it, and drags at whatever is wet.
@@ -198,7 +210,8 @@ func _float() -> void:
 		var drift := Drift.of(self)
 		var flow := Vector3.ZERO
 		if drift: # the current is weak where the water is calm, or your logs would wander off
-			flow = Vector3(drift.flow.x, 0.0, drift.flow.y) * 0.3 * smoothstep(0.35, 0.9, Sea.calm_at(global_position.x, global_position.z) / maxf(Sea.roughness, 0.1))
+			var here := drift.flow_at(Vector2(global_position.x, global_position.z))
+			flow = Vector3(here.x, 0.0, here.y) * 0.3 * smoothstep(0.35, 0.9, Sea.calm_at(global_position.x, global_position.z) / maxf(Sea.roughness, 0.1))
 		apply_central_force((flow - linear_velocity) * mass * wet * Vector3(1.3, 2.6, 1.3))
 		apply_torque(-angular_velocity * mass * wet * (size.length_squared() / 12.0) * 2.4)
 		sleeping = false
@@ -216,4 +229,5 @@ func _watch_for_deck(delta: float) -> void:
 	var slip := (linear_velocity - _touching.velocity_at(global_position)).length()
 	_still = _still + delta if slip < 0.35 and angular_velocity.length() < 0.8 else 0.0
 	if _still > STILL_FOR and _touching.deck.covers(_touching.to_local(global_position)):
+		global_transform = _touching.carry_all(global_transform) # the ship has moved on in this step and it has not, yet
 		settle_on(_touching)

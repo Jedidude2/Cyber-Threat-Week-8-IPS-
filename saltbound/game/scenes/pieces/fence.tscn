@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood.tres" id="1_lop6l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fence.obj" id="2_cprbe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3twam"]
+size = Vector3(1.38, 0.98, 0.11)
+
+[node name="Fence" type="Node3D" unique_id=1908760100]
+
+[node name="Look1" type="Node3D" parent="." unique_id=416315880]
+
+[node name="Fence" type="MeshInstance3D" parent="Look1" unique_id=769226512]
+material_override = ExtResource("1_lop6l")
+mesh = ExtResource("2_cprbe")
+
+[node name="Solid" type="Node3D" parent="." unique_id=997091446]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=1711540235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_3twam")

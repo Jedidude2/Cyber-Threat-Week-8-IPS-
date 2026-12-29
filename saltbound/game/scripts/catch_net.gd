@@ -43,7 +43,7 @@ func prompt(_who: Player) -> String:
 func use(who: Player) -> void:
 	if held.is_empty():
 		return
-	var room := who.pockets.room()
+	var room := who.pockets.spare()
 	var left: Array[Flotsam] = []
 	for f in held:
 		if f.fits(room):

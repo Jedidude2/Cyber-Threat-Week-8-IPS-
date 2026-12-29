@@ -284,4 +284,5 @@ func _draw_edge(delta: float) -> void:
 		var paint := _edge.material as ShaderMaterial
 		paint.set_shader_parameter(&"quick", _seen.x)
 		paint.set_shader_parameter(&"slow", _seen.y)
+		paint.set_shader_parameter(&"aspect", _edge.size.x / maxf(_edge.size.y, 1.0))
 		paint.set_shader_parameter(&"shuffle", floorf(_clock * 24.0))

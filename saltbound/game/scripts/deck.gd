@@ -1,9 +1,11 @@
 class_name Deck
 extends Node3D
 ## The square pieces a ship is made of. Adds them, takes them away, and keeps the ship's solid shape to match.
+## A building on land has one too, see plot.gd. What stands above the floor (walls, stairs, roofs) is the business of its Frame.
 ##
 ## Every piece has a cell, two whole numbers. The mast stands on the corner where the first four pieces meet, so
 ## those are (-1, -1), (0, -1), (-1, 0) and (0, 0). They can never be lost, so there is always something to stand on.
+## Floors further up have a storey as well, counted from 1. The deck itself is storey 0.
 
 signal changed
 
@@ -12,9 +14,15 @@ const FARTHEST := 11 ## how many pieces out from the mast you can build
 const FIRST: Array[Vector2i] = [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0)]
 const SIDES: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)] ## bow, right, stern, left
 const MAP_SIZE := 32
+const STOREY := 2.5 ## metres from one floor to the next
+const STOREYS := 3 ## floors one above the other, with the deck itself
 
 var ship: Ship
 var floors: Dictionary[Vector2i, FloorPiece] = {}
+var upper: Dictionary[Vector3i, FloorPiece] = {} ## the floors further up, by cell and storey
+var frame: Frame ## what stands above the floors
+var on_land := false ## it stands on posts in the ground, and not on the water
+var rooted: Array[Vector2i] = FIRST ## the pieces that can never be lost. A building has none
 var middle := Vector2.ZERO ## the centre of all the pieces, measured from the mast
 var half := Vector2(CELL, CELL) ## half the width and half the length of the box they fit in
 var map: ImageTexture ## which cells hold a floor piece, for the sea to keep out from under them
@@ -25,7 +33,12 @@ var _shapes: Array[CollisionShape3D] = []
 ## Called by the ship once it is ready. Pieces already in the scene count as built.
 func start(on: Ship) -> void:
 	ship = on
+	add_to_group(&"decks")
 	map = ImageTexture.create_from_image(Image.create_empty(MAP_SIZE, MAP_SIZE, false, Image.FORMAT_R8))
+	frame = Frame.new()
+	frame.name = "Frame"
+	add_child(frame)
+	frame.start(self)
 	for n in get_children():
 		if n is FloorPiece:
 			_take_in(n as FloorPiece, cell_at((n as FloorPiece).position))
@@ -38,8 +51,23 @@ static func cell_at(on_ship: Vector3) -> Vector2i:
 	return Vector2i(floori(on_ship.x / CELL), floori(on_ship.z / CELL))
 
 
-static func centre_of(cell: Vector2i) -> Vector3:
-	return Vector3((cell.x + 0.5) * CELL, 0.0, (cell.y + 0.5) * CELL)
+static func centre_of(cell: Vector2i, storey := 0) -> Vector3:
+	return Vector3((cell.x + 0.5) * CELL, storey * STOREY, (cell.y + 0.5) * CELL)
+
+
+## The storey someone whose feet are this high above the deck is on.
+static func storey_at(high: float) -> int:
+	return clampi(floori(high / STOREY + 0.12), 0, STOREYS - 1)
+
+
+## The floor piece here, or null.
+func piece_at(cell: Vector2i, storey := 0) -> FloorPiece:
+	return floors.get(cell) if storey == 0 else upper.get(Vector3i(cell.x, cell.y, storey))
+
+
+## Is there a floor here that things and walls can stand on?
+func has_floor(cell: Vector2i, storey := 0) -> bool:
+	return is_solid(cell) if storey == 0 else upper.has(Vector3i(cell.x, cell.y, storey))
 
 
 ## Is there floor under this point, or within "spare" metres of it? The point is measured from the ship.
@@ -86,7 +114,9 @@ func free_cells() -> Array[Vector2i]:
 
 ## Would everything else still hang together without this piece?
 func holds_without(cell: Vector2i) -> bool:
-	if FIRST.has(cell):
+	if on_land: # every piece stands on posts of its own
+		return true
+	if rooted.has(cell):
 		return false
 	var seen: Dictionary[Vector2i, bool] = {FIRST[0]: true}
 	var todo: Array[Vector2i] = [FIRST[0]]
@@ -100,12 +130,15 @@ func holds_without(cell: Vector2i) -> bool:
 	return seen.size() == floors.size() - 1
 
 
-## Pieces a shark can get its teeth into. It leaves nets alone, so they shelter what is behind them.
+## Pieces a shark can get its teeth into. It leaves nets alone, so they shelter what is behind them, and it can't get at
+## a piece that holds up a wall.
 func bitable() -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
+	if on_land:
+		return out
 	for cell in floors:
 		var p := floors[cell]
-		if p.kind == &"floor" and not p.guarded and not (p.thing is Bunk) and not open_sides(cell).is_empty() and holds_without(cell):
+		if p.kind == &"floor" and not p.guarded and not (p.thing is Bunk) and not open_sides(cell).is_empty() and holds_without(cell) and not frame.holds_up(cell):
 			out.append(cell)
 	return out
 
@@ -122,12 +155,19 @@ func clear_cell() -> Vector2i:
 	return best
 
 
+## Everything that stands on it, on every storey.
 func things() -> Array[Thing]:
 	var out: Array[Thing] = []
 	for cell in floors:
-		if floors[cell].thing:
-			out.append(floors[cell].thing)
+		out.append_array(floors[cell].things())
+	for at in upper:
+		out.append_array(upper[at].things())
 	return out
+
+
+## Kilos of everything that stands on this piece: things, walls, roofs and floors above it.
+func weight_at(cell: Vector2i) -> float:
+	return frame.weight_at(cell)
 
 
 # ---------------------------------------------------------------- building and losing
@@ -138,13 +178,32 @@ func add_floor(kind: StringName, cell: Vector2i) -> FloorPiece:
 	return floors[cell]
 
 
-func add_thing(kind: StringName, cell: Vector2i, turn: int) -> Thing:
+## A floor further up. The storey counts from 1.
+func add_upper(kind: StringName, cell: Vector2i, storey: int) -> FloorPiece:
+	_add_quietly(kind, cell, storey)
+	_refresh()
+	return upper[Vector3i(cell.x, cell.y, storey)]
+
+
+## Stands something on a floor piece. Small things stand in one of its four corners, see Thing.
+func add_thing(kind: StringName, cell: Vector2i, turn: int, storey := 0, corner := 0) -> Thing:
+	var piece := piece_at(cell, storey)
 	var thing: Thing = (load("res://scenes/pieces/%s.tscn" % kind) as PackedScene).instantiate()
-	thing.piece = floors[cell]
+	thing.piece = piece
 	thing.turn = turn
-	floors[cell].thing = thing
+	thing.corner = corner
+	var goes: StringName = Catalogue.RECIPES.get(kind, {}).get("goes", &"on")
+	thing.high = storey * STOREY
+	match goes:
+		&"small":
+			thing.high += piece.thing.top if piece.thing else 0.0
+			piece.small[corner] = thing
+		&"flat":
+			piece.rug = thing
+		_:
+			piece.thing = thing
 	add_child(thing)
-	thing.position = centre_of(cell)
+	thing.position = Thing.stands_at(goes, cell, corner) + Vector3.UP * thing.high
 	thing.rotation.y = -turn * PI / 2.0
 	# Only shapes directly under the ship are solid, so hand them over.
 	for s: CollisionShape3D in thing.get_node("Solid").get_children():
@@ -168,28 +227,50 @@ func unguard(cell: Vector2i) -> void:
 	_refresh()
 
 
-func remove_thing(cell: Vector2i) -> void:
-	var piece := floors[cell]
-	for s in piece.thing.solids:
+func remove_thing(cell: Vector2i, storey := 0) -> void:
+	take_out(piece_at(cell, storey).thing)
+
+
+## Takes away one thing, wherever on the deck it stands.
+func take_out(thing: Thing) -> void:
+	for s in thing.solids:
 		s.queue_free()
-	piece.thing.queue_free()
-	piece.thing = null
+	thing.piece.forget(thing)
+	thing.queue_free()
 	changed.emit()
 
 
+## The piece goes, with all that stands on it. Whatever has nothing left to rest on comes down.
 func remove_floor(cell: Vector2i) -> void:
-	if floors[cell].thing:
-		remove_thing(cell)
-	floors[cell].leaving()
-	floors[cell].queue_free()
+	_drop(floors[cell])
 	floors.erase(cell)
+	frame.settle()
 	_refresh()
 
 
-func _take_in(piece: FloorPiece, cell: Vector2i) -> void:
+func remove_upper(cell: Vector2i, storey: int) -> void:
+	var at := Vector3i(cell.x, cell.y, storey)
+	_drop(upper[at])
+	upper.erase(at)
+	frame.settle()
+	_refresh()
+
+
+func _drop(piece: FloorPiece) -> void:
+	for thing in piece.things():
+		take_out(thing)
+	piece.leaving()
+	piece.queue_free()
+
+
+func _take_in(piece: FloorPiece, cell: Vector2i, storey := 0) -> void:
 	piece.deck = self
 	piece.cell = cell
-	floors[cell] = piece
+	piece.storey = storey
+	if storey == 0:
+		floors[cell] = piece
+	else:
+		upper[Vector3i(cell.x, cell.y, storey)] = piece
 
 
 # ---------------------------------------------------------------- after every change
@@ -216,10 +297,15 @@ func _refresh() -> void:
 			solid.append(cell)
 	for r in _cover(floors.keys()):
 		_box(r, 0.06, 0.16, -0.08)
-	for r in _cover(solid):
-		_box(r, -0.10, 0.48, -0.40)
+	if not on_land: # what floats underneath
+		for r in _cover(solid):
+			_box(r, -0.10, 0.48, -0.40)
+	for storey in range(1, STOREYS):
+		for r in _cover(upper.keys().filter(func(at: Vector3i) -> bool: return at.z == storey).map(func(at: Vector3i) -> Vector2i: return Vector2i(at.x, at.y))):
+			_box(r, 0.06, 0.14, storey * STOREY - 0.07)
 	for cell in floors:
 		floors[cell].refresh()
+	frame.refresh()
 	ship.deck_changed()
 	changed.emit()
 
@@ -270,36 +356,64 @@ func pack() -> Array:
 	for cell in floors:
 		var p := floors[cell]
 		var d := {"x": cell.x, "y": cell.y, "kind": p.kind, "bites": p.bites, "guard": p.guarded, "holds": p.pack()}
-		if p.thing:
-			d["thing"] = {"kind": p.thing.kind, "turn": p.thing.turn, "holds": p.thing.pack()}
+		_pack_things(p, d)
 		out.append(d)
+	for at in upper:
+		var d := {"x": at.x, "y": at.y, "storey": at.z, "kind": upper[at].kind}
+		_pack_things(upper[at], d)
+		out.append(d)
+	out.append_array(frame.pack())
 	return out
 
 
+func _pack_things(p: FloorPiece, d: Dictionary) -> void:
+	if p.thing:
+		d["thing"] = {"kind": p.thing.kind, "turn": p.thing.turn, "holds": p.thing.pack()}
+	var more := []
+	for t in p.things():
+		if t != p.thing:
+			more.append({"kind": t.kind, "turn": t.turn, "corner": t.corner, "holds": t.pack()})
+	if not more.is_empty():
+		d["small"] = more
+
+
+## Swaps everything for what is in this list. It has been through Saves.clean_deck() if it comes from a file.
 func unpack(pieces: Array) -> void:
-	for cell: Vector2i in floors.keys():
-		if floors[cell].thing:
-			remove_thing(cell)
-		floors[cell].free()
+	frame.clear()
+	for p: FloorPiece in floors.values() + upper.values():
+		for thing in p.things():
+			take_out(thing)
+		p.free()
 	floors.clear()
-	for cell in FIRST: # whatever the file says, there is always something to stand on
+	upper.clear()
+	for cell in rooted: # whatever the file says, there is always something to stand on
 		_add_quietly(&"floor", cell)
 	for d: Dictionary in pieces:
 		var cell := Vector2i(int(d.x), int(d.y))
-		if not floors.has(cell):
-			_add_quietly(StringName(d.kind), cell)
-		floors[cell].bites = int(d.get("bites", 0))
-		floors[cell].guarded = bool(d.get("guard", false))
-		floors[cell].unpack(d.get("holds", {}))
+		var storey := int(d.get("storey", 0))
+		if Frame.is_part(StringName(d.kind)):
+			continue
+		if piece_at(cell, storey) == null:
+			_add_quietly(StringName(d.kind), cell, storey)
+		if storey == 0:
+			floors[cell].bites = int(d.get("bites", 0))
+			floors[cell].guarded = bool(d.get("guard", false))
+			floors[cell].unpack(d.get("holds", {}))
+	frame.unpack(pieces)
+	frame.settle()
 	_refresh()
 	for d: Dictionary in pieces:
+		var cell := Vector2i(int(d.x), int(d.y))
+		var storey := int(d.get("storey", 0))
 		if d.has("thing"):
-			var t := add_thing(StringName(d.thing.kind), Vector2i(int(d.x), int(d.y)), int(d.thing.turn))
-			t.unpack(d.thing.get("holds", {}))
+			add_thing(StringName(d.thing.kind), cell, int(d.thing.turn), storey).unpack(d.thing.get("holds", {}))
+		for one: Dictionary in d.get("small", []):
+			add_thing(StringName(one.kind), cell, int(one.turn), storey, int(one.get("corner", 0))).unpack(one.get("holds", {}))
 
 
-func _add_quietly(kind: StringName, cell: Vector2i) -> void:
-	var piece: FloorPiece = (load("res://scenes/pieces/%s.tscn" % kind) as PackedScene).instantiate()
-	piece.position = centre_of(cell)
-	_take_in(piece, cell)
+func _add_quietly(kind: StringName, cell: Vector2i, storey := 0) -> void:
+	var scene := &"foundation" if on_land and kind == &"floor" else kind
+	var piece: FloorPiece = (load("res://scenes/pieces/%s.tscn" % scene) as PackedScene).instantiate()
+	piece.position = centre_of(cell, storey)
+	_take_in(piece, cell, storey)
 	add_child(piece)

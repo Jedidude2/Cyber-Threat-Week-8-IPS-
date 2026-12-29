@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fish.gdshader" id="1_q1e86"]
+[ext_resource type="Texture2D" path="res://assets/textures/triggerfish.webp" id="2_hidjt"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_q1e86")
+shader_parameter/net_strength = 1.0
+shader_parameter/picture = ExtResource("2_hidjt")
+shader_parameter/metres = 0.6
+shader_parameter/sway = Vector4(0.004, -0.03, 0.095, 0.6)
+shader_parameter/flutter = 2.4
+shader_parameter/paddle = 0.35
+shader_parameter/shoulder = Vector3(0.04678, -0.01254, -0.10053)
+shader_parameter/hinge = Vector3(0, -0.0048, -0.27)
+shader_parameter/opens = Vector2(0.5934119, 0.12217305)
+shader_parameter/wing = Vector2(0, 0)
+shader_parameter/shine = 0.22
+shader_parameter/silver = 0.0

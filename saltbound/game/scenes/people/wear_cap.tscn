@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/shop_body_wear.tres" id="1_4ijy2"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_cap.res" id="2_syho8"]
+
+[node name="Cap" type="Node3D" unique_id=1994853684]
+
+[node name="cap" type="MeshInstance3D" parent="." unique_id=1957856184]
+material_override = ExtResource("1_4ijy2")
+mesh = ExtResource("2_syho8")

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood.tres" id="1_l1pj4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wall_a.obj" id="2_ommbt"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wall_b.obj" id="3_xdpua"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wall_c.obj" id="4_4ugmn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_24q0g"]
+size = Vector3(1.38, 2.35, 0.11)
+
+[node name="Wall" type="Node3D" unique_id=402814690]
+
+[node name="Look1" type="Node3D" parent="." unique_id=1289123738]
+
+[node name="WallA" type="MeshInstance3D" parent="Look1" unique_id=936330647]
+material_override = ExtResource("1_l1pj4")
+mesh = ExtResource("2_ommbt")
+
+[node name="Look2" type="Node3D" parent="." unique_id=1251368490]
+visible = false
+
+[node name="WallB" type="MeshInstance3D" parent="Look2" unique_id=275794273]
+material_override = ExtResource("1_l1pj4")
+mesh = ExtResource("3_xdpua")
+
+[node name="Look3" type="Node3D" parent="." unique_id=1054682361]
+visible = false
+
+[node name="WallC" type="MeshInstance3D" parent="Look3" unique_id=1129095813]
+material_override = ExtResource("1_l1pj4")
+mesh = ExtResource("4_4ugmn")
+
+[node name="Solid" type="Node3D" parent="." unique_id=1125437702]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=2063895008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("BoxShape3D_24q0g")

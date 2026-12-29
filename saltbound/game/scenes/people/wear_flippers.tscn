@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/shop_body_gear.tres" id="1_trb0h"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_flippers_r.res" id="2_n4p3y"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_flippers_l.res" id="3_j1s5h"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_flippers_blade_r.res" id="4_pvrke"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_flippers_blade_l.res" id="5_eh5nx"]
+
+[node name="Flippers" type="Node3D" unique_id=51664708]
+
+[node name="flippers_R" type="MeshInstance3D" parent="." unique_id=1827158699]
+material_override = ExtResource("1_trb0h")
+mesh = ExtResource("2_n4p3y")
+
+[node name="flippers_L" type="MeshInstance3D" parent="." unique_id=1452846211]
+material_override = ExtResource("1_trb0h")
+mesh = ExtResource("3_j1s5h")
+
+[node name="flippers_blade_R" type="MeshInstance3D" parent="." unique_id=631487678]
+material_override = ExtResource("1_trb0h")
+mesh = ExtResource("4_pvrke")
+
+[node name="flippers_blade_L" type="MeshInstance3D" parent="." unique_id=1778139993]
+material_override = ExtResource("1_trb0h")
+mesh = ExtResource("5_eh5nx")

@@ -1,14 +1,19 @@
 class_name Hud
 extends Control
 ## What one player sees over the picture: a dot to aim with, what they can use, how they are holding up,
-## what they carry and what to do next.
+## and what to do next. What they carry is in bag_screen.gd and goods_news.gd.
+## SIZE RULE: with two players this screen is half as wide or half as high, so call  hud.fit(panel, Vector2(wide, high))  once with the size your panel was laid out for, and it shrinks when it has to.
+##
+## hud.room is how big this screen is now, and it sends "resized" when that changes. hud.scale_for(Vector2(wide, high)) is
+## the scale on its own, for those who would rather do something cleverer than shrink. A whole screen is 1920 x 1080 at
+## least, half of one is 957 x 1080 or 1920 x 537.
 
 @export var player: Player
 
-const POP_TIME := 2.4 ## seconds a "+2 Timber" stays up
 const GOLD := Color(0.98, 0.72, 0.26)
 const INK := Color(0.04, 0.05, 0.07)
-const ALWAYS: Array[StringName] = [&"timber", &"plastic", &"rope"] ## the goods at the top of the screen even when you have none
+const NARROW := 1400.0 ## a screen less wide than this is half of one, with the other player beside you
+const LOW := 800.0 ## and one less high than this has the other player above or below it
 
 @onready var sight: Sight = $Sight
 @onready var use_label: Label = $Use
@@ -19,9 +24,7 @@ const ALWAYS: Array[StringName] = [&"timber", &"plastic", &"rope"] ## the goods 
 @onready var health: Meter = $Meters/Health
 @onready var water: Meter = $Meters/Water
 @onready var food: Meter = $Meters/Food
-@onready var goods: Control = $Goods
 @onready var tools: Control = $Tools
-@onready var pops: Control = $Pops
 @onready var goal: Control = $Goal
 @onready var fader: ColorRect = $Fade
 
@@ -31,8 +34,11 @@ var _message_time := 0.0
 var _hurt := 0.0
 var _tools_time := 0.0
 var _goal_time := 0.0
-var _until_goods := 0.0
-var _rows: Dictionary[StringName, Dictionary] = {} # the "+2 Timber" lines on show
+var _usual: Dictionary[Control, Array] = {} # where things are on a whole screen, once they have been moved
+
+var room: Vector2: ## how much space there is on this screen, in the units everything is laid out in
+	get:
+		return size
 
 
 func _enter_tree() -> void:
@@ -45,14 +51,13 @@ func _ready() -> void:
 	player.looking_at.connect(_on_looking_at)
 	player.said.connect(say)
 	player.controls.device_changed.connect(_refresh)
-	player.pockets.changed.connect(_show_goods)
-	player.pockets.got.connect(_on_got)
-	player.pockets.no_room.connect(func(kind: StringName) -> void: _pop(&"full_" + kind, kind, "No room for more %s" % Catalogue.GOODS[kind].to_lower(), 0))
 	player.needs.hurt.connect(func(amount: float) -> void: _hurt = clampf(_hurt + amount / 30.0, 0.35, 1.0))
 	player.hands.swapped.connect(func(_tool: StringName) -> void: _show_tools())
 	player.goals.changed.connect(_show_goal)
+	tools.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	resized.connect(_arrange)
+	_arrange()
 	_refresh()
-	_show_goods()
 	_show_tools()
 	_show_goal()
 
@@ -68,34 +73,106 @@ func _process(delta: float) -> void:
 	health.value = player.needs.health
 	water.value = player.needs.water
 	food.value = player.needs.food
-	sight.power = player.hands.hook.power
+	sight.power = maxf(player.hands.hook.power, player.mate.held_for)
+	if player.mate.is_down(): # it gets darker the longer nobody comes
+		fader.modulate.a = lerpf(0.72, 0.30, player.mate.down_for / Mate.DOWN_TIME)
 	_hurt = move_toward(_hurt, 0.0, delta * 1.3)
 	var faint := 0.55 * (1.0 - smoothstep(10.0, 35.0, player.needs.health)) * (0.8 + 0.2 * sin(Time.get_ticks_msec() * 0.006))
 	hurt.visible = maxf(_hurt, faint) > 0.01
 	if hurt.visible:
 		(hurt.material as ShaderMaterial).set_shader_parameter(&"amount", maxf(_hurt, faint))
-	_until_goods -= delta
-	if _until_goods <= 0.0: # what is in the lockers changes too, and counts only while you are aboard
-		_until_goods = 0.25
-		_show_goods()
 	_tools_time -= delta
 	tools.modulate.a = clampf(_tools_time, 0.0, 1.0)
 	_goal_time -= delta
 	goal.modulate = GOLD.lerp(Color.WHITE, clampf(1.0 - _goal_time, 0.0, 1.0))
-	for key: StringName in _rows.keys():
-		var r: Dictionary = _rows[key]
-		r.age += delta
-		(r.line as Control).modulate.a = clampf((POP_TIME - r.age) / 0.5, 0.0, 1.0)
-		if r.age > POP_TIME:
-			(r.line as Control).queue_free()
-			_rows.erase(key)
-	if _thing and is_instance_valid(_thing) and not player.controls.in_list:
+	if is_low() and player.controls.in_list: # there is only room for one or the other
+		goal.modulate.a = 0.0
+	if player.mate.words != "":
+		use_label.visible = true
+		use_label.text = player.mate.words
+	elif _thing and is_instance_valid(_thing) and not player.controls.in_list:
 		_show_use()
 	else:
-		use_label.visible = player.carrying != null and not player.controls.in_list
+		var busy: Node = player.carrying if player.carrying else player.holding_on
+		use_label.visible = is_instance_valid(busy) and not player.controls.in_list
 		if use_label.visible:
-			use_label.text = player.carrying.words(player)
+			use_label.text = busy.call(&"words", player)
 
+
+# ---------------------------------------------------------------- half a screen
+
+## Takes up this part of the window. An empty one means all of it.
+func fill(place: Rect2) -> void:
+	clip_contents = place.has_area()
+	if clip_contents:
+		_put(self, Vector4.ZERO, Vector4(place.position.x, place.position.y, place.end.x, place.end.y))
+	else:
+		_put(self, Vector4(0, 0, 1, 1), Vector4.ZERO)
+
+
+func is_narrow() -> bool:
+	return size.x < NARROW
+
+
+func is_low() -> bool:
+	return size.y < LOW
+
+
+## How much something of this size has to shrink to fit on this screen: 1 if it fits as it is.
+func scale_for(needs: Vector2) -> Vector2:
+	return Vector2.ONE * minf(1.0, minf(size.x / maxf(needs.x, 1.0), size.y / maxf(needs.y, 1.0)))
+
+
+## Shrinks a panel whenever this screen is too small for it. "needs" is the size of screen it was laid out for.
+## It shrinks towards the point it is anchored to: the middle, a corner or an edge.
+func fit(panel: Control, needs: Vector2) -> void:
+	var now := func() -> void:
+		var hangs_on := Vector2(panel.anchor_left + panel.anchor_right, panel.anchor_top + panel.anchor_bottom) * 0.5
+		panel.pivot_offset = (panel.get_parent() as Control).size * hangs_on - panel.position if panel.get_parent() is Control else Vector2.ZERO
+		panel.scale = scale_for(needs)
+	resized.connect(now)
+	panel.resized.connect(now)
+	now.call()
+
+
+## Half a screen has no room for everything in its usual place.
+func _arrange() -> void:
+	for c in _usual:
+		var was := _usual[c]
+		_put(c, was[0], was[1])
+	message.autowrap_mode = TextServer.AUTOWRAP_OFF
+	hints.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	if is_narrow():
+		_move(goal, Vector4(0, 0, 1, 0), Rect2(32, 26, -64, 56))
+		_move(message, Vector4(0, 0, 1, 0), Rect2(40, 200, -80, 60))
+		message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_move(use_label, Vector4(0, 0.5, 1, 0.5), Rect2(20, 46, -40, 50))
+		_move(tools, Vector4(0.5, 1, 0.5, 1), Rect2(-300, -290, 600, 80)) # over the meters
+	elif is_low():
+		_move(message, Vector4(0.5, 0, 0.5, 0), Rect2(-700, 112, 1400, 60))
+		_move(hints, Vector4(1, 1, 1, 1), Rect2(-604, -362, 560, 330))
+		hints.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+
+## anchors: left, top, right, bottom. Where: from those, and the size is on top of what lies between them.
+func _move(c: Control, anchors: Vector4, where: Rect2) -> void:
+	if not _usual.has(c):
+		_usual[c] = [Vector4(c.anchor_left, c.anchor_top, c.anchor_right, c.anchor_bottom), Vector4(c.offset_left, c.offset_top, c.offset_right, c.offset_bottom)]
+	_put(c, anchors, Vector4(where.position.x, where.position.y, where.end.x, where.end.y))
+
+
+func _put(c: Control, anchors: Vector4, offsets: Vector4) -> void:
+	c.anchor_left = anchors.x
+	c.anchor_top = anchors.y
+	c.anchor_right = anchors.z
+	c.anchor_bottom = anchors.w
+	c.offset_left = offsets.x
+	c.offset_top = offsets.y
+	c.offset_right = offsets.z
+	c.offset_bottom = offsets.w
+
+
+# ---------------------------------------------------------------- words
 
 func say(text: String, seconds := 4.0) -> void:
 	message.text = text
@@ -123,42 +200,6 @@ func _show_use() -> void:
 	var words: String = _thing.call(&"prompt", player)
 	use_label.visible = words != ""
 	use_label.text = "[%s]  %s" % [player.controls.button_name(&"interact"), words]
-
-
-func _show_goods() -> void:
-	for row: Control in goods.get_children():
-		var kind := StringName(row.name.to_snake_case())
-		var mine: int = player.pockets.goods.get(kind, 0)
-		var stored := player.pockets.have(kind) - mine
-		row.visible = mine + stored > 0 or kind in ALWAYS
-		(row.get_node("Mine") as Label).text = str(mine)
-		(row.get_node("Stored") as Label).text = "+%d" % stored if stored > 0 else ""
-
-
-func _on_got(kind: StringName, amount: int) -> void:
-	_pop(kind, kind, "", amount)
-
-
-## A line that floats up beside the dot. Getting more of the same thing adds to the line that is already there.
-func _pop(key: StringName, kind: StringName, words: String, amount: int) -> void:
-	if not _rows.has(key):
-		var line := HBoxContainer.new()
-		line.add_theme_constant_override("separation", 10)
-		var picture := TextureRect.new()
-		picture.texture = Catalogue.icon(kind)
-		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		picture.custom_minimum_size = Vector2(46, 46)
-		picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		line.add_child(picture)
-		var label := Label.new()
-		label.add_theme_font_size_override("font_size", 34)
-		line.add_child(label)
-		pops.add_child(line)
-		_rows[key] = {"line": line, "label": label, "age": 0.0, "amount": 0}
-	var r := _rows[key]
-	r.age = 0.0
-	r.amount += amount
-	(r.label as Label).text = words if words != "" else "+%d  %s" % [r.amount, Catalogue.GOODS[kind]]
 
 
 func _show_tools() -> void:

@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=4]
+
+[ext_resource type="Shader" path="res://shaders/trunk.gdshader" id="1_g1gde"]
+[ext_resource type="Texture2D" path="res://assets/textures/bark.webp" id="2_qhsyh"]
+[ext_resource type="Texture2D" path="res://assets/textures/sea.png" id="3_1367j"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_g1gde")
+shader_parameter/picture = ExtResource("2_qhsyh")
+shader_parameter/strokes = ExtResource("3_1367j")
+shader_parameter/fresh = Color(0.98, 0.8, 0.5, 1)
+shader_parameter/rind = Color(0.45, 0.28, 0.15, 1)
+shader_parameter/hatching = 0.5
+shader_parameter/hatch_gap = 0.035
+shader_parameter/many = 0
+shader_parameter/cut_a = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cut_b = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cut_mid = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/cut_up = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/lid = Vector4(0, 1000, 0, 0)
+shader_parameter/base = Vector4(0, -1000, 0, 0)
+shader_parameter/core = Vector3(0, 0, 0)
+shader_parameter/grain = Vector3(0, 1, 0)
+shader_parameter/thick = 1.0

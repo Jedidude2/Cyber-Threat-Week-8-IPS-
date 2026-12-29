@@ -85,12 +85,29 @@ func _run() -> void:
 
 
 func _make(what: Variant) -> Node3D:
+	if what is String and (what as String).begins_with("worn:"):
+		return _worn((what as String).trim_prefix("worn:"))
 	if what is String and (what as String).begins_with("res://"):
 		var scene: Node3D = (load(what) as PackedScene).instantiate()
 		for n: Node in scene.find_children("*", "", true, false) + [scene]:
 			n.set_script(null) # it only has to look like itself
 		return scene
 	return Things.make(self, what)
+
+
+## Something to wear, without anybody in it. Of gloves there is only one, so that it is not two dots far apart.
+func _worn(kind: String) -> Node3D:
+	var body: Node3D = (load("res://scenes/body.tscn") as PackedScene).instantiate()
+	body.call(&"wear", Looks.PLAYERS[0])
+	var bones: Node = body.get("bones")
+	for m: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		var title := String(m.name).trim_suffix("_R").trim_suffix("_L")
+		if m.get_parent() != bones or not title.begins_with(kind) or (kind.ends_with("gloves") and String(m.name).ends_with("_L")):
+			m.free()
+		else:
+			m.show()
+	body.set_script(null)
+	return body
 
 
 func _set_up() -> void:

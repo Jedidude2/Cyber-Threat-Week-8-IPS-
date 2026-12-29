@@ -1,0 +1,217 @@
+extends SceneTree
+## Takes pictures of the game with two players.
+## Run:  godot --path game --fixed-fps 60 --script res://workshop/shoot_split.gd -- <folder> <width> <height> <word> [word ...]
+## side  low    how the screen is shared, for the pictures that come after it          one   the second player leaves
+## hour=21.5    the time of day                                                       goods=20  fills both pairs of pockets
+## graphics=2   how good it looks, for all of them. 3 is what everyone gets, 2 is quicker to draw
+## raft  under  menu  menu2  build  craft  land  down  far  offer  unplugged  words  feel  news  bag    each of these is a picture
+
+const NAMES := ["raft", "under", "menu", "menu2", "build", "craft", "land", "down", "far", "offer", "unplugged", "words", "alone", "feel", "news", "bag"]
+
+var _folder := ""
+var _way := "side"
+var world: Node
+var one: Node
+var two: Node
+
+
+func _initialize() -> void:
+	var a := OS.get_cmdline_user_args()
+	_folder = a[0]
+	root.size = Vector2i(int(a[1]), int(a[2]))
+	_run.call_deferred(a.slice(3))
+
+
+func _run(words: PackedStringArray) -> void:
+	var settings := root.get_node("Settings")
+	settings.set("graphics", 3)
+	for w in words:
+		if w.begins_with("graphics="):
+			settings.set("graphics", int(w.trim_prefix("graphics=")))
+	settings.call("apply")
+	(load("res://scripts/warm_up.gd") as GDScript).get("_kept")["not now"] = null
+	_draw(false)
+	change_scene_to_file("res://scenes/world.tscn")
+	await process_frame
+	await process_frame
+	world = current_scene
+	one = world.get("player")
+	for n: String in ["still", "locker"]:
+		(world.get("ship").get("deck") as Object).call("add_thing", StringName(n), Vector2i(0 if n == "still" else -1, -1), 0)
+	await _wait(0.5)
+	for w in words:
+		if w in ["side", "low"]:
+			_way = w
+			settings.set("split", int(w == "low"))
+			settings.call("apply")
+			await _sit_down()
+		elif w == "one":
+			world.call("go_out")
+			two = null
+			await _wait(0.3)
+		elif w.begins_with("hour="):
+			root.get_node("Weather").call("pose", "hour", w.trim_prefix("hour="))
+		elif w.begins_with("goods="):
+			for who: Node in [one, two]:
+				var all := {}
+				for kind: StringName in load("res://scripts/catalogue.gd").GOODS:
+					all[kind] = int(w.trim_prefix("goods="))
+				(who.get("pockets") as Node).call("add_all", all, true)
+		elif w in NAMES:
+			await call("_" + w)
+			await _keep(w)
+			if w == "unplugged":
+				Input.joy_connection_changed.emit(1, true)
+			elif w == "offer":
+				world.get_node("Screen/Seats").call("_show", 0)
+			elif w == "down":
+				(two.get("needs") as Node).call("recover")
+				(two.get("mate") as Node).call("up_again")
+	_draw(true)
+	quit()
+
+
+func _sit_down() -> void:
+	if two == null:
+		two = world.call("come_in", 2, 1) # a controller, number 1
+		await _wait(0.3)
+
+
+func _put(who: Node, at: Vector3, yaw: float, pitch := 0.0, aboard := true) -> void:
+	var ship: Node3D = world.get("ship")
+	var spot := ship.to_global(at + Vector3.UP * 0.05) if aboard else at
+	who.call("go_home", Transform3D(Basis(Vector3.UP, deg_to_rad(yaw) + (ship.global_rotation.y if aboard else 0.0)), spot))
+	who.set("pitch", deg_to_rad(pitch))
+
+
+func _alone() -> void:
+	_put(one, Vector3(-0.8, 0, 1.0), 30.0)
+	await _wait(1.0)
+	_put(one, Vector3(-0.8, 0, 1.0), 30.0)
+	await _wait(0.4)
+
+
+func _raft() -> void:
+	_put(one, Vector3(-1.0, 0, 1.1), -25.0, -6.0)
+	_put(two, Vector3(0.9, 0, -1.0), 150.0, -10.0)
+	await _wait(1.2)
+
+
+func _under() -> void:
+	_put(one, Vector3(-9.0, -5.0, -14.0), -30.0, -8.0, false)
+	_put(two, Vector3(0.9, 0, 1.0), 60.0, -12.0)
+	await _wait(1.5)
+
+
+func _land() -> void:
+	_put(one, Vector3(-20.0, 3.0, -38.0), 40.0, 0.0, false)
+	_put(two, Vector3(-18.5, 3.0, -39.0), 200.0, -5.0, false)
+	await _wait(1.5)
+
+
+func _menu() -> void:
+	_raft()
+	await _wait(1.2)
+	(world.get("menu") as Node).call("open", -1, one)
+	await _wait(0.1)
+
+
+func _menu2() -> void:
+	(world.get("menu") as Node).call("close")
+	await _wait(0.2)
+	(world.get("menu") as Node).call("open", 1, two)
+	await _wait(0.1)
+
+
+func _build() -> void:
+	(world.get("menu") as Node).call("close")
+	_put(one, Vector3(-0.9, 0, 0.9), 20.0, -30.0)
+	_put(two, Vector3(0.9, 0, 0.9), -90.0, -35.0)
+	await _wait(0.8)
+	_put(one, Vector3(-0.9, 0, 0.9), 90.0, -35.0)
+	_put(two, Vector3(0.9, 0, 0.9), -90.0, -35.0)
+	await _wait(0.5)
+	for who: Node in [one, two]:
+		(who.get("builder") as Node).call("start", &"floor")
+	await _wait(0.5)
+
+
+func _craft() -> void:
+	for who: Node in [one, two]:
+		(who.get("builder") as Node).call("leave")
+	await _wait(0.4)
+	(one.get("hud") as Node).get_node("CraftList").call("show_list")
+	(two.get("hud") as Node).get_node("CraftList").call("show_list")
+	await _wait(0.6)
+
+
+func _down() -> void:
+	_put(one, Vector3(-0.6, 0, 1.2), -60.0, -35.0)
+	_put(two, Vector3(0.5, 0, 0.7), 20.0, 0.0)
+	await _wait(0.6)
+	two.get("needs").call("harm", 500.0, &"cut")
+	await _wait(1.5)
+
+
+func _offer() -> void:
+	var seats := world.get_node("Screen/Seats")
+	seats.call("_offer", 1)
+	await _wait(0.2)
+
+
+func _unplugged() -> void:
+	Input.joy_connection_changed.emit(1, false)
+	await _wait(0.2)
+
+
+func _words() -> void:
+	for who: Node in [one, two]:
+		who.call("say", "You passed out and came to on the raft\nWhat you carried is in a bag 12 m away. The gold marker shows where", 9.0)
+	await _wait(0.3)
+
+
+func _news() -> void:
+	for who: Node in [one, two]:
+		for kind: StringName in [&"timber", &"plastic", &"rope"]:
+			(who.get("pockets") as Node).call("add", kind, 3)
+	await _wait(0.4)
+
+
+func _bag() -> void:
+	for who: Node in [one, two]:
+		(who.get("hud") as Node).get_node("BagScreen").call("open_at", &"bag")
+	await _wait(0.6)
+
+
+func _feel() -> void:
+	root.get_node("Settings").set("rumble", 0) # so that both of them see it
+	for who: Node in [one, two]:
+		(load("res://scripts/feel.gd") as GDScript).call("play", who, &"bite", 1.0)
+	await _wait(0.06)
+
+
+func _far() -> void:
+	_put(one, Vector3(-1.0, 0, 1.1), -25.0, -6.0)
+	_put(two, Vector3(18.0, -1.2, 14.0), 40.0, 5.0, false)
+	await _wait(1.0)
+
+
+func _keep(title: String) -> void:
+	_draw(true)
+	for i in 4:
+		await process_frame
+	await RenderingServer.frame_post_draw
+	var image := root.get_texture().get_image()
+	image.save_png("%s/%s_%s.png" % [_folder, title, _way])
+	print("saved ", title, "_", _way, " ", image.get_size())
+	_draw(false)
+
+
+## Vulkan can't skip a picture, so there it waits no longer than it has to.
+func _wait(seconds: float) -> void:
+	await create_timer(minf(seconds, 0.5) if RenderingServer.get_current_rendering_driver_name() == "vulkan" else seconds).timeout
+
+
+func _draw(yes: bool) -> void:
+	if RenderingServer.get_current_rendering_driver_name() != "vulkan":
+		RenderingServer.render_loop_enabled = yes

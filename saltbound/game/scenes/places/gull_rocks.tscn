@@ -30,6 +30,10 @@
 [ext_resource type="ArrayMesh" path="res://scenes/places/parts/old_net.res" id="28_0oe52"]
 [ext_resource type="ArrayMesh" path="res://assets/models/net_floats.obj" id="29_1mktp"]
 [ext_resource type="Script" path="res://scripts/breakers.gd" id="30_w7lb0"]
+[ext_resource type="PackedScene" path="res://scenes/props/stone_c_find.tscn" id="31_2ddfj"]
+[ext_resource type="Script" path="res://scripts/forage.gd" id="32_rm46v"]
+[ext_resource type="PackedScene" path="res://scenes/props/stone_a_find.tscn" id="33_ydgpp"]
+[ext_resource type="PackedScene" path="res://scenes/props/stone_b_find.tscn" id="34_80tcw"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_y8dlw"]
 points = PackedVector3Array(1.0353816, -0.12664483, 1.1845347, -0.24474129, -0.12664483, -1.7490629, -1.5786761, -0.12664483, 1.0780178, -0.6180826, 0.19340672, 0.7045825, 1.6222994, 0.08670198, -0.042288117, -0.99142396, 0.08670198, -1.1087091, 1.8358761, -0.12664483, -0.095546514, 0.5019413, 0.14005435, -1.1622808, 0.7148495, 0.08670198, 1.1845347, -1.1515229, 0.08670198, 1.2913647, -1.2584783, -0.12664483, -0.9486206, 0.82213914, 0.19340672, 0.2778888, 0.66204023, -0.12664483, -1.5354028, -0.56493914, 0.19340672, -0.628757, -1.4185772, 0.08670198, 0.8110993, -0.51146144, -0.12664483, 1.4514531, 1.5156783, 0.08670198, 0.54449403, 0.3418424, 0.08670198, -1.5354028, 1.4087229, 0.08670198, -0.46866855, -0.29821903, 0.08670198, -1.5354028, 1.7823983, -0.12664483, 0.43766397, 0.555419, 0.14005435, 1.0244461, -1.3116218, -0.12664483, 1.4514531, 0.8752826, 0.19340672, -0.042288117, -1.2050005, 0.14005435, 0.6510108, -1.0983794, -0.12664483, -1.2687975, -1.1515229, 0.08670198, -0.7352738, 0.5019413, -0.12664483, 1.3978815, -0.24474129, 0.14005435, -1.3220559, -0.40484023, 0.08670198, 1.2913647, 0.28836468, -0.12664483, -1.7490629, 1.248624, 0.14005435, -0.3085801)
@@ -37,165 +41,196 @@ points = PackedVector3Array(1.0353816, -0.12664483, 1.1845347, -0.24474129, -0.1
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ybcv4"]
 points = PackedVector3Array(1.0353816, -0.12664483, 1.1845347, -0.24474129, -0.12664483, -1.7490629, -1.5786761, -0.12664483, 1.0780178, -0.6180826, 0.19340672, 0.7045825, 1.6222994, 0.08670198, -0.042288117, -0.99142396, 0.08670198, -1.1087091, 1.8358761, -0.12664483, -0.095546514, 0.5019413, 0.14005435, -1.1622808, 0.7148495, 0.08670198, 1.1845347, -1.1515229, 0.08670198, 1.2913647, -1.2584783, -0.12664483, -0.9486206, 0.82213914, 0.19340672, 0.2778888, 0.66204023, -0.12664483, -1.5354028, -0.56493914, 0.19340672, -0.628757, -1.4185772, 0.08670198, 0.8110993, -0.51146144, -0.12664483, 1.4514531, 1.5156783, 0.08670198, 0.54449403, 0.3418424, 0.08670198, -1.5354028, 1.4087229, 0.08670198, -0.46866855, -0.29821903, 0.08670198, -1.5354028, 1.7823983, -0.12664483, 0.43766397, 0.555419, 0.14005435, 1.0244461, -1.3116218, -0.12664483, 1.4514531, 0.8752826, 0.19340672, -0.042288117, -1.2050005, 0.14005435, 0.6510108, -1.0983794, -0.12664483, -1.2687975, -1.1515229, 0.08670198, -0.7352738, 0.5019413, -0.12664483, 1.3978815, -0.24474129, 0.14005435, -1.3220559, -0.40484023, 0.08670198, 1.2913647, 0.28836468, -0.12664483, -1.7490629, 1.248624, 0.14005435, -0.3085801)
 
-[node name="GullRocks" type="Node3D" unique_id=147130418]
+[node name="GullRocks" type="Node3D" unique_id=947707189]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -205)
 
-[node name="Rock" type="StaticBody3D" parent="." unique_id=648642403]
+[node name="Rock" type="StaticBody3D" parent="." unique_id=2012561416]
 
-[node name="Picture" type="MeshInstance3D" parent="Rock" unique_id=529150280]
+[node name="Picture" type="MeshInstance3D" parent="Rock" unique_id=84210703]
 material_override = ExtResource("1_yc1qd")
 mesh = ExtResource("2_ycg2u")
 
-[node name="Shape" type="CollisionShape3D" parent="Rock" unique_id=1056922556]
+[node name="Shape" type="CollisionShape3D" parent="Rock" unique_id=1181051575]
 shape = ExtResource("3_fy734")
 
-[node name="Surf" type="MeshInstance3D" parent="." unique_id=858488521]
+[node name="Surf" type="MeshInstance3D" parent="." unique_id=994821873]
 material_override = ExtResource("4_rnba6")
 cast_shadow = 0
 extra_cull_margin = 2.0
 mesh = ExtResource("5_2ddfj")
 
-[node name="Things" type="Node3D" parent="." unique_id=10075069]
+[node name="Things" type="Node3D" parent="." unique_id=574782827]
 
-[node name="Grit1" type="StaticBody3D" parent="Things" unique_id=560049890]
+[node name="Grit1" type="StaticBody3D" parent="Things" unique_id=914290439]
 transform = Transform3D(-0.9576595, 0, 0.2879033, 0, 1, 0, -0.2879033, 0, -0.9576595, -16, 6.4332423, 7.6)
 collision_layer = 17
 
-[node name="Bank" type="MeshInstance3D" parent="Things/Grit1" unique_id=1854976975]
+[node name="Bank" type="MeshInstance3D" parent="Things/Grit1" unique_id=1811890958]
 material_override = ExtResource("6_rm46v")
 mesh = ExtResource("7_ydgpp")
 
-[node name="Shape" type="CollisionShape3D" parent="Things/Grit1" unique_id=2028432695]
+[node name="Shape" type="CollisionShape3D" parent="Things/Grit1" unique_id=2107781492]
 shape = SubResource("ConvexPolygonShape3D_y8dlw")
 
-[node name="Grit2" type="StaticBody3D" parent="Things" unique_id=784966922]
+[node name="Grit2" type="StaticBody3D" parent="Things" unique_id=1006006755]
 transform = Transform3D(-0.91113025, 0, -0.4121185, 0, 1, 0, 0.4121185, 0, -0.91113025, -9, 0.80969954, -12.7)
 collision_layer = 17
 
-[node name="Bank" type="MeshInstance3D" parent="Things/Grit2" unique_id=915168531]
+[node name="Bank" type="MeshInstance3D" parent="Things/Grit2" unique_id=1131774818]
 material_override = ExtResource("6_rm46v")
 mesh = ExtResource("7_ydgpp")
 
-[node name="Shape" type="CollisionShape3D" parent="Things/Grit2" unique_id=419790409]
+[node name="Shape" type="CollisionShape3D" parent="Things/Grit2" unique_id=400233466]
 shape = SubResource("ConvexPolygonShape3D_ybcv4")
 
-[node name="Nest1" type="MultiMeshInstance3D" parent="Things" unique_id=1783631895]
+[node name="Nest1" type="MultiMeshInstance3D" parent="Things" unique_id=1893856958]
 material_override = ExtResource("8_80tcw")
 cast_shadow = 0
 visibility_range_end = 71.2
 multimesh = ExtResource("9_j8ic4")
 
-[node name="Eggs1" type="MultiMeshInstance3D" parent="Things" unique_id=1350464803]
+[node name="Eggs1" type="MultiMeshInstance3D" parent="Things" unique_id=1798106972]
 material_override = ExtResource("10_we3dt")
 cast_shadow = 0
 visibility_range_end = 71.2
 multimesh = ExtResource("11_yr2jd")
 
-[node name="Nest2" type="MultiMeshInstance3D" parent="Things" unique_id=200911303]
+[node name="Nest2" type="MultiMeshInstance3D" parent="Things" unique_id=281139305]
 material_override = ExtResource("8_80tcw")
 cast_shadow = 0
 visibility_range_end = 71.2
 multimesh = ExtResource("12_7g1mp")
 
-[node name="Eggs2" type="MultiMeshInstance3D" parent="Things" unique_id=71849328]
+[node name="Eggs2" type="MultiMeshInstance3D" parent="Things" unique_id=1299693655]
 material_override = ExtResource("10_we3dt")
 cast_shadow = 0
 visibility_range_end = 71.2
 multimesh = ExtResource("13_4yv7m")
 
-[node name="Nest3" type="MultiMeshInstance3D" parent="Things" unique_id=751380680]
+[node name="Nest3" type="MultiMeshInstance3D" parent="Things" unique_id=888736173]
 material_override = ExtResource("8_80tcw")
 cast_shadow = 0
 visibility_range_end = 71.2
 multimesh = ExtResource("14_tsdwf")
 
-[node name="Eggs3" type="MultiMeshInstance3D" parent="Things" unique_id=1776099872]
+[node name="Eggs3" type="MultiMeshInstance3D" parent="Things" unique_id=1082166984]
 material_override = ExtResource("10_we3dt")
 cast_shadow = 0
 visibility_range_end = 71.2
 multimesh = ExtResource("15_x828c")
 
-[node name="Nest4" type="MultiMeshInstance3D" parent="Things" unique_id=1331927538]
+[node name="Nest4" type="MultiMeshInstance3D" parent="Things" unique_id=1356409699]
 material_override = ExtResource("8_80tcw")
 cast_shadow = 0
 visibility_range_end = 71.2
 multimesh = ExtResource("16_tuiia")
 
-[node name="Eggs4" type="MultiMeshInstance3D" parent="Things" unique_id=497675986]
+[node name="Eggs4" type="MultiMeshInstance3D" parent="Things" unique_id=1555812672]
 material_override = ExtResource("10_we3dt")
 cast_shadow = 0
 visibility_range_end = 71.2
 multimesh = ExtResource("17_r4ipp")
 
-[node name="Spinifex1" type="MultiMeshInstance3D" parent="Things" unique_id=1764388122]
+[node name="Spinifex1" type="MultiMeshInstance3D" parent="Things" unique_id=1839628938]
 material_override = ExtResource("18_yj0rr")
 visibility_range_end = 101.2
 multimesh = ExtResource("19_cgfsd")
 
-[node name="Spinifex2" type="MultiMeshInstance3D" parent="Things" unique_id=177163885]
+[node name="Spinifex2" type="MultiMeshInstance3D" parent="Things" unique_id=4789961]
 material_override = ExtResource("18_yj0rr")
 visibility_range_end = 101.2
 multimesh = ExtResource("20_pdnph")
 
-[node name="Pile13" type="MeshInstance3D" parent="Things" unique_id=1580586659]
+[node name="Pile13" type="MeshInstance3D" parent="Things" unique_id=1885137261]
 transform = Transform3D(1.6836354, 0.07761633, 0, -0.11412913, 1.1447464, -0.02499511, -0.0016906569, 0.01695775, 1.6873149, -15.606824, 6.4043655, 5.483903)
 material_override = ExtResource("21_3gho8")
 mesh = ExtResource("22_spmuq")
 
-[node name="Pile14" type="MeshInstance3D" parent="Things" unique_id=1216759550]
+[node name="Pile14" type="MeshInstance3D" parent="Things" unique_id=1452322359]
 transform = Transform3D(0.54790133, 0.08038895, 1.5252717, -0.1338239, 1.0999912, -0.07730614, -1.5239817, -0.067691036, 0.5551535, -15.59874, 6.5743656, 5.4957366)
 material_override = ExtResource("23_y3kor")
 mesh = ExtResource("24_fwayc")
 
-[node name="Pile15" type="MeshInstance3D" parent="Things" unique_id=457102939]
+[node name="Pile15" type="MeshInstance3D" parent="Things" unique_id=1184633167]
 transform = Transform3D(1.4673814, -0.040684648, 0.5334966, 0.030453378, 1.0604889, 0.091137, -0.5359766, -0.05112988, 1.46577, -15.599879, 6.7043657, 5.503154)
 material_override = ExtResource("25_8o820")
 mesh = ExtResource("26_pwswi")
 
-[node name="Pile16" type="MeshInstance3D" parent="Things" unique_id=1764102876]
+[node name="Pile16" type="MeshInstance3D" parent="Things" unique_id=1577661547]
 transform = Transform3D(-1.1151617, -0.032235414, -0.40536815, -0.077029645, 0.8042437, 0.07359743, 0.40079546, 0.06487824, -1.1137397, -15.596572, 6.8043656, 5.4948435)
 material_override = ExtResource("23_y3kor")
 mesh = ExtResource("24_fwayc")
 
-[node name="Pile17" type="MeshInstance3D" parent="Things" unique_id=402477153]
+[node name="Pile17" type="MeshInstance3D" parent="Things" unique_id=966232446]
 transform = Transform3D(-0.36761293, -0.026226833, 0.99613225, 0.084067844, 0.7185717, 0.07193929, -0.99332756, 0.07052065, -0.36256245, -15.612052, 6.8943653, 5.489481)
 material_override = ExtResource("25_8o820")
 mesh = ExtResource("26_pwswi")
 
-[node name="Pile18" type="MeshInstance3D" parent="Things" unique_id=149280804]
+[node name="Pile18" type="MeshInstance3D" parent="Things" unique_id=1548361938]
 transform = Transform3D(0.34102803, -0.045250386, -0.59323514, 0.031805065, 0.4653037, -0.058472805, 0.59610784, 0.0010612799, 0.34250438, -15.580398, 6.9643655, 5.5167594)
 material_override = ExtResource("21_3gho8")
 mesh = ExtResource("22_spmuq")
 
-[node name="OldNet" type="MeshInstance3D" parent="Things" unique_id=1398761964]
+[node name="OldNet" type="MeshInstance3D" parent="Things" unique_id=1402141893]
 material_override = ExtResource("27_ljd2m")
 visibility_range_end = 70.0
 mesh = ExtResource("28_0oe52")
 
-[node name="Floats20" type="MeshInstance3D" parent="Things" unique_id=710480133]
+[node name="Floats20" type="MeshInstance3D" parent="Things" unique_id=466016446]
 transform = Transform3D(0.58132243, 0, 0.8136733, 0, 1, 0, -0.8136733, 0, 0.58132243, 6.6, 0.90535474, 11.6)
 material_override = ExtResource("10_we3dt")
 visibility_range_end = 70.0
 mesh = ExtResource("29_1mktp")
 
-[node name="Floats21" type="MeshInstance3D" parent="Things" unique_id=229867626]
+[node name="Floats21" type="MeshInstance3D" parent="Things" unique_id=1147449261]
 transform = Transform3D(-0.67806864, 0, -0.7349986, 0, 1, 0, 0.7349986, 0, -0.67806864, 9.7, 0.772424, 11.2)
 material_override = ExtResource("10_we3dt")
 visibility_range_end = 70.0
 mesh = ExtResource("29_1mktp")
 
-[node name="Floats22" type="MeshInstance3D" parent="Things" unique_id=1166833497]
+[node name="Floats22" type="MeshInstance3D" parent="Things" unique_id=1387225826]
 transform = Transform3D(0.86983675, 0, -0.49333966, 0, 1, 0, 0.49333966, 0, 0.86983675, 10.3, 1.6614087, 12.9)
 material_override = ExtResource("10_we3dt")
 visibility_range_end = 70.0
 mesh = ExtResource("29_1mktp")
 
-[node name="TreasureSpot1" type="Node3D" parent="." unique_id=1395842220]
+[node name="TreasureSpot1" type="Node3D" parent="." unique_id=1979699218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 6.5832424, 7.6)
 
-[node name="TreasureSpot2" type="Node3D" parent="." unique_id=356695430]
+[node name="TreasureSpot2" type="Node3D" parent="." unique_id=1958375181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.9596996, -12.7)
 
-[node name="Breakers" type="Marker3D" parent="." unique_id=1127582872]
+[node name="Breakers" type="Marker3D" parent="." unique_id=892225999]
 script = ExtResource("30_w7lb0")
 spots = PackedVector3Array(-16, 0, 0, -16, 0, 18, 8, 0, -9, 17, 0, 0, 17, 0, 6, 20, 0, -9, 23, 0, -18, 23, 0, 0, 26, 0, -9, 29, 0, -12)
+
+[node name="Forage" type="Node3D" parent="." unique_id=66075233]
+metadata/stone = 4
+
+[node name="Stone1" type="Area3D" parent="Forage" unique_id=2015828288 instance=ExtResource("31_2ddfj")]
+transform = Transform3D(0.18294841, -0.046110515, -0.9820406, -0.46898532, 0.873823, -0.12839851, 0.86405015, 0.48405293, 0.13823937, -10.177329, 0.51661754, -0.069045365)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("32_rm46v")
+
+[node name="Stone2" type="Area3D" parent="Forage" unique_id=496201156 instance=ExtResource("33_ydgpp")]
+transform = Transform3D(0.19464618, -0.0052624936, 0.9808594, 0.0052404515, 0.99997693, 0.0043251235, -0.9808595, 0.0042982777, 0.19466925, -8.269168, 0.74603784, 10.746961)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("32_rm46v")
+
+[node name="Stone3" type="Area3D" parent="Forage" unique_id=1593981998 instance=ExtResource("34_80tcw")]
+transform = Transform3D(0.9542757, -0.04843246, 0.29497832, 0.029030044, 0.9971381, 0.06980576, -0.297515, -0.058050707, 0.95295066, -9.51908, 0.78264344, 5.505284)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("32_rm46v")
+
+[node name="Stone4" type="Area3D" parent="Forage" unique_id=1202916915 instance=ExtResource("31_2ddfj")]
+transform = Transform3D(-0.957311, -0.09943356, 0.2714198, -0.11396395, 0.9927476, -0.038267307, -0.26564628, -0.067565784, -0.9617, -3.0715494, 0.498978, -12.059669)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("32_rm46v")

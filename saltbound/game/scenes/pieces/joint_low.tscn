@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood.tres" id="1_8e3jb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/joint_low.obj" id="2_18mka"]
+
+[node name="JointLow" type="Node3D" unique_id=129009667]
+
+[node name="Look1" type="Node3D" parent="." unique_id=1869698128]
+
+[node name="JointLow" type="MeshInstance3D" parent="Look1" unique_id=783837289]
+material_override = ExtResource("1_8e3jb")
+mesh = ExtResource("2_18mka")

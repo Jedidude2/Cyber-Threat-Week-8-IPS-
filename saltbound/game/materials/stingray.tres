@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/ray.gdshader" id="1_7vw1n"]
+[ext_resource type="Texture2D" path="res://assets/textures/stingray.webp" id="2_qctsq"]
+[ext_resource type="Texture2D" path="res://assets/textures/sand.webp" id="3_j7gnr"]
+[ext_resource type="Texture2D" path="res://assets/textures/sea.png" id="4_t8n4h"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7vw1n")
+shader_parameter/net_strength = 1.0
+shader_parameter/picture = ExtResource("2_qctsq")
+shader_parameter/sand = ExtResource("3_j7gnr")
+shader_parameter/strokes = ExtResource("4_t8n4h")
+shader_parameter/metres = 1.8
+shader_parameter/shine = 0.25
+shader_parameter/root = 0.377
+shader_parameter/tail = 1.0
+shader_parameter/snout = -0.423

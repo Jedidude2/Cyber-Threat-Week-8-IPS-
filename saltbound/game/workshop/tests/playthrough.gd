@@ -276,8 +276,11 @@ func open_and_pick(kind: StringName) -> bool:
 	await wait(lerpf(1.2, 0.3, skill)) # reading it
 	if not list.open:
 		return false
-	var want := Catalogue.RECIPES.keys().find(kind)
-	for i in 20:
+	var want := list.line_of(kind)
+	if want < 0: # it isn't in the list, so it can't be made now
+		await tap(KEY_TAB)
+		return false
+	for i in 60:
 		if list.at == want:
 			break
 		await tap(KEY_S if want > list.at else KEY_W)
@@ -407,7 +410,7 @@ func best_target() -> Flotsam:
 			continue
 		var cost := far - float({&"crate": 7.0, &"barrel": 4.5, &"pallet": 3.0}.get(f.kind, 0.0)) * (0.4 + skill)
 		for good: StringName in f.loot:
-			if Catalogue.GOODS.has(good) and player.pockets.goods.get(good, 0) >= Catalogue.CARRY:
+			if Catalogue.GOODS.has(good) and player.pockets.is_full() and player.pockets.piles().room_for(good) == 0:
 				cost += 6.0
 		if cost < least:
 			least = cost
@@ -547,10 +550,8 @@ func wait(s: float) -> void:
 		await get_tree().physics_frame
 		clock += 1.0 / 60.0
 		lowest_water = minf(lowest_water, player.needs.water)
-		for good in Catalogue.GOODS:
-			if player.pockets.goods.get(good, 0) >= Catalogue.CARRY:
-				full_for += 1.0 / 60.0
-				break
+		if player.pockets.is_full():
+			full_for += 1.0 / 60.0
 	var m := int(clock / 60.0)
 	if m != _last_minute:
 		_last_minute = m

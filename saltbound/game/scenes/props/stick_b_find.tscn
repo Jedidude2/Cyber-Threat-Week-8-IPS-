@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/forage.gd" id="1_subfj"]
+[ext_resource type="Material" path="res://materials/branch.tres" id="2_f8b61"]
+[ext_resource type="ArrayMesh" path="res://assets/models/stick_b.obj" id="3_v4abb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cskls"]
+size = Vector3(0.62, 0.3, 0.5)
+
+[node name="StickB" type="Area3D" unique_id=2035201128]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_subfj")
+kind = &"stick"
+
+[node name="Whole" type="Node3D" parent="." unique_id=897079231]
+
+[node name="StickB" type="MeshInstance3D" parent="Whole" unique_id=664579664]
+material_override = ExtResource("2_f8b61")
+mesh = ExtResource("3_v4abb")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=72537544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+shape = SubResource("BoxShape3D_cskls")

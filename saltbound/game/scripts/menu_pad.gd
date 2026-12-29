@@ -1,6 +1,6 @@
 class_name MenuPad
 extends Node
-## Lets any controller work a menu. Put one inside the menu it should work.
+## Lets a controller work a menu. Put one inside the menu it should work.
 ##
 ## D-pad or left stick: move, and keep moving while held. Left and right: change the line you are on.
 ## Pressing (A) and going back (B) are ui_accept and ui_cancel in the Input Map. Godot leaves both without a
@@ -23,6 +23,8 @@ const D_PAD := {
 
 ## The controller used last, or -1 when it was the mouse or the keyboard.
 var pad := -1
+## With two players the menu belongs to whoever opened it, and the other one's buttons do nothing to it.
+var only: Player = null
 
 @onready var menu: Control = get_parent()
 
@@ -47,6 +49,10 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		_seen[event.device] = true
 	if not menu.is_visible_in_tree():
+		return
+	if only and not only.controls.hears(event):
+		if not event.is_action_pressed(&"pause"): # which brings the menu over to them
+			get_viewport().set_input_as_handled()
 		return
 	if event is InputEventJoypadMotion:
 		if absf((event as InputEventJoypadMotion).axis_value) > PUSHED:
@@ -109,6 +115,8 @@ func _pushed_way() -> Vector2i:
 	for id in Input.get_connected_joypads():
 		ids[id] = true
 	for id: int in ids:
+		if only and not only.controls.has_controller(id):
+			continue
 		for button: JoyButton in D_PAD:
 			if Input.is_joy_button_pressed(id, button):
 				return D_PAD[button]

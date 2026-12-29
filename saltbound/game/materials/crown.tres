@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/crown.gdshader" id="1_2e5t8"]
+[ext_resource type="Texture2D" path="res://assets/textures/leaf.png" id="2_6h43k"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2e5t8")
+shader_parameter/picture = ExtResource("2_6h43k")
+shader_parameter/fresh = Color(0.4, 0.56, 0.18, 1)
+shader_parameter/dry = Color(0.72, 0.55, 0.26, 1)
+shader_parameter/sway = 0.2
+shader_parameter/sway_speed = 1.1
+shader_parameter/glow_through = 0.45
+shader_parameter/blown = Vector3(0, 0, 0)
+shader_parameter/shiver = 0.0
+shader_parameter/nuts = 5.0
+shader_parameter/floor_at = Vector4(0, 1, 0, -1000)

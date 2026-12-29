@@ -1,67 +1,56 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/hud.gd" id="1_ka0sb"]
-[ext_resource type="Shader" path="res://shaders/under.gdshader" id="2_7r3ka"]
-[ext_resource type="Material" path="res://materials/last_breath.tres" id="3_snea0"]
-[ext_resource type="Script" path="res://scripts/last_breath.gd" id="4_mvlge"]
-[ext_resource type="Script" path="res://scripts/bag_marks.gd" id="5_fr0ct"]
-[ext_resource type="Script" path="res://scripts/air_ring.gd" id="6_bp320"]
-[ext_resource type="Shader" path="res://shaders/feel.gdshader" id="7_rmale"]
-[ext_resource type="Script" path="res://scripts/sight.gd" id="8_ocxo2"]
-[ext_resource type="Script" path="res://scripts/tick_box.gd" id="9_x6b1a"]
-[ext_resource type="Script" path="res://scripts/meter.gd" id="10_fmi02"]
-[ext_resource type="Texture2D" path="res://assets/icons/health.png" id="11_nhf3q"]
-[ext_resource type="Texture2D" path="res://assets/icons/water.png" id="12_tjt75"]
-[ext_resource type="Texture2D" path="res://assets/icons/food.png" id="13_lvrsu"]
-[ext_resource type="Texture2D" path="res://assets/icons/timber.png" id="14_ydkem"]
-[ext_resource type="Texture2D" path="res://assets/icons/plastic.png" id="15_6d1ax"]
-[ext_resource type="Texture2D" path="res://assets/icons/rope.png" id="16_3hv7p"]
-[ext_resource type="Texture2D" path="res://assets/icons/scrap.png" id="17_o1o2r"]
-[ext_resource type="Texture2D" path="res://assets/icons/cloth.png" id="18_qn0nn"]
-[ext_resource type="Texture2D" path="res://assets/icons/glass.png" id="19_tks7v"]
-[ext_resource type="Texture2D" path="res://assets/icons/wires.png" id="20_cjy3n"]
-[ext_resource type="Texture2D" path="res://assets/icons/stone.png" id="21_pwa8h"]
-[ext_resource type="Texture2D" path="res://assets/icons/twine.png" id="22_gxo4v"]
-[ext_resource type="Texture2D" path="res://assets/icons/palm_leaf.png" id="23_2l8v3"]
-[ext_resource type="Texture2D" path="res://assets/icons/sand.png" id="24_66st5"]
-[ext_resource type="Texture2D" path="res://assets/icons/charcoal.png" id="25_1dsb4"]
-[ext_resource type="Texture2D" path="res://assets/icons/metal.png" id="26_q0uyn"]
-[ext_resource type="Texture2D" path="res://assets/icons/rubber.png" id="27_ep55p"]
-[ext_resource type="Texture2D" path="res://assets/icons/coconut.png" id="28_dbhui"]
-[ext_resource type="Texture2D" path="res://assets/icons/raw_fish.png" id="29_4hsw7"]
-[ext_resource type="Texture2D" path="res://assets/icons/grilled_fish.png" id="30_tj8l3"]
-[ext_resource type="Texture2D" path="res://assets/icons/smoked_fish.png" id="31_jhjt4"]
-[ext_resource type="Texture2D" path="res://assets/icons/dried_fish.png" id="32_d8y5i"]
-[ext_resource type="Texture2D" path="res://assets/icons/crab_meat.png" id="33_5ymiw"]
-[ext_resource type="Texture2D" path="res://assets/icons/grilled_crab.png" id="34_pca12"]
-[ext_resource type="Texture2D" path="res://assets/icons/seaweed.png" id="35_yu2oy"]
-[ext_resource type="Texture2D" path="res://assets/icons/dried_seaweed.png" id="36_uud5u"]
-[ext_resource type="Texture2D" path="res://assets/icons/stew.png" id="37_tg5fl"]
-[ext_resource type="Texture2D" path="res://assets/icons/bandage.png" id="38_3oy6q"]
-[ext_resource type="Texture2D" path="res://assets/icons/lift_bag.png" id="39_57rap"]
-[ext_resource type="Texture2D" path="res://assets/icons/hook.png" id="40_gc6e5"]
-[ext_resource type="Texture2D" path="res://assets/icons/spear.png" id="41_trlvm"]
-[ext_resource type="Texture2D" path="res://assets/icons/locker.png" id="42_8dgfj"]
-[ext_resource type="PackedScene" path="res://scenes/craft_list.tscn" id="43_lk8e5"]
-[ext_resource type="Script" path="res://scripts/craft_list.gd" id="44_4alk3"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_frrke"]
+[ext_resource type="Shader" path="res://shaders/under.gdshader" id="2_vh1iw"]
+[ext_resource type="Material" path="res://materials/last_breath.tres" id="3_fgtve"]
+[ext_resource type="Script" path="res://scripts/last_breath.gd" id="4_03o4m"]
+[ext_resource type="Script" path="res://scripts/bag_marks.gd" id="5_dl6ww"]
+[ext_resource type="Script" path="res://scripts/visor.gd" id="6_8f8xv"]
+[ext_resource type="Script" path="res://scripts/air_ring.gd" id="7_v0qwq"]
+[ext_resource type="Shader" path="res://shaders/feel.gdshader" id="8_yawqa"]
+[ext_resource type="Script" path="res://scripts/spear_marks.gd" id="9_qccye"]
+[ext_resource type="Script" path="res://scripts/mate_mark.gd" id="10_flipt"]
+[ext_resource type="Script" path="res://scripts/sight.gd" id="11_uorui"]
+[ext_resource type="Script" path="res://scripts/tick_box.gd" id="12_wi3kw"]
+[ext_resource type="Script" path="res://scripts/meter.gd" id="13_ka0sb"]
+[ext_resource type="Texture2D" path="res://assets/icons/health.png" id="14_7r3ka"]
+[ext_resource type="Texture2D" path="res://assets/icons/water.png" id="15_snea0"]
+[ext_resource type="Texture2D" path="res://assets/icons/food.png" id="16_mvlge"]
+[ext_resource type="Texture2D" path="res://assets/icons/hook.png" id="17_fr0ct"]
+[ext_resource type="Texture2D" path="res://assets/icons/spear.png" id="18_bp320"]
+[ext_resource type="Texture2D" path="res://assets/icons/axe.png" id="19_rmale"]
+[ext_resource type="Texture2D" path="res://assets/icons/rod.png" id="20_ocxo2"]
+[ext_resource type="Texture2D" path="res://assets/icons/locker.png" id="21_x6b1a"]
+[ext_resource type="Texture2D" path="res://assets/icons/paddle.png" id="22_fmi02"]
+[ext_resource type="Texture2D" path="res://assets/icons/spear_gun.png" id="23_nhf3q"]
+[ext_resource type="Script" path="res://scripts/goods_news.gd" id="24_tjt75"]
+[ext_resource type="PackedScene" path="res://scenes/bag_screen.tscn" id="25_lvrsu"]
+[ext_resource type="Script" path="res://scripts/bag_screen.gd" id="26_ydkem"]
+[ext_resource type="PackedScene" path="res://scenes/craft_list.tscn" id="27_6d1ax"]
+[ext_resource type="Script" path="res://scripts/craft_list.gd" id="28_3hv7p"]
+[ext_resource type="Script" path="res://scripts/fishing_gauge.gd" id="29_o1o2r"]
+[ext_resource type="Script" path="res://scripts/catch_card.gd" id="30_qn0nn"]
+[ext_resource type="Script" path="res://scripts/drawn.gd" id="31_tks7v"]
+[ext_resource type="Script" path="res://scripts/log_book.gd" id="32_cjy3n"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0y01w"]
-shader = ExtResource("2_7r3ka")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pwa8h"]
+shader = ExtResource("2_vh1iw")
 shader_parameter/colour = Color(0.01, 0.1, 0.13, 0.75)
 shader_parameter/amount = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ycs2y"]
-shader = ExtResource("2_7r3ka")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gxo4v"]
+shader = ExtResource("2_vh1iw")
 shader_parameter/colour = Color(0.55, 0.05, 0.03, 0.9)
 shader_parameter/amount = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vepe5"]
-shader = ExtResource("7_rmale")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2l8v3"]
+shader = ExtResource("8_yawqa")
 shader_parameter/quick = 0.0
 shader_parameter/slow = 0.0
 shader_parameter/shuffle = 0.0
+shader_parameter/aspect = 1.778
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eeue3"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_66st5"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
@@ -73,7 +62,7 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.04, 0.05, 0.07, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s6kjl"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1dsb4"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
@@ -85,7 +74,7 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.04, 0.05, 0.07, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_21fqs"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q0uyn"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
@@ -97,7 +86,7 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.04, 0.05, 0.07, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eavr3"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ep55p"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
@@ -109,7 +98,7 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.04, 0.05, 0.07, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gggeu"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dbhui"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
@@ -121,7 +110,7 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.04, 0.05, 0.07, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ldd0d"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4hsw7"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
@@ -133,7 +122,7 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.04, 0.05, 0.07, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qt8l3"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tj8l3"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
@@ -145,72 +134,96 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.04, 0.05, 0.07, 1)
 
-[node name="Hud" type="Control" unique_id=974073323]
+[node name="Hud" type="Control" unique_id=323491392]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-script = ExtResource("1_ka0sb")
+script = ExtResource("1_frrke")
 
-[node name="Under" type="ColorRect" parent="." unique_id=1768855314]
+[node name="Under" type="ColorRect" parent="." unique_id=146657921]
 visible = false
-material = SubResource("ShaderMaterial_0y01w")
+material = SubResource("ShaderMaterial_pwa8h")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="LastBreath" type="ColorRect" parent="." unique_id=1615429126]
+[node name="LastBreath" type="ColorRect" parent="." unique_id=1691353609]
 visible = false
-material = ExtResource("3_snea0")
+material = ExtResource("3_fgtve")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-script = ExtResource("4_mvlge")
+script = ExtResource("4_03o4m")
 
-[node name="Hurt" type="ColorRect" parent="." unique_id=891833407]
+[node name="Hurt" type="ColorRect" parent="." unique_id=528621127]
 visible = false
-material = SubResource("ShaderMaterial_ycs2y")
+material = SubResource("ShaderMaterial_gxo4v")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="BagMarks" type="Control" parent="." unique_id=50941424]
+[node name="BagMarks" type="Control" parent="." unique_id=381220916]
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-script = ExtResource("5_fr0ct")
+script = ExtResource("5_dl6ww")
 
-[node name="AirRing" type="Control" parent="." unique_id=1551622683]
+[node name="Visor" type="Control" parent="." unique_id=1398786819]
 anchors_preset = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-mouse_filter = 2
-script = ExtResource("6_bp320")
-
-[node name="FeelEdge" type="ColorRect" parent="." unique_id=1507091667]
-material = SubResource("ShaderMaterial_vepe5")
-layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
+script = ExtResource("6_8f8xv")
 
-[node name="Sight" type="Control" parent="." unique_id=1032404512]
+[node name="AirRing" type="Control" parent="." unique_id=287785608]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 mouse_filter = 2
-script = ExtResource("8_ocxo2")
+script = ExtResource("7_v0qwq")
 
-[node name="Use" type="Label" parent="." unique_id=2094414344]
+[node name="FeelEdge" type="ColorRect" parent="." unique_id=1734791730]
+material = SubResource("ShaderMaterial_2l8v3")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="SpearMarks" type="Control" parent="." unique_id=1289679752]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+script = ExtResource("9_qccye")
+
+[node name="MateMark" type="Control" parent="." unique_id=1965245784]
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("10_flipt")
+
+[node name="Sight" type="Control" parent="." unique_id=556066268]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+script = ExtResource("11_uorui")
+
+[node name="Use" type="Label" parent="." unique_id=1487761006]
 visible = false
 layout_mode = 0
 anchor_left = 0.5
@@ -224,7 +237,7 @@ offset_bottom = 96.0
 theme_override_font_sizes/font_size = 34
 horizontal_alignment = 1
 
-[node name="Hints" type="Label" parent="." unique_id=1836524798]
+[node name="Hints" type="Label" parent="." unique_id=1213603294]
 layout_mode = 0
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -235,7 +248,7 @@ offset_bottom = -204.0
 theme_override_font_sizes/font_size = 28
 vertical_alignment = 2
 
-[node name="Message" type="Label" parent="." unique_id=853338868]
+[node name="Message" type="Label" parent="." unique_id=1768919743]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 anchor_left = 0.5
@@ -247,7 +260,7 @@ offset_bottom = 210.0
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 
-[node name="Goal" type="HBoxContainer" parent="." unique_id=301752275]
+[node name="Goal" type="HBoxContainer" parent="." unique_id=1431358685]
 layout_mode = 0
 offset_left = 44.0
 offset_top = 36.0
@@ -256,24 +269,24 @@ offset_bottom = 92.0
 mouse_filter = 2
 theme_override_constants/separation = 14
 
-[node name="Tick" type="Control" parent="Goal" unique_id=1021961249]
+[node name="Tick" type="Control" parent="Goal" unique_id=184506210]
 custom_minimum_size = Vector2(38, 44)
 layout_mode = 2
-script = ExtResource("9_x6b1a")
+script = ExtResource("12_wi3kw")
 
-[node name="Lines" type="VBoxContainer" parent="Goal" unique_id=123987663]
+[node name="Lines" type="VBoxContainer" parent="Goal" unique_id=986687140]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Words" type="Label" parent="Goal/Lines" unique_id=977058921]
+[node name="Words" type="Label" parent="Goal/Lines" unique_id=574839503]
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 
-[node name="How" type="Label" parent="Goal/Lines" unique_id=338764774]
+[node name="How" type="Label" parent="Goal/Lines" unique_id=893977343]
 layout_mode = 2
 theme_override_font_sizes/font_size = 29
 
-[node name="Meters" type="VBoxContainer" parent="." unique_id=774389374]
+[node name="Meters" type="VBoxContainer" parent="." unique_id=1916906397]
 layout_mode = 0
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -284,638 +297,28 @@ offset_bottom = -32.0
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Health" type="Control" parent="Meters" unique_id=704608083]
+[node name="Health" type="Control" parent="Meters" unique_id=1840749830]
 custom_minimum_size = Vector2(320, 44)
 layout_mode = 2
-script = ExtResource("10_fmi02")
-picture = ExtResource("11_nhf3q")
+script = ExtResource("13_ka0sb")
+picture = ExtResource("14_7r3ka")
 colour = Color(0.86, 0.3, 0.22, 1)
 
-[node name="Water" type="Control" parent="Meters" unique_id=2100975250]
+[node name="Water" type="Control" parent="Meters" unique_id=441998813]
 custom_minimum_size = Vector2(320, 44)
 layout_mode = 2
-script = ExtResource("10_fmi02")
-picture = ExtResource("12_tjt75")
+script = ExtResource("13_ka0sb")
+picture = ExtResource("15_snea0")
 colour = Color(0.22, 0.68, 0.86, 1)
 
-[node name="Food" type="Control" parent="Meters" unique_id=1168494096]
+[node name="Food" type="Control" parent="Meters" unique_id=261600237]
 custom_minimum_size = Vector2(320, 44)
 layout_mode = 2
-script = ExtResource("10_fmi02")
-picture = ExtResource("13_lvrsu")
+script = ExtResource("13_ka0sb")
+picture = ExtResource("16_mvlge")
 colour = Color(0.9, 0.6, 0.2, 1)
 
-[node name="Goods" type="HBoxContainer" parent="." unique_id=631990065]
-layout_mode = 0
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -804.0
-offset_top = 34.0
-offset_right = -44.0
-offset_bottom = 98.0
-mouse_filter = 2
-theme_override_constants/separation = 26
-alignment = 2
-
-[node name="Timber" type="HBoxContainer" parent="Goods" unique_id=1371684647]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Timber" unique_id=1391530231]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("14_ydkem")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Timber" unique_id=1210407160]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Timber" unique_id=1581834949]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Plastic" type="HBoxContainer" parent="Goods" unique_id=2134345918]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Plastic" unique_id=958703848]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("15_6d1ax")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Plastic" unique_id=259872452]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Plastic" unique_id=1453035670]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Rope" type="HBoxContainer" parent="Goods" unique_id=1244179616]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Rope" unique_id=695360892]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("16_3hv7p")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Rope" unique_id=1255453986]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Rope" unique_id=211848273]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Scrap" type="HBoxContainer" parent="Goods" unique_id=1987277683]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Scrap" unique_id=1640045011]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("17_o1o2r")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Scrap" unique_id=7754908]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Scrap" unique_id=318600258]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Cloth" type="HBoxContainer" parent="Goods" unique_id=1653801103]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Cloth" unique_id=1051391161]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("18_qn0nn")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Cloth" unique_id=682376495]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Cloth" unique_id=1892300684]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Glass" type="HBoxContainer" parent="Goods" unique_id=230349250]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Glass" unique_id=467214596]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("19_tks7v")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Glass" unique_id=316581536]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Glass" unique_id=1452936818]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Wires" type="HBoxContainer" parent="Goods" unique_id=763142643]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Wires" unique_id=2085211733]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("20_cjy3n")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Wires" unique_id=941938768]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Wires" unique_id=573139506]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Stone" type="HBoxContainer" parent="Goods" unique_id=1586146652]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Stone" unique_id=1696784180]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("21_pwa8h")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Stone" unique_id=1408420355]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Stone" unique_id=1019477742]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Twine" type="HBoxContainer" parent="Goods" unique_id=2075408995]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Twine" unique_id=1390821962]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("22_gxo4v")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Twine" unique_id=914941408]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Twine" unique_id=1697850791]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="PalmLeaf" type="HBoxContainer" parent="Goods" unique_id=1451309674]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/PalmLeaf" unique_id=593613699]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("23_2l8v3")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/PalmLeaf" unique_id=1993026870]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/PalmLeaf" unique_id=1404289713]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Sand" type="HBoxContainer" parent="Goods" unique_id=946881801]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Sand" unique_id=416167689]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("24_66st5")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Sand" unique_id=140010420]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Sand" unique_id=1982168043]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Charcoal" type="HBoxContainer" parent="Goods" unique_id=820400924]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Charcoal" unique_id=1859231987]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("25_1dsb4")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Charcoal" unique_id=1365669367]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Charcoal" unique_id=1712862389]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Metal" type="HBoxContainer" parent="Goods" unique_id=331818160]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Metal" unique_id=704999000]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("26_q0uyn")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Metal" unique_id=1911673479]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Metal" unique_id=1929850544]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Rubber" type="HBoxContainer" parent="Goods" unique_id=1782161392]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Rubber" unique_id=177324161]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("27_ep55p")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Rubber" unique_id=304211585]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Rubber" unique_id=1344508334]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Coconut" type="HBoxContainer" parent="Goods" unique_id=1048084440]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Coconut" unique_id=520034028]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("28_dbhui")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Coconut" unique_id=1227941332]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Coconut" unique_id=713425057]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="RawFish" type="HBoxContainer" parent="Goods" unique_id=1462971035]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/RawFish" unique_id=99205256]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("29_4hsw7")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/RawFish" unique_id=1256277914]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/RawFish" unique_id=1133157049]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="GrilledFish" type="HBoxContainer" parent="Goods" unique_id=2060796416]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/GrilledFish" unique_id=1718367379]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("30_tj8l3")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/GrilledFish" unique_id=1993778228]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/GrilledFish" unique_id=1930079738]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="SmokedFish" type="HBoxContainer" parent="Goods" unique_id=1163869868]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/SmokedFish" unique_id=3148799]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("31_jhjt4")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/SmokedFish" unique_id=811581387]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/SmokedFish" unique_id=521941742]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="DriedFish" type="HBoxContainer" parent="Goods" unique_id=784649278]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/DriedFish" unique_id=100346598]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("32_d8y5i")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/DriedFish" unique_id=1861029433]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/DriedFish" unique_id=473044724]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="CrabMeat" type="HBoxContainer" parent="Goods" unique_id=1315540887]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/CrabMeat" unique_id=2073161003]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("33_5ymiw")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/CrabMeat" unique_id=614644436]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/CrabMeat" unique_id=1204204021]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="GrilledCrab" type="HBoxContainer" parent="Goods" unique_id=720120253]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/GrilledCrab" unique_id=2007236403]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("34_pca12")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/GrilledCrab" unique_id=1538133924]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/GrilledCrab" unique_id=1649259576]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Seaweed" type="HBoxContainer" parent="Goods" unique_id=1307703763]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Seaweed" unique_id=930240403]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("35_yu2oy")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Seaweed" unique_id=1762786162]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Seaweed" unique_id=1243607651]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="DriedSeaweed" type="HBoxContainer" parent="Goods" unique_id=1934552463]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/DriedSeaweed" unique_id=1172849741]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("36_uud5u")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/DriedSeaweed" unique_id=521785437]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/DriedSeaweed" unique_id=671352571]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Stew" type="HBoxContainer" parent="Goods" unique_id=1893758191]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Stew" unique_id=1904660594]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("37_tg5fl")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Stew" unique_id=1852687439]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Stew" unique_id=294848421]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Bandage" type="HBoxContainer" parent="Goods" unique_id=1923286541]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/Bandage" unique_id=808853394]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("38_3oy6q")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/Bandage" unique_id=400232396]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/Bandage" unique_id=907591160]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="LiftBag" type="HBoxContainer" parent="Goods" unique_id=233305023]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Picture" type="TextureRect" parent="Goods/LiftBag" unique_id=473671968]
-texture_filter = 4
-custom_minimum_size = Vector2(54, 54)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("39_57rap")
-expand_mode = 1
-
-[node name="Mine" type="Label" parent="Goods/LiftBag" unique_id=1159230087]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "0"
-
-[node name="Stored" type="Label" parent="Goods/LiftBag" unique_id=1649249669]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-
-[node name="Tools" type="HBoxContainer" parent="." unique_id=1647465162]
+[node name="Tools" type="HBoxContainer" parent="." unique_id=492072713]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
@@ -929,113 +332,215 @@ mouse_filter = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="Hook" type="PanelContainer" parent="Tools" unique_id=562774114]
+[node name="Hook" type="PanelContainer" parent="Tools" unique_id=85294091]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_eeue3")
+theme_override_styles/panel = SubResource("StyleBoxFlat_66st5")
 
-[node name="Picture" type="TextureRect" parent="Tools/Hook" unique_id=204322635]
+[node name="Picture" type="TextureRect" parent="Tools/Hook" unique_id=1497081219]
 texture_filter = 4
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("40_gc6e5")
+texture = ExtResource("17_fr0ct")
 expand_mode = 1
 
-[node name="Spear" type="PanelContainer" parent="Tools" unique_id=1773453181]
+[node name="Spear" type="PanelContainer" parent="Tools" unique_id=1424869808]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_s6kjl")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1dsb4")
 
-[node name="Picture" type="TextureRect" parent="Tools/Spear" unique_id=1855268120]
+[node name="Picture" type="TextureRect" parent="Tools/Spear" unique_id=475566274]
 texture_filter = 4
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("41_trlvm")
+texture = ExtResource("18_bp320")
 expand_mode = 1
 
-[node name="Axe" type="PanelContainer" parent="Tools" unique_id=1581950078]
+[node name="Axe" type="PanelContainer" parent="Tools" unique_id=702057559]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_21fqs")
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0uyn")
 
-[node name="Picture" type="TextureRect" parent="Tools/Axe" unique_id=361283398]
+[node name="Picture" type="TextureRect" parent="Tools/Axe" unique_id=1383926986]
 texture_filter = 4
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("42_8dgfj")
+texture = ExtResource("19_rmale")
 expand_mode = 1
 
-[node name="Rod" type="PanelContainer" parent="Tools" unique_id=2025265666]
+[node name="Rod" type="PanelContainer" parent="Tools" unique_id=1104348557]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_eavr3")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ep55p")
 
-[node name="Picture" type="TextureRect" parent="Tools/Rod" unique_id=1096067811]
+[node name="Picture" type="TextureRect" parent="Tools/Rod" unique_id=2129574454]
 texture_filter = 4
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("42_8dgfj")
+texture = ExtResource("20_ocxo2")
 expand_mode = 1
 
-[node name="Spade" type="PanelContainer" parent="Tools" unique_id=515534100]
+[node name="Spade" type="PanelContainer" parent="Tools" unique_id=1250169628]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_gggeu")
+theme_override_styles/panel = SubResource("StyleBoxFlat_dbhui")
 
-[node name="Picture" type="TextureRect" parent="Tools/Spade" unique_id=1806046934]
+[node name="Picture" type="TextureRect" parent="Tools/Spade" unique_id=1457387927]
 texture_filter = 4
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("42_8dgfj")
+texture = ExtResource("21_x6b1a")
 expand_mode = 1
 
-[node name="Paddle" type="PanelContainer" parent="Tools" unique_id=1392893149]
+[node name="Paddle" type="PanelContainer" parent="Tools" unique_id=369409924]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ldd0d")
+theme_override_styles/panel = SubResource("StyleBoxFlat_4hsw7")
 
-[node name="Picture" type="TextureRect" parent="Tools/Paddle" unique_id=1675669033]
+[node name="Picture" type="TextureRect" parent="Tools/Paddle" unique_id=1565743312]
 texture_filter = 4
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("42_8dgfj")
+texture = ExtResource("22_fmi02")
 expand_mode = 1
 
-[node name="SpearGun" type="PanelContainer" parent="Tools" unique_id=1160480008]
+[node name="SpearGun" type="PanelContainer" parent="Tools" unique_id=680351981]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_qt8l3")
+theme_override_styles/panel = SubResource("StyleBoxFlat_tj8l3")
 
-[node name="Picture" type="TextureRect" parent="Tools/SpearGun" unique_id=55688140]
+[node name="Picture" type="TextureRect" parent="Tools/SpearGun" unique_id=425091139]
 texture_filter = 4
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("42_8dgfj")
+texture = ExtResource("23_nhf3q")
 expand_mode = 1
 
-[node name="Pops" type="VBoxContainer" parent="." unique_id=781262920]
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 130.0
-offset_top = -330.0
-offset_right = 630.0
-offset_bottom = -30.0
+[node name="GoodsNews" type="Control" parent="." unique_id=1677458482]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
-theme_override_constants/separation = 4
-alignment = 2
+script = ExtResource("24_tjt75")
 
-[node name="CraftList" type="Control" parent="." unique_id=1552070843 instance=ExtResource("43_lk8e5")]
+[node name="BagScreen" type="Control" parent="." unique_id=1721492125 instance=ExtResource("25_lvrsu")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-script = ExtResource("44_4alk3")
+script = ExtResource("26_ydkem")
 
-[node name="Fade" type="ColorRect" parent="." unique_id=534790683]
+[node name="CraftList" type="Control" parent="." unique_id=145140841 instance=ExtResource("27_6d1ax")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("28_3hv7p")
+
+[node name="FishingGauge" type="Control" parent="." unique_id=87715184]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+script = ExtResource("29_o1o2r")
+
+[node name="Words" type="Label" parent="FishingGauge" unique_id=1259350966]
+layout_mode = 0
+offset_left = -500.0
+offset_top = 46.0
+offset_right = 500.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+
+[node name="CatchCard" type="Control" parent="." unique_id=1961991104]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("30_qn0nn")
+
+[node name="Card" type="Control" parent="CatchCard" unique_id=1861383097 node_paths=PackedStringArray("by")]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_right = 0.5
+mouse_filter = 2
+script = ExtResource("31_tks7v")
+by = NodePath("..")
+how = &"draw_card"
+
+[node name="Picture" type="TextureRect" parent="CatchCard/Card" unique_id=102968052]
+texture_filter = 4
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 0
+offset_left = -228.0
+offset_top = 234.0
+offset_right = -22.0
+offset_bottom = 384.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="CatchCard/Card" unique_id=1232699178]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 236.0
+offset_right = 248.0
+offset_bottom = 286.0
+theme_override_font_sizes/font_size = 33
+theme_override_colors/font_color = Color(0.04, 0.05, 0.07, 1)
+theme_override_constants/outline_size = 0
+autowrap_mode = 2
+
+[node name="Weight" type="Label" parent="CatchCard/Card" unique_id=1033111429]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 282.0
+offset_right = 248.0
+offset_bottom = 332.0
+theme_override_font_sizes/font_size = 44
+theme_override_colors/font_color = Color(0.04, 0.05, 0.07, 1)
+theme_override_constants/outline_size = 0
+clip_text = true
+
+[node name="News" type="Label" parent="CatchCard/Card" unique_id=2024102992]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 346.0
+offset_right = 248.0
+offset_bottom = 396.0
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.78, 0.4, 0.05, 1)
+theme_override_constants/outline_size = 0
+clip_text = true
+
+[node name="LogBook" type="Control" parent="." unique_id=1267265333]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("32_cjy3n")
+
+[node name="Book" type="Control" parent="LogBook" unique_id=163462508 node_paths=PackedStringArray("by")]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+script = ExtResource("31_tks7v")
+by = NodePath("..")
+how = &"draw_book"
+
+[node name="Pages" type="Control" parent="LogBook/Book" unique_id=665568943]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1336456502]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 anchor_right = 1.0

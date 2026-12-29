@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood.tres" id="1_wmlfx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/steps.obj" id="2_e781o"]
+
+[node name="Steps" type="Node3D" unique_id=1373693142]
+
+[node name="Look1" type="Node3D" parent="." unique_id=1666704369]
+
+[node name="Steps" type="MeshInstance3D" parent="Look1" unique_id=857772270]
+material_override = ExtResource("1_wmlfx")
+mesh = ExtResource("2_e781o")

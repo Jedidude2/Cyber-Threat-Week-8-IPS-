@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/handful.gd" id="1_amkgl"]
+[ext_resource type="Material" path="res://materials/log_wood.tres" id="2_2piu3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/log_half.obj" id="3_4pift"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d6olh"]
+size = Vector3(0.22, 0.13, 1.42)
+
+[node name="Split" type="RigidBody3D" unique_id=1985818551]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 0.1
+angular_damp = 1.4
+script = ExtResource("1_amkgl")
+pop = &"log_pick"
+kind = &"split"
+title = "split log"
+size = Vector3(0.22, 0.13, 1.42)
+density = 0.62
+
+[node name="Picture" type="MeshInstance3D" parent="." unique_id=1546131995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+material_override = ExtResource("2_2piu3")
+mesh = ExtResource("3_4pift")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=830587105]
+shape = SubResource("BoxShape3D_d6olh")

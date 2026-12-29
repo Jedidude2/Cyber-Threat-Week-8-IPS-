@@ -55,8 +55,8 @@ func usable(who: Player) -> bool:
 
 func use(who: Player) -> void:
 	var to := (who.global_position - at) * Vector3(1, 0, 1)
-	if doing == Doing.CLAWS and _forward().dot(to.normalized()) > 0.3 and randf() < 0.65:
-		who.needs.harm(PINCH, &"cut")
+	if doing == Doing.CLAWS and not who.outfit.wears(&"mesh_gloves") and _forward().dot(to.normalized()) > 0.3 and randf() < 0.65:
+		who.needs.harm(PINCH, &"cut", &"hands")
 		who.controls.rumble(0.7, 0.4, 0.15)
 		who.shake(0.25)
 		who.say("It pinched you. Come at it from behind", 3.0)

@@ -10,6 +10,7 @@ var sea: Node
 var failed := 0
 var passed := 0
 var peaceful := false ## a test that is not about flotsam, thirst or the shark can leave them out: set this in _init()
+var has_a_pad := true ## controller 0 belongs to the first player from the start. Any other one is nobody's, and Start on it joins
 var _held: Array[Key] = []
 var _held_buttons: Array[MouseButton] = []
 var _pulled := {}
@@ -51,6 +52,8 @@ func open_world(held_still := false) -> void:
 	player = world.player
 	ship = world.ship
 	controls = player.controls
+	if has_a_pad:
+		controls.claim(0)
 	if peaceful:
 		quiet()
 
@@ -176,6 +179,14 @@ func look_at_spot(spot: Vector3) -> void:
 ## Fills the player's pockets, for tests that are not about collecting.
 func give(goods: Dictionary) -> void:
 	player.pockets.add_all(goods, true)
+
+
+## Fills every slot of the player's bag with timber, plastic, rope and so on, a full pile of each, but for this many of some.
+func full_bag(less := {}) -> void:
+	player.pockets.goods.clear()
+	for good: StringName in Catalogue.GOODS.keys().slice(0, Pockets.SLOTS):
+		player.pockets.goods[good] = Pockets.PILE - int(less.get(good, 0))
+	player.pockets.changed.emit()
 
 
 ## Swaps the raft for one this many pieces wide and long with the mast near the middle, or for a list of cells.

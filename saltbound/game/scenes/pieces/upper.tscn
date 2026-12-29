@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/floor_piece.gd" id="1_ic350"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_mw6eu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/upper_a.obj" id="3_58f0y"]
+
+[node name="Upper" type="Node3D" unique_id=1446882940]
+script = ExtResource("1_ic350")
+kind = &"upper"
+
+[node name="Boards" type="MeshInstance3D" parent="." unique_id=646835133]
+material_override = ExtResource("2_mw6eu")
+mesh = ExtResource("3_58f0y")

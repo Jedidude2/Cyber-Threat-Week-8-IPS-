@@ -1,0 +1,326 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/furnace.gd" id="1_0i4ck"]
+[ext_resource type="Material" path="res://materials/clay.tres" id="2_c4gtk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/furnace_clay.obj" id="3_l0jdx"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="4_idyq4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/furnace_iron.obj" id="5_c5eka"]
+[ext_resource type="Material" path="res://materials/oven.tres" id="6_q3kue"]
+[ext_resource type="ArrayMesh" path="res://assets/models/furnace_inside.obj" id="7_qondp"]
+[ext_resource type="Material" path="res://materials/coals.tres" id="8_a4eid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/coals.obj" id="9_wo7hg"]
+[ext_resource type="PackedScene" path="res://scenes/bits/fire.tscn" id="10_8f2ol"]
+[ext_resource type="Script" path="res://scripts/fire.gd" id="11_m5boi"]
+[ext_resource type="QuadMesh" path="res://scenes/bits/fumes.res" id="12_5ijk6"]
+[ext_resource type="Material" path="res://materials/scrap_hot.tres" id="13_05syb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/one_coal.obj" id="14_n74yu"]
+[ext_resource type="Material" path="res://materials/sand_hot.tres" id="15_8cisi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/heap_of_sand.obj" id="16_m45sw"]
+[ext_resource type="Material" path="res://materials/timber_hot.tres" id="17_yj5mr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/split_log.obj" id="18_q6oa4"]
+[ext_resource type="Material" path="res://materials/bar.tres" id="19_5arfw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bar.obj" id="20_4vpy2"]
+[ext_resource type="Material" path="res://materials/goods.tres" id="21_5sb2o"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pane.obj" id="22_tdmhu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tongs.obj" id="23_4jal2"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="24_ruflx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bellows_low.obj" id="25_5en7m"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bellows_iron.obj" id="26_ux0t7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bellows_top.obj" id="27_oxkn3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bellows_skin.obj" id="28_bxjf6"]
+[ext_resource type="CylinderMesh" path="res://scenes/bits/pipe.res" id="29_dm5n2"]
+[ext_resource type="Script" path="res://scripts/bench_spot.gd" id="30_y8wms"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6yms8"]
+size = Vector3(0.82, 1.05, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vx1ei"]
+size = Vector3(0.24, 0.34, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7gkw6"]
+size = Vector3(0.5, 0.48, 0.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dw7ou"]
+size = Vector3(0.3, 0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_ptdrp"]
+_data = [Vector2(0, 0.25), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ggrtt"]
+size = Vector3(0.4, 0.3, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3to8r"]
+size = Vector3(0.34, 0.27, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mahvj"]
+size = Vector3(0.48, 0.1, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p1e1m"]
+size = Vector3(0.62, 0.4, 0.3)
+
+[node name="Furnace" type="Node3D" unique_id=1711924048]
+process_physics_priority = 2
+script = ExtResource("1_0i4ck")
+kind = &"furnace"
+
+[node name="Solid" type="Node3D" parent="." unique_id=703430012]
+
+[node name="Oven" type="CollisionShape3D" parent="Solid" unique_id=1598840145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.525, -0.27)
+shape = SubResource("BoxShape3D_6yms8")
+
+[node name="Chimney" type="CollisionShape3D" parent="Solid" unique_id=845995820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 1.2, -0.27)
+shape = SubResource("BoxShape3D_vx1ei")
+
+[node name="Ledge" type="CollisionShape3D" parent="Solid" unique_id=2141392148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.24, 0.22999999)
+shape = SubResource("BoxShape3D_7gkw6")
+
+[node name="Bellows" type="CollisionShape3D" parent="Solid" unique_id=1935169441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.25, 0)
+shape = SubResource("BoxShape3D_dw7ou")
+
+[node name="Clay" type="MeshInstance3D" parent="." unique_id=133798183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0, -0.27)
+material_override = ExtResource("2_c4gtk")
+mesh = ExtResource("3_l0jdx")
+
+[node name="Iron" type="MeshInstance3D" parent="." unique_id=945547978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0, -0.27)
+material_override = ExtResource("4_idyq4")
+mesh = ExtResource("5_c5eka")
+
+[node name="Inside" type="MeshInstance3D" parent="." unique_id=627892376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0, -0.27)
+material_override = ExtResource("6_q3kue")
+cast_shadow = 0
+mesh = ExtResource("7_qondp")
+
+[node name="Coals" type="MeshInstance3D" parent="." unique_id=1273117427]
+transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, -0.26, 0.055, -0.21000001)
+material_override = ExtResource("8_a4eid")
+mesh = ExtResource("9_wo7hg")
+
+[node name="Fire" type="Node3D" parent="." unique_id=39682344 instance=ExtResource("10_8f2ol")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -0.26, 0.1, -0.110000014)
+script = ExtResource("11_m5boi")
+smokes = 0.0
+
+[node name="Glow" type="OmniLight3D" parent="." unique_id=74254598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.66, 0.24999997)
+visible = false
+light_color = Color(1, 0.46, 0.14, 1)
+distance_fade_enabled = true
+distance_fade_begin = 25.0
+distance_fade_length = 8.0
+omni_range = 3.6
+omni_attenuation = 1.4
+
+[node name="Chimney" type="CPUParticles3D" parent="." unique_id=1823048089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 1.38, -0.27)
+cast_shadow = 0
+emitting = false
+amount = 12
+lifetime = 3.6
+mesh = ExtResource("12_5ijk6")
+emission_shape = 1
+emission_sphere_radius = 0.05
+direction = Vector3(0, 1, 0)
+spread = 14.0
+gravity = Vector3(0.1, 0.25, 0.04)
+initial_velocity_min = 0.525
+initial_velocity_max = 0.75
+angle_max = 360.0
+scale_amount_min = 0.24
+scale_amount_max = 0.6
+scale_amount_curve = SubResource("Curve_ptdrp")
+
+[node name="Load" type="Node3D" parent="." unique_id=1694489201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.475, -0.15)
+
+[node name="Scrap1" type="MeshInstance3D" parent="Load" unique_id=374063456]
+transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, -0.075, 0.004, 0.13)
+material_override = ExtResource("13_05syb")
+mesh = ExtResource("14_n74yu")
+
+[node name="Sand1" type="MeshInstance3D" parent="Load" unique_id=620217074]
+transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, -0.075, 0, 0.13)
+visible = false
+material_override = ExtResource("15_8cisi")
+mesh = ExtResource("16_m45sw")
+
+[node name="Timber1" type="MeshInstance3D" parent="Load" unique_id=1671853639]
+transform = Transform3D(-4.0214477e-08, 0, 0.92, 0, 0.92, 0, -0.92, 0, -4.0214477e-08, -0.045, 0.033, 0.04)
+visible = false
+material_override = ExtResource("17_yj5mr")
+mesh = ExtResource("18_q6oa4")
+
+[node name="Scrap2" type="MeshInstance3D" parent="Load" unique_id=270791197]
+transform = Transform3D(0.4617272, 0, 1.2685851, 0, 1.35, 0, -1.2685851, 0, 0.4617272, 0.075, 0.004, 0.13)
+material_override = ExtResource("13_05syb")
+mesh = ExtResource("14_n74yu")
+
+[node name="Sand2" type="MeshInstance3D" parent="Load" unique_id=2010063954]
+transform = Transform3D(0.17785047, 0, 0.48864013, 0, 0.52, 0, -0.48864013, 0, 0.17785047, 0.075, 0, 0.13)
+visible = false
+material_override = ExtResource("15_8cisi")
+mesh = ExtResource("16_m45sw")
+
+[node name="Timber2" type="MeshInstance3D" parent="Load" unique_id=1009301120]
+transform = Transform3D(-4.0214477e-08, 0, 0.92, 0, 0.92, 0, -0.92, 0, -4.0214477e-08, 0.045, 0.033, 0.04)
+visible = false
+material_override = ExtResource("17_yj5mr")
+mesh = ExtResource("18_q6oa4")
+
+[node name="Scrap3" type="MeshInstance3D" parent="Load" unique_id=106459731]
+transform = Transform3D(-1.03416, 0, 0.86776334, 0, 1.35, 0, -0.86776334, 0, -1.03416, -0.075, 0.004, -0.04)
+visible = false
+material_override = ExtResource("13_05syb")
+mesh = ExtResource("14_n74yu")
+
+[node name="Sand3" type="MeshInstance3D" parent="Load" unique_id=1616663767]
+transform = Transform3D(-0.3983431, 0, 0.33424956, 0, 0.52, 0, -0.33424956, 0, -0.3983431, -0.075, 0, -0.04)
+visible = false
+material_override = ExtResource("15_8cisi")
+mesh = ExtResource("16_m45sw")
+
+[node name="Timber3" type="MeshInstance3D" parent="Load" unique_id=614607185]
+transform = Transform3D(-4.0214477e-08, 0, 0.92, 0, 0.92, 0, -0.92, 0, -4.0214477e-08, -0.045, 0.095, 0.04)
+visible = false
+material_override = ExtResource("17_yj5mr")
+mesh = ExtResource("18_q6oa4")
+
+[node name="Scrap4" type="MeshInstance3D" parent="Load" unique_id=699566000]
+transform = Transform3D(-1.1691343, 0, -0.67499995, 0, 1.35, 0, 0.67499995, 0, -1.1691343, 0.075, 0.004, -0.04)
+visible = false
+material_override = ExtResource("13_05syb")
+mesh = ExtResource("14_n74yu")
+
+[node name="Sand4" type="MeshInstance3D" parent="Load" unique_id=630261370]
+transform = Transform3D(-0.45033318, 0, -0.25999996, 0, 0.52, 0, 0.25999996, 0, -0.45033318, 0.075, 0, -0.04)
+visible = false
+material_override = ExtResource("15_8cisi")
+mesh = ExtResource("16_m45sw")
+
+[node name="Timber4" type="MeshInstance3D" parent="Load" unique_id=1229639711]
+transform = Transform3D(-4.0214477e-08, 0, 0.92, 0, 0.92, 0, -0.92, 0, -4.0214477e-08, 0.045, 0.095, 0.04)
+visible = false
+material_override = ExtResource("17_yj5mr")
+mesh = ExtResource("18_q6oa4")
+
+[node name="Ledge" type="Node3D" parent="." unique_id=1176690538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.502, 0.24499997)
+
+[node name="Metal1" type="MeshInstance3D" parent="Ledge" unique_id=1346287209]
+transform = Transform3D(0.087155804, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, 0.087155804, -0.125, 0, 0)
+material_override = ExtResource("19_5arfw")
+mesh = ExtResource("20_4vpy2")
+
+[node name="Glass1" type="MeshInstance3D" parent="Ledge" unique_id=1542435501]
+transform = Transform3D(0.62, 0, 0, 0, -2.7101061e-08, 0.62, 0, -0.62, -2.7101061e-08, -0.125, 0.008, 0.075)
+visible = false
+material_override = ExtResource("21_5sb2o")
+mesh = ExtResource("22_tdmhu")
+
+[node name="Metal2" type="MeshInstance3D" parent="Ledge" unique_id=521768790]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+visible = false
+material_override = ExtResource("19_5arfw")
+mesh = ExtResource("20_4vpy2")
+
+[node name="Glass2" type="MeshInstance3D" parent="Ledge" unique_id=189930169]
+transform = Transform3D(0.62, 0, 0, 0, -2.7101061e-08, 0.62, 0, -0.62, -2.7101061e-08, 0, 0.008, 0.075)
+visible = false
+material_override = ExtResource("21_5sb2o")
+mesh = ExtResource("22_tdmhu")
+
+[node name="Metal3" type="MeshInstance3D" parent="Ledge" unique_id=1307554227]
+transform = Transform3D(-0.08715577, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715577, 0.125, 0, 0)
+material_override = ExtResource("19_5arfw")
+mesh = ExtResource("20_4vpy2")
+
+[node name="Glass3" type="MeshInstance3D" parent="Ledge" unique_id=871336560]
+transform = Transform3D(0.62, 0, 0, 0, -2.7101061e-08, 0.62, 0, -0.62, -2.7101061e-08, 0.125, 0.008, 0.075)
+visible = false
+material_override = ExtResource("21_5sb2o")
+mesh = ExtResource("22_tdmhu")
+
+[node name="Tongs" type="MeshInstance3D" parent="." unique_id=1422161923]
+transform = Transform3D(0.98768836, 0.15643448, 0, 6.837968e-09, -4.317323e-08, -1, -0.15643448, 0.98768836, -4.371139e-08, -0.66499996, 0.62, -0.105000004)
+material_override = ExtResource("4_idyq4")
+mesh = ExtResource("23_4jal2")
+
+[node name="Bellows" type="Node3D" parent="." unique_id=485532406]
+transform = Transform3D(0.35020733, 0, -0.9366722, 0, 1, 0, 0.9366722, 0, 0.35020733, 0.36, 0.42, -0.22)
+
+[node name="Low" type="MeshInstance3D" parent="Bellows" unique_id=991729334]
+material_override = ExtResource("24_ruflx")
+mesh = ExtResource("25_5en7m")
+
+[node name="Nozzle" type="MeshInstance3D" parent="Bellows" unique_id=1433624569]
+material_override = ExtResource("4_idyq4")
+mesh = ExtResource("26_ux0t7")
+
+[node name="Top" type="MeshInstance3D" parent="Bellows" unique_id=1744412832]
+material_override = ExtResource("24_ruflx")
+mesh = ExtResource("27_oxkn3")
+
+[node name="Skin" type="MeshInstance3D" parent="Bellows" unique_id=894129705]
+transform = Transform3D(1, 0, 0, 0, 0.12, 0, 0, 0, 1, 0, -0.06, 0)
+material_override = ExtResource("21_5sb2o")
+mesh = ExtResource("28_bxjf6")
+
+[node name="Pipe" type="MeshInstance3D" parent="." unique_id=1533813923]
+transform = Transform3D(0.3428978, -0.9393727, 0, 0.9393727, 0.3428978, 0, 0, 0, 1, 0.225, 0.355, -0.335)
+material_override = ExtResource("4_idyq4")
+mesh = ExtResource("29_dm5n2")
+
+[node name="Use" type="Area3D" parent="." unique_id=1034511847 node_paths=PackedStringArray("of")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.66, 0.14999998)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("30_y8wms")
+part = &"mouth"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=650584666]
+shape = SubResource("BoxShape3D_ggrtt")
+
+[node name="UseFire" type="Area3D" parent="." unique_id=1125663107 node_paths=PackedStringArray("of")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.17, 0.39000002)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("30_y8wms")
+part = &"fire"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="UseFire" unique_id=661500704]
+shape = SubResource("BoxShape3D_3to8r")
+
+[node name="UseLedge" type="Area3D" parent="." unique_id=728951928 node_paths=PackedStringArray("of")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.54, 0.24999997)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("30_y8wms")
+part = &"ledge"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="UseLedge" unique_id=653656674]
+shape = SubResource("BoxShape3D_mahvj")
+
+[node name="UseBellows" type="Area3D" parent="." unique_id=153535722 node_paths=PackedStringArray("of")]
+transform = Transform3D(0.35020733, 0, -0.9366722, 0, 1, 0, 0.9366722, 0, 0.35020733, 0.4790705, 0.45999998, 0.09846854)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("30_y8wms")
+part = &"bellows"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="UseBellows" unique_id=513939502]
+shape = SubResource("BoxShape3D_p1e1m")

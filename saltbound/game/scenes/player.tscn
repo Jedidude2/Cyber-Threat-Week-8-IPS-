@@ -1,159 +1,463 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/player.gd" id="1_j2b1d"]
-[ext_resource type="Script" path="res://scripts/player_input.gd" id="2_cs1tg"]
-[ext_resource type="Script" path="res://scripts/player_sounds.gd" id="3_2dvfe"]
-[ext_resource type="Script" path="res://scripts/pockets.gd" id="4_giy8y"]
-[ext_resource type="Script" path="res://scripts/needs.gd" id="5_fdfoy"]
-[ext_resource type="Script" path="res://scripts/builder.gd" id="6_hhpqf"]
-[ext_resource type="Script" path="res://scripts/goals.gd" id="7_g5jhy"]
-[ext_resource type="Script" path="res://scripts/outfit.gd" id="8_holxr"]
-[ext_resource type="Script" path="res://scripts/hands.gd" id="9_mx1m4"]
-[ext_resource type="Material" path="res://materials/iron_held.tres" id="10_4gjji"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hook_iron.obj" id="11_u2ulf"]
-[ext_resource type="Material" path="res://materials/rope_held.tres" id="12_6e8lb"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hook_rope.obj" id="13_2gdjj"]
-[ext_resource type="Material" path="res://materials/wood_held.tres" id="14_sc3ue"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_wood.obj" id="15_lxlsd"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_iron.obj" id="16_ha2mi"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_rope.obj" id="17_apa73"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hammer_wood.obj" id="18_74r1k"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hammer_iron.obj" id="19_8svfe"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rope_coil.obj" id="20_2a3c5"]
-[ext_resource type="Script" path="res://scripts/arm.gd" id="21_42b1b"]
-[ext_resource type="Material" path="res://materials/arm_skin_held.tres" id="22_h7ic4"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_tips.res" id="23_au7lq"]
-[ext_resource type="Skin" path="res://scenes/people/arm_bones.res" id="24_nubpm"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_palm.res" id="25_ua5cf"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_fore.res" id="26_51ujp"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_elbow.res" id="27_tk41t"]
-[ext_resource type="Material" path="res://materials/arm_gear_held.tres" id="28_fuw3a"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_work_gloves.res" id="29_8txt3"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_work_shirt.res" id="30_2w11d"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_watch.res" id="31_770dr"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_cord.res" id="32_8f1cb"]
-[ext_resource type="Script" path="res://scripts/hook_tool.gd" id="33_vdulj"]
-[ext_resource type="Material" path="res://materials/iron.tres" id="34_vau08"]
-[ext_resource type="Material" path="res://materials/rope.tres" id="35_qsb7e"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="36_qjsmb"]
-[ext_resource type="Script" path="res://scripts/rope_line.gd" id="37_mwp2n"]
-[ext_resource type="Script" path="res://scripts/spear_tool.gd" id="38_0yhus"]
-[ext_resource type="Script" path="res://scripts/feel.gd" id="39_jlll7"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_a3eqm"]
+[ext_resource type="Script" path="res://scripts/player_input.gd" id="2_plx2b"]
+[ext_resource type="Script" path="res://scripts/player_sounds.gd" id="3_3capk"]
+[ext_resource type="Script" path="res://scripts/pockets.gd" id="4_kg5hq"]
+[ext_resource type="Script" path="res://scripts/needs.gd" id="5_kp0if"]
+[ext_resource type="Script" path="res://scripts/builder.gd" id="6_2xkbm"]
+[ext_resource type="Script" path="res://scripts/goals.gd" id="7_dqoq3"]
+[ext_resource type="Script" path="res://scripts/outfit.gd" id="8_y8tjj"]
+[ext_resource type="Script" path="res://scripts/hands.gd" id="9_6ptwb"]
+[ext_resource type="Material" path="res://materials/iron_held.tres" id="10_8pj6w"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hook_iron.obj" id="11_08upi"]
+[ext_resource type="Material" path="res://materials/rope_held.tres" id="12_4tsya"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hook_rope.obj" id="13_68qdx"]
+[ext_resource type="Material" path="res://materials/wood_held.tres" id="14_ccnn6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_wood.obj" id="15_mcvyg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_iron.obj" id="16_ealyq"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_rope.obj" id="17_qms75"]
+[ext_resource type="Material" path="res://materials/scuffed_held.tres" id="18_1lovq"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_loop.obj" id="19_0usgs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_tie.obj" id="20_c7iw1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_band.obj" id="21_fccsy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_web.obj" id="22_e4c5e"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hammer_wood.obj" id="23_72noi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hammer_iron.obj" id="24_0j382"]
+[ext_resource type="Material" path="res://materials/fabric_held.tres" id="25_b3jfe"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bandage_roll.obj" id="26_gvigm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tongs.obj" id="27_5ej1x"]
+[ext_resource type="Material" path="res://materials/bar_held.tres" id="28_tlfvf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bar.obj" id="29_i18u8"]
+[ext_resource type="Material" path="res://materials/bench_hammer_held.tres" id="30_46bxm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bench_hammer.obj" id="31_llmf1"]
+[ext_resource type="Material" path="res://materials/bench_knife_held.tres" id="32_qywrh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bench_knife.obj" id="33_jopkk"]
+[ext_resource type="Material" path="res://materials/rod_scuffed_held.tres" id="34_5l1xu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_blank.obj" id="35_inwxp"]
+[ext_resource type="Material" path="res://materials/rod_rope_held.tres" id="36_eb62r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_rope.obj" id="37_5tfe1"]
+[ext_resource type="Material" path="res://materials/rod_iron_held.tres" id="38_tfrof"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_iron.obj" id="39_vsqmb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_crank.obj" id="40_8cesh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_knob.obj" id="41_uew4u"]
+[ext_resource type="ArrayMesh" path="res://assets/models/paddle_wood.obj" id="42_3thuw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/paddle_rope.obj" id="43_44dms"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="44_36p4m"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="45_1nht2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_wood.obj" id="46_kkgei"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_iron.obj" id="47_r8o87"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_rope.obj" id="48_w8noa"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_rubber.obj" id="49_3l24j"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_shaft.obj" id="50_drj81"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_band.obj" id="51_4em36"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_wire.obj" id="52_yc32c"]
+[ext_resource type="Material" path="res://materials/axe_wood_held.tres" id="53_nswu7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axe_wood.obj" id="54_p5nqv"]
+[ext_resource type="Material" path="res://materials/axe_iron_held.tres" id="55_1pym2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axe_iron.obj" id="56_pgdua"]
+[ext_resource type="Material" path="res://materials/axe_edge_held.tres" id="57_bbgjx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axe_edge.obj" id="58_6n82y"]
+[ext_resource type="Material" path="res://materials/axe_rope_held.tres" id="59_gjsjf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axe_rope.obj" id="60_xxg78"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rope_coil.obj" id="61_tnpkv"]
+[ext_resource type="Script" path="res://scripts/arm.gd" id="62_ep0wi"]
+[ext_resource type="Material" path="res://materials/arm_skin_held.tres" id="63_tpmi1"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_tips.res" id="64_7ehci"]
+[ext_resource type="Skin" path="res://scenes/people/arm_bones.res" id="65_j7i68"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_palm.res" id="66_6nj3f"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_fore.res" id="67_k8oxv"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_elbow.res" id="68_4cgac"]
+[ext_resource type="Material" path="res://materials/arm_gear_held.tres" id="69_r7b2j"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_work_gloves.res" id="70_bjhuq"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_work_shirt.res" id="71_jwvtp"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_watch.res" id="72_1w2jg"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_cord.res" id="73_c740o"]
+[ext_resource type="Material" path="res://materials/arm_suit_held.tres" id="74_e2o4r"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_mesh_gloves.res" id="75_tj70q"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_wetsuit.res" id="76_wvc5d"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_shark_suit.res" id="77_27c74"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_tyre_vest.res" id="78_68nro"]
+[ext_resource type="Script" path="res://scripts/hook_tool.gd" id="79_frm6w"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="80_xdd7v"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="81_lapqr"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="82_dygpo"]
+[ext_resource type="Script" path="res://scripts/spear_tool.gd" id="83_vso6i"]
+[ext_resource type="Script" path="res://scripts/spear_shaft.gd" id="84_20122"]
+[ext_resource type="Material" path="res://materials/wood_wet.tres" id="85_apmd0"]
+[ext_resource type="Material" path="res://materials/iron_wet.tres" id="86_slfds"]
+[ext_resource type="Material" path="res://materials/rope_wet.tres" id="87_7ey6w"]
+[ext_resource type="Material" path="res://materials/scuffed_wet.tres" id="88_abqxg"]
+[ext_resource type="Material" path="res://materials/spear_line.tres" id="89_6pxcr"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/line_bit.res" id="90_uifsl"]
+[ext_resource type="Script" path="res://scripts/spear_line.gd" id="91_xbcgd"]
+[ext_resource type="Script" path="res://scripts/bandage_tool.gd" id="92_wmsk0"]
+[ext_resource type="Script" path="res://scripts/bench_work.gd" id="93_4ofje"]
+[ext_resource type="Script" path="res://scripts/rod_tool.gd" id="94_iee07"]
+[ext_resource type="Material" path="res://materials/fishing_line.tres" id="95_rbo1h"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/line.res" id="96_hhfsc"]
+[ext_resource type="Script" path="res://scripts/fishing_line.gd" id="97_4sdvf"]
+[ext_resource type="Material" path="res://materials/ripple.tres" id="98_xam8b"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/ripple.res" id="99_xy0l7"]
+[ext_resource type="Script" path="res://scripts/ripples.gd" id="100_um52d"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="101_oke0v"]
+[ext_resource type="ArrayMesh" path="res://assets/models/float_cork.obj" id="102_w5oev"]
+[ext_resource type="ArrayMesh" path="res://assets/models/float_hook.obj" id="103_5uixd"]
+[ext_resource type="ArrayMesh" path="res://assets/models/float_line.obj" id="104_p6pc0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bait_fish.obj" id="105_god42"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bait_crab.obj" id="106_m4v07"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="107_3rsyo"]
+[ext_resource type="Script" path="res://scripts/paddle_tool.gd" id="108_5lhw1"]
+[ext_resource type="Material" path="res://materials/swirl.tres" id="109_cwl8n"]
+[ext_resource type="Script" path="res://scripts/spear_gun_tool.gd" id="110_wtpuy"]
+[ext_resource type="Script" path="res://scripts/axe_tool.gd" id="111_kp546"]
+[ext_resource type="Material" path="res://materials/ghost.tres" id="112_8ddhv"]
+[ext_resource type="Script" path="res://scripts/first_aid.gd" id="113_ypfsk"]
+[ext_resource type="Script" path="res://scripts/edges.gd" id="114_h8fhv"]
+[ext_resource type="Script" path="res://scripts/queasy.gd" id="115_1776x"]
+[ext_resource type="Script" path="res://scripts/sleeper.gd" id="116_b6n08"]
+[ext_resource type="Script" path="res://scripts/feel.gd" id="117_gik8q"]
+[ext_resource type="Script" path="res://scripts/nerves.gd" id="118_4cvqp"]
+[ext_resource type="Script" path="res://scripts/fish_string.gd" id="119_cev0d"]
+[ext_resource type="Script" path="res://scripts/mate.gd" id="120_4tr32"]
+[ext_resource type="Script" path="res://scripts/flinch.gd" id="121_calqp"]
+[ext_resource type="Script" path="res://scripts/wits.gd" id="122_2tnnx"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qk6i7"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q60f8"]
 radius = 0.3
 height = 1.75
 
-[sub_resource type="MultiMesh" id="MultiMesh_6c3st"]
-mesh = ExtResource("36_qjsmb")
+[sub_resource type="MultiMesh" id="MultiMesh_hsoij"]
+mesh = ExtResource("81_lapqr")
 
-[sub_resource type="MultiMesh" id="MultiMesh_1da1t"]
-mesh = ExtResource("36_qjsmb")
+[sub_resource type="MultiMesh" id="MultiMesh_txvuj"]
+mesh = ExtResource("81_lapqr")
 
-[sub_resource type="MultiMesh" id="MultiMesh_p21yu"]
-mesh = ExtResource("36_qjsmb")
+[sub_resource type="MultiMesh" id="MultiMesh_446j8"]
+mesh = ExtResource("81_lapqr")
 
-[node name="Player" type="CharacterBody3D" unique_id=1414290435 groups=["players"]]
+[sub_resource type="MultiMesh" id="MultiMesh_nrd1h"]
+mesh = ExtResource("90_uifsl")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_il6c1"]
+size = Vector3(1.3, 1, 1.6)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_nqgeo"]
+size = Vector2(1.7, 1.7)
+subdivide_width = 5
+subdivide_depth = 5
+
+[sub_resource type="MultiMesh" id="MultiMesh_eacfl"]
+mesh = ExtResource("90_uifsl")
+
+[sub_resource type="TorusMesh" id="TorusMesh_2t4xi"]
+inner_radius = 0.97
+outer_radius = 1.07
+rings = 28
+ring_segments = 5
+
+[sub_resource type="MultiMesh" id="MultiMesh_4ybkv"]
+mesh = ExtResource("90_uifsl")
+
+[node name="Player" type="CharacterBody3D" unique_id=1944987683 groups=["players"]]
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("1_j2b1d")
+script = ExtResource("1_a3eqm")
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=1366993065]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=676748437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
-shape = SubResource("CapsuleShape3D_qk6i7")
+shape = SubResource("CapsuleShape3D_q60f8")
 
-[node name="Controls" type="Node" parent="." unique_id=1022153853]
-script = ExtResource("2_cs1tg")
+[node name="Controls" type="Node" parent="." unique_id=888257986]
+script = ExtResource("2_plx2b")
 
-[node name="Sounds" type="Node" parent="." unique_id=1840517364]
-script = ExtResource("3_2dvfe")
+[node name="Sounds" type="Node" parent="." unique_id=1658691611]
+script = ExtResource("3_3capk")
 
-[node name="Pockets" type="Node" parent="." unique_id=662286861]
-script = ExtResource("4_giy8y")
+[node name="Pockets" type="Node" parent="." unique_id=1794901399]
+script = ExtResource("4_kg5hq")
 
-[node name="Needs" type="Node" parent="." unique_id=553075814]
-script = ExtResource("5_fdfoy")
+[node name="Needs" type="Node" parent="." unique_id=1067691269]
+script = ExtResource("5_kp0if")
 
-[node name="Builder" type="Node" parent="." unique_id=2106688079]
-script = ExtResource("6_hhpqf")
+[node name="Builder" type="Node" parent="." unique_id=663757770]
+script = ExtResource("6_2xkbm")
 
-[node name="Goals" type="Node" parent="." unique_id=1678245778]
-script = ExtResource("7_g5jhy")
+[node name="Goals" type="Node" parent="." unique_id=677134746]
+script = ExtResource("7_dqoq3")
 
-[node name="Outfit" type="Node" parent="." unique_id=1509767878]
-script = ExtResource("8_holxr")
+[node name="Outfit" type="Node" parent="." unique_id=1720629842]
+script = ExtResource("8_y8tjj")
 
-[node name="Camera" type="Camera3D" parent="." unique_id=1786414171]
+[node name="Camera" type="Camera3D" parent="." unique_id=470732430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
 current = true
 fov = 68.0
 
-[node name="UseRay" type="RayCast3D" parent="Camera" unique_id=1172447247]
+[node name="UseRay" type="RayCast3D" parent="Camera" unique_id=664596466]
 target_position = Vector3(0, 0, -2.6)
 collision_mask = 11
 collide_with_areas = true
 
-[node name="Hands" type="Node3D" parent="Camera" unique_id=1179295092]
-script = ExtResource("9_mx1m4")
+[node name="Hands" type="Node3D" parent="Camera" unique_id=795598782]
+script = ExtResource("9_6ptwb")
 
-[node name="Right" type="Node3D" parent="Camera/Hands" unique_id=897907165]
+[node name="Right" type="Node3D" parent="Camera/Hands" unique_id=2094376776]
 
-[node name="HookInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=777648195]
+[node name="HookInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=892216772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.085)
 
-[node name="HookIron" type="MeshInstance3D" parent="Camera/Hands/Right/HookInHand" unique_id=1843242844]
-material_override = ExtResource("10_4gjji")
+[node name="HookIron" type="MeshInstance3D" parent="Camera/Hands/Right/HookInHand" unique_id=451648702]
+material_override = ExtResource("10_8pj6w")
 cast_shadow = 0
-mesh = ExtResource("11_u2ulf")
+mesh = ExtResource("11_08upi")
 
-[node name="HookRope" type="MeshInstance3D" parent="Camera/Hands/Right/HookInHand" unique_id=2021941370]
-material_override = ExtResource("12_6e8lb")
+[node name="HookRope" type="MeshInstance3D" parent="Camera/Hands/Right/HookInHand" unique_id=762452503]
+material_override = ExtResource("12_4tsya")
 cast_shadow = 0
-mesh = ExtResource("13_2gdjj")
+mesh = ExtResource("13_68qdx")
 
-[node name="SpearInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=821213066]
+[node name="SpearInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1250588060]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
 
-[node name="SpearWood" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=512511855]
-material_override = ExtResource("14_sc3ue")
+[node name="SpearWood" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=1845645571]
+material_override = ExtResource("14_ccnn6")
 cast_shadow = 0
-mesh = ExtResource("15_lxlsd")
+mesh = ExtResource("15_mcvyg")
 
-[node name="SpearIron" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=336526675]
-material_override = ExtResource("10_4gjji")
+[node name="SpearIron" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=52993093]
+material_override = ExtResource("10_8pj6w")
 cast_shadow = 0
-mesh = ExtResource("16_ha2mi")
+mesh = ExtResource("16_ealyq")
 
-[node name="SpearRope" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=1013886056]
-material_override = ExtResource("12_6e8lb")
+[node name="SpearRope" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=542376509]
+material_override = ExtResource("12_4tsya")
 cast_shadow = 0
-mesh = ExtResource("17_apa73")
+mesh = ExtResource("17_qms75")
 
-[node name="HammerInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1519097932]
+[node name="Loop" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=1707471617]
+material_override = ExtResource("18_1lovq")
+cast_shadow = 0
+mesh = ExtResource("19_0usgs")
+
+[node name="Tie" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=1801973130]
+material_override = ExtResource("12_4tsya")
+cast_shadow = 0
+mesh = ExtResource("20_c7iw1")
+
+[node name="Band" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=388810954]
+visible = false
+material_override = ExtResource("18_1lovq")
+cast_shadow = 0
+mesh = ExtResource("21_fccsy")
+
+[node name="Web" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=1073712269]
+visible = false
+material_override = ExtResource("18_1lovq")
+cast_shadow = 0
+mesh = ExtResource("22_e4c5e")
+
+[node name="HammerInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=275432952]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, -0.03)
 
-[node name="HammerWood" type="MeshInstance3D" parent="Camera/Hands/Right/HammerInHand" unique_id=1961868901]
-material_override = ExtResource("14_sc3ue")
+[node name="HammerWood" type="MeshInstance3D" parent="Camera/Hands/Right/HammerInHand" unique_id=99396865]
+material_override = ExtResource("14_ccnn6")
 cast_shadow = 0
-mesh = ExtResource("18_74r1k")
+mesh = ExtResource("23_72noi")
 
-[node name="HammerIron" type="MeshInstance3D" parent="Camera/Hands/Right/HammerInHand" unique_id=496567509]
-material_override = ExtResource("10_4gjji")
+[node name="HammerIron" type="MeshInstance3D" parent="Camera/Hands/Right/HammerInHand" unique_id=2025191763]
+material_override = ExtResource("10_8pj6w")
 cast_shadow = 0
-mesh = ExtResource("19_8svfe")
+mesh = ExtResource("24_0j382")
 
-[node name="Left" type="Node3D" parent="Camera/Hands" unique_id=2090852380]
+[node name="BandageInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1084591090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.03)
 
-[node name="HookInHand" type="Node3D" parent="Camera/Hands/Left" unique_id=1371908600]
+[node name="Roll" type="MeshInstance3D" parent="Camera/Hands/Right/BandageInHand" unique_id=202758102]
+material_override = ExtResource("25_b3jfe")
+cast_shadow = 0
+mesh = ExtResource("26_gvigm")
+
+[node name="BenchWorkInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=161066564]
+
+[node name="Tongs" type="Node3D" parent="Camera/Hands/Right/BenchWorkInHand" unique_id=295774741]
+
+[node name="Iron" type="MeshInstance3D" parent="Camera/Hands/Right/BenchWorkInHand/Tongs" unique_id=1795209083]
+material_override = ExtResource("10_8pj6w")
+cast_shadow = 0
+mesh = ExtResource("27_5ej1x")
+
+[node name="Bar" type="MeshInstance3D" parent="Camera/Hands/Right/BenchWorkInHand/Tongs" unique_id=848367446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, -0.505)
+material_override = ExtResource("28_tlfvf")
+cast_shadow = 0
+mesh = ExtResource("29_i18u8")
+
+[node name="Hammer" type="Node3D" parent="Camera/Hands/Right/BenchWorkInHand" unique_id=735588417]
+
+[node name="Hammer" type="MeshInstance3D" parent="Camera/Hands/Right/BenchWorkInHand/Hammer" unique_id=51018497]
+material_override = ExtResource("30_46bxm")
+cast_shadow = 0
+mesh = ExtResource("31_llmf1")
+
+[node name="Knife" type="Node3D" parent="Camera/Hands/Right/BenchWorkInHand" unique_id=840768836]
+
+[node name="Blade" type="MeshInstance3D" parent="Camera/Hands/Right/BenchWorkInHand/Knife" unique_id=2038946030]
+material_override = ExtResource("32_qywrh")
+cast_shadow = 0
+mesh = ExtResource("33_jopkk")
+
+[node name="RodInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=684121924]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Blank" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand" unique_id=385463883]
+material_override = ExtResource("34_5l1xu")
+cast_shadow = 0
+mesh = ExtResource("35_inwxp")
+
+[node name="Rope" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand" unique_id=1474694094]
+material_override = ExtResource("36_eb62r")
+cast_shadow = 0
+mesh = ExtResource("37_5tfe1")
+
+[node name="Iron" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand" unique_id=609666299]
+material_override = ExtResource("38_tfrof")
+cast_shadow = 0
+mesh = ExtResource("39_vsqmb")
+
+[node name="Crank" type="Node3D" parent="Camera/Hands/Right/RodInHand" unique_id=439149626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042, 0.066, -0.155)
+
+[node name="Arm" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand/Crank" unique_id=989744211]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("10_8pj6w")
+cast_shadow = 0
+mesh = ExtResource("40_8cesh")
+
+[node name="Knob" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand/Crank" unique_id=597008122]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("18_1lovq")
+cast_shadow = 0
+mesh = ExtResource("41_uew4u")
+
+[node name="PaddleInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=874694456]
+
+[node name="Idle" type="Node3D" parent="Camera/Hands/Right/PaddleInHand" unique_id=179076388]
+
+[node name="PaddleWood" type="MeshInstance3D" parent="Camera/Hands/Right/PaddleInHand/Idle" unique_id=944771791]
+material_override = ExtResource("14_ccnn6")
+cast_shadow = 0
+mesh = ExtResource("42_3thuw")
+
+[node name="PaddleRope" type="MeshInstance3D" parent="Camera/Hands/Right/PaddleInHand/Idle" unique_id=1156195571]
+material_override = ExtResource("12_4tsya")
+cast_shadow = 0
+mesh = ExtResource("43_44dms")
+
+[node name="Real" type="Node3D" parent="Camera/Hands/Right/PaddleInHand" unique_id=375369125]
+visible = false
+
+[node name="PaddleWood" type="MeshInstance3D" parent="Camera/Hands/Right/PaddleInHand/Real" unique_id=244778333]
+material_override = ExtResource("44_36p4m")
+cast_shadow = 0
+mesh = ExtResource("42_3thuw")
+
+[node name="PaddleRope" type="MeshInstance3D" parent="Camera/Hands/Right/PaddleInHand/Real" unique_id=60693610]
+material_override = ExtResource("45_1nht2")
+cast_shadow = 0
+mesh = ExtResource("43_44dms")
+
+[node name="SpearGunInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1285588863]
+transform = Transform3D(1, 0, 0, 0, 0.30901697, 0.95105654, 0, -0.95105654, 0.30901697, 0, 0, 0)
+
+[node name="GunWood" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=220881997]
+material_override = ExtResource("14_ccnn6")
+cast_shadow = 0
+mesh = ExtResource("46_kkgei")
+
+[node name="GunIron" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=1526431888]
+material_override = ExtResource("10_8pj6w")
+cast_shadow = 0
+mesh = ExtResource("47_r8o87")
+
+[node name="GunRope" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=682260645]
+material_override = ExtResource("12_4tsya")
+cast_shadow = 0
+mesh = ExtResource("48_w8noa")
+
+[node name="GunRubber" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=878241788]
+material_override = ExtResource("18_1lovq")
+cast_shadow = 0
+mesh = ExtResource("49_3l24j")
+
+[node name="Shaft" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=1204785265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.098, 0.055)
+material_override = ExtResource("10_8pj6w")
+cast_shadow = 0
+mesh = ExtResource("50_drj81")
+
+[node name="Band" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=753895539]
+material_override = ExtResource("18_1lovq")
+cast_shadow = 0
+mesh = ExtResource("51_4em36")
+
+[node name="Wire" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=1014433674]
+material_override = ExtResource("18_1lovq")
+cast_shadow = 0
+mesh = ExtResource("52_yc32c")
+
+[node name="AxeInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=919514041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3)
+
+[node name="Wood" type="MeshInstance3D" parent="Camera/Hands/Right/AxeInHand" unique_id=700829605]
+material_override = ExtResource("53_nswu7")
+cast_shadow = 0
+mesh = ExtResource("54_p5nqv")
+
+[node name="Iron" type="MeshInstance3D" parent="Camera/Hands/Right/AxeInHand" unique_id=938728133]
+material_override = ExtResource("55_1pym2")
+cast_shadow = 0
+mesh = ExtResource("56_pgdua")
+
+[node name="Edge" type="MeshInstance3D" parent="Camera/Hands/Right/AxeInHand" unique_id=1327470089]
+material_override = ExtResource("57_bbgjx")
+cast_shadow = 0
+mesh = ExtResource("58_6n82y")
+
+[node name="Rope" type="MeshInstance3D" parent="Camera/Hands/Right/AxeInHand" unique_id=1010676977]
+material_override = ExtResource("59_gjsjf")
+cast_shadow = 0
+mesh = ExtResource("60_xxg78")
+
+[node name="Left" type="Node3D" parent="Camera/Hands" unique_id=1886865158]
+
+[node name="HookInHand" type="Node3D" parent="Camera/Hands/Left" unique_id=2056632775]
 transform = Transform3D(-2.7101061e-08, 0.62, 0, -0.62, -2.7101061e-08, 0, 0, 0, 0.62, 0, -0.105, 0)
 
-[node name="Coil" type="MeshInstance3D" parent="Camera/Hands/Left/HookInHand" unique_id=1755798610]
-material_override = ExtResource("12_6e8lb")
+[node name="Coil" type="MeshInstance3D" parent="Camera/Hands/Left/HookInHand" unique_id=972279553]
+material_override = ExtResource("12_4tsya")
 cast_shadow = 0
-mesh = ExtResource("20_2a3c5")
+mesh = ExtResource("61_tnpkv")
 
-[node name="RightArm" type="Node3D" parent="Camera/Hands" unique_id=1755682855]
-script = ExtResource("21_42b1b")
+[node name="BandageInHand" type="Node3D" parent="Camera/Hands/Left" unique_id=1255087071]
+
+[node name="BenchWorkInHand" type="Node3D" parent="Camera/Hands/Left" unique_id=1139811954]
+
+[node name="Tongs" type="Node3D" parent="Camera/Hands/Left/BenchWorkInHand" unique_id=1502235335]
+
+[node name="Iron" type="MeshInstance3D" parent="Camera/Hands/Left/BenchWorkInHand/Tongs" unique_id=1444043099]
+material_override = ExtResource("10_8pj6w")
+cast_shadow = 0
+mesh = ExtResource("27_5ej1x")
+
+[node name="Bar" type="MeshInstance3D" parent="Camera/Hands/Left/BenchWorkInHand/Tongs" unique_id=1294223077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, -0.505)
+material_override = ExtResource("28_tlfvf")
+cast_shadow = 0
+mesh = ExtResource("29_i18u8")
+
+[node name="RightArm" type="Node3D" parent="Camera/Hands" unique_id=648346269]
+script = ExtResource("62_ep0wi")
 grips = {
 "cradle": [Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.002, -0.022, 0.066), Array[Quaternion]([Quaternion(-0.03270007, 0.06131013, 0.018460039, 0.99741215), Quaternion(-0.016120061, 0.06602025, 0.01575006, 0.99756384), Quaternion(-0.012089996, 0.04952998, 0.011809995, 0.9986296), Quaternion(-0.0016900072, 0.087140374, 0.0008400036, 0.9961943), Quaternion(-0.0013500055, 0.06974028, 0.0006700027, 0.9975641), Quaternion(-0.0010199997, 0.05231999, 0.0004999999, 0.99862975), Quaternion(0.021550018, 0.10468009, -0.0135000115, 0.99418086), Quaternion(-0.0032999904, 0.078029774, -0.0075299786, 0.9969171), Quaternion(-0.0021999988, 0.052049972, -0.0050199977, 0.9986295), Quaternion(0.12101978, 0.09294984, -0.048289914, 0.98710823), Quaternion(0.012690063, 0.075360365, -0.041900206, 0.9961949), Quaternion(0.007619998, 0.045249987, -0.025159994, 0.99862975), Quaternion(0.043610025, -0.043840025, -0.04059002, 0.9972606), Quaternion(-0.032550026, -0.002240002, 0.01239001, 0.99939084), Quaternion(-0.048809983, -0.0033599988, 0.018579993, 0.9986296)])],
 "fist": [Transform3D(0.9702975, 0.23472986, -0.058520608, -5.8338046e-06, 0.24192852, 0.97029406, 0.24191478, -0.94147354, 0.23474401, 0.02328, 0.0815, 0.02675), Array[Quaternion]([Quaternion(-0.097589985, 0.21578997, 0.053439993, 0.9700799), Quaternion(-0.15593009, 0.63860035, 0.15232009, 0.7380204), Quaternion(-0.0077399933, 0.031689975, 0.0075599933, 0.9994392), Quaternion(-0.016820002, 0.42639005, 0.0023000003, 0.90438014), Quaternion(-0.012420047, 0.63997245, 0.0061400235, 0.76827294), Quaternion(-0.008020013, 0.4132107, 0.0039600064, 0.9105915), Quaternion(0.026900042, 0.5371708, -0.03467005, 0.8423313), Quaternion(-0.026020046, 0.61621106, -0.05947011, 0.78490144), Quaternion(-0.006250003, 0.14796008, -0.014280006, 0.9888705), Quaternion(0.24720132, 0.59230316, -0.20185108, 0.739814), Quaternion(0.085550144, 0.50812083, -0.28249046, 0.8091314), Quaternion(0.014990045, 0.08905027, -0.049510147, 0.99468297), Quaternion(0.1053699, 0.027939973, 0.21809979, 0.96981907), Quaternion(-0.25257012, -0.017390007, 0.096170045, 0.96263045), Quaternion(-0.33263117, -0.02290008, 0.12665044, 0.93423325)])],
@@ -169,7 +473,7 @@ fore = Vector3(0.058034804, 0.09713518, 0.9935777)
 upper = Vector3(-0.15385033, 0.30863515, 0.9386556)
 fingers = PackedStringArray("Index1", "Index2", "Index3", "Middle1", "Middle2", "Middle3", "Ring1", "Ring2", "Ring3", "Little1", "Little2", "Little3", "Thumb1", "Thumb2", "Thumb3")
 
-[node name="Bones" type="Skeleton3D" parent="Camera/Hands/RightArm" unique_id=907873726]
+[node name="Bones" type="Skeleton3D" parent="Camera/Hands/RightArm" unique_id=1139653537]
 bones/0/name = "UpperArm"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028852383, 0.10770558, 0.49045548)
@@ -331,73 +635,105 @@ bones/19/rotation = Quaternion(0, 0, 0, 1)
 bones/19/scale = Vector3(1, 1, 1)
 bones/19/skin_scale = Vector3(1, 1, 1)
 
-[node name="SkinTips" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=936798366]
-material_override = ExtResource("22_h7ic4")
+[node name="SkinTips" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1055819998]
+material_override = ExtResource("63_tpmi1")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("23_au7lq")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("64_7ehci")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="SkinPalm" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1557067420]
-material_override = ExtResource("22_h7ic4")
+[node name="SkinPalm" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=266108980]
+material_override = ExtResource("63_tpmi1")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("25_ua5cf")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("66_6nj3f")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="SkinFore" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1158437095]
-material_override = ExtResource("22_h7ic4")
+[node name="SkinFore" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=935213420]
+material_override = ExtResource("63_tpmi1")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("26_51ujp")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("67_k8oxv")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="SkinElbow" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=426706562]
-material_override = ExtResource("22_h7ic4")
+[node name="SkinElbow" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=878280085]
+material_override = ExtResource("63_tpmi1")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("27_tk41t")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("68_4cgac")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="work_gloves" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1928954477]
-material_override = ExtResource("28_fuw3a")
+[node name="work_gloves" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1369250254]
+material_override = ExtResource("69_r7b2j")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("29_8txt3")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("70_bjhuq")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="work_shirt" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1841972820]
-material_override = ExtResource("28_fuw3a")
+[node name="work_shirt" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1294289503]
+material_override = ExtResource("69_r7b2j")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("30_2w11d")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("71_jwvtp")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="Watch" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1661788620]
-material_override = ExtResource("28_fuw3a")
+[node name="Watch" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=923750502]
+material_override = ExtResource("69_r7b2j")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("31_770dr")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("72_1w2jg")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="Cord" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=750714581]
-material_override = ExtResource("28_fuw3a")
+[node name="Cord" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=210510114]
+material_override = ExtResource("69_r7b2j")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("32_8f1cb")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("73_c740o")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="LeftArm" type="Node3D" parent="Camera/Hands" unique_id=2034699556]
+[node name="mesh_gloves" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1588667511]
+material_override = ExtResource("74_e2o4r")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("75_tj70q")
+skin = ExtResource("65_j7i68")
+skeleton = NodePath("..")
+
+[node name="wetsuit" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=907799421]
+material_override = ExtResource("74_e2o4r")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("76_wvc5d")
+skin = ExtResource("65_j7i68")
+skeleton = NodePath("..")
+
+[node name="shark_suit" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=797954980]
+material_override = ExtResource("74_e2o4r")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("77_27c74")
+skin = ExtResource("65_j7i68")
+skeleton = NodePath("..")
+
+[node name="tyre_vest" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1187232651]
+material_override = ExtResource("74_e2o4r")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("78_68nro")
+skin = ExtResource("65_j7i68")
+skeleton = NodePath("..")
+
+[node name="LeftArm" type="Node3D" parent="Camera/Hands" unique_id=100435905]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-script = ExtResource("21_42b1b")
+script = ExtResource("62_ep0wi")
 grips = {
 "cradle": [Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.002, -0.022, 0.066), Array[Quaternion]([Quaternion(-0.03270007, 0.06131013, 0.018460039, 0.99741215), Quaternion(-0.016120061, 0.06602025, 0.01575006, 0.99756384), Quaternion(-0.012089996, 0.04952998, 0.011809995, 0.9986296), Quaternion(-0.0016900072, 0.087140374, 0.0008400036, 0.9961943), Quaternion(-0.0013500055, 0.06974028, 0.0006700027, 0.9975641), Quaternion(-0.0010199997, 0.05231999, 0.0004999999, 0.99862975), Quaternion(0.021550018, 0.10468009, -0.0135000115, 0.99418086), Quaternion(-0.0032999904, 0.078029774, -0.0075299786, 0.9969171), Quaternion(-0.0021999988, 0.052049972, -0.0050199977, 0.9986295), Quaternion(0.12101978, 0.09294984, -0.048289914, 0.98710823), Quaternion(0.012690063, 0.075360365, -0.041900206, 0.9961949), Quaternion(0.007619998, 0.045249987, -0.025159994, 0.99862975), Quaternion(0.043610025, -0.043840025, -0.04059002, 0.9972606), Quaternion(-0.032550026, -0.002240002, 0.01239001, 0.99939084), Quaternion(-0.048809983, -0.0033599988, 0.018579993, 0.9986296)])],
 "fist": [Transform3D(0.9702975, 0.23472986, -0.058520608, -5.8338046e-06, 0.24192852, 0.97029406, 0.24191478, -0.94147354, 0.23474401, 0.02328, 0.0815, 0.02675), Array[Quaternion]([Quaternion(-0.097589985, 0.21578997, 0.053439993, 0.9700799), Quaternion(-0.15593009, 0.63860035, 0.15232009, 0.7380204), Quaternion(-0.0077399933, 0.031689975, 0.0075599933, 0.9994392), Quaternion(-0.016820002, 0.42639005, 0.0023000003, 0.90438014), Quaternion(-0.012420047, 0.63997245, 0.0061400235, 0.76827294), Quaternion(-0.008020013, 0.4132107, 0.0039600064, 0.9105915), Quaternion(0.026900042, 0.5371708, -0.03467005, 0.8423313), Quaternion(-0.026020046, 0.61621106, -0.05947011, 0.78490144), Quaternion(-0.006250003, 0.14796008, -0.014280006, 0.9888705), Quaternion(0.24720132, 0.59230316, -0.20185108, 0.739814), Quaternion(0.085550144, 0.50812083, -0.28249046, 0.8091314), Quaternion(0.014990045, 0.08905027, -0.049510147, 0.99468297), Quaternion(0.1053699, 0.027939973, 0.21809979, 0.96981907), Quaternion(-0.25257012, -0.017390007, 0.096170045, 0.96263045), Quaternion(-0.33263117, -0.02290008, 0.12665044, 0.93423325)])],
@@ -413,7 +749,7 @@ fore = Vector3(0.058034804, 0.09713518, 0.9935777)
 upper = Vector3(-0.15385033, 0.30863515, 0.9386556)
 fingers = PackedStringArray("Index1", "Index2", "Index3", "Middle1", "Middle2", "Middle3", "Ring1", "Ring2", "Ring3", "Little1", "Little2", "Little3", "Thumb1", "Thumb2", "Thumb3")
 
-[node name="Bones" type="Skeleton3D" parent="Camera/Hands/LeftArm" unique_id=1855227926]
+[node name="Bones" type="Skeleton3D" parent="Camera/Hands/LeftArm" unique_id=23356325]
 bones/0/name = "UpperArm"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028852383, 0.10770558, 0.49045548)
@@ -575,100 +911,321 @@ bones/19/rotation = Quaternion(0, 0, 0, 1)
 bones/19/scale = Vector3(1, 1, 1)
 bones/19/skin_scale = Vector3(1, 1, 1)
 
-[node name="SkinTips" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1814373221]
-material_override = ExtResource("22_h7ic4")
+[node name="SkinTips" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1545490600]
+material_override = ExtResource("63_tpmi1")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("23_au7lq")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("64_7ehci")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="SkinPalm" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1911316149]
-material_override = ExtResource("22_h7ic4")
+[node name="SkinPalm" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=131636707]
+material_override = ExtResource("63_tpmi1")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("25_ua5cf")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("66_6nj3f")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="SkinFore" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1246781130]
-material_override = ExtResource("22_h7ic4")
+[node name="SkinFore" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=853275553]
+material_override = ExtResource("63_tpmi1")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("26_51ujp")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("67_k8oxv")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="SkinElbow" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=376060400]
-material_override = ExtResource("22_h7ic4")
+[node name="SkinElbow" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=805961878]
+material_override = ExtResource("63_tpmi1")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("27_tk41t")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("68_4cgac")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="work_gloves" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=325705483]
-material_override = ExtResource("28_fuw3a")
+[node name="work_gloves" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1157214083]
+material_override = ExtResource("69_r7b2j")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("29_8txt3")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("70_bjhuq")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="work_shirt" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=430963118]
-material_override = ExtResource("28_fuw3a")
+[node name="work_shirt" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=341605114]
+material_override = ExtResource("69_r7b2j")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("30_2w11d")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("71_jwvtp")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="Watch" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1206462151]
-material_override = ExtResource("28_fuw3a")
+[node name="Watch" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=555932132]
+material_override = ExtResource("69_r7b2j")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("31_770dr")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("72_1w2jg")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="Cord" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=77372485]
-material_override = ExtResource("28_fuw3a")
+[node name="Cord" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=762236192]
+material_override = ExtResource("69_r7b2j")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("32_8f1cb")
-skin = ExtResource("24_nubpm")
+mesh = ExtResource("73_c740o")
+skin = ExtResource("65_j7i68")
 skeleton = NodePath("..")
 
-[node name="Hook" type="Node3D" parent="Camera/Hands" unique_id=2055800851]
-script = ExtResource("33_vdulj")
+[node name="mesh_gloves" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=677149386]
+material_override = ExtResource("74_e2o4r")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("75_tj70q")
+skin = ExtResource("65_j7i68")
+skeleton = NodePath("..")
 
-[node name="Head" type="Node3D" parent="Camera/Hands/Hook" unique_id=1601514783]
+[node name="wetsuit" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1694192065]
+material_override = ExtResource("74_e2o4r")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("76_wvc5d")
+skin = ExtResource("65_j7i68")
+skeleton = NodePath("..")
 
-[node name="HookIron" type="MeshInstance3D" parent="Camera/Hands/Hook/Head" unique_id=1186649549]
-material_override = ExtResource("34_vau08")
-mesh = ExtResource("11_u2ulf")
+[node name="shark_suit" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1619884741]
+material_override = ExtResource("74_e2o4r")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("77_27c74")
+skin = ExtResource("65_j7i68")
+skeleton = NodePath("..")
 
-[node name="HookRope" type="MeshInstance3D" parent="Camera/Hands/Hook/Head" unique_id=707896261]
-material_override = ExtResource("35_qsb7e")
-mesh = ExtResource("13_2gdjj")
+[node name="tyre_vest" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=2000514995]
+material_override = ExtResource("74_e2o4r")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("78_68nro")
+skin = ExtResource("65_j7i68")
+skeleton = NodePath("..")
 
-[node name="Line" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=1563218532]
-material_override = ExtResource("35_qsb7e")
-multimesh = SubResource("MultiMesh_6c3st")
-script = ExtResource("37_mwp2n")
+[node name="Hook" type="Node3D" parent="Camera/Hands" unique_id=278822519]
+script = ExtResource("79_frm6w")
 
-[node name="Slack" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=1212725855]
-material_override = ExtResource("12_6e8lb")
-multimesh = SubResource("MultiMesh_1da1t")
-script = ExtResource("37_mwp2n")
+[node name="Head" type="Node3D" parent="Camera/Hands/Hook" unique_id=1495869442]
 
-[node name="Tail" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=1424572579]
-material_override = ExtResource("12_6e8lb")
-multimesh = SubResource("MultiMesh_p21yu")
-script = ExtResource("37_mwp2n")
+[node name="HookIron" type="MeshInstance3D" parent="Camera/Hands/Hook/Head" unique_id=1564378080]
+material_override = ExtResource("80_xdd7v")
+mesh = ExtResource("11_08upi")
 
-[node name="Spear" type="Node3D" parent="Camera/Hands" unique_id=730142930]
-script = ExtResource("38_0yhus")
+[node name="HookRope" type="MeshInstance3D" parent="Camera/Hands/Hook/Head" unique_id=1594748029]
+material_override = ExtResource("45_1nht2")
+mesh = ExtResource("13_68qdx")
 
-[node name="Feel" type="Node" parent="." unique_id=1723165531]
-script = ExtResource("39_jlll7")
+[node name="Line" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=1684545767]
+material_override = ExtResource("45_1nht2")
+multimesh = SubResource("MultiMesh_hsoij")
+script = ExtResource("82_dygpo")
+
+[node name="Slack" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=2040304738]
+material_override = ExtResource("12_4tsya")
+multimesh = SubResource("MultiMesh_txvuj")
+script = ExtResource("82_dygpo")
+
+[node name="Tail" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=939197536]
+material_override = ExtResource("12_4tsya")
+multimesh = SubResource("MultiMesh_446j8")
+script = ExtResource("82_dygpo")
+
+[node name="Spear" type="Node3D" parent="Camera/Hands" unique_id=732523126]
+script = ExtResource("83_vso6i")
+
+[node name="Shaft" type="Node3D" parent="Camera/Hands/Spear" unique_id=21512394]
+script = ExtResource("84_20122")
+
+[node name="Pole" type="Node3D" parent="Camera/Hands/Spear/Shaft" unique_id=877930762]
+
+[node name="SpearWood" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=1266321531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
+material_override = ExtResource("85_apmd0")
+extra_cull_margin = 2.8
+mesh = ExtResource("15_mcvyg")
+
+[node name="SpearIron" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=1062329530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
+material_override = ExtResource("86_slfds")
+extra_cull_margin = 2.8
+mesh = ExtResource("16_ealyq")
+
+[node name="SpearRope" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=1130825454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
+material_override = ExtResource("87_7ey6w")
+extra_cull_margin = 2.8
+mesh = ExtResource("17_qms75")
+
+[node name="SpearLoop" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=2145549160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
+material_override = ExtResource("88_abqxg")
+extra_cull_margin = 2.8
+mesh = ExtResource("19_0usgs")
+
+[node name="SpearTie" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=381569675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
+material_override = ExtResource("87_7ey6w")
+extra_cull_margin = 2.8
+mesh = ExtResource("20_c7iw1")
+
+[node name="Line" type="MultiMeshInstance3D" parent="Camera/Hands/Spear/Shaft" unique_id=1118762542]
+material_override = ExtResource("89_6pxcr")
+multimesh = SubResource("MultiMesh_nrd1h")
+script = ExtResource("91_xbcgd")
+
+[node name="Bandage" type="Node3D" parent="Camera/Hands" unique_id=1315884626]
+script = ExtResource("92_wmsk0")
+
+[node name="BenchWork" type="Node3D" parent="Camera/Hands" unique_id=582892034]
+script = ExtResource("93_4ofje")
+
+[node name="Rod" type="Node3D" parent="Camera/Hands" unique_id=1079630368]
+script = ExtResource("94_iee07")
+
+[node name="Line" type="MeshInstance3D" parent="Camera/Hands/Rod" unique_id=1432542639]
+material_override = ExtResource("95_rbo1h")
+cast_shadow = 0
+mesh = ExtResource("96_hhfsc")
+script = ExtResource("97_4sdvf")
+
+[node name="Rings" type="MeshInstance3D" parent="Camera/Hands/Rod" unique_id=1368526519]
+material_override = ExtResource("98_xam8b")
+cast_shadow = 0
+mesh = ExtResource("99_xy0l7")
+script = ExtResource("100_um52d")
+
+[node name="MoreRings" type="MeshInstance3D" parent="Camera/Hands/Rod" unique_id=1826744929]
+material_override = ExtResource("98_xam8b")
+cast_shadow = 0
+mesh = ExtResource("99_xy0l7")
+script = ExtResource("100_um52d")
+
+[node name="Float" type="Node3D" parent="Camera/Hands/Rod" unique_id=1205136288]
+
+[node name="Cork" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=983469052]
+material_override = ExtResource("101_oke0v")
+mesh = ExtResource("102_w5oev")
+
+[node name="Hook" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=981776020]
+material_override = ExtResource("80_xdd7v")
+mesh = ExtResource("103_5uixd")
+
+[node name="Snood" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=1700236253]
+material_override = ExtResource("101_oke0v")
+mesh = ExtResource("104_p6pc0")
+
+[node name="BaitFish" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=1792636812]
+material_override = ExtResource("101_oke0v")
+mesh = ExtResource("105_god42")
+
+[node name="BaitCrab" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=626175933]
+material_override = ExtResource("101_oke0v")
+mesh = ExtResource("106_m4v07")
+
+[node name="Spot" type="Area3D" parent="Camera/Hands/Rod" unique_id=343084614 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("107_3rsyo")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Camera/Hands/Rod/Spot" unique_id=1408854577]
+shape = SubResource("BoxShape3D_il6c1")
+
+[node name="Paddle" type="Node3D" parent="Camera/Hands" unique_id=217899390]
+script = ExtResource("108_5lhw1")
+
+[node name="Swirl1" type="MeshInstance3D" parent="Camera/Hands/Paddle" unique_id=863719779]
+visible = false
+material_override = ExtResource("109_cwl8n")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_nqgeo")
+
+[node name="Swirl2" type="MeshInstance3D" parent="Camera/Hands/Paddle" unique_id=1821010363]
+visible = false
+material_override = ExtResource("109_cwl8n")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_nqgeo")
+
+[node name="Swirl3" type="MeshInstance3D" parent="Camera/Hands/Paddle" unique_id=1013024704]
+visible = false
+material_override = ExtResource("109_cwl8n")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_nqgeo")
+
+[node name="Swirl4" type="MeshInstance3D" parent="Camera/Hands/Paddle" unique_id=1436331441]
+visible = false
+material_override = ExtResource("109_cwl8n")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_nqgeo")
+
+[node name="SpearGun" type="Node3D" parent="Camera/Hands" unique_id=1254659095]
+script = ExtResource("110_wtpuy")
+
+[node name="Shaft" type="Node3D" parent="Camera/Hands/SpearGun" unique_id=643496776]
+script = ExtResource("84_20122")
+fastest = 26.0
+drag = 1.6
+line_long = 9.0
+long = 1.16
+comes_back = false
+
+[node name="Steel" type="MeshInstance3D" parent="Camera/Hands/SpearGun/Shaft" unique_id=1025496117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.185)
+material_override = ExtResource("86_slfds")
+extra_cull_margin = 2.8
+mesh = ExtResource("50_drj81")
+
+[node name="Line" type="MultiMeshInstance3D" parent="Camera/Hands/SpearGun/Shaft" unique_id=212727618]
+material_override = ExtResource("89_6pxcr")
+multimesh = SubResource("MultiMesh_eacfl")
+script = ExtResource("91_xbcgd")
+
+[node name="Axe" type="Node3D" parent="Camera/Hands" unique_id=619559504]
+script = ExtResource("111_kp546")
+
+[node name="Mark" type="MeshInstance3D" parent="Camera/Hands/Axe" unique_id=2014967714]
+visible = false
+material_override = ExtResource("112_8ddhv")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_2t4xi")
+
+[node name="FirstAid" type="Node" parent="." unique_id=1232960786]
+script = ExtResource("113_ypfsk")
+
+[node name="Edges" type="Node" parent="." unique_id=1214457716]
+script = ExtResource("114_h8fhv")
+
+[node name="Queasy" type="Node" parent="." unique_id=1243363662]
+script = ExtResource("115_1776x")
+
+[node name="Sleeper" type="Node" parent="." unique_id=1371041235]
+script = ExtResource("116_b6n08")
+
+[node name="Feel" type="Node" parent="." unique_id=1121018794]
+script = ExtResource("117_gik8q")
+
+[node name="Nerves" type="Node" parent="." unique_id=2029955750]
+script = ExtResource("118_4cvqp")
+
+[node name="FishString" type="Node3D" parent="." unique_id=1812707276]
+script = ExtResource("119_cev0d")
+
+[node name="Line" type="MultiMeshInstance3D" parent="FishString" unique_id=1146685006]
+material_override = ExtResource("89_6pxcr")
+multimesh = SubResource("MultiMesh_4ybkv")
+script = ExtResource("91_xbcgd")
+
+[node name="Mate" type="Node" parent="." unique_id=1867477014]
+script = ExtResource("120_4tr32")
+
+[node name="Flinch" type="Node" parent="." unique_id=2125028820]
+script = ExtResource("121_calqp")
+
+[node name="Wits" type="Node" parent="." unique_id=1954930935]
+script = ExtResource("122_2tnnx")

@@ -1,33 +1,84 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://materials/bark.tres" id="1_ydw8p"]
+[ext_resource type="Script" path="res://scripts/palm.gd" id="1_3ptsr"]
+[ext_resource type="Material" path="res://materials/trunk.tres" id="2_u2a1x"]
 [ext_resource type="ArrayMesh" path="res://assets/models/palm_c.obj" id="2_vo3gf"]
 [ext_resource type="Material" path="res://materials/palm.tres" id="3_piesh"]
+[ext_resource type="Material" path="res://materials/crown.tres" id="4_5ccm5"]
 [ext_resource type="ArrayMesh" path="res://assets/models/crown_a.obj" id="4_i7k7m"]
+[ext_resource type="Material" path="res://materials/torn_wood.tres" id="6_t4427"]
+[ext_resource type="ArrayMesh" path="res://assets/models/splinters.obj" id="7_ferc6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/palm_young.obj" id="9_uair3"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_f3sdr"]
-height = 2.23576
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ugwkj"]
+height = 1.1146588
+radius = 0.15582703
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0fxda"]
+height = 1.0745023
+radius = 0.11861574
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_r23qj"]
+height = 1.074595
+radius = 0.10955626
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ehnr6"]
+height = 1.074503
+radius = 0.10276673
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_usakt"]
+height = 0.8
 radius = 0.15
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_3ptsr"]
-height = 1.985804
-radius = 0.15
+[node name="PalmC" type="StaticBody3D" unique_id=1073956235]
+script = ExtResource("1_3ptsr")
+middle = PackedVector3Array(-0.0022, -0.2597, 0.0012, -0.0095, -0.0497, 0.0021, -0.0203, 0.1604, 0.0017, -0.0376, 0.3703, 0.0037, -0.0576, 0.5803, 0.0049, -0.0805, 0.7903, 0.0089, -0.1061, 1.0003, 0.0147, -0.1334, 1.2102, 0.0243, -0.1613, 1.4203, 0.0371, -0.1901, 1.6303, 0.0542, -0.221, 1.8402, 0.0757, -0.2515, 2.0503, 0.1014, -0.2827, 2.2603, 0.1322, -0.3164, 2.4701, 0.1656, -0.349, 2.6804, 0.2011, -0.3859, 2.8903, 0.2382, -0.4245, 3.1003, 0.2749, -0.4659, 3.3104, 0.3104, -0.5121, 3.5202, 0.3432, -0.5616, 3.7304, 0.371)
+radii = PackedFloat32Array(0.227, 0.1878, 0.1621, 0.1469, 0.1368, 0.1295, 0.1242, 0.1193, 0.1161, 0.1147, 0.1126, 0.1114, 0.1095, 0.1078, 0.1055, 0.1045, 0.1031, 0.1026, 0.1006, 0.0987)
+logs = 2
 
-[node name="PalmC" type="StaticBody3D" unique_id=2077213152]
+[node name="Top" type="Node3D" parent="." unique_id=1773450826]
 
-[node name="Trunk" type="MeshInstance3D" parent="." unique_id=1412252885]
-material_override = ExtResource("1_ydw8p")
+[node name="Trunk" type="MeshInstance3D" parent="Top" unique_id=1461975184]
+material_override = ExtResource("2_u2a1x")
 mesh = ExtResource("2_vo3gf")
 
-[node name="Leaves" type="MeshInstance3D" parent="." unique_id=1987901000]
+[node name="Leaves" type="MeshInstance3D" parent="Top" unique_id=45435914]
 transform = Transform3D(-0.8081357, 0, -0.29413733, 0, 0.86, 0, 0.29413733, 0, -0.8081357, -0.592, 3.8, 0.386)
-material_override = ExtResource("3_piesh")
+material_override = ExtResource("4_5ccm5")
+extra_cull_margin = 2.0
 mesh = ExtResource("4_i7k7m")
 
-[node name="TrunkShape2" type="CollisionShape3D" parent="." unique_id=529040412]
-transform = Transform3D(0.996623, -0.08208395, 0.0022019038, 0.08208395, 0.9951873, -0.05352095, 0.0022019038, 0.05352095, 0.9985643, -0.09176, 0.8125, 0.059830002)
-shape = SubResource("CylinderShape3D_f3sdr")
+[node name="Stump" type="MeshInstance3D" parent="." unique_id=1113065831]
+visible = false
+material_override = ExtResource("2_u2a1x")
+mesh = ExtResource("2_vo3gf")
 
-[node name="TrunkShape3" type="CollisionShape3D" parent="." unique_id=772092434]
-transform = Transform3D(0.9785148, -0.20570002, 0.0140089225, 0.20570002, 0.9693806, -0.134122, 0.0140089225, 0.134122, 0.9908658, -0.38776, 2.8874998, 0.25283)
-shape = SubResource("CylinderShape3D_3ptsr")
+[node name="Torn" type="MeshInstance3D" parent="." unique_id=741353153]
+visible = false
+material_override = ExtResource("6_t4427")
+mesh = ExtResource("7_ferc6")
+
+[node name="Shoot" type="MeshInstance3D" parent="." unique_id=891578105]
+visible = false
+material_override = ExtResource("3_piesh")
+mesh = ExtResource("9_uair3")
+
+[node name="TrunkShape1" type="CollisionShape3D" parent="." unique_id=469497039]
+transform = Transform3D(0.99752694, -0.070284784, 0.00023257155, 0.070284784, 0.99750507, -0.006609721, 0.00023257155, 0.006609721, 0.9999781, -0.03926324, 0.22601378, 0.0046855006)
+shape = SubResource("CylinderShape3D_ugwkj")
+
+[node name="TrunkShape2" type="CollisionShape3D" parent="." unique_id=1607373667]
+transform = Transform3D(0.9914532, -0.13040748, 0.0038062946, 0.13040748, 0.9897581, -0.058076464, 0.0038062946, 0.058076464, 0.9983049, -0.14247584, 1.2540835, 0.037630353)
+shape = SubResource("CylinderShape3D_0fxda")
+
+[node name="TrunkShape3" type="CollisionShape3D" parent="." unique_id=1405120631]
+transform = Transform3D(0.98860097, -0.15016216, 0.010927683, 0.15016216, 0.97812515, -0.1439532, 0.010927683, 0.1439532, 0.9895242, -0.28480208, 2.2523398, 0.14011681)
+shape = SubResource("CylinderShape3D_r23qj")
+
+[node name="TrunkShape4" type="CollisionShape3D" parent="." unique_id=1998505443]
+transform = Transform3D(0.98012716, -0.19775315, 0.015636709, 0.19775315, 0.96782357, -0.15559947, 0.015636709, 0.15559947, 0.98769647, -0.46128953, 3.2394705, 0.29207197)
+shape = SubResource("CylinderShape3D_ehnr6")
+
+[node name="Short" type="CollisionShape3D" parent="." unique_id=1971968376]
+shape = SubResource("CylinderShape3D_usakt")
+disabled = true

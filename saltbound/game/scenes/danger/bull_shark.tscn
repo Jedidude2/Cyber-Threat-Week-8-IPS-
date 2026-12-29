@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bull_shark.gd" id="1_j5lmg"]
+[ext_resource type="Material" path="res://materials/bull_shark.tres" id="2_4g2pa"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bull_shark.obj" id="3_o77ml"]
+
+[node name="BullShark" type="Node3D" unique_id=1656192911]
+script = ExtResource("1_j5lmg")
+kind = &"bull_shark"
+mouth = Vector3(0, -0.0776, -0.9646)
+nose_at = -1.144
+tail_at = 1.4560000000000002
+thick = 0.28
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1763553242]
+material_override = ExtResource("2_4g2pa")
+cast_shadow = 0
+custom_aabb = AABB(-1.0659, -0.9204, -1.6661, 2.1318998, 2.0124, 3.6420999)
+mesh = ExtResource("3_o77ml")

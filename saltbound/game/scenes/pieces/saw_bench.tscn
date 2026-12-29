@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/saw_bench.gd" id="1_vl85q"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_oorvy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/saw_bench_wood.obj" id="3_fakjf"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="4_nsw0b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/saw_bench_iron.obj" id="5_s5rde"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="6_ejfes"]
+[ext_resource type="ArrayMesh" path="res://assets/models/saw_bench_rope.obj" id="7_0qy78"]
+[ext_resource type="Material" path="res://materials/log_wood.tres" id="8_fwt0f"]
+[ext_resource type="ArrayMesh" path="res://assets/models/log.obj" id="9_k25qb"]
+[ext_resource type="Material" path="res://materials/fresh_board.tres" id="10_pn2vd"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sawn_board.obj" id="11_8380t"]
+[ext_resource type="Script" path="res://scripts/long_saw.gd" id="12_ooosv"]
+[ext_resource type="ArrayMesh" path="res://assets/models/saw_wood.obj" id="13_mw020"]
+[ext_resource type="ArrayMesh" path="res://assets/models/saw_iron.obj" id="14_6sqvs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/saw_rope.obj" id="15_pc2hu"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="16_onpxe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_75etw"]
+size = Vector3(1.6, 0.3, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7f4e6"]
+size = Vector3(1.36, 0.72, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8h6nf"]
+size = Vector3(1.46, 1.15, 0.66)
+
+[node name="SawBench" type="Node3D" unique_id=886923387]
+script = ExtResource("1_vl85q")
+kind = &"saw_bench"
+
+[node name="Frame" type="MeshInstance3D" parent="." unique_id=2076104768]
+material_override = ExtResource("2_oorvy")
+mesh = ExtResource("3_fakjf")
+
+[node name="Dogs" type="MeshInstance3D" parent="." unique_id=298153390]
+material_override = ExtResource("4_nsw0b")
+mesh = ExtResource("5_s5rde")
+
+[node name="Lashings" type="MeshInstance3D" parent="." unique_id=904386874]
+material_override = ExtResource("6_ejfes")
+mesh = ExtResource("7_0qy78")
+
+[node name="Log" type="MeshInstance3D" parent="." unique_id=1124473473]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+visible = false
+material_override = ExtResource("8_fwt0f")
+mesh = ExtResource("9_k25qb")
+
+[node name="Shelf" type="Node3D" parent="." unique_id=1166972366]
+
+[node name="Board1" type="MeshInstance3D" parent="Shelf" unique_id=711106792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.258, -0.33)
+visible = false
+material_override = ExtResource("10_pn2vd")
+mesh = ExtResource("11_8380t")
+
+[node name="Board2" type="MeshInstance3D" parent="Shelf" unique_id=1042120433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.258, -0.52)
+visible = false
+material_override = ExtResource("10_pn2vd")
+mesh = ExtResource("11_8380t")
+
+[node name="Board3" type="MeshInstance3D" parent="Shelf" unique_id=1295482644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.38)
+visible = false
+material_override = ExtResource("10_pn2vd")
+mesh = ExtResource("11_8380t")
+
+[node name="Board4" type="MeshInstance3D" parent="Shelf" unique_id=1670002018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.3, -0.5)
+visible = false
+material_override = ExtResource("10_pn2vd")
+mesh = ExtResource("11_8380t")
+
+[node name="Saw" type="RigidBody3D" parent="." unique_id=1120184751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.62)
+freeze = true
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("12_ooosv")
+kind = &"saw"
+title = "saw"
+size = Vector3(0.1, 0.4, 1.6)
+density = 0.5
+
+[node name="Wood" type="MeshInstance3D" parent="Saw" unique_id=1843120716]
+material_override = ExtResource("2_oorvy")
+mesh = ExtResource("13_mw020")
+
+[node name="Iron" type="MeshInstance3D" parent="Saw" unique_id=863372938]
+material_override = ExtResource("4_nsw0b")
+mesh = ExtResource("14_6sqvs")
+
+[node name="Rope" type="MeshInstance3D" parent="Saw" unique_id=1993309814]
+material_override = ExtResource("6_ejfes")
+mesh = ExtResource("15_pc2hu")
+
+[node name="Shape" type="CollisionShape3D" parent="Saw" unique_id=335248110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_75etw")
+
+[node name="Solid" type="Node3D" parent="." unique_id=191309481]
+
+[node name="Frame" type="CollisionShape3D" parent="Solid" unique_id=918034900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, -0.42)
+shape = SubResource("BoxShape3D_7f4e6")
+
+[node name="Use" type="Area3D" parent="." unique_id=1684964930 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("16_onpxe")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=1938115198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -0.42)
+shape = SubResource("BoxShape3D_8h6nf")

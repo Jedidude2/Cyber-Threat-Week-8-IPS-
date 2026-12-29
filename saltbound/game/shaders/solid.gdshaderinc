@@ -1,7 +1,10 @@
 // Everything solid: timber, steel, rope, rock. The ink lines and paint are already in the texture.
-// surface.gdshader is for things in the world and held.gdshader for what is in your hands.
+// surface.gdshader is for things in the world, held.gdshader for what is in your hands and wet.gdshader for a spear in the water.
 
 #include "ink.gdshaderinc"
+#ifdef WET
+#include "bend.gdshaderinc"
+#endif
 
 uniform sampler2D picture : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec4 tint : source_color = vec4(1.0);
@@ -16,6 +19,10 @@ uniform vec4 leather : source_color = vec4(1.0);
 uniform float picture_size = 0.42; // how many metres the picture covers, so pen strokes stay where they are as the skin bends
 #endif
 
+#ifdef STOPS_AT_WOOD
+uniform vec4 wood_at = vec4(0.0, 0.0, 1.0, 1000.0); // for the axe, see axe_held.gdshader
+#endif
+
 varying vec3 spot;
 varying vec3 facing;
 varying float high;
@@ -23,6 +30,9 @@ varying float high;
 void vertex() {
 	spot = VERTEX * vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), length(MODEL_MATRIX[2].xyz));
 	facing = NORMAL;
+#ifdef BENDS
+	bend_it(VERTEX, NORMAL); // a fishing rod, see rod_bend.gdshaderinc
+#endif
 #ifdef PEOPLE
 	spot = vec3(UV * picture_size, 0.0);
 	facing = vec3(0.0, 0.0, 1.0);
@@ -32,9 +42,19 @@ void vertex() {
 	// Drawn at a third of the distance and a third of the size, which looks the same but never pokes through a wall.
 	POSITION = PROJECTION_MATRIX * vec4((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz * 0.33, 1.0);
 #endif
+#ifdef WET
+	if (PROJECTION_MATRIX[3][3] < 0.5) { // not for the sun's shadows
+		VERTEX = bend_light(VERTEX, MODEL_MATRIX, CAMERA_POSITION_WORLD);
+	}
+#endif
 }
 
 void fragment() {
+#ifdef STOPS_AT_WOOD
+	if (dot(VERTEX, wood_at.xyz) > wood_at.w) {
+		discard;
+	}
+#endif
 	vec3 c = paint_in(texture(picture, UV * texture_scale).rgb) * paint_in(tint.rgb);
 #ifdef PEOPLE
 	c *= COLOR.r * paint_in(skin.rgb) + COLOR.g * paint_in(cloth.rgb) + COLOR.b * paint_in(leather.rgb) + max(1.0 - COLOR.r - COLOR.g - COLOR.b, 0.0);

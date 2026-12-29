@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood.tres" id="1_hev2r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/window_a.obj" id="2_cg0l0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/window_b.obj" id="3_wcrye"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ovl70"]
+size = Vector3(1.38, 2.35, 0.11)
+
+[node name="Window" type="Node3D" unique_id=967695613]
+
+[node name="Look1" type="Node3D" parent="." unique_id=1101890636]
+
+[node name="WindowA" type="MeshInstance3D" parent="Look1" unique_id=1530931100]
+material_override = ExtResource("1_hev2r")
+mesh = ExtResource("2_cg0l0")
+
+[node name="Look2" type="Node3D" parent="." unique_id=656238575]
+visible = false
+
+[node name="WindowB" type="MeshInstance3D" parent="Look2" unique_id=1772163321]
+material_override = ExtResource("1_hev2r")
+mesh = ExtResource("3_wcrye")
+
+[node name="Solid" type="Node3D" parent="." unique_id=480655191]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=1821997978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("BoxShape3D_ovl70")

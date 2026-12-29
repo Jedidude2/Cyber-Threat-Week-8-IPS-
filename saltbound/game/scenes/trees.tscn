@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/trees.gd" id="1_00ci2"]
+[ext_resource type="Script" path="res://scripts/litter.gd" id="2_72c8c"]
+[ext_resource type="Material" path="res://materials/chip.tres" id="3_jyt8o"]
+[ext_resource type="ArrayMesh" path="res://assets/models/chip.obj" id="4_y08jf"]
+[ext_resource type="Material" path="res://materials/palm.tres" id="5_kg8iu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leaf_bit.obj" id="6_5u1sj"]
+[ext_resource type="Material" path="res://materials/puff.tres" id="7_repfc"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/puff.res" id="8_ptwo3"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_didbe"]
+transform_format = 1
+mesh = ExtResource("4_y08jf")
+
+[sub_resource type="MultiMesh" id="MultiMesh_rc6y8"]
+transform_format = 1
+mesh = ExtResource("6_5u1sj")
+
+[sub_resource type="MultiMesh" id="MultiMesh_3pvim"]
+transform_format = 1
+use_colors = true
+mesh = ExtResource("8_ptwo3")
+
+[node name="Trees" type="Node3D" unique_id=76167405]
+script = ExtResource("1_00ci2")
+
+[node name="Litter" type="Node3D" parent="." unique_id=106664282]
+script = ExtResource("2_72c8c")
+
+[node name="Chip" type="MultiMeshInstance3D" parent="Litter" unique_id=2049018708]
+material_override = ExtResource("3_jyt8o")
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_didbe")
+
+[node name="Leaf" type="MultiMeshInstance3D" parent="Litter" unique_id=2082652201]
+material_override = ExtResource("5_kg8iu")
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_rc6y8")
+
+[node name="Sand" type="MultiMeshInstance3D" parent="Litter" unique_id=1311346118]
+material_override = ExtResource("7_repfc")
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_3pvim")

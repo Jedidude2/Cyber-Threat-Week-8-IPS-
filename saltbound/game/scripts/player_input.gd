@@ -9,12 +9,12 @@ signal device_changed
 signal interrupted ## a menu or a list came up, so anything half done with a held button is off
 
 enum Kind {
-	ANYTHING, ## listens to every controller and the keyboard. Right for one player
+	ANYTHING, ## the keyboard, and every controller in "claimed". Right for one player
 	KEYBOARD, ## keyboard and mouse only
 	CONTROLLER, ## one controller only, the one numbered below
 }
 
-const ACTIONS: Array[StringName] = [&"sprint", &"jump", &"crouch", &"interact", &"use_tool", &"aim", &"bag", &"build", &"book", &"torch", &"heal", &"next_tool", &"last_tool",
+const ACTIONS: Array[StringName] = [&"sprint", &"jump", &"crouch", &"interact", &"use_tool", &"aim", &"bag", &"build", &"book", &"torch", &"heal", &"next_tool", &"last_tool", &"page_last", &"page_next", &"drop",
 	&"tool_1", &"tool_2", &"tool_3", &"tool_4", &"tool_5", &"tool_6", &"tool_7", &"tool_8", &"tool_9"]
 const MOVE_DEADZONE := 0.18
 const LOOK_DEADZONE := 0.12
@@ -31,6 +31,8 @@ const MOUSE_STEP := 46.0 ## how far the mouse moves for one line of a list
 
 ## True when the last thing touched was a controller. Used to pick which button names to show.
 var using_controller := false
+## The controllers that are this person's, with ANYTHING. Nobody listens to any other one. See seats.gd.
+var claimed: Array[int] = []
 ## While this is true, nothing anyone presses has any effect.
 var asleep := false
 ## While a list is open on this person's screen, their buttons work the list and not their body.
@@ -55,6 +57,11 @@ var _list_way := 0
 var _list_wait := 0.0
 var _mouse_steps := 0.0
 var _taps := 0 # lines to move that were asked for one press at a time
+var _side_taps := 0 # and the same for sideways
+var _side_way := 0
+var _side_wait := 0.0
+var _wheel := 0
+var _pointer := Vector2.ZERO # how far the mouse went over an open list
 var _last_pad := -1 # the controller that was touched last
 
 
@@ -73,6 +80,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var dragging := OS.has_feature("web") and (event as InputEventMouseMotion).button_mask & MOUSE_BUTTON_MASK_LEFT
 		if _has_mouse() or dragging:
 			if in_list:
+				_pointer += (event as InputEventMouseMotion).screen_relative
 				_mouse_steps += (event as InputEventMouseMotion).screen_relative.y / MOUSE_STEP
 			else:
 				_mouse += (event as InputEventMouseMotion).screen_relative
@@ -88,7 +96,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			return # this click is only asking for the mouse
 	if in_list: # counted as they come, so that none is missed on a slow computer
 		_taps += int(event.is_action_pressed(&"move_back")) - int(event.is_action_pressed(&"move_forward"))
-		_taps += int(event.is_action_pressed(&"next_tool")) - int(event.is_action_pressed(&"last_tool"))
+		_side_taps += int(event.is_action_pressed(&"move_right")) - int(event.is_action_pressed(&"move_left"))
+		if not event is InputEventJoypadButton: # those turn pages
+			_wheel += int(event.is_action_pressed(&"next_tool")) - int(event.is_action_pressed(&"last_tool"))
 	for action in ACTIONS:
 		if event.is_action_pressed(action):
 			_pressed_at[action] = _now()
@@ -197,8 +207,8 @@ func take(action: StringName, within := 0.15, for_list := false) -> bool:
 
 ## How many lines to move in an open list since the last time this was asked: minus is up. Holding a direction repeats it.
 func list_steps(delta: float) -> int:
-	var steps := int(_mouse_steps)
-	_mouse_steps -= steps
+	var steps := int(_mouse_steps) + take_wheel()
+	_mouse_steps -= int(_mouse_steps)
 	var taps := _taps
 	_taps = 0
 	steps += taps
@@ -227,6 +237,74 @@ func list_steps(delta: float) -> int:
 	return steps
 
 
+## The same for a grid: how far to go sideways and up or down. Minus is left and up. It leaves out the mouse and its
+## wheel, which have take_pointer() and take_wheel().
+func list_way(delta: float) -> Vector2i:
+	var wheel := _wheel
+	_wheel = 0
+	_mouse_steps = 0.0
+	var was_ready := _list_ready
+	var way := Vector2i(0, list_steps(delta))
+	_wheel = wheel
+	way.x = _side_taps
+	var now := 0
+	if kind != Kind.CONTROLLER:
+		now = int(_key_down(&"move_right")) - int(_key_down(&"move_left"))
+	for id in _controllers():
+		var x := Input.get_joy_axis(id, JOY_AXIS_LEFT_X)
+		if absf(x) > 0.6 and absf(x) > absf(Input.get_joy_axis(id, JOY_AXIS_LEFT_Y)):
+			now = int(signf(x))
+		now += int(Input.is_joy_button_pressed(id, JOY_BUTTON_DPAD_RIGHT)) - int(Input.is_joy_button_pressed(id, JOY_BUTTON_DPAD_LEFT))
+	now = signi(now)
+	if not was_ready and now == _side_way and now != 0: # still down from before the list opened
+		_side_wait = FIRST_WAIT
+	elif now != _side_way:
+		_side_way = now
+		_side_wait = FIRST_WAIT
+		if _side_taps == 0:
+			way.x += now
+	elif now != 0:
+		_side_wait -= delta
+		if _side_wait <= 0.0:
+			_side_wait = NEXT_WAIT
+			way.x += now
+	_side_taps = 0
+	return way
+
+
+## How far the mouse has moved over an open list since the last time this was asked, in dots of the screen. For lists with
+## a pointer of their own.
+func take_pointer() -> Vector2:
+	var by := _pointer
+	_pointer = Vector2.ZERO
+	_mouse_steps = 0.0
+	return by
+
+
+## How far the wheel has turned over an open list: minus is up.
+func take_wheel() -> int:
+	var by := _wheel
+	_wheel = 0
+	return by
+
+
+## This controller is theirs from now on.
+func claim(id: int) -> void:
+	controller = id
+	if kind != Kind.CONTROLLER:
+		claimed.erase(id)
+		claimed.push_front(id)
+
+
+func has_controller(id: int) -> bool:
+	return _controllers().has(id)
+
+
+## Did this come from something this person is holding?
+func hears(event: InputEvent) -> bool:
+	return _is_mine(event)
+
+
 ## Shakes the controller, if that is what is being used. weak and strong are its two motors, from 0 to 1.
 ## This is a plain buzz. For something with a shape to it, such as a heartbeat or a bite, see feel.gd.
 func rumble(weak: float, strong: float, seconds: float) -> void:
@@ -246,6 +324,10 @@ func forget_everything() -> void:
 	_mouse = Vector2.ZERO
 	_mouse_steps = 0.0
 	_taps = 0
+	_side_taps = 0
+	_side_way = 0
+	_wheel = 0
+	_pointer = Vector2.ZERO
 
 
 ## Call this when a menu closes, so that the button that closed it does nothing in the game until it is let go.
@@ -355,12 +437,12 @@ func _controllers() -> Array[int]:
 	match kind:
 		Kind.KEYBOARD: return []
 		Kind.CONTROLLER: return [controller]
-	return Input.get_connected_joypads()
+	return claimed
 
 
 func _is_mine(event: InputEvent) -> bool:
 	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
-		return kind == Kind.ANYTHING or (kind == Kind.CONTROLLER and event.device == controller)
+		return _controllers().has(event.device)
 	return kind != Kind.CONTROLLER
 
 

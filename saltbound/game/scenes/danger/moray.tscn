@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/moray.gd" id="1_sawsg"]
+[ext_resource type="Material" path="res://materials/moray.tres" id="2_5o58b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/moray.obj" id="3_ugm0n"]
+
+[node name="Moray" type="Node3D" unique_id=2044388814]
+script = ExtResource("1_sawsg")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=763395316]
+material_override = ExtResource("2_5o58b")
+cast_shadow = 0
+custom_aabb = AABB(-1.4, -1.4, -1.5, 2.8, 2.8, 2)
+mesh = ExtResource("3_ugm0n")

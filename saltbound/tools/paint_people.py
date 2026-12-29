@@ -588,6 +588,124 @@ def arm_gear(arm, maps, out):
     save(os.path.join(out, "assets", "textures", "arm_gear.webp"), sew.on(rgb))
 
 
+def rings(u, v):
+    """Steel rings, linked in rows. u and v count them across and up."""
+    x = u + 0.5 * (np.floor(v) % 2)
+    a, b = x % 1 - 0.5, v % 1 - 0.5
+    far = np.hypot(a * 1.05, b)
+    s = np.ones(u.shape + (3,)) * [0.17, 0.18, 0.205]
+    s = blend(s, [0.62, 0.66, 0.71], 1 - step(0.08, 0.16, np.abs(far - 0.36)))
+    return blend(s, [0.97, 0.99, 1.0], (1 - step(0.04, 0.11, np.abs(far - 0.36))) * step(0.0, 0.3, b - a * 0.6) * 0.9)
+
+
+def arm_suit(arm, maps, out):
+    """Diving things and armour for the arms."""
+    size, px = BIG, BIG / 2048
+    rgb = np.ones((size, size, 3)) * [0.14, 0.15, 0.17]
+    sew = Sewing(size)
+    S = M.SUIT
+    # ---- the steel mesh glove
+    which = (arm.row < 200) | np.isin(arm.set, (PB.HAND, 84)) | ((arm.fore > 0) & (arm.fore < 4))
+    uvs, _ = arm.fit(which, S["mitt"])
+    islands = arm.island[np.where(which)[0]]
+    scale, move = arm.fitted
+    ys, xs = np.mgrid[0:size, 0:size]
+    u, v = (xs + 0.5) / size, 1 - (ys + 0.5) / size
+    look = np.zeros((2, size, size))
+    for i, box in S["mitt"].items():
+        r, c = box_of(size, (0, box[1] - 0.008, 0.506, box[3] + 0.006))
+        look[0][r, c] = (1 - (v[r, c] - move[i][1]) / scale) * size - 0.5
+        look[1][r, c] = (u[r, c] - move[i][0]) / scale * size - 0.5
+    m = {k: ndi.map_coordinates(maps[k].astype(np.float32), look, order=1, mode="nearest") for k in ("near", "mid", "ao", "py", "pz")}
+    here = np.zeros((size, size), bool)
+    here[:, :int(0.506 * size)] = True
+    here[int((1 - 0.112) * size):, :] = True
+    back = v > S["mitt"][0][1] - 0.006
+    dark = np.clip((1 - np.clip((m["ao"] - 0.25) / 0.6, 0, 1)) * 0.9 + step(-0.2, 0.9, m["mid"] * 1000) * 0.4, 0, 1)
+    steel = rings(u * size / (19 * px), v * size / (17 * px))
+    tone = I.soft_steps(np.clip(noise(size, 22 * px, 201), 0, 0.999), 4, 7.0)
+    steel = blend(steel * (0.72 + 0.5 * tone)[..., None], [0.07, 0.075, 0.09], dark * 0.75)
+    hide = np.ones((size, size, 3)) * [0.16, 0.17, 0.195]
+    dots = np.hypot((u * size / (15 * px) + 0.5 * (np.floor(v * size / (13 * px)) % 2)) % 1 - 0.5, (v * size / (13 * px)) % 1 - 0.5)
+    hide = blend(hide, [0.36, 0.38, 0.43], step(0.34, 0.24, dots) * 0.9)
+    hide = blend(hide, [0.05, 0.05, 0.065], np.maximum(dark * 0.7, line((dots - 0.34) * 10, 1.0) * 0.6))
+    glove = np.where(back[..., None], steel, hide)
+    ink = creases(m["near"] * 1000, 5.0 * px, 0.05, 0.18, 5.0 * px) * 0.9
+    glove = blend(glove, INK * 0.7, ink)
+    rgb[here] = glove[here]
+    mm = 1 / np.median(np.abs(np.diff(m["pz"][int(0.2 * size):int(0.4 * size), int(0.1 * size):int(0.4 * size)], axis=0))) / 1000
+    mm = float(np.clip(mm, 2, 12))
+    for i in S["mitt"]:
+        for loop in edges_of([q for q, k in zip(uvs, islands) if k == i]):
+            p = np.stack([loop[:, 0] * size, (1 - loop[:, 1]) * size], 1)
+            sew.seam(p, 1.6 * mm)
+    # ---- the cuff
+    r, c = box_of(size, S["cuff"])
+    x, y = within(size, S["cuff"])
+    s = np.ones(x.shape + (3,)) * [0.17, 0.18, 0.205]
+    s = blend(s, [0.95, 0.42, 0.13], (y > 0.62) & (y < 0.80))
+    s = blend(s, [0.36, 0.38, 0.43], step(0.55, 0.7, noise(size, 9 * px, 211, (2.5, 0.8))[r, c]) * 0.5)
+    ink = np.maximum(line((y - 0.62) * 100, 2.4), line((y - 0.80) * 100, 2.4)) * 0.9
+    rgb[r, c] = blend(s, INK * 0.7, ink)
+    for h in (0.12, 0.52):
+        yy = r.start + (1 - h) * (r.stop - r.start)
+        sew.stitches(np.array([(c.start, yy), (c.stop, yy)]), 10 * px, 3 * px, False)
+    # ---- the wetsuit sleeve: across is the way round (the middle is the back of the arm), up is towards the shoulder
+    heights = np.array([0.0150, 0.0180, 0.055, 0.095, 0.135, 0.167, 0.192, 0.216, 0.241, 0.275, 0.335, 0.415, 0.460])
+    r, c = box_of(size, S["wetsuit"])
+    x, y = within(size, S["wetsuit"])
+    grain = noise(size, 1.4 * px, 221)[r, c]
+    tone = I.soft_steps(np.clip(noise(size, 20 * px, 222, (1.4, 1.0))[r, c], 0, 0.999), 5, 7.0)
+    s = np.ones(x.shape + (3,)) * [0.150, 0.160, 0.185]
+    s = blend(s, [0.27, 0.29, 0.335], np.clip(tone - 0.5, 0, 1) * 1.5)
+    s = blend(s, [0.065, 0.07, 0.085], np.clip(0.5 - tone, 0, 1) * 1.6)
+    s *= (0.93 + 0.14 * grain)[..., None]
+    at = 0.5 + 0.055 * np.sin(y * 3.0 + 0.4)
+    for off, wide, color in ((0.0, 0.052, (0.95, 0.42, 0.13)), (0.085, 0.018, (0.10, 0.55, 0.58))):
+        edge = np.abs(x - at - off) - wide
+        s = blend(s, np.array(color) * 1.0, step(0.003, -0.003, edge) * (0.90 + 0.1 * tone))
+        s = blend(s, INK * 0.7, line(edge * 1000, 5.5) * 0.92)
+    a = -np.pi + 2 * np.pi * x
+    h = np.interp(y, np.linspace(0, 1, 40), np.interp(np.linspace(0, 1, 40), np.linspace(0, 1, len(heights)), np.linspace(0.015, 0.46, len(heights))))
+    fold = M.SHIRT(h, a) * 1000 * (h > 0.15)
+    ink = creases(-fold, 7 * px, 0.10, 1.0, 7.0 * px) * 0.9
+    ink = np.maximum(ink, line((y - 0.045) * 1000, 6) * 0.9)
+    seam = 0.5 + 0.40 + 0.01 * np.sin(y * 9)
+    ink = np.maximum(ink, line((x - seam) * 1000, 5) * 0.8)
+    s = blend(s, [0.42, 0.45, 0.51], np.clip(ndi.gaussian_filter(ink, 6 * px) * 1.3, 0, 1) * 0.35)
+    rgb[r, c] = blend(s, INK * 0.6, ink)
+    for off in (-0.012, 0.012):
+        q = np.linspace(0, 1, 50)
+        sew.stitches(np.stack([c.start + (0.90 + off + 0.01 * np.sin(q * 9)) * (c.stop - c.start), r.start + (1 - q) * (r.stop - r.start)], 1), 7 * px, 2.4 * px, False)
+    # ---- the shark suit sleeve
+    r, c = box_of(size, S["shark_suit"])
+    x, y = within(size, S["shark_suit"])
+    s = rings(x * 52, y * 60)
+    tone = I.soft_steps(np.clip(noise(size, 24 * px, 231, (1.5, 1.0))[r, c], 0, 0.999), 5, 7.0)
+    s = s * (0.62 + 0.66 * tone)[..., None]
+    fold = M.SHIRT(0.015 + 0.445 * y, a[:x.shape[0], :x.shape[1]] if a.shape == x.shape else -np.pi + 2 * np.pi * x) * 1000 * (0.015 + 0.445 * y > 0.15)
+    ink = creases(-fold, 8 * px, 0.10, 1.0, 9.0 * px) * 0.85
+    s = blend(s, [0.13, 0.14, 0.165], (y < 0.05) * 1.0)
+    ink = np.maximum(ink, line((y - 0.05) * 1000, 7) * 0.95)
+    rgb[r, c] = blend(s, INK * 0.6, ink)
+    # ---- old tyre
+    r, c = box_of(size, S["tyre"])
+    x, y = within(size, S["tyre"])
+    v2 = y * 9.4 - 0.2
+    lug = np.abs((x * 13 + 0.5 * (np.floor(v2) % 2) + (v2 % 1 - 0.5) * 0.45) % 1 - 0.5) * 2
+    s = np.ones(x.shape + (3,)) * [0.125, 0.125, 0.14]
+    top = step(0.20, 0.36, lug) * step(0.08, 0.18, v2 % 1) * step(0.80, 0.70, v2 % 1)
+    s = blend(s, [0.31, 0.31, 0.335], top)
+    s = blend(s, [0.50, 0.49, 0.50], top * step(0.58, 0.68, noise(size, 8 * px, 241, (2.0, 0.7))[r, c]) * 0.8)
+    s = blend(s, [0.55, 0.47, 0.36], np.clip(noise(size, 15 * px, 242)[r, c] - 0.60, 0, 1) * 1.8)
+    ink = np.maximum(line((lug - 0.20) * 10, 1.6), np.maximum(line((v2 % 1 - 0.09) * 10, 1.1), line((v2 % 1 - 0.80) * 10, 1.1))) * 0.9
+    rgb[r, c] = blend(s, INK * 0.5, ink)
+    for h in (0.22, 0.27, 0.72, 0.77):                                  # rope that ties it on
+        yy = r.start + (1 - h) * (r.stop - r.start)
+        sew.stitches(np.array([(c.start, yy), (c.stop, yy)]), 17 * px, 15 * px, False, 0.25)
+    save(os.path.join(out, "assets", "textures", "arm_suit.webp"), sew.on(rgb))
+
+
 if __name__ == "__main__":
     work, game, *jobs = sys.argv[1:]
     arm = M.Arm(K.Source(work, "a"))
@@ -596,3 +714,5 @@ if __name__ == "__main__":
         arm_skin(arm, maps, game)
     if not jobs or "gear" in jobs:
         arm_gear(arm, maps, game)
+    if not jobs or "suit" in jobs:
+        arm_suit(arm, maps, game)

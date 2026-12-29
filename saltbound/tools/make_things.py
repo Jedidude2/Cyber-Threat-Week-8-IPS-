@@ -1,4 +1,4 @@
-"""Build the meshes for the raft loop: tools and hands, things adrift, what you can build, and the shark.
+"""Build the meshes for the raft loop: tools and hands, things adrift and what you can build. The shark is in make_dangers.py.
 
 Usage:  python make_things.py <models folder> <textures folder> [name ...]
 
@@ -377,98 +377,6 @@ def mast_rope():
     return m, 60
 
 
-# ---------------------------------------------------------------- the shark
-
-# z, height of the middle, half height above it, half height below it, half width
-SHARK = [(-1.560, 0.020, 0.012, 0.012, 0.016), (-1.530, 0.020, 0.045, 0.038, 0.055), (-1.480, 0.020, 0.080, 0.064, 0.100), (-1.420, 0.020, 0.108, 0.084, 0.140),
-         (-1.370, 0.020, 0.128, 0.098, 0.168), (-1.310, 0.020, 0.148, 0.114, 0.192), (-1.240, 0.020, 0.168, 0.134, 0.214), (-1.160, 0.020, 0.189, 0.157, 0.234),
-         (-1.080, 0.018, 0.208, 0.180, 0.251), (-0.950, 0.015, 0.235, 0.212, 0.276), (-0.780, 0.010, 0.265, 0.246, 0.300), (-0.560, 0.005, 0.295, 0.278, 0.322),
-         (-0.300, 0.000, 0.313, 0.298, 0.334), (-0.020, 0.000, 0.306, 0.290, 0.320), (0.240, 0.005, 0.280, 0.260, 0.286), (0.480, 0.012, 0.238, 0.216, 0.236),
-         (0.700, 0.020, 0.190, 0.166, 0.182), (0.900, 0.027, 0.143, 0.122, 0.132), (1.080, 0.033, 0.103, 0.088, 0.092), (1.220, 0.037, 0.076, 0.065, 0.078),
-         (1.320, 0.040, 0.058, 0.050, 0.060), (1.390, 0.040, 0.036, 0.032, 0.026)]
-MOUTH = (-1.385, -1.000)   # from the lips to the hinge
-MOUTH_WIDE = 62            # degrees either side of straight down
-
-
-def shark_at(z):
-    zs = [s[0] for s in SHARK]
-    return [float(np.interp(z, zs, [s[i] for s in SHARK])) for i in range(1, 5)]
-
-
-def shark_skin(z, degrees, out=0.0):
-    """A point on the body. 0 degrees is straight down, 180 the top of the back, minus is the left side."""
-    mid, up, down, wide = shark_at(z)
-    a = math.radians(degrees)
-    h = down if abs(degrees) < 90 else up
-    f = (abs(math.sin(a)) ** 2.2 + abs(math.cos(a)) ** 2.2) ** (-1 / 2.2)
-    return np.array([(wide + out) * math.sin(a) * f, mid - (h + out) * math.cos(a) * f, z])
-
-
-def shark():
-    """Vertex colour: red moves with the jaw, green is 0 for skin, 0.5 for fins and 1 for teeth, blue marks the inside
-    of the jaw (0.3), the points of the teeth (0.6) and the eyes (1).
-    u runs from nose to tail. v goes belly 0, back 1, belly 2."""
-    m = Mesh()
-    sides = 24
-    u = lambda z: (z + 1.56) / 3.4
-    # the body
-    rings = [[shark_skin(s[0], -180 + 360 * ((k + sides / 2) % sides) / sides) for k in range(sides)] for s in SHARK]
-    m.loft(rings, [u(s[0]) for s in SHARK], [2 * k / sides for k in range(sides + 1)], (0, 0, 0))
-    # the lower jaw: a curved piece that sits over the red of the mouth
-    zs = [MOUTH[0] - 0.004, -1.360, -1.310, -1.240, -1.160, -1.080, MOUTH[1] + 0.02]
-    wide = [30, 47, 56, 60, 62, 62, 60]
-    jaw = []
-    for z, w in zip(zs, wide):
-        arc = np.linspace(-w, w, 11)
-        jaw.append([shark_skin(z, d, 0.016) for d in arc] + [shark_skin(z, d, 0.002) for d in arc[::-1]])
-    inside = ([(1, 0, 0)] * 11 + [(1, 0, 0.3)] * 11) * len(zs)
-    m.loft(jaw, [u(z) for z in zs], [abs(x) for x in np.linspace(-0.34, 0.34, 11)] + list(np.abs(np.linspace(0.30, -0.30, 11))) + [0.34], inside)
-
-    def tooth(at, down, along, size, colour):
-        down, along = unit(down), unit(along)
-        thick = np.cross(down, along) * size * 0.16
-        a, b, tip = at - along * size * 0.42, at + along * size * 0.42, at + down * size
-        m.add([a + thick, b + thick, b - thick, a - thick, tip], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], [[(0.05, 1)] * 3] * 4, [colour] * 4 + [colour[:2] + (0.6,)])
-
-    def row(lower):
-        path = [(z, MOUTH_WIDE - 6 * (z < -1.3)) for z in np.linspace(-1.05, -1.345, 7)] + [(-1.375, 38), (-1.385, 20), (-1.388, 0)]
-        spots = [(z, d) for z, d in path] + [(z, -d) for z, d in reversed(path[:-1])]
-        pts = [shark_skin(z, d, 0.004) for z, d in spots]
-        for i, (p, (z, d)) in enumerate(zip(pts, spots)):
-            along = unit(pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)])
-            if lower:   # straight up and a little in, so they are out of sight while the mouth is shut
-                way = np.array([-p[0] * 0.7, 1.0, 0.12])
-            else:       # down along the skin, so the jaw covers them
-                way = unit(shark_skin(z, d * 0.72, 0.007) - p) if abs(d) > 25 else np.array([0, -1.0, 0.10])
-            tooth(p, way, along, 0.036 if lower else 0.050, (1 if lower else 0, 1, 0))
-    row(False)
-    row(True)
-
-    def fin(sections, colour=(0, 0.5, 0)):
-        """sections, root to tip: (front point, back point, thickness)."""
-        rings = []
-        for front, back, t in sections:
-            front, back = np.asarray(front, float), np.asarray(back, float)
-            rings.append((front, front * 0.62 + back * 0.38, back, t))
-        rise = unit(rings[-1][0] - rings[0][0])
-        side = unit(np.cross(unit(rings[0][2] - rings[0][0]), rise))
-        loops = [[f, mid + side * t, b, mid - side * t] for f, mid, b, t in rings]
-        n = len(loops)
-        m.loft(loops, [u(l[0][2]) for l in loops], [0.9, 1.0, 1.1, 1.0, 0.9], [colour] * (4 * n))
-    fin([((0, 0.270, -0.47), (0, 0.262, 0.13), 0.040), ((0, 0.42, -0.33), (0, 0.42, 0.035), 0.030), ((0, 0.57, -0.17), (0, 0.57, 0.030), 0.020), ((0, 0.70, 0.01), (0, 0.69, 0.095), 0.009), ((0, 0.745, 0.115), (0, 0.735, 0.140), 0.003)])
-    fin([((0, 0.165, 0.83), (0, 0.150, 1.00), 0.014), ((0, 0.235, 0.945), (0, 0.225, 1.05), 0.004)])
-    fin([((0, -0.095, 0.88), (0, -0.075, 1.02), 0.012), ((0, -0.165, 0.985), (0, -0.155, 1.07), 0.004)])
-    fin([((0, 0.03, 1.20), (0, 0.03, 1.47), 0.034), ((0, 0.22, 1.335), (0, 0.20, 1.525), 0.022), ((0, 0.42, 1.525), (0, 0.40, 1.655), 0.012), ((0, 0.60, 1.735), (0, 0.585, 1.790), 0.003)])
-    fin([((0, 0.05, 1.20), (0, 0.05, 1.47), 0.034), ((0, -0.13, 1.315), (0, -0.11, 1.505), 0.022), ((0, -0.29, 1.450), (0, -0.27, 1.575), 0.012), ((0, -0.42, 1.600), (0, -0.41, 1.640), 0.003)])
-    for s in (-1, 1):
-        fin([((s * 0.255, -0.120, -0.70), (s * 0.270, -0.135, -0.24), 0.030), ((s * 0.50, -0.215, -0.55), (s * 0.49, -0.225, -0.20), 0.022), ((s * 0.76, -0.305, -0.33), (s * 0.73, -0.312, -0.09), 0.014), ((s * 0.985, -0.385, -0.075), (s * 0.965, -0.385, 0.015), 0.004)])
-        fin([((s * 0.130, -0.185, 0.40), (s * 0.120, -0.150, 0.60), 0.014), ((s * 0.255, -0.275, 0.555), (s * 0.235, -0.255, 0.665), 0.004)])
-        eye = shark_skin(-1.285, s * 104, -0.004)
-        m.loft([[eye + 0.026 * np.array([s * math.sin(p), math.cos(p) * math.cos(q), math.cos(p) * math.sin(q)]) for q in np.linspace(0, 2 * math.pi, 12, endpoint=False)] for p in (0.0, 0.5, 1.0, 1.45)],
-               [0.1, 0.3, 0.6, 1.0], [k / 12 for k in range(13)], (0, 0, 1))
-    return m, 50
-
-
 # ---------------------------------------------------------------- shapes for the icons only
 
 def icon_timber():
@@ -606,7 +514,7 @@ THINGS = {
     "deck_bitten_1": lambda: deck_bitten(1), "deck_bitten_2": lambda: deck_bitten(2),
     "still_wood": still_wood, "still_rope": still_rope, "still_basin": still_basin, "still_cover": still_cover, "still_ribs": still_ribs,
     "bottle": bottle, "bottle_cap": bottle_cap, "bottle_water": bottle_water, "net_wood": net_wood, "net_rope": net_rope, "guard_rope": guard_rope,
-    "bunk_wood": bunk_wood, "bunk_cloth": bunk_cloth, "mast_rope": mast_rope, "shark": shark,
+    "bunk_wood": bunk_wood, "bunk_cloth": bunk_cloth, "mast_rope": mast_rope,
 }
 
 ICONS = {"icon_timber": icon_timber, "icon_scrap": icon_scrap, "icon_drop": icon_drop, "icon_heart": icon_heart,

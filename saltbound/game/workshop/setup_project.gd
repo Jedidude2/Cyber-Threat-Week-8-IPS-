@@ -81,6 +81,9 @@ func _init() -> void:
 	action("heal", [key_event(KEY_H), pad(JOY_BUTTON_DPAD_RIGHT)])
 	action("next_tool", [mouse(MOUSE_BUTTON_WHEEL_DOWN), key_event(KEY_X), pad(JOY_BUTTON_RIGHT_SHOULDER)])
 	action("last_tool", [mouse(MOUSE_BUTTON_WHEEL_UP), key_event(KEY_Z), pad(JOY_BUTTON_LEFT_SHOULDER)])
+	action("page_last", [key_event(KEY_Q), pad(JOY_BUTTON_LEFT_SHOULDER)]) # these three only do something in the bag
+	action("page_next", [key_event(KEY_E), pad(JOY_BUTTON_RIGHT_SHOULDER)])
+	action("drop", [key_event(KEY_G), pad(JOY_BUTTON_X)])
 	for n in 9:
 		action("tool_%d" % (n + 1), [key_event((KEY_1 + n) as Key)])
 	action("pause", [key_event(KEY_ESCAPE), key_event(KEY_P), pad(JOY_BUTTON_START)])

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/shop_body_legs.tres" id="1_35btx"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shorts_r.res" id="2_x2bed"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shorts_l.res" id="3_xba1f"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_legs_top.res" id="4_gc3pv"]
+
+[node name="Shorts" type="Node3D" unique_id=1519827332]
+
+[node name="shorts_R" type="MeshInstance3D" parent="." unique_id=1342667551]
+material_override = ExtResource("1_35btx")
+mesh = ExtResource("2_x2bed")
+
+[node name="shorts_L" type="MeshInstance3D" parent="." unique_id=1920575440]
+material_override = ExtResource("1_35btx")
+mesh = ExtResource("3_xba1f")
+
+[node name="legs_top" type="MeshInstance3D" parent="." unique_id=618814735]
+material_override = ExtResource("1_35btx")
+mesh = ExtResource("4_gc3pv")

@@ -68,10 +68,10 @@ func pack() -> Dictionary:
 		var at := thing.global_transform
 		if thing.state == Carried.State.HELD: # it is saved lying at the feet of whoever has it
 			at = Transform3D(Basis(Vector3.UP, at.basis.get_euler().y), thing.holder.global_position + Vector3.UP * 0.4)
-			if thing.holder.ship:
+			if thing.holder.ship and not thing.holder.ship is Plot:
 				out.append({"kind": String(thing.kind), "aboard": true, "at": _numbers(thing.holder.ship.global_transform.affine_inverse() * at), "holds": thing.pack()})
 				continue
-		if thing.aboard:
+		if thing.aboard and not thing.get_parent() is Plot: # on the floor of a house it is saved by where it is in the world
 			out.append({"kind": String(thing.kind), "aboard": true, "at": _numbers(thing.transform), "holds": thing.pack()})
 		else:
 			out.append({"kind": String(thing.kind), "at": _numbers(at), "holds": thing.pack()})

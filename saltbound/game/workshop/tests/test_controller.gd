@@ -4,6 +4,7 @@ extends "res://workshop/tests/test_kit.gd"
 
 func _init() -> void:
 	peaceful = true
+	has_a_pad = false
 
 
 func run() -> void:
@@ -98,6 +99,7 @@ func menu() -> void:
 	var settings := get_node("/root/Settings")
 	for pad: int in [0, 4]: # a computer can number its controllers any way it likes
 		var who := " (controller number %d)" % pad
+		controls.controller = pad # someone else's Start would ask to join
 		await press(JOY_BUTTON_START, pad)
 		check("Start opens the menu and stops the game" + who, world.menu.visible and get_tree().paused)
 		check("something is selected straight away" + who, picked() == "Resume", picked())
@@ -128,6 +130,7 @@ func menu() -> void:
 			await get_tree().physics_frame
 			high = maxf(high, on_deck().y)
 		check("closing with A does not make you jump" + who, high < 0.1, "%.2f m" % high)
+	controls.controller = 0
 	await menu_with_the_stick(settings)
 	await press(JOY_BUTTON_START)
 	await press(JOY_BUTTON_START)
@@ -145,7 +148,7 @@ func menu_with_the_stick(settings: Node) -> void:
 	await frames(8)
 	stick(JOY_AXIS_LEFT_Y, 0.0)
 	await frames(3)
-	check("one push of the stick moves one line", picked() == "MouseSpeed", picked())
+	check("one push of the stick moves one line", picked() == "Second", picked())
 	stick(JOY_AXIS_LEFT_Y, 1.0)
 	var steps := 0
 	var last := picked()

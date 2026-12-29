@@ -31,6 +31,7 @@ var _tick := 0
 var _mark := Vector2.ZERO
 var _idle := 0
 var _seed := 0.0
+var _flow := Vector2.ZERO # the current here
 var _land_known := false
 
 
@@ -73,8 +74,10 @@ func _physics_process(delta: float) -> void:
 	var at := global_position
 	if not is_bag(): # a bag stays where you lost it
 		var t := Sea.time * 0.23 + _seed
-		at.x += (drift.flow.x + sin(t) * 0.13) * delta
-		at.z += (drift.flow.y + cos(t * 0.8) * 0.13) * delta
+		if _tick % 16 == 0 or _flow == Vector2.ZERO:
+			_flow = drift.flow_at(Vector2(at.x, at.z))
+		at.x += (_flow.x + sin(t) * 0.13) * delta
+		at.z += (_flow.y + cos(t * 0.8) * 0.13) * delta
 	var close := at.distance_squared_to(drift.ship.global_position) < 900.0
 	if close:
 		at = drift.keep_off(at, wide, delta)
@@ -160,18 +163,17 @@ func usable(_who: Player) -> bool:
 func use(who: Player) -> void:
 	if state != State.ADRIFT:
 		return
-	if fits(who.pockets.room()):
+	if fits(who.pockets.spare()):
 		give_to(who, 0)
 	else:
 		refuse(who)
 
 
-## Does anything in it still fit? Takes it off "room" as well, so that a whole haul can be asked one after the other.
-func fits(room: Dictionary) -> bool:
+## Does anything in it still fit? It takes up that room as well, so that a whole haul can be asked one after the other.
+func fits(room: Room) -> bool:
 	var some := is_bag()
 	for good: StringName in loot:
-		if int(room.get(good, 0)) > 0:
-			room[good] -= int(loot[good])
+		if Catalogue.GOODS.has(good) and room.put(good, int(loot[good])) > 0:
 			some = true
 	return some
 
@@ -202,10 +204,24 @@ func give_to(who: Player, order: int) -> void:
 		var left := who.pockets.add_all(loot)
 		if is_bag():
 			who.hands.give_back(loot.get(&"tools", []))
-			if not left.is_empty(): # what you have no room for stays in the bag
-				drift.drop_bag(from, left)
 		who.grabbed.emit(self)
-		queue_free())
+		if left.is_empty():
+			queue_free()
+		elif is_bag(): # what you have no room for stays in the bag
+			drift.drop_bag(from, left)
+			queue_free()
+		else:
+			_go_back(from, left))
+
+
+## Some of it didn't fit. That much stays where it was.
+func _go_back(to: Vector3, left: Dictionary) -> void:
+	loot = left
+	scale = Vector3.ONE
+	global_position = to
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_INHERIT
+	reset_physics_interpolation()
+	let_go()
 
 
 func pack() -> Dictionary:

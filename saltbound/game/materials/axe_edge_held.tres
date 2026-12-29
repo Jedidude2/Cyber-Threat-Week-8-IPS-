@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/axe_held.gdshader" id="1_jx3k4"]
+[ext_resource type="Texture2D" path="res://assets/textures/iron.webp" id="2_lic28"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_jx3k4")
+shader_parameter/picture = ExtResource("2_lic28")
+shader_parameter/tint = Color(1.35, 1.35, 1.4, 1)
+shader_parameter/texture_scale = 1.0
+shader_parameter/hatching = 0.5
+shader_parameter/hatch_gap = 0.035
+shader_parameter/shine = 0.5
+shader_parameter/wood_at = Vector4(0, 0, 1, 1000)

@@ -1,23 +1,43 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/shark.gd" id="1_f40hg"]
-[ext_resource type="Material" path="res://materials/shark.tres" id="2_4m6ut"]
-[ext_resource type="ArrayMesh" path="res://assets/models/shark.obj" id="3_gx357"]
-[ext_resource type="Material" path="res://materials/wake.tres" id="4_kbhwa"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/wake.res" id="5_q38ne"]
+[ext_resource type="Script" path="res://scripts/shark.gd" id="1_gx357"]
+[ext_resource type="Material" path="res://materials/shark.tres" id="2_kbhwa"]
+[ext_resource type="ArrayMesh" path="res://assets/models/shark.obj" id="3_q38ne"]
+[ext_resource type="Material" path="res://materials/pilot_fish.tres" id="4_irb4t"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pilot_fish.obj" id="5_by2yj"]
+[ext_resource type="Material" path="res://materials/wake.tres" id="6_iruha"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/wake.res" id="7_5gxhj"]
 
-[node name="Shark" type="Node3D" unique_id=626414024]
+[node name="Shark" type="Node3D" unique_id=98231601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -8, 30)
-script = ExtResource("1_f40hg")
+script = ExtResource("1_gx357")
 
-[node name="Body" type="MeshInstance3D" parent="." unique_id=2136340810]
-material_override = ExtResource("2_4m6ut")
+[node name="Body" type="MeshInstance3D" parent="." unique_id=305816025]
+material_override = ExtResource("2_kbhwa")
 cast_shadow = 0
 extra_cull_margin = 0.8
-mesh = ExtResource("3_gx357")
+mesh = ExtResource("3_q38ne")
 
-[node name="Wake" type="MeshInstance3D" parent="." unique_id=1495556310]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.42)
-material_override = ExtResource("4_kbhwa")
+[node name="Pilot1" type="MeshInstance3D" parent="." unique_id=350601072]
+material_override = ExtResource("4_irb4t")
 cast_shadow = 0
-mesh = ExtResource("5_q38ne")
+visibility_range_end = 30.0
+mesh = ExtResource("5_by2yj")
+
+[node name="Pilot2" type="MeshInstance3D" parent="." unique_id=422084884]
+material_override = ExtResource("4_irb4t")
+cast_shadow = 0
+visibility_range_end = 30.0
+mesh = ExtResource("5_by2yj")
+
+[node name="Pilot3" type="MeshInstance3D" parent="." unique_id=474390311]
+material_override = ExtResource("4_irb4t")
+cast_shadow = 0
+visibility_range_end = 30.0
+mesh = ExtResource("5_by2yj")
+
+[node name="Wake" type="MeshInstance3D" parent="." unique_id=1792049284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.42)
+material_override = ExtResource("6_iruha")
+cast_shadow = 0
+mesh = ExtResource("7_5gxhj")

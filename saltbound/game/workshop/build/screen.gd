@@ -113,19 +113,6 @@ static func hud(b: SceneTree) -> void:
 		bar.custom_minimum_size = Vector2(320, 44)
 		meters.add_child(bar)
 
-	var goods := row("Goods", 26)
-	goods.alignment = BoxContainer.ALIGNMENT_END
-	pin(h, goods, Control.PRESET_TOP_RIGHT, Rect2(-804, 34, 760, 64)) # the right hand is at the bottom
-	for kind: StringName in Catalogue.GOODS:
-		if Catalogue.sort_of(kind) == &"wear":
-			continue
-		var one := row(String(kind).to_pascal_case(), 8)
-		one.add_child(picture("Picture", icon(kind), 54))
-		one.add_child(words("Mine", "0", 36))
-		one.add_child(words("Stored", "", 26))
-		(one.get_node("Stored") as Label).modulate = Color(1, 1, 1, 0.75)
-		goods.add_child(one)
-
 	var tools := row("Tools", 12)
 	tools.alignment = BoxContainer.ALIGNMENT_CENTER
 	pin(h, tools, Control.PRESET_CENTER_BOTTOM, Rect2(-300, -116, 600, 80))
@@ -141,11 +128,6 @@ static func hud(b: SceneTree) -> void:
 		slot.add_child(picture("Picture", icon(tool), 60))
 		tools.add_child(slot)
 
-	var pops := VBoxContainer.new()
-	pops.name = "Pops"
-	pops.add_theme_constant_override("separation", 4)
-	pops.alignment = BoxContainer.ALIGNMENT_END
-	pin(h, pops, Control.PRESET_CENTER, Rect2(130, -330, 500, 300))
 	var marks := Control.new()
 	marks.name = "BagMarks"
 	marks.set_script(load("res://scripts/bag_marks.gd"))
@@ -216,22 +198,27 @@ static func menu(b: SceneTree) -> void:
 	shade.color = Color(0.02, 0.06, 0.08, 0.62)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	m.add_child(shade)
+	var part := Control.new() # all of the screen, or the half of whoever opened the menu. pause_menu.gd puts everything in its place
+	part.name = "Part"
+	part.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	part.size = Vector2(1920, 1080)
+	part.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.add_child(part)
 	var list := VBoxContainer.new()
 	list.name = "List"
-	list.set_anchors_preset(Control.PRESET_CENTER_LEFT)
-	list.offset_left = 130
-	list.offset_right = 760
-	list.offset_top = -500
-	list.offset_bottom = 500
-	list.alignment = BoxContainer.ALIGNMENT_CENTER
-	list.add_theme_constant_override("separation", 14)
-	m.add_child(list)
+	list.position = Vector2(130, 40)
+	list.size = Vector2(630, 1000)
+	part.add_child(list)
+	var more := VBoxContainer.new()
+	more.name = "More"
+	part.add_child(more)
 	var title := words("Title", "Saltbound", 104)
 	title.add_theme_font_override("font", load("res://assets/fonts/marker.woff2"))
 	title.add_theme_color_override("font_color", Color(0.98, 0.72, 0.26))
 	title.add_theme_constant_override("outline_size", 22)
 	list.add_child(title)
 	list.add_child(button("Resume", "Resume"))
+	list.add_child(button("Second", "Second player"))
 	for s: Array in [["MouseSpeed", "Mouse speed", 0.2, 3.0], ["StickSpeed", "Stick speed", 0.2, 3.0], ["Volume", "Sound", 0.0, 1.0]]:
 		var row := HBoxContainer.new()
 		row.name = s[0] + "Row"
@@ -254,6 +241,7 @@ static func menu(b: SceneTree) -> void:
 	list.add_child(button("Rumble", "Rumble:  Full"))
 	list.add_child(button("Fullscreen", "Full screen:  Off"))
 	list.add_child(button("Graphics", "Graphics:  Automatic"))
+	list.add_child(button("Split", "Screen:  Side by side"))
 	list.add_child(button("Again", "Start again"))
 	list.add_child(button("Home", "Back to the raft"))
 	list.add_child(button("Quit", "Save and quit"))

@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fire.gd" id="1_5c6jw"]
+[ext_resource type="Material" path="res://materials/flame.tres" id="2_i7xoi"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/flames.res" id="3_l887i"]
+[ext_resource type="BoxMesh" path="res://scenes/bits/spark.res" id="4_o0xca"]
+[ext_resource type="QuadMesh" path="res://scenes/bits/fumes.res" id="5_2og1d"]
+
+[sub_resource type="Curve" id="Curve_4j163"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_8k1yv"]
+_data = [Vector2(0, 0.25), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Fire" type="Node3D" unique_id=39682344]
+script = ExtResource("1_5c6jw")
+
+[node name="Flames" type="MeshInstance3D" parent="." unique_id=1319057204]
+material_override = ExtResource("2_i7xoi")
+cast_shadow = 0
+custom_aabb = AABB(-0.6, -0.1, -0.6, 1.2, 1.2, 1.2)
+mesh = ExtResource("3_l887i")
+
+[node name="Embers" type="CPUParticles3D" parent="." unique_id=1368255404]
+cast_shadow = 0
+emitting = false
+amount = 9
+lifetime = 1.5
+mesh = ExtResource("4_o0xca")
+emission_shape = 1
+emission_sphere_radius = 0.16
+direction = Vector3(0, 1, 0)
+spread = 24.0
+gravity = Vector3(0.12, 0.3, 0.05)
+initial_velocity_min = 0.35
+initial_velocity_max = 0.95
+scale_amount_min = 0.2
+scale_amount_max = 0.42
+scale_amount_curve = SubResource("Curve_4j163")
+
+[node name="Smoke" type="CPUParticles3D" parent="." unique_id=1346606348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+cast_shadow = 0
+emitting = false
+amount = 11
+lifetime = 3.2
+mesh = ExtResource("5_2og1d")
+emission_shape = 1
+emission_sphere_radius = 0.05
+direction = Vector3(0, 1, 0)
+spread = 14.0
+gravity = Vector3(0.1, 0.25, 0.04)
+initial_velocity_min = 0.385
+initial_velocity_max = 0.55
+angle_max = 360.0
+scale_amount_min = 0.22
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("Curve_8k1yv")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1531320304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+visible = false
+light_color = Color(1, 0.56, 0.22, 1)
+light_energy = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+omni_range = 5.5
+omni_attenuation = 1.3

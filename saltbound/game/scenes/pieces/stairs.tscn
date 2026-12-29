@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood.tres" id="1_5nl51"]
+[ext_resource type="ArrayMesh" path="res://assets/models/stairs.obj" id="2_ifb8o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_csqde"]
+size = Vector3(1.2, 0.5, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d0p5w"]
+size = Vector3(1.2, 1.7, 1.4)
+
+[node name="Stairs" type="Node3D" unique_id=1709945195]
+
+[node name="Look1" type="Node3D" parent="." unique_id=1498377776]
+
+[node name="Stairs" type="MeshInstance3D" parent="Look1" unique_id=404424787]
+material_override = ExtResource("1_5nl51")
+mesh = ExtResource("2_ifb8o")
+
+[node name="Solid" type="Node3D" parent="." unique_id=982803755]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=1999351945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("BoxShape3D_csqde")
+
+[node name="Box2" type="CollisionShape3D" parent="Solid" unique_id=888579085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -1.5)
+shape = SubResource("BoxShape3D_d0p5w")

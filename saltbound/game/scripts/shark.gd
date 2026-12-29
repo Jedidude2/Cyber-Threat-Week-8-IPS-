@@ -1,6 +1,10 @@
 class_name Shark
 extends Node3D
-## The shark. It turns up now and then, circles with its fin showing, then goes for the raft or for someone in the water.
+## The raft's own shark: an oceanic whitetip. Sailors called them sea dogs, because one would follow a ship for days.
+## It turns up now and then, circles with its fin showing, then goes for the raft or for someone in the water.
+##
+## It remembers. Throw it a fish and it takes that instead of a bite. Feed it well and often and it stops biting, follows you and
+## drives other hunters off. Hurt it and it forgets all that. What it thinks of you is kept in dangers.gd.
 ##
 ## It is not moved by the physics engine. Each step it turns towards where it wants to be and swims along its own nose.
 ## How often it comes and how much harm it does is all in the numbers below. Metres and seconds, the same as everything else.
@@ -9,8 +13,9 @@ signal seen ## its fin has come up
 signal bit(cell: Vector2i) ## it took a bite out of this piece of the raft
 signal tore_off(cell: Vector2i) ## and this one is gone
 signal driven_off(by: Player) ## it has been hit often enough and wants no more
+signal fed(by: Player) ## it has eaten a fish that somebody threw
 
-enum State { AWAY, CIRCLE, LINE_UP, CHARGE, BITE, STALK, STRIKE, BACK_OFF }
+enum State { AWAY, CIRCLE, LINE_UP, CHARGE, BITE, STALK, STRIKE, BACK_OFF, FEED, FOLLOW }
 
 @export var ship: Ship
 
@@ -46,6 +51,7 @@ const DEEP_ENOUGH := 3.4 ## it keeps out of water shallower than this
 const UNDER_RAFT := 2.1 ## how far down its middle has to be to pass below the raft
 const OUT_OF_SIGHT := 44.0 ## it comes from this far off, and goes this far before it is gone
 const RUN_UP := 10.5 ## how much open water it wants in front of it before it charges. This is the warning you get
+const FULL_FOR := 75.0 ## seconds that one good fish keeps it from biting anything
 const WARNING := "Something is chewing the raft. Hit it with a spear."
 
 var state := State.AWAY
@@ -70,6 +76,7 @@ var _sink := 0.0 # and how fast it is going down
 var _way := 1.0 # which way round it circles
 var _dip := 8.0 # until it next slips under for a moment
 var _ground := -11.0 # height of the sea bed just ahead of it
+var _out_to_sea := Vector3.FORWARD # where the water gets deep, once it has come in too far
 
 var _prey: Player = null
 var _cell := Vector2i.ZERO # the floor piece it is after
@@ -79,6 +86,14 @@ var _hold := 0.0 # 0 as it grabs hold, 1 once it has
 var _reel := 0.0 # it hangs there stunned for a moment after a hit
 var _fear := Vector3.ZERO # what it swims away from
 var _fled := 0.0 # for how long it has been doing that
+
+var _bait: Node3D = null
+var _full_until := 0.0 # by its clock
+var _last_meal := -999.0
+var _friendly := false
+var _rival: Predator = null
+var _hunch := 0.0
+var _bend := 0.0
 
 var _until_look := 0.0
 var _until_splash := 0.0
@@ -91,6 +106,9 @@ var _jerk := 0.0
 var _churn := 0.0 # how white the water round it is
 var _time := 0.0
 
+const PILOTS: Array[Vector3] = [Vector3(-0.22, -0.40, -1.10), Vector3(0.24, -0.46, -0.72), Vector3(0.05, -0.52, -0.25)]
+
+@onready var _pilots: Array[Node] = find_children("Pilot*", "MeshInstance3D", false, false)
 @onready var _body: MeshInstance3D = $Body
 @onready var _wake: MeshInstance3D = $Wake
 @onready var _skin := _body.material_override as ShaderMaterial
@@ -99,6 +117,7 @@ var _time := 0.0
 
 func _enter_tree() -> void:
 	add_to_group(&"creatures")
+	add_to_group(&"sharks")
 
 
 func _ready() -> void:
@@ -131,6 +150,13 @@ func hurt(who: Player) -> void:
 	_visit = minf(_visit, stays_for - 50.0) # now it is cross, so it will have another go
 	_sting = 1.0
 	_jerk = 1.0
+	_full_until = 0.0
+	_friendly = false
+	var all := Dangers.of(self)
+	if all:
+		all.forget()
+		all.let_go(self, _prey, false)
+	Wits.cloud(self, global_transform * Vector3(0, 0.1, -0.4), true, 0.8)
 	WorldSounds.play_at(&"stab_hit", global_position, -11.0)
 	Bits.splash(self, _surface_point(), 1.0)
 	who.struck.emit(self)
@@ -150,6 +176,24 @@ func startle() -> void:
 	_sting = 0.35
 	_jerk = 0.6
 	_back_off(ship.global_position, 4.0)
+
+
+## Bare hands on its nose. It shies off, and it does not hold that against you.
+func pushed(who: Player) -> void:
+	if state in [State.AWAY, State.BITE, State.FEED]:
+		return
+	_sting = 0.2
+	_jerk = 0.5
+	var all := Dangers.of(self)
+	if all:
+		all.let_go(self, _prey, false)
+	_back_off(who.global_position, randf_range(7.0, 10.0))
+
+
+## Blood in the water brings it sooner.
+func smell(where: Vector3, strength: float) -> void:
+	if state == State.AWAY and clock > first_seen and where.distance_to(ship.global_position) < Dangers.SMELLS_FROM:
+		_until = minf(_until, lerpf(45.0, 7.0, strength))
 
 
 ## Sends it off at once and keeps it away this long. For when someone rests or passes out.
@@ -187,7 +231,12 @@ func _physics_process(delta: float) -> void:
 	_until_splash -= delta
 	_until_sound -= delta
 	_want_gape = 0.0
+	if is_instance_valid(_bait) and state != State.FEED and not _leaving:
+		_reel = 0.0
+		state = State.FEED
 	match state:
+		State.FEED: _feed(delta)
+		State.FOLLOW: _follow(delta)
 		State.CIRCLE: _circle(delta)
 		State.LINE_UP: _line_up(delta)
 		State.CHARGE: _charge(delta)
@@ -257,8 +306,12 @@ func _circle(delta: float) -> void:
 	if _dip < -2.5:
 		_dip = randf_range(9.0, 14.0)
 	_go_round(centre, _ring(tight) if _prey == null else 9.0, 2.5, FIN_UP if _dip > 0.0 else 3.0, delta)
-	if _visit > stays_for:
+	if _friendly and _anyone_within(60.0, _at):
+		state = State.FOLLOW
+	elif _visit > stays_for:
 		_leave_quietly()
+	elif clock < _full_until:
+		_until = maxf(_until, 2.0) # it has just eaten, and only looks
 	elif _prey and _may_bite_people():
 		state = State.STALK
 		_until = randf_range(stalks_for.x, stalks_for.y)
@@ -301,7 +354,8 @@ func _hurry() -> float:
 
 
 func _may_bite_people() -> bool:
-	return clock > first_seen and _shown > shows_for
+	var all := Dangers.of(self)
+	return clock > first_seen and _shown > shows_for and (all == null or all.may_attack(self, _prey))
 
 
 ## Looks for people in deep water, and at the bottom just ahead.
@@ -314,10 +368,35 @@ func _look_about() -> void:
 		if p.mode == Player.Mode.SWIM and far < nearest and _ground_at(p.global_position) < -DEEP_ENOUGH:
 			nearest = far
 			_prey = p
+	if state != State.AWAY:
+		_bait = Bait.nearest(self, 48.0)
+		var all := Dangers.of(self)
+		_friendly = all != null and all.is_friend()
+		_rival = null
+		if _friendly:
+			for h: Node in get_tree().get_nodes_in_group(&"hunters"):
+				if h is Predator and (h as Predator).visible and not (h as Predator).is_leaving() and (h as Predator).global_position.distance_to(_at) < 34.0:
+					_rival = h
 	if state != State.AWAY: # the faster it goes, the further ahead it has to look
 		_ground = _ground_at(_at)
 		for part: float in [0.5, 1.0]:
 			_ground = maxf(_ground, _ground_at(_at + _ahead() * (4.0 + _speed * 0.6) * part))
+		if _ground > -DEEP_ENOUGH:
+			_out_to_sea = _way_out()
+
+
+## Which way the water gets deep, for when it has come in too far. It would sooner not turn right round.
+func _way_out() -> Vector3:
+	var best := -_ahead()
+	var least := 1e6
+	for i in 10:
+		var a := _yaw + TAU * i / 10.0
+		var out := Vector3(-sin(a), 0.0, -cos(a))
+		var high := maxf(_ground_at(_at + out * 4.0), _ground_at(_at + out * 9.0)) + mini(i, 10 - i) * 0.12
+		if high < least:
+			least = high
+			best = out
+	return best
 
 
 func _ground_at(p: Vector3) -> float:
@@ -556,6 +635,64 @@ func _aboard() -> Array[Player]:
 	return out
 
 
+# ---------------------------------------------------------------- fish that people throw to it
+
+## Goes for a fish in the water, whatever it was about to do.
+func _feed(delta: float) -> void:
+	if not is_instance_valid(_bait):
+		_bait = null
+		_start_circling(randf_range(12.0, 18.0))
+		return
+	var goal := _bait.global_position
+	var gap := (global_transform * MOUTH).distance_to(goal)
+	var aside := absf(wrapf(atan2(_at.x - goal.x, _at.z - goal.z) - _yaw, -PI, PI)) # slower while it still has to turn, or it would swim rings round it
+	_swim(goal, lerpf(3.2, 5.6, 1.0 - smoothstep(2.0, 7.0, gap)) * clampf(1.2 - aside * 0.7, 0.25, 1.0), maxf(Sea.height_at(goal.x, goal.z) - goal.y, 0.30), delta, 2.8)
+	_want_gape = 1.0 - smoothstep(1.2, 3.2, gap)
+	if gap > 0.95:
+		return
+	var meal := Bait.swallow(_bait, self)
+	var by: Player = meal[0]
+	var food: float = meal[1]
+	_bait = null
+	_gape = 0.1
+	_jerk = 0.6
+	if _below < 1.2:
+		Bits.splash(self, _surface_point(), 1.0)
+	var all := Dangers.of(self)
+	if all:
+		all.fed(by, food, clock - _last_meal < Dangers.MEALS_APART)
+		_friendly = all.is_friend()
+	_last_meal = clock
+	_visit = minf(_visit, stays_for - 70.0) # it stays for more
+	_full_until = clock + FULL_FOR * food
+	fed.emit(by)
+	_start_circling(randf_range(14.0, 20.0))
+
+
+## It likes you now. It swims beside you, goes down with you, and puts itself between you and anything else that hunts.
+func _follow(delta: float) -> void:
+	if not _friendly or not _anyone_within(70.0, _at) or _visit > stays_for * 3.0:
+		_leave_quietly()
+		return
+	if is_instance_valid(_rival):
+		_swim(_rival.global_position, 6.0, maxf(-_rival.global_position.y, 0.4), delta, 2.6)
+		_want_gape = 0.5
+		if _rival.global_position.distance_to(_at) < 4.5:
+			_jerk = 0.6
+			_rival.driven_away(self)
+			_rival = null
+		return
+	_dip -= delta
+	if _dip < -3.0:
+		_dip = randf_range(9.0, 14.0)
+	if _prey:
+		var chest := _chest(_prey)
+		var under := Sea.height_at(chest.x, chest.z) - chest.y
+		_go_round(chest, 5.5, 2.6, under + 0.4 if under > 1.3 else FIN_UP, delta)
+	else:
+		_go_round(_raft_middle(), _ring(0.6), 2.4, FIN_UP if _dip > 0.0 else 2.6, delta)
+
+
 # ---------------------------------------------------------------- people
 
 func _stalk(delta: float) -> void:
@@ -567,7 +704,10 @@ func _stalk(delta: float) -> void:
 	if Vector2(_at.x - chest.x, _at.z - chest.z).length() > 11.0:
 		_until = maxf(_until, stalks_for.x) # it has to come close first, where they can see it
 	_go_round(chest, 6.5, 3.0, under if under > 1.3 else FIN_UP, delta) # if they dive it goes down after them
-	if _until <= 0.0 and _clear_run(chest):
+	var all := Dangers.of(self)
+	if clock < _full_until or _friendly:
+		_start_circling(12.0)
+	elif _until <= 0.0 and _clear_run(chest) and (all == null or all.claim(self, _prey, 6.0)):
 		state = State.STRIKE
 		_until = 3.2
 		WorldSounds.play_at(&"fin", _at, -8.0, 1.2)
@@ -581,7 +721,8 @@ func _strike(delta: float) -> void:
 	var chest := _chest(_prey)
 	var mouth := global_transform * MOUTH
 	var gap := mouth.distance_to(chest)
-	_swim(chest + _prey.velocity * 0.15, strike_speed, maxf(Sea.height_at(chest.x, chest.z) - chest.y, 0.30), delta, 2.4)
+	var room := clampf((-_ground - DEEP_ENOUGH) / 1.5, 0.0, 1.0) # no last burst towards the shallows
+	_swim(chest + _prey.velocity * 0.15, strike_speed + 1.6 * room * (1.0 - smoothstep(1.4, 4.0, gap)), maxf(Sea.height_at(chest.x, chest.z) - chest.y, 0.30), delta, 2.4)
 	_want_gape = 1.0 if gap < 4.0 else 0.2
 	if _below < 0.8 and _until_splash <= 0.0:
 		_until_splash = 0.16
@@ -589,14 +730,17 @@ func _strike(delta: float) -> void:
 	if gap < 0.85:
 		_gape = 0.1
 		_jerk = 1.0
-		var push := _ahead() * 3.5
-		_prey.velocity += Vector3(push.x, 0.8, push.z)
-		_prey.shake(1.0)
-		_prey.controls.rumble(0.8, 1.0, 0.45)
 		WorldSounds.play_at(&"splash_big", mouth, -8.0)
 		Bits.splash(self, Vector3(mouth.x, maxf(mouth.y, _surface_point().y), mouth.z), 1.6)
-		_prey.sounds.play("hurt", -8.0)
-		_prey.needs.harm(bite_harm, &"bite")
+		if not Dangers.takes_a_fish(_prey, mouth):
+			var wits := Wits.of(_prey)
+			if wits:
+				wits.bitten(self, bite_harm, _ahead(), mouth)
+			else:
+				_prey.needs.harm(bite_harm, &"bite")
+		var all := Dangers.of(self)
+		if all:
+			all.let_go(self, _prey)
 		_back_off(chest, randf_range(bite_rest.x, bite_rest.y))
 	elif (chest - _at).dot(_ahead()) < 0.0 and gap < 2.5: # went past
 		_back_off(chest, 4.0)
@@ -677,10 +821,16 @@ func _surface_point() -> Vector3:
 ## One step towards a goal. "deep" is how far below the surface to swim, "nimble" how sharply it may turn.
 func _swim(goal: Vector3, fast: float, deep: float, delta: float, nimble := 1.0) -> void:
 	var ahead := _ahead()
+	if ship.speed() > 0.3 and (state in [State.LINE_UP, State.CHARGE] or (state == State.CIRCLE and _prey == null)):
+		# The raft is on its way somewhere, so it swims that much faster to keep up, and aims off as much as it has to.
+		var way := (Vector3(goal.x - _at.x, 0.0, goal.z - _at.z).normalized() * fast
+			+ (ship.travel_at(_edge(_cell, _side)) if state == State.CHARGE else Vector3(ship.velocity.x, 0.0, ship.velocity.y)))
+		goal = _at + way.normalized() * 8.0
+		fast = maxf(way.length(), 0.8)
+		nimble = maxf(nimble, 1.6)
 	if _ground > -DEEP_ENOUGH: # shallow water ahead, so slow down and turn back out to sea
-		var land: Vector2 = Places.ALL[Places.nearest(_at.x, _at.z)].at
-		goal = _at + Vector3(_at.x - land.x, 0.0, _at.z - land.y).normalized() * 10.0
-		nimble = maxf(nimble, 2.4)
+		goal = _at + _out_to_sea * 10.0
+		nimble = maxf(nimble, 2.6)
 		fast = minf(fast, 3.0)
 	deep = clampf(deep, 0.2, maxf(-_ground - 0.8, 0.8))
 	# Whatever is in front decides how deep it has to be. Look far enough on to be down there in time.
@@ -695,7 +845,7 @@ func _swim(goal: Vector3, fast: float, deep: float, delta: float, nimble := 1.0)
 	var most := 1.05 * nimble
 	_turn = move_toward(_turn, clampf(wrapf(want - _yaw, -PI, PI) * 2.6, -most, most), 5.0 * nimble * delta)
 	_yaw = wrapf(_yaw + _turn * delta, -PI, PI)
-	_speed = move_toward(_speed, fast, (3.4 if _speed < fast else 6.0) * delta)
+	_speed = move_toward(_speed, fast, (3.4 if _speed < fast else (10.0 if _ground > -DEEP_ENOUGH else 6.0)) * delta)
 	_sink = move_toward(_sink, clampf((deep - _below) * 2.4, -2.0, 2.6), (12.0 if under else 5.0) * delta)
 	_below += _sink * delta
 	_pitch = lerpf(_pitch, clampf(atan2(-_sink, maxf(_speed, 0.8)), -0.7, 0.7), 1.0 - exp(-6.0 * delta))
@@ -746,6 +896,14 @@ func _process(delta: float) -> void:
 	_skin.set_shader_parameter(&"effort", clampf(0.45 + _speed * 0.13 + absf(_turn) * 0.15 + busy * 0.4, 0.4, 1.35))
 	_skin.set_shader_parameter(&"gape", _gape)
 	_skin.set_shader_parameter(&"sting", _sting)
+	_bend = lerpf(_bend, clampf(_turn * 0.36, -0.7, 0.7) if state != State.BITE else 0.0, 1.0 - exp(-5.0 * step))
+	_skin.set_shader_parameter(&"bend", _bend)
+	_hunch = lerpf(_hunch, 1.0 if state == State.STALK and _until < 2.5 else 0.0, 1.0 - exp(-3.0 * step)) # it means it
+	_skin.set_shader_parameter(&"hunch", _hunch)
+	for i in _pilots.size(): # the striped fish that swim under its chin
+		var f := _pilots[i]
+		f.position = PILOTS[i] + Vector3(0.05 * sin(_beat * 0.31 + i * 2.1), 0.04 * sin(_beat * 0.23 + i * 1.3), 0.09 * sin(_beat * 0.17 + i))
+		f.set_instance_shader_parameter(&"motion", Vector4(_beat * 1.7 + i, 0.8, _bend * 0.6, 0.0))
 	var white := smoothstep(0.02, 0.22, FIN_TOP - _below) * smoothstep(0.8, 2.2, _speed) if state != State.BITE and _reel <= 0.0 else 0.0
 	# The water boils where it is about to bite, while it bites, and when it has been hit.
 	var wild := 1.0 if state == State.BITE else 0.0

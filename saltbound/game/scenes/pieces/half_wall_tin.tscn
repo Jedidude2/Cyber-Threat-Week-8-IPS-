@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/tin.tres" id="1_hwc3u"]
+[ext_resource type="ArrayMesh" path="res://assets/models/half_wall_tin.obj" id="2_h4k8s"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="3_w40id"]
+[ext_resource type="ArrayMesh" path="res://assets/models/half_wall_tin_wood.obj" id="4_5hq35"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a210b"]
+size = Vector3(1.38, 0.98, 0.11)
+
+[node name="HalfWallTin" type="Node3D" unique_id=1142818252]
+
+[node name="Look1" type="Node3D" parent="." unique_id=2068759429]
+
+[node name="HalfWallTin" type="MeshInstance3D" parent="Look1" unique_id=1546396973]
+material_override = ExtResource("1_hwc3u")
+mesh = ExtResource("2_h4k8s")
+
+[node name="HalfWallTinWood" type="MeshInstance3D" parent="Look1" unique_id=2142964027]
+material_override = ExtResource("3_w40id")
+mesh = ExtResource("4_5hq35")
+
+[node name="Solid" type="Node3D" parent="." unique_id=1391675009]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=461775328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_a210b")

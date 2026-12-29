@@ -51,6 +51,8 @@ TILES = {
     "bark": ("palm_tree_bark", 512, dict(line=1.1, fine=0.5, gain=0.92, calm=3.0)),
     "sand": ("coast_sand_01", 1024, dict(line=1.1, fine=0.35, ink=0.55, calm=4.0, gain=1.45, saturation=0.95)),
     "soil": ("coast_sand_rocks_02", 1024, dict(line=1.2, fine=0.3, ink=0.7, calm=4.0, gain=1.55, saturation=1.1)),
+    "thatch": ("thatch_roof_angled", 512, dict(line=1.25, fine=0.55, ink=0.75, calm=2.0, gain=1.9)),
+    "tin": ("worn_corrugated_iron", 512, dict(line=1.0, fine=0.35, ink=0.5, calm=3.0, gain=1.25)),
     "cloth": ("denim_fabric", 512, dict(normal=False, fine=0.4, saturation=0.3, gain=1.5)),
 }
 

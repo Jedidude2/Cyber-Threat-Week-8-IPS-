@@ -1,16 +1,26 @@
 [gd_resource type="ShaderMaterial" format=3]
 
 [ext_resource type="Shader" path="res://shaders/shark.gdshader" id="1_g6s70"]
-[ext_resource type="Texture2D" path="res://assets/textures/scuffed.webp" id="2_72skr"]
+[ext_resource type="Texture2D" path="res://assets/textures/shark.webp" id="2_72skr"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_g6s70")
-shader_parameter/scars = ExtResource("2_72skr")
+shader_parameter/picture = ExtResource("2_72skr")
+shader_parameter/metres = 3.35
+shader_parameter/nose = -1.5601
+shader_parameter/sway = Vector4(0.01, -0.075, 0.175, 0.9)
+shader_parameter/flutter = 0.25
+shader_parameter/shoulder = Vector3(0.20782, -0.11005, -0.79713)
+shader_parameter/hinge = Vector3(0, -0.07587, -1.2117)
+shader_parameter/opens = Vector2(0.7679449, 0.2617994)
+shader_parameter/tooth = 0.02948
+shader_parameter/shine = 0.25
 shader_parameter/swim = 0.0
 shader_parameter/effort = 1.0
 shader_parameter/gape = 0.0
 shader_parameter/sting = 0.0
-shader_parameter/back = Color(0.23, 0.33, 0.38, 1)
-shader_parameter/belly = Color(0.86, 0.87, 0.8, 1)
-shader_parameter/mouth = Color(0.48, 0.07, 0.07, 1)
+shader_parameter/bend = 0.0
+shader_parameter/sweep = 0.0
+shader_parameter/hunch = 0.0
+shader_parameter/limp = 0.0

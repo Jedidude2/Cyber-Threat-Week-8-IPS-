@@ -6,8 +6,32 @@ extends Node
 
 signal changed
 
-## In this order. What finishes each one is in _is_done, and its words are in _word_it.
-const LIST: Array[StringName] = [&"hook", &"gather", &"still", &"drink", &"spear", &"floor", &"shark", &"mend", &"net", &"guard", &"locker", &"bunk", &"raft_16", &"raft_25"]
+## In this order. What finishes each one is in _is_done, its words are in _word_it, and its line in the book is in TITLES.
+const LIST: Array[StringName] = [
+	&"hook", &"gather", &"still", &"drink", &"spear", &"floor", &"shark", &"mend", # staying alive
+	&"axe", &"fell", &"rod", &"fish", &"grill", &"cook", &"locker", &"bunk", &"net", &"guard", &"raft_16", # a raft worth living on
+	&"trade", &"paddle", &"travel", &"reef", &"spear_fish", &"loom", &"wear", &"workbench", &"furnace", &"metal", # further out
+	&"wreck", &"power", &"tiller", &"sail", &"ashore", &"sleep", &"tank", &"pond", &"find", &"cabinet", &"raft_25", # a home
+	&"all_fish", &"all_finds"]
+const TITLES: Dictionary[StringName, String] = {
+	&"hook": "Pull something in with the hook", &"gather": "Gather enough for a water still", &"still": "Make a water still", &"drink": "Drink from it",
+	&"spear": "Make a spear", &"floor": "Make the raft bigger", &"shark": "Drive the shark off", &"mend": "Mend a chewed floor piece",
+	&"axe": "Make an axe", &"fell": "Fell a palm", &"rod": "Make a fishing rod", &"fish": "Land a fish", &"grill": "Make a grill", &"cook": "Cook something",
+	&"locker": "Make a locker", &"bunk": "Make a bunk", &"net": "Make a catch net", &"guard": "Hang an edge guard", &"raft_16": "A raft of 16 pieces",
+	&"trade": "Trade with a passing boat", &"paddle": "Make a paddle", &"travel": "Take the raft somewhere new", &"reef": "Dive at the reef garden", &"spear_fish": "Spear a fish",
+	&"loom": "Make a loom", &"wear": "Put on something new", &"workbench": "Make a workbench", &"furnace": "Make a furnace", &"metal": "Pour a metal bar",
+	&"wreck": "Swim into the wreck", &"power": "Bring the wreck to life", &"tiller": "Steer with a tiller", &"sail": "Raise a sail", &"ashore": "Build on land", &"sleep": "Put a bunk ashore",
+	&"tank": "A living fish in a tank", &"pond": "A big one in the pond", &"find": "Find a treasure", &"cabinet": "Show treasure in a cabinet", &"raft_25": "A raft of 25 pieces",
+	&"all_fish": "Every kind of fish", &"all_finds": "Every treasure"}
+## Goals that are about making one thing. They wait until that recipe is in the list.
+const MAKES: Dictionary[StringName, StringName] = {
+	&"still": &"still", &"gather": &"still", &"drink": &"still", &"spear": &"spear", &"floor": &"floor", &"axe": &"axe", &"fell": &"axe", &"rod": &"rod", &"fish": &"rod",
+	&"grill": &"grill", &"cook": &"grill", &"locker": &"locker", &"bunk": &"bunk", &"net": &"net", &"guard": &"guard", &"paddle": &"paddle", &"travel": &"paddle",
+	&"loom": &"loom", &"workbench": &"workbench", &"furnace": &"furnace", &"metal": &"furnace", &"tiller": &"tiller", &"sail": &"sail", &"tank": &"tank", &"cabinet": &"cabinet"}
+## Where to look for what you are short of.
+const WHERE: Dictionary[StringName, String] = {
+	&"scrap": "look in barrels and crates", &"stone": "stones lie about on the island", &"twine": "cut the tall flax on the island", &"palm_leaf": "a felled palm has plenty",
+	&"cloth": "weave it on a loom", &"metal": "melt scrap in a furnace", &"glass": "melt sand in a furnace", &"rubber": "cut up tyres at a workbench", &"sand": "scoop it up on a beach"}
 const TICK_TIME := 1.8 ## seconds a finished goal stays up with its tick
 
 var now := "" ## what to do next, in words. Nothing means there is nothing left to suggest
@@ -19,6 +43,7 @@ var _done: Dictionary[StringName, bool] = {}
 var _seen: Dictionary[StringName, int] = {} ## things that happened, and how many times
 var _ticked_for := 0.0
 var _until_look := 0.0
+var _page: TodoPage = null # in the log book
 var _parched := 0 # how badly you needed a drink when you were last told
 var _shark: Shark = null
 
@@ -36,6 +61,26 @@ func _ready() -> void:
 		shark.bit.connect(func(_cell: Vector2i) -> void: _count(&"bitten"))
 		shark.driven_off.connect(func(_by: Player) -> void: _count(&"drove_off"))
 	player.controls.device_changed.connect(func() -> void: _until_look = 0.0)
+
+
+## Two people on one raft have the same list, and what one of them does is done for both.
+func share(with: Goals) -> void:
+	for id in _done:
+		with._done[id] = true
+	for what in _seen:
+		with._seen[what] = maxi(with._seen.get(what, 0), _seen[what])
+	_done = with._done
+	_seen = with._seen
+
+
+## Anything in the game may say that something has happened:  Goals.tell(who, &"traded")
+static func tell(who: Player, what: StringName) -> void:
+	if is_instance_valid(who) and who.goals:
+		who.goals._count(what)
+
+
+func is_done(id: StringName) -> bool:
+	return _done.has(id)
 
 
 func _process(delta: float) -> void:
@@ -60,8 +105,15 @@ func _count(what: StringName) -> void:
 
 ## Finds the first goal that still needs doing and puts it on screen.
 func _look() -> void:
+	if _page == null and LogBook.of(player):
+		_page = TodoPage.new()
+		_page.goals = self
+		LogBook.of(player).add_page("To do", _page)
 	for id in LIST:
 		if _done.has(id):
+			if id == which and not ticked: # your mate has just done it
+				_tick()
+				return
 			continue
 		if _is_done(id):
 			_done[id] = true
@@ -95,17 +147,37 @@ func _show(id: StringName) -> void:
 # ---------------------------------------------------------------- the goals
 
 func _is_done(id: StringName) -> bool:
+	var crew := Crew.of(self)
 	match id:
 		&"hook": return _seen.has(&"hauled_in")
 		&"gather": return player.pockets.can_pay(_cost(&"still")) or _stands(&"still")
-		&"still", &"locker", &"bunk": return _stands(id)
+		&"still", &"locker", &"bunk", &"grill", &"loom", &"workbench", &"furnace", &"tiller", &"sail": return _stands(id)
 		&"drink": return _seen.has(&"drank")
-		&"spear": return player.hands.has(&"spear")
+		&"spear", &"axe", &"rod", &"paddle": return player.hands.has(id)
 		&"floor": return _floors() > Deck.FIRST.size()
 		&"shark": return _seen.has(&"drove_off")
 		&"mend": return _seen.has(&"mended")
 		&"net": return _any(func(p: FloorPiece) -> bool: return p.kind == &"net")
 		&"guard": return _any(func(p: FloorPiece) -> bool: return p.guarded)
+		&"fell": return get_tree().get_nodes_in_group(&"palms").any(func(p: Palm) -> bool: return p.state != Palm.State.STANDING)
+		&"fish": return crew != null and not crew.fish.is_empty()
+		&"cook": return [&"grilled_fish", &"grilled_crab", &"stew"].any(func(k: StringName) -> bool: return player.pockets.have(k) > 0)
+		&"trade": return _seen.has(&"traded")
+		&"travel": return _ship != null and Vector2(_ship.global_position.x, _ship.global_position.z).length() > 60.0
+		&"reef": return player.depth > 2.0 and _is_at(&"reef")
+		&"wreck": return player.depth > 1.0 and _is_at(&"wreck")
+		&"spear_fish": return _seen.has(&"speared")
+		&"wear": return player.outfit.worn.values().any(func(k: StringName) -> bool: return not Outfit.START.values().has(k))
+		&"metal": return player.pockets.have(&"metal") > 0
+		&"power": return _seen.has(&"power")
+		&"ashore": return not _houses().is_empty()
+		&"sleep": return _houses().any(func(d: Deck) -> bool: return d.things().any(func(t: Thing) -> bool: return t.kind == &"bunk"))
+		&"tank": return _seen.has(&"tank")
+		&"pond": return _seen.has(&"pond")
+		&"find": return crew != null and not crew.treasure.is_empty()
+		&"cabinet": return _seen.has(&"cabinet")
+		&"all_fish": return crew != null and crew.fish.size() >= Species.ALL.size()
+		&"all_finds": return crew != null and crew.treasure.size() >= Treasures.ALL.size()
 		&"raft_16": return _floors() >= 16
 		&"raft_25": return _floors() >= 25
 	return false
@@ -113,9 +185,17 @@ func _is_done(id: StringName) -> bool:
 
 ## Some goals only make sense at the right moment. The rest carry on without them.
 func _matters(id: StringName) -> bool:
+	if MAKES.has(id) and not Catalogue.RECIPES[MAKES[id]].get("ready", true):
+		return false
 	match id:
 		&"shark": return _seen.has(&"bitten") and _shark != null and _shark.state != Shark.State.AWAY
 		&"mend": return _any(func(p: FloorPiece) -> bool: return p.bites > 0)
+		&"trade":
+			var visits := Visits.of(self)
+			return visits != null and visits.on_the_way != null
+		&"wreck", &"power": return get_tree().has_group(&"wreck")
+		&"pond": return get_tree().has_group(&"pond")
+		&"find": return get_tree().has_group(&"treasure_hunt")
 	return true
 
 
@@ -161,6 +241,64 @@ func _word_it(id: StringName) -> Array[String]:
 			return ["Make a locker", _make(&"locker", "What is in it is safe if you pass out")]
 		&"bunk":
 			return ["Make a bunk", _make(&"bunk", "You can rest there, and wake there if you pass out")]
+		&"axe":
+			return ["Make an axe", _make(&"axe", "")]
+		&"fell":
+			return ["Fell a palm on the island", "Cut low, and keep hitting the same cut. It falls away from the side you cut" if player.hands.has(&"axe") else _make(&"axe", "")]
+		&"rod":
+			return ["Make a fishing rod", _make(&"rod", "")]
+		&"fish":
+			return ["Land a fish", "Hold %s to swing the rod and let go to cast. Strike when the float goes right under" % press.call(&"use_tool") if player.hands.has(&"rod") else _make(&"rod", "")]
+		&"grill":
+			return ["Make a grill", _make(&"grill", "then choose where it goes")]
+		&"cook":
+			return ["Cook what you catch", "Put fish and firewood on the grill, and take it off before it burns" if _stands(&"grill") else _make(&"grill", "then choose where it goes")]
+		&"trade":
+			return ["A boat is coming by to trade", "Stay where you are. Once it lies still, go over and talk"]
+		&"paddle":
+			return ["Make a paddle", _make(&"paddle", "")]
+		&"travel":
+			return ["Take the raft somewhere new", "Haul up the anchor, then paddle. The gull rocks, the sandbar and the reef are all in sight"]
+		&"reef":
+			return ["Dive at the reef garden", _way_to(&"reef")]
+		&"spear_fish":
+			return ["Spear a fish", "Dive with the spear, get close, and hold %s to draw it" % press.call(&"use_tool") if player.hands.has(&"spear") else _make(&"spear", "")]
+		&"loom":
+			return ["Make a loom", _make(&"loom", "It weaves twine into cloth")]
+		&"wear":
+			return ["Make something to wear", "Shoes, gloves, a mask or armour. Most of it is made at a loom or a workbench"]
+		&"workbench":
+			return ["Make a workbench", _make(&"workbench", "then choose where it goes")]
+		&"furnace":
+			return ["Make a furnace", _make(&"furnace", "then choose where it goes")]
+		&"metal":
+			return ["Pour a metal bar", "Put scrap and charcoal in the furnace, light it, and work the bellows" if _stands(&"furnace") else _make(&"furnace", "then choose where it goes")]
+		&"wreck":
+			return ["Swim into the wreck", _way_to(&"wreck")]
+		&"power":
+			return ["Bring the wreck back to life", "Its engine still turns, if you find what is missing"]
+		&"tiller", &"sail":
+			var crew := Crew.of(self)
+			var what := "a tiller" if id == &"tiller" else "a sail"
+			if crew and not crew.knows(id):
+				return ["Find the plans for " + what, "Sailors left them somewhere in the wreck"]
+			return ["Make " + what, _make(id, "then choose where it goes")]
+		&"ashore":
+			return ["Build on the home island", "Stand on land and press %s. A floor on posts comes first" % press.call(&"build")]
+		&"sleep":
+			return ["Put a bunk ashore", _make(&"bunk", "and put it on a floor on land")]
+		&"tank":
+			return ["Keep a small fish in a tank", "Bring it home alive in a bucket" if _stands(&"tank") else _make(&"tank", "then choose where it goes")]
+		&"pond":
+			return ["Let a big one live in the pond", "Bring it home alive in a live well, and carry it to the cut off end of the lagoon"]
+		&"find":
+			return ["Find a treasure", "Look for bottles with a map in them, and dig where the map says"]
+		&"cabinet":
+			return ["Show your treasure in a cabinet", "Carry a treasure to it" if _stands(&"cabinet") else _make(&"cabinet", "then choose where it goes")]
+		&"all_fish":
+			return ["Catch every kind of fish", "%d of %d so far. The book says where each one lives" % [Crew.of(self).fish.size(), Species.ALL.size()]]
+		&"all_finds":
+			return ["Find every treasure", "%d of %d so far" % [Crew.of(self).treasure.size(), Treasures.ALL.size()]]
 		&"raft_16":
 			return ["Make the raft 16 pieces big", "%d of 16 so far" % _floors()]
 		&"raft_25":
@@ -171,9 +309,13 @@ func _word_it(id: StringName) -> Array[String]:
 ## What is still short, or else how to make it.
 func _make(kind: StringName, then: String) -> String:
 	if not player.pockets.can_pay(_cost(kind)):
-		var words := _so_far(_cost(kind))
-		return words + ("   (look in barrels and crates)" if player.pockets.short_of(_cost(kind)).has(&"scrap") else "")
-	var press := "Press [%s] and pick %s" % [player.controls.button_name(&"bag"), Catalogue.RECIPES[kind].name]
+		var short := player.pockets.short_of(_cost(kind))
+		for good in WHERE:
+			if short.has(good):
+				return "%s   (%s)" % [_so_far(_cost(kind)), WHERE[good]]
+		return _so_far(_cost(kind))
+	var bench: StringName = Catalogue.RECIPES[kind].get("at", &"")
+	var press := "%s [%s] and pick %s" % ["At a %s, press" % Catalogue.RECIPES[bench].name.to_lower() if bench else "Press", player.controls.button_name(&"bag"), Catalogue.RECIPES[kind].name]
 	if then == "":
 		return press
 	return press + (". " if then[0] == then[0].to_upper() else ", ") + then
@@ -199,7 +341,7 @@ var _ship: Ship = null
 
 
 func _deck() -> Deck:
-	if player.ship:
+	if player.ship and not player.ship is Visitor and not player.ship is Plot: # a trader's boat is not your raft
 		_ship = player.ship
 	if _ship == null:
 		_ship = Drift.of(player).ship
@@ -207,14 +349,36 @@ func _deck() -> Deck:
 
 
 func _things() -> Array[Thing]:
-	return _deck().things()
+	return Land.all_things(player)
 
 
+## Does one of these stand on the raft, or in a building on land?
 func _stands(kind: StringName) -> bool:
-	for t in _things():
+	for t in Land.all_things(self):
 		if t.kind == kind:
 			return true
 	return false
+
+
+## The decks of buildings on land.
+func _houses() -> Array[Deck]:
+	return Land.decks(self).filter(func(d: Deck) -> bool: return d.get_parent() is Plot)
+
+
+func _is_at(place: StringName) -> bool:
+	return Places.far_from(place, player.global_position.x, player.global_position.z) < float(Places.ALL[place].wide)
+
+
+## "120 m off, to the left"
+func _way_to(place: StringName) -> String:
+	var off: Vector2 = Places.ALL[place].at - Vector2(player.global_position.x, player.global_position.z)
+	var far := maxf(off.length() - float(Places.ALL[place].wide), 0.0)
+	if far < 1.0:
+		return "You are there. Take a breath and go down"
+	var look := -player.global_basis.z
+	var turn := wrapf(Vector2(look.x, look.z).angle_to(off), -PI, PI)
+	var side := "straight ahead" if absf(turn) < 0.35 else ("behind you" if absf(turn) > 2.5 else ("to your right" if turn > 0.0 else "to your left"))
+	return "%d m off, %s" % [int(ceilf(far / 10.0)) * 10, side]
 
 
 func _any(right: Callable) -> bool:

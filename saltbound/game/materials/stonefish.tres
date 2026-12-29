@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fish.gdshader" id="1_6a4if"]
+[ext_resource type="Texture2D" path="res://assets/textures/stonefish.webp" id="2_3bpix"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6a4if")
+shader_parameter/net_strength = 1.0
+shader_parameter/picture = ExtResource("2_3bpix")
+shader_parameter/metres = 0.32
+shader_parameter/sway = Vector4(0, 0, 0.02, 0.5)
+shader_parameter/flutter = 0.3
+shader_parameter/paddle = 0.0
+shader_parameter/shoulder = Vector3(0.07113, -0.01041, -0.07066)
+shader_parameter/hinge = Vector3(0, 0, -0.2)
+shader_parameter/opens = Vector2(0.6, 0.14)
+shader_parameter/wing = Vector2(0, 0)
+shader_parameter/shine = 0.1
+shader_parameter/silver = 0.0

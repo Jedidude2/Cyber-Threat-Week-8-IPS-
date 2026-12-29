@@ -50,7 +50,7 @@ func nets() -> void:
 	await seconds(1.6)
 	check("one press empties a net into your pockets", words.contains("Empty the net") and net.held.is_empty() and same(player.pockets.goods, expect), "[%s] %s" % [words, Catalogue.in_words(player.pockets.goods)])
 	# full pockets leave the rest where it is
-	player.pockets.goods = {&"timber": 20, &"plastic": 20, &"rope": 20, &"scrap": 20} as Dictionary[StringName, int]
+	full_bag()
 	var before := other.held.size()
 	look_at_spot(other.global_position)
 	await ticks(4)

@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/shoal.gdshader" id="1_qshgr"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qshgr")
+shader_parameter/amount = 1.0
+shader_parameter/foam = Color(0.92, 0.96, 0.93, 1)
+shader_parameter/dark = Color(0.02, 0.1, 0.14, 1)

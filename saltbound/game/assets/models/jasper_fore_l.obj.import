@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://k2dkowcr0bva"
+path="res://.godot/imported/jasper_fore_l.obj-f9740f0ed46c97d62de24844e409f62c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/jasper_fore_l.obj-f9740f0ed46c97d62de24844e409f62c.mesh"]
+
+source_file="res://assets/models/jasper_fore_l.obj"
+dest_files=["res://.godot/imported/jasper_fore_l.obj-f9740f0ed46c97d62de24844e409f62c.mesh", "res://.godot/imported/jasper_fore_l.obj-f9740f0ed46c97d62de24844e409f62c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

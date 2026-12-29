@@ -1,0 +1,341 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/visitor.gd" id="1_qvvq8"]
+[ext_resource type="Script" path="res://scripts/deck.gd" id="2_a0vav"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="3_0xmsr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/trawler_scuffed.obj" id="4_kgsvw"]
+[ext_resource type="Material" path="res://materials/boat_planks.tres" id="5_xwb8c"]
+[ext_resource type="ArrayMesh" path="res://assets/models/trawler_paint.obj" id="6_7daec"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="7_jk4qh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/trawler_wood.obj" id="8_sb5op"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="9_luv4t"]
+[ext_resource type="ArrayMesh" path="res://assets/models/trawler_iron.obj" id="10_acv2i"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="11_pj64i"]
+[ext_resource type="ArrayMesh" path="res://assets/models/trawler_rope.obj" id="12_8hrlm"]
+[ext_resource type="Material" path="res://materials/boat_signs.tres" id="13_bvfu2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/trawler_signs.obj" id="14_c5yen"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="15_omeoi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/trawler_fabric.obj" id="16_4a74c"]
+[ext_resource type="Shader" path="res://shaders/boat_lamp.gdshader" id="17_ceqws"]
+[ext_resource type="ArrayMesh" path="res://assets/models/trawler_lamps.obj" id="18_wxj63"]
+[ext_resource type="Shader" path="res://shaders/wake.gdshader" id="19_oet3v"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/boat_wake.res" id="20_6m4vo"]
+[ext_resource type="Script" path="res://scripts/trader.gd" id="21_qbl2j"]
+[ext_resource type="Script" path="res://scripts/skipper.gd" id="22_lnpdb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/nola_leg_l.obj" id="23_x1u3m"]
+[ext_resource type="ArrayMesh" path="res://assets/models/nola_leg_r.obj" id="24_a46em"]
+[ext_resource type="ArrayMesh" path="res://assets/models/nola_body.obj" id="25_l43bs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/nola_head.obj" id="26_8dwc1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/nola_eyes.obj" id="27_e51e3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/nola_mouth.obj" id="28_jhvnf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/nola_arm_l.obj" id="29_hgqlh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/nola_fore_l.obj" id="30_ybskh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/nola_arm_r.obj" id="31_50hxe"]
+[ext_resource type="ArrayMesh" path="res://assets/models/nola_fore_r.obj" id="32_5xrp7"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="33_crnp1"]
+[ext_resource type="Shader" path="res://shaders/smoke.gdshader" id="34_toiu2"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/puffs.res" id="35_acc4d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qqof2"]
+render_priority = 0
+shader = ExtResource("17_ceqws")
+shader_parameter/burn = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6jt40"]
+render_priority = 5
+shader = ExtResource("19_oet3v")
+shader_parameter/amount = 1.0
+shader_parameter/churn = 0.0
+shader_parameter/foam = Color(0.9, 0.94, 0.9, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_oueam"]
+points = PackedVector3Array(1.62, 0.8, -2.45, -1.62, 0.8, -2.45, 1.72, 0.8, 1.4, -1.72, 0.8, 1.4, 1.46, 0.8, 5, -1.46, 0.8, 5, 1.4, 0, -2.45, -1.4, 0, -2.45, 1.6, 0, 1.4, -1.6, 0, 1.4, 1.38, 0, 4.95, -1.38, 0, 4.95, 0.1, -0.9, -2.45, -0.1, -0.9, -2.45, 0.1, -0.9, 4.6, -0.1, -0.9, 4.6)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ldpsq"]
+points = PackedVector3Array(1.4, 1.54, -2.45, -1.4, 1.54, -2.45, 0.98, 1.7, -3.9, -0.98, 1.7, -3.9, 0.45, 1.88, -4.8, -0.45, 1.88, -4.8, 0.02, 1.98, -5.45, -0.02, 1.98, -5.45, 1.2, 0, -2.45, -1.2, 0, -2.45, 0.5, 0, -4.4, -0.5, 0, -4.4, 0.02, 0, -5, -0.02, 0, -5, 0.02, -0.8, -2.45, -0.02, -0.8, -2.45, 0.02, -0.7, -4.3, -0.02, -0.7, -4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kuaty"]
+size = Vector3(0.14, 0.8, 2.3864827)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ec5c7"]
+size = Vector3(0.14, 0.8, 2.120212)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_55qce"]
+size = Vector3(0.14, 0.92, 1.97)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cnkrf"]
+size = Vector3(0.12, 2.15, 0.119999886)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_db0eu"]
+size = Vector3(0.14, 0.8, 2.3864827)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q2a8d"]
+size = Vector3(0.14, 0.8, 2.120212)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xsr0n"]
+size = Vector3(0.14, 0.92, 1.97)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i7j1f"]
+size = Vector3(0.12, 2.15, 0.119999886)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lhcke"]
+size = Vector3(0.14, 0.8, 2.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vghn6"]
+size = Vector3(1.94, 2.1, 2.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l3oxg"]
+size = Vector3(1.5, 0.76, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1lr40"]
+size = Vector3(2, 1.12, 0.96)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1pmpq"]
+size = Vector3(0.17, 3, 0.17)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vfhfu"]
+size = Vector3(1.82, 0.62, 0.62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ilctm"]
+size = Vector3(0.4, 0.42, 0.64)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i360p"]
+size = Vector3(0.75, 1.9, 0.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3wvr6"]
+size = Vector3(1.9, 0.95, 0.75)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fdd4y"]
+render_priority = 0
+shader = ExtResource("34_toiu2")
+shader_parameter/tone = Color(0.86, 0.85, 0.82, 1)
+shader_parameter/rate = 0.26
+shader_parameter/rise = 2.6
+shader_parameter/size = 0.4
+shader_parameter/going = 1.0
+shader_parameter/way = Vector3(0, 0, 0)
+
+[node name="Trawler" type="AnimatableBody3D" unique_id=1984242807 node_paths=PackedStringArray("boat_lamps", "boat_wake", "boat_smoke", "deck")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_qvvq8")
+long = 10.5
+wide = 3.5
+boat_lamps = NodePath("Lamps")
+boat_wake = NodePath("Wake")
+boat_smoke = NodePath("Smoke")
+engine_at = Vector3(0, 0.6, -1)
+deck = NodePath("Deck")
+
+[node name="Deck" type="Node3D" parent="." unique_id=1753792254]
+script = ExtResource("2_a0vav")
+
+[node name="Scuffed" type="MeshInstance3D" parent="." unique_id=1524455346]
+material_override = ExtResource("3_0xmsr")
+mesh = ExtResource("4_kgsvw")
+
+[node name="Paint" type="MeshInstance3D" parent="." unique_id=18455754]
+material_override = ExtResource("5_xwb8c")
+mesh = ExtResource("6_7daec")
+
+[node name="Wood" type="MeshInstance3D" parent="." unique_id=1837004104]
+material_override = ExtResource("7_jk4qh")
+mesh = ExtResource("8_sb5op")
+
+[node name="Iron" type="MeshInstance3D" parent="." unique_id=127553997]
+material_override = ExtResource("9_luv4t")
+mesh = ExtResource("10_acv2i")
+
+[node name="Rope" type="MeshInstance3D" parent="." unique_id=4910771]
+material_override = ExtResource("11_pj64i")
+mesh = ExtResource("12_8hrlm")
+
+[node name="Signs" type="MeshInstance3D" parent="." unique_id=218530423]
+material_override = ExtResource("13_bvfu2")
+mesh = ExtResource("14_c5yen")
+
+[node name="Fabric" type="MeshInstance3D" parent="." unique_id=2009214501]
+material_override = ExtResource("15_omeoi")
+mesh = ExtResource("16_4a74c")
+
+[node name="Lamps" type="MeshInstance3D" parent="." unique_id=127785672]
+material_override = SubResource("ShaderMaterial_qqof2")
+cast_shadow = 0
+mesh = ExtResource("18_wxj63")
+
+[node name="Wake" type="MeshInstance3D" parent="." unique_id=833927153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0194175, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_6jt40")
+cast_shadow = 0
+mesh = ExtResource("20_6m4vo")
+
+[node name="Hull" type="CollisionShape3D" parent="." unique_id=706481088]
+shape = SubResource("ConvexPolygonShape3D_oueam")
+
+[node name="Bow" type="CollisionShape3D" parent="." unique_id=245272090]
+shape = SubResource("ConvexPolygonShape3D_ldpsq")
+
+[node name="LeftRailBack" type="CollisionShape3D" parent="." unique_id=964065288]
+transform = Transform3D(-0.99309325, 0, -0.11732758, 0, 1, 0, 0.11732758, 0, -0.99309325, -1.56, 1.2, 3.7649999)
+shape = SubResource("BoxShape3D_kuaty")
+
+[node name="LeftRailMiddle" type="CollisionShape3D" parent="." unique_id=696252939]
+transform = Transform3D(-0.99989986, 0, 0.014149583, 0, 1, 0, -0.014149583, 0, -0.99989986, -1.735, 1.2, 0.56)
+shape = SubResource("BoxShape3D_ec5c7")
+
+[node name="LeftRailFront" type="CollisionShape3D" parent="." unique_id=1357899072]
+transform = Transform3D(-0.9898477, 0, 0.14213204, 0, 1, 0, -0.14213204, 0, -0.9898477, -1.58, 1.26, -1.475)
+shape = SubResource("BoxShape3D_55qce")
+
+[node name="LeftPost" type="CollisionShape3D" parent="." unique_id=765190922]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.22, 1.875, 4.4)
+shape = SubResource("BoxShape3D_cnkrf")
+
+[node name="RightRailBack" type="CollisionShape3D" parent="." unique_id=1765653686]
+transform = Transform3D(-0.99309325, 0, 0.11732758, 0, 1, 0, -0.11732758, 0, -0.99309325, 1.56, 1.2, 3.7649999)
+shape = SubResource("BoxShape3D_db0eu")
+
+[node name="RightRailMiddle" type="CollisionShape3D" parent="." unique_id=2130280602]
+transform = Transform3D(-0.99989986, 0, -0.014149583, 0, 1, 0, 0.014149583, 0, -0.99989986, 1.735, 1.2, 0.56)
+shape = SubResource("BoxShape3D_q2a8d")
+
+[node name="RightRailFront" type="CollisionShape3D" parent="." unique_id=1378164]
+transform = Transform3D(-0.9898477, 0, -0.14213204, 0, 1, 0, 0.14213204, 0, -0.9898477, 1.58, 1.26, -1.475)
+shape = SubResource("BoxShape3D_xsr0n")
+
+[node name="RightPost" type="CollisionShape3D" parent="." unique_id=1010276524]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.22, 1.875, 4.4)
+shape = SubResource("BoxShape3D_i7j1f")
+
+[node name="Stern" type="CollisionShape3D" parent="." unique_id=961819475]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.2, 4.98)
+shape = SubResource("BoxShape3D_lhcke")
+
+[node name="House" type="CollisionShape3D" parent="." unique_id=674486228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -1.36)
+shape = SubResource("BoxShape3D_vghn6")
+
+[node name="Winch" type="CollisionShape3D" parent="." unique_id=972562699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, 0.78)
+shape = SubResource("BoxShape3D_l3oxg")
+
+[node name="Drum" type="CollisionShape3D" parent="." unique_id=23653439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 4.42)
+shape = SubResource("BoxShape3D_1lr40")
+
+[node name="Mast" type="CollisionShape3D" parent="." unique_id=149979876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+shape = SubResource("BoxShape3D_1pmpq")
+
+[node name="Table" type="CollisionShape3D" parent="." unique_id=1411292856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 1.11, 3.42)
+shape = SubResource("BoxShape3D_vfhfu")
+
+[node name="Cooler" type="CollisionShape3D" parent="." unique_id=1071742502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 1.01, 2.86)
+shape = SubResource("BoxShape3D_ilctm")
+
+[node name="Trade" type="Node3D" parent="." unique_id=1124405234 node_paths=PackedStringArray("boat", "skipper")]
+script = ExtResource("21_qbl2j")
+boat = NodePath("..")
+skipper = NodePath("Skipper")
+stands = PackedVector3Array(-0.62, 0.8, 2.72, -1.28, 0.8, 1.42, 0.45, 0.8, 1.52, 1.28, 0.8, 1.42)
+facings = PackedFloat32Array(0, 1.5707964, 0, -1.5707964)
+
+[node name="Skipper" type="Node3D" parent="Trade" unique_id=821602400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.8, 2.72)
+script = ExtResource("22_lnpdb")
+hip_height = 0.78
+
+[node name="LegL" type="MeshInstance3D" parent="Trade/Skipper" unique_id=291087926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.78, 0)
+material_override = ExtResource("3_0xmsr")
+mesh = ExtResource("23_x1u3m")
+
+[node name="LegR" type="MeshInstance3D" parent="Trade/Skipper" unique_id=465652732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.78, 0)
+material_override = ExtResource("3_0xmsr")
+mesh = ExtResource("24_a46em")
+
+[node name="Body" type="MeshInstance3D" parent="Trade/Skipper" unique_id=1586695594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+material_override = ExtResource("3_0xmsr")
+mesh = ExtResource("25_l43bs")
+
+[node name="Head" type="MeshInstance3D" parent="Trade/Skipper/Body" unique_id=819122663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = ExtResource("3_0xmsr")
+mesh = ExtResource("26_8dwc1")
+
+[node name="Eyes" type="MeshInstance3D" parent="Trade/Skipper/Body/Head" unique_id=1827491347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, -0.094)
+material_override = ExtResource("3_0xmsr")
+mesh = ExtResource("27_e51e3")
+
+[node name="Mouth" type="MeshInstance3D" parent="Trade/Skipper/Body/Head" unique_id=1913572708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.104)
+material_override = ExtResource("3_0xmsr")
+mesh = ExtResource("28_jhvnf")
+
+[node name="ArmL" type="MeshInstance3D" parent="Trade/Skipper/Body" unique_id=1820443459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.178, 0.362, 0)
+material_override = ExtResource("3_0xmsr")
+mesh = ExtResource("29_hgqlh")
+
+[node name="ForeL" type="MeshInstance3D" parent="Trade/Skipper/Body/ArmL" unique_id=145122340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.235, 0)
+material_override = ExtResource("3_0xmsr")
+mesh = ExtResource("30_ybskh")
+
+[node name="ArmR" type="MeshInstance3D" parent="Trade/Skipper/Body" unique_id=1259075132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.178, 0.362, 0)
+material_override = ExtResource("3_0xmsr")
+mesh = ExtResource("31_50hxe")
+
+[node name="ForeR" type="MeshInstance3D" parent="Trade/Skipper/Body/ArmR" unique_id=625998604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.235, 0)
+material_override = ExtResource("3_0xmsr")
+mesh = ExtResource("32_5xrp7")
+
+[node name="Person" type="Area3D" parent="Trade/Skipper" unique_id=726901898 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("33_crnp1")
+of = NodePath("../..")
+
+[node name="Shape" type="CollisionShape3D" parent="Trade/Skipper/Person" unique_id=1140222513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("BoxShape3D_i360p")
+
+[node name="Stall" type="Area3D" parent="Trade" unique_id=1206252056 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("33_crnp1")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Trade/Stall" unique_id=1850641339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 1.28, 3.42)
+shape = SubResource("BoxShape3D_3wvr6")
+
+[node name="Lamp" type="OmniLight3D" parent="Trade" unique_id=2097021432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.62, 4.05)
+visible = false
+light_color = Color(1, 0.76, 0.42, 1)
+light_energy = 1.7
+omni_range = 7.5
+omni_attenuation = 1.1
+
+[node name="Lamp2" type="OmniLight3D" parent="Trade" unique_id=616545140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 2.45, 0.25)
+visible = false
+light_color = Color(1, 0.72, 0.38, 1)
+omni_attenuation = 1.1
+
+[node name="Smoke" type="MeshInstance3D" parent="." unique_id=812413296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.62, -0.85)
+material_override = SubResource("ShaderMaterial_fdd4y")
+cast_shadow = 0
+custom_aabb = AABB(-7, -0.5, -7, 14, 6, 14)
+mesh = ExtResource("35_acc4d")

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood.tres" id="1_6oa8j"]
+[ext_resource type="ArrayMesh" path="res://assets/models/doorway.obj" id="2_ol0y7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v5f73"]
+size = Vector3(0.22, 2.35, 0.11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nkcdt"]
+size = Vector3(0.22, 2.35, 0.11)
+
+[node name="Doorway" type="Node3D" unique_id=652892649]
+
+[node name="Look1" type="Node3D" parent="." unique_id=73701966]
+
+[node name="Doorway" type="MeshInstance3D" parent="Look1" unique_id=925452235]
+material_override = ExtResource("1_6oa8j")
+mesh = ExtResource("2_ol0y7")
+
+[node name="Solid" type="Node3D" parent="." unique_id=291925721]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=1527377740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 1.25, 0)
+shape = SubResource("BoxShape3D_v5f73")
+
+[node name="Box2" type="CollisionShape3D" parent="Solid" unique_id=172569050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 1.25, 0)
+shape = SubResource("BoxShape3D_nkcdt")

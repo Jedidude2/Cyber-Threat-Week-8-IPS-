@@ -276,7 +276,7 @@ func a_full_bag() -> void:
 	player.pockets.add_all({&"timber": 18, &"rope": 4})
 	await swim_to(Vector3(9, -1.4, 5))
 	await pass_out()
-	player.pockets.add(&"timber", 15)
+	full_bag({&"timber": 5, &"rope": 4})
 	var bag := world.drift.bags()[0]
 	await swim_to(bag.global_position + Vector3(1.6, -1.4, 0))
 	look_at_spot(bag.global_position)
@@ -286,7 +286,7 @@ func a_full_bag() -> void:
 	await tap(KEY_E)
 	await seconds(1.0)
 	var left := world.drift.bags()
-	check("what you have no room for stays in the bag", player.pockets.goods[&"timber"] == 20 and player.pockets.goods[&"rope"] == 4 and left.size() == 1 and left[0].loot == {&"timber": 13}, "%s, bag %s" % [player.pockets.goods, left[0].loot if left else {}])
+	check("what you have no room for stays in the bag", player.pockets.goods[&"timber"] == 20 and player.pockets.goods[&"rope"] == 20 and left.size() == 1 and left[0].loot == {&"timber": 13}, "%s, bag %s" % [player.pockets.goods, left[0].loot if left else {}])
 
 
 # ---------------------------------------------------------------- resting
@@ -334,6 +334,7 @@ func goals_in_order() -> void:
 	empty_the_sea()
 	await put_on_deck(Vector3(-0.8, 0, 1.0), PI)
 	check("the first goal is the hook, with the right key", g.which == &"hook" and g.how.contains("[Left click]") and world.hud.goal.visible, "%s / %s" % [g.now, g.how])
+	controls.claim(0)
 	stick(JOY_AXIS_RIGHT_X, 0.5)
 	await ticks(20)
 	stick(JOY_AXIS_RIGHT_X, 0.0)

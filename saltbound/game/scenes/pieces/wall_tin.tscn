@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/tin.tres" id="1_asl61"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wall_tin_a.obj" id="2_sg0pt"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="3_py4wm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wall_tin_wood.obj" id="4_oclid"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wall_tin_b.obj" id="5_rbsu0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/wall_tin_c.obj" id="6_yiv23"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n87tw"]
+size = Vector3(1.38, 2.35, 0.11)
+
+[node name="WallTin" type="Node3D" unique_id=653867497]
+
+[node name="Look1" type="Node3D" parent="." unique_id=193792140]
+
+[node name="WallTinA" type="MeshInstance3D" parent="Look1" unique_id=1493823075]
+material_override = ExtResource("1_asl61")
+mesh = ExtResource("2_sg0pt")
+
+[node name="WallTinWood" type="MeshInstance3D" parent="Look1" unique_id=1978208876]
+material_override = ExtResource("3_py4wm")
+mesh = ExtResource("4_oclid")
+
+[node name="Look2" type="Node3D" parent="." unique_id=1656868696]
+visible = false
+
+[node name="WallTinB" type="MeshInstance3D" parent="Look2" unique_id=357765675]
+material_override = ExtResource("1_asl61")
+mesh = ExtResource("5_rbsu0")
+
+[node name="WallTinWood" type="MeshInstance3D" parent="Look2" unique_id=1878210250]
+material_override = ExtResource("3_py4wm")
+mesh = ExtResource("4_oclid")
+
+[node name="Look3" type="Node3D" parent="." unique_id=2090649732]
+visible = false
+
+[node name="WallTinC" type="MeshInstance3D" parent="Look3" unique_id=1549912099]
+material_override = ExtResource("1_asl61")
+mesh = ExtResource("6_yiv23")
+
+[node name="WallTinWood" type="MeshInstance3D" parent="Look3" unique_id=691101586]
+material_override = ExtResource("3_py4wm")
+mesh = ExtResource("4_oclid")
+
+[node name="Solid" type="Node3D" parent="." unique_id=2113906423]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=905439507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("BoxShape3D_n87tw")

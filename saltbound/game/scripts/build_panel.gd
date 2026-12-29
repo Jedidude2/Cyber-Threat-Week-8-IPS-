@@ -17,6 +17,9 @@ var _warn_time := 0.0
 @onready var cost: CostRow = %Cost
 @onready var buttons: Label = %Buttons
 @onready var ring: Sight = %Ring
+@onready var group: HBoxContainer = %Group
+
+var _shown_group := [] # what the row of pictures was made from
 
 
 func _ready() -> void:
@@ -49,6 +52,7 @@ func _process(delta: float) -> void:
 	says.text = _warn if _warn_time > 0.0 else (trouble if trouble != "" else usual)
 	says.add_theme_color_override("font_color", WARN if _warn_time > 0.0 or builder.in_the_way else PLAIN)
 	buttons.text = _button_words()
+	_show_group()
 	ring.power = builder.held_for / Builder.HOLD
 
 
@@ -62,7 +66,7 @@ func _on_refused(words: String, missing: Dictionary) -> void:
 func _button_words() -> String:
 	var c := hud.player.controls
 	var parts: Array[String] = ["[%s]  %s" % [c.button_name(&"use_tool"), "mend" if builder.mending else "build"]]
-	if builder.goes() == &"on":
+	if builder.can_turn():
 		parts.append("[%s]  turn" % c.button_name(&"aim"))
 	var last := c.button_name(&"last_tool")
 	var next := c.button_name(&"next_tool")
@@ -71,6 +75,39 @@ func _button_words() -> String:
 		parts.append("[%s]  hold to take apart the %s" % [c.button_name(&"interact"), (Catalogue.RECIPES[builder.undo.kind].name as String).to_lower()])
 	parts.append("[%s]  leave" % c.button_name(&"crouch"))
 	return "      ".join(parts)
+
+
+## The name of the group and a small picture of every piece in it.
+func _show_group() -> void:
+	var which := Builder.group_of(builder.kind)
+	var all := builder.in_group(which)
+	var key := hud.player.controls.button_name(&"torch")
+	var now := [which, all, key]
+	if now != _shown_group:
+		_shown_group = now
+		for n in group.get_children():
+			n.free()
+		var title := Label.new()
+		title.text = "[%s]  %s  " % [key, Builder.GROUPS[which]]
+		title.add_theme_font_size_override("font_size", 32)
+		title.add_theme_color_override("font_color", Color(0.98, 0.72, 0.26))
+		group.add_child(title)
+		for kind in all:
+			var one := TextureRect.new()
+			one.name = String(kind)
+			one.texture = Catalogue.icon(kind if kind != &"floor" or not builder.is_ashore() else &"foundation")
+			one.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			one.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			one.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			one.custom_minimum_size = Vector2(52, 52)
+			one.pivot_offset = Vector2(26, 26)
+			one.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			group.add_child(one)
+	for n in group.get_children():
+		if n is TextureRect:
+			var mine := n.name == String(builder.kind)
+			(n as TextureRect).modulate.a = 1.0 if mine else 0.45
+			(n as TextureRect).scale = Vector2.ONE * (1.15 if mine else 0.9)
 
 
 func _fit() -> void:
