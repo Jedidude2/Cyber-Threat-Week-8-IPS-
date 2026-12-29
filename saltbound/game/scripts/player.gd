@@ -59,6 +59,7 @@ var holding_on: Node = null ## something aboard that you have hold of: the tille
 var own_layer := 0 ## the picture layer that only you see, for your hands and the marks on your own screen
 var body_layer := 0 ## the picture layer of your body, which everyone sees but you
 var mode := Mode.WALK
+var in_bed := false ## lying in a bunk, waiting for the other to lie down as well
 var ship: Ship = null ## the ship you are aboard, if any
 var yaw := 0.0 ## which way you face. Measured from the ship's bow while you are aboard
 var pitch := 0.0
@@ -754,6 +755,9 @@ func _look_for_things() -> void:
 		for n in get_tree().get_nodes_in_group(&"hailable"):
 			if n.call(&"can_hail", self):
 				found = n
+	var rod := hands.tool_named(&"rod") as RodTool
+	if rod and rod.can_lift(self) and holding_on == null: # a beaten fish won't lie there long, so it comes before whatever stands in the way
+		found = rod.spot
 	if found != _target:
 		_target = found
 		looking_at.emit(found)

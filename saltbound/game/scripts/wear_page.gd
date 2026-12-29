@@ -3,9 +3,9 @@ extends BagPage
 ## What you have on, on your own body, with a slot for every part of you. Pick a slot to see what you own that goes there.
 
 const LEFT: Array[StringName] = [&"head", &"body", &"legs", &"feet"]
-const RIGHT: Array[StringName] = [&"face", &"back", &"hands"]
-const NAMES: Dictionary[StringName, String] = {&"head": "Head", &"face": "Face", &"body": "Body", &"legs": "Legs", &"feet": "Feet", &"hands": "Hands", &"back": "Back"}
-const BARE: Dictionary[StringName, String] = {&"head": "Nothing on your head", &"face": "Nothing on your face", &"body": "Bare chest", &"legs": "Bare legs", &"feet": "Bare feet", &"hands": "Bare hands", &"back": "Nothing on your back"}
+const RIGHT: Array[StringName] = [&"face", &"light", &"back", &"hands"]
+const NAMES: Dictionary[StringName, String] = {&"head": "Head", &"face": "Face", &"body": "Body", &"legs": "Legs", &"feet": "Feet", &"hands": "Hands", &"back": "Back", &"light": "Light"}
+const BARE: Dictionary[StringName, String] = {&"head": "Nothing on your head", &"face": "Nothing on your face", &"body": "Bare chest", &"legs": "Bare legs", &"feet": "Bare feet", &"hands": "Bare hands", &"back": "Nothing on your back", &"light": "No light"}
 
 var slot := &"head" ## the part of you that the row of choices is for
 

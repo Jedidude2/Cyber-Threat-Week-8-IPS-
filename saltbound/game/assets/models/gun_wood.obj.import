@@ -16,7 +16,7 @@ dest_files=["res://.godot/imported/gun_wood.obj-c412559e8e0f81bfdf34603d2a9de39c
 [params]
 
 generate_tangents=true
-generate_lods=true
+generate_lods=false
 generate_shadow_mesh=true
 generate_lightmap_uv2=false
 generate_lightmap_uv2_texel_size=0.2

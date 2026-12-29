@@ -55,12 +55,17 @@ func _draw() -> void:
 	var small := clampf(minf(size.x / 960.0, size.y / 560.0), 0.42, 1.0)
 	if size.y >= 1000.0 and size.x >= 1800.0:
 		small = 1.12
-	var wide := minf(WIDE, size.x / small - 60.0)
+	var from := 0.0 # an open bag or trade page keeps the left side, and the words go beside it if there is room
+	var bag := get_parent().get_node_or_null(^"BagScreen") as BagScreen
+	if bag and bag.open:
+		var edge := (bag.sheet.get_global_rect().end.x - get_global_rect().position.x) / small
+		from = edge if size.x / small - edge > 420.0 else 0.0
+	var wide := minf(WIDE, size.x / small - from - 60.0)
 	var lines := Letters.break_up(line, BIG, wide - 64.0)
 	var step := Letters.high(BIG) * 0.96
 	var high := 62.0 + step * lines.size() + 20.0
 	var slide := 1.0 - pow(1.0 - _shown, 3.0)
-	var where := Vector2((size.x / small - wide) / 2.0, size.y / small * 0.70 - high * 0.5 + (1.0 - slide) * 60.0)
+	var where := Vector2(from + (size.x / small - from - wide) / 2.0, size.y / small * 0.70 - high * 0.5 + (1.0 - slide) * 60.0)
 	draw_set_transform(where * small, deg_to_rad(-0.6), Vector2(small, small))
 	modulate.a = slide
 	draw_style_box(BagCard.paper(), Rect2(0, 0, wide, high))

@@ -6,7 +6,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/pillar_rope.obj" id="4_d62di"]
 [ext_resource type="Material" path="res://materials/tin.tres" id="5_sfcsw"]
 [ext_resource type="ArrayMesh" path="res://assets/models/wall_tin_a.obj" id="6_4xxkw"]
-[ext_resource type="Material" path="res://materials/pane.tres" id="7_lmqw8"]
+[ext_resource type="Material" path="res://materials/window_pane.tres" id="7_lmqw8"]
 [ext_resource type="ArrayMesh" path="res://assets/models/window_glass.obj" id="8_amgof"]
 [ext_resource type="Material" path="res://materials/iron.tres" id="9_02bxs"]
 [ext_resource type="ArrayMesh" path="res://assets/models/door_iron.obj" id="10_mxsrw"]
@@ -46,24 +46,24 @@ instance_count = 1
 mesh = ExtResource("10_mxsrw")
 buffer = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="Crowds" type="Node3D" unique_id=2033285636]
+[node name="Crowds" type="Node3D" unique_id=793664423]
 
-[node name="WallA" type="MultiMeshInstance3D" parent="." unique_id=2014341695]
+[node name="WallA" type="MultiMeshInstance3D" parent="." unique_id=1437292433]
 material_override = ExtResource("1_qcceb")
 multimesh = SubResource("MultiMesh_i0io2")
 
-[node name="PillarRope" type="MultiMeshInstance3D" parent="." unique_id=1563055887]
+[node name="PillarRope" type="MultiMeshInstance3D" parent="." unique_id=2145858750]
 material_override = ExtResource("3_gv6ok")
 multimesh = SubResource("MultiMesh_6shdg")
 
-[node name="WallTinA" type="MultiMeshInstance3D" parent="." unique_id=571202411]
+[node name="WallTinA" type="MultiMeshInstance3D" parent="." unique_id=1409748593]
 material_override = ExtResource("5_sfcsw")
 multimesh = SubResource("MultiMesh_6y4ju")
 
-[node name="WindowGlass" type="MultiMeshInstance3D" parent="." unique_id=1849438535]
+[node name="WindowGlass" type="MultiMeshInstance3D" parent="." unique_id=1648149352]
 material_override = ExtResource("7_lmqw8")
 multimesh = SubResource("MultiMesh_kriaw")
 
-[node name="DoorIron" type="MultiMeshInstance3D" parent="." unique_id=2048855366]
+[node name="DoorIron" type="MultiMeshInstance3D" parent="." unique_id=743625849]
 material_override = ExtResource("9_02bxs")
 multimesh = SubResource("MultiMesh_ofljt")

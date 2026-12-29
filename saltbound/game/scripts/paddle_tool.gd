@@ -236,12 +236,11 @@ func _held_at(t: float) -> Transform3D:
 
 
 func pose() -> Array[Transform3D]:
-	var low := Transform3D(Basis.IDENTITY, Vector3(0.25, -0.30, -0.36))
-	low.basis = Basis.looking_at(Vector3(-0.16, 0.42, 0.88), Vector3(0.3, 1.0, 0.2)) # just holding it, with the blade low in front of you
-	var held := low
+	var rests := Transform3D(Basis.looking_at(Vector3(-0.50, -0.44, 0.72), Vector3(-0.1, 0.35, 1.0)), Vector3(0.10, -0.235, -0.55)) # just holding it, with the blade up
+	var held := rests
 	if _busy > 0.001 and player.ship:
 		var eyes := player.camera.global_transform
-		held = low.interpolate_with((eyes.affine_inverse() * _held_at(maxf(_clock, 0.0))).orthonormalized(), smoothstep(0.0, 1.0, _busy))
+		held = rests.interpolate_with((eyes.affine_inverse() * _held_at(maxf(_clock, 0.0))).orthonormalized(), smoothstep(0.0, 1.0, _busy))
 	_model.position.z = _slid
 	var gap := lerpf(0.42, APART, _busy)
 	return [held * Transform3D(Basis.IDENTITY, Vector3(0, 0, -_slid)), held * Transform3D(Basis.IDENTITY, Vector3(0, 0, _slid - gap))]

@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/torch_specks.gdshader" id="1_pci5n"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_pci5n")
+shader_parameter/amount = 0.0
+shader_parameter/wet = 0.0
+shader_parameter/way = Vector3(0, 0, -1)

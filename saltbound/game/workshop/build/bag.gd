@@ -86,7 +86,11 @@ static func in_hands(b: SceneTree, hands: Node3D) -> void:
 	var roll := People.node("BandageInHand", "", Vector3(0.0, 0.0, -0.03))
 	roll.add_child(People.held(b, "bandage_roll", "fabric", "Roll"))
 	hands.get_node("Right").add_child(roll)
-	var wrapped := People.node("BandageInHand", "", Vector3.ZERO)
+	var wrapped := People.node("BandageInHand", "", Vector3.ZERO) # the turns that are round the hand already, see tools/make_wraps.py
+	for i: int in [1, 2, 3]:
+		var once: MeshInstance3D = People.held(b, "bandage_wrap_%d" % i, "fabric", "Turn%d" % i)
+		once.hide()
+		wrapped.add_child(once)
 	hands.get_node("Left").add_child(wrapped)
 
 

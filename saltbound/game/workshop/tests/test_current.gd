@@ -33,12 +33,14 @@ func slides_round() -> void:
 		clear_the_sea()
 		var middle := ship.to_global(Vector3(ship.deck.middle.x, 0, ship.deck.middle.y))
 		var wide := ship.deck.half.length() + 1.0
+		var mine: Array[Flotsam] = []
 		for i in 40:
 			var f := world.drift.make([&"plank", &"can", &"box", &"rope", &"barrel", &"crate", &"pallet", &"lifebuoy"][i % 8])
 			var along := -(wide + 1.5 + i % 5 * 1.6)
 			var side := lerpf(-wide, wide, i / 39.0)
 			f.global_position = middle + Vector3(_way.x, 0, _way.y) * along + Vector3(-_way.y, 0, _way.x) * side
 			f.settle()
+			mine.append(f)
 		var inside := 0
 		var deepest := 0.0
 		var jump := 0.0
@@ -49,7 +51,7 @@ func slides_round() -> void:
 				if f.state != Flotsam.State.ADRIFT:
 					continue
 				var p := ship.to_local(f.global_position)
-				if t > 0:
+				if last.has(f): # not yet if it came along just now, like a bottle with a map
 					jump = maxf(jump, Vector2(p.x - last[f].x, p.z - last[f].z).length())
 				last[f] = p
 				if absf(p.x) < 12.0 and absf(p.z) < 12.0 and ship.deck.covers(p):
@@ -57,7 +59,9 @@ func slides_round() -> void:
 					var c := Deck.centre_of(Deck.cell_at(p))
 					deepest = maxf(deepest, 0.75 - maxf(absf(p.x - c.x), absf(p.z - c.z)))
 		var behind := 0
-		for f in world.drift.all:
+		for f in mine: # a bottle with a map may have come along since
+			if not is_instance_valid(f):
+				continue
 			var d := f.global_position - ship.to_global(Vector3(ship.deck.middle.x, 0, ship.deck.middle.y))
 			if Vector2(d.x, d.z).dot(_way) < wide + 0.5:
 				behind += 1

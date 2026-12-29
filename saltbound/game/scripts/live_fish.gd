@@ -371,6 +371,7 @@ func held(who: Player) -> void:
 	var paint := "res://materials/fish_%s%s.tres" % [kind, "_held" if who else ""]
 	_body.material_override = load(paint)
 	_body.layers = who.own_layer if who else 1
+	_body.lod_bias = 100.0 if who else 1.0 # this near, it needs all its triangles
 	_body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if who else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
 

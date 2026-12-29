@@ -113,7 +113,7 @@ static func _some(kind: StringName, amount: int, long: float) -> CPUParticles3D:
 	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
 	p.emission_sphere_radius = 0.05
 	if not _kept.has(kind):
-		_kept[kind] = load("res://scenes/bits/%s.res" % kind)
+		_kept[kind] = load("res://scenes/bits/spear_%s.res" % kind)
 	p.mesh = _kept[kind]
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	p.finished.connect(p.queue_free)

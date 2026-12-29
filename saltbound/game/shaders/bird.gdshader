@@ -68,7 +68,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 c = pow(COLOR.rgb, vec3(2.2));
+	vec3 c = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2));
 	if (wing > 0.5) {
 		if (!FRONT_FACING) { // paler underneath, dark at the tips
 			c = mix(vec3(0.80, 0.80, 0.77), c, step(0.80, UV.x) * 0.75 + 0.06);

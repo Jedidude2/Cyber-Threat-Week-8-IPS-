@@ -46,8 +46,8 @@ func _draw() -> void:
 	if left > 0.004:
 		draw_arc(Vector2.ZERO, r, from, from + TAU * left, maxi(int(72 * left), 6), Color(INK, 0.9 * _seen), 8.0, true)
 		draw_arc(Vector2.ZERO, r, from + 0.02, from + TAU * left - 0.02, maxi(int(72 * left), 6), Color(colour, _seen), 4.0, true)
-	if needs.fed > 0.0: # a second, dotted ring outside it: someone is breathing for you
-		for i in 12:
-			var a := from + TAU * (i + fposmod(Time.get_ticks_msec() * 0.0006, 1.0)) / 12.0
+	if needs.fed > 0.0: # a second, dotted ring outside it: you are on a hose, and this is how full the tank is
+		for i in ceili(12.0 * needs.tank):
+			var a := from + TAU * (i + 0.5) / 12.0
 			draw_circle(Vector2.from_angle(a) * (r + 13.0), 4.0, Color(INK, 0.8 * _seen), true, -1.0, true)
 			draw_circle(Vector2.from_angle(a) * (r + 13.0), 2.4, Color(PAPER, _seen), true, -1.0, true)

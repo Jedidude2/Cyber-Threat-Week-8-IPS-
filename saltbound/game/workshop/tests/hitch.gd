@@ -5,14 +5,19 @@ extends "res://workshop/tests/test_kit.gd"
 const BOW := Vector2i(0, -2)
 
 var worst: Array[Array] = []
+var _made := 0
 var ready_to_go := false # the start has to be drawn, because that is when everything is made ready
 
 
 func run() -> void:
+	while WarmUp.at_work:
+		await get_tree().process_frame
 	for f in 12: # let everything that belongs to the start settle down
 		await get_tree().process_frame
 	ready_to_go = true
+	_made = paint_made()
 	var at_the_start := paint_made()
+	print("  ready to play after %.0f s, with %d kinds of paint" % [Time.get_ticks_msec() / 1000.0, at_the_start])
 	clear_the_sea()
 	for heavy: String in ["HomeIsland", "ContainerTown"]: # these are drawn from the start, and take most of the time
 		(world.get_node(heavy) as Node3D).hide()
@@ -103,7 +108,7 @@ func look(what: String, change: Callable, pictures := 3) -> void:
 	var longest := 0.0
 	for i in pictures:
 		longest = maxf(longest, await _picture())
-	worst.append([what, longest, usual[1]])
+	_note(what, longest, usual[1])
 
 
 ## The same for a new place on land. There is more to draw there, so it is set against the pictures that come after.
@@ -118,7 +123,16 @@ func visit(what: String, where: Vector3, facing: float) -> void:
 	for i in 5:
 		usual.append(await _picture())
 	usual.sort()
-	worst.append([what, longest, usual[2]])
+	_note(what, longest, usual[2])
+
+
+## Says at once what needed new paint, so that a run cut short still tells you something.
+func _note(what: String, longest: float, usually: float) -> void:
+	worst.append([what, longest, usually])
+	var made := paint_made()
+	if made > _made and _made > 0:
+		print("  %d new kinds of paint for %s, %.0f s in" % [made - _made, what, Time.get_ticks_msec() / 1000.0])
+	_made = made
 
 
 ## Waiting is quicker when nothing is drawn. Only for a wait: everything measured here is drawn.

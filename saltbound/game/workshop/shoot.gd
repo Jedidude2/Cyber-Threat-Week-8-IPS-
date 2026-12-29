@@ -5,12 +5,18 @@ extends SceneTree
 ## their own eyes. These change something for the shots that come after them:
 ##   hide:Node  show:Node  menu:open  title:on      me:x,y,z:yaw,pitch  puts the player there, for "start" shots
 ##   tool:axe  gives them a tool and puts it in their hand      goods:20  fills their pockets      wait:3  lets time pass
-##   press:W  holds a key down until  let_go:W
+##   press:W  holds a key down until  let_go:W        wear:head_torch  puts something on them      body:on  shows how others see them
+##   at:Wreck/Stern:3,2,-16:yaw,pitch  is like me: but measured from that part of the world
+##   two:x,y,z:yaw,pitch  a second player joins there, with a lit torch on their head
+##   hose:40  gives the player the mouthpiece of the pump, with that many seconds of air in the tank
+##   thing:pump,0,0,0  puts a thing on the raft: its piece and how it is turned       lift:salvage_crate,0.8  ties lift bags to one and fills them this far
+##   home:-30,-54,20  puts up a furnished home on the home island there, turned that far. in:1.5,1.6,3:yaw,pitch  then is like me: but measured from it
 ##   hour:21.5  rain:0.8  wind:x,y  squall:500,30 (metres off, degrees to the right of -z)  bow:1 (a rainbow)  for the weather
 ## Give Godot  --fixed-fps 60  as well: then waiting costs next to nothing, because only the last few frames are drawn.
 
 var _shots: Array[PackedStringArray] = []
 var _folder := ""
+var _home: Node3D = null
 
 
 func _initialize() -> void:
@@ -67,6 +73,22 @@ func _run() -> void:
 			player.call("go_home", Transform3D(Basis(Vector3.UP, deg_to_rad(way[0])), Vector3(at[0], at[1], at[2])))
 			player.set("pitch", deg_to_rad(way[1]))
 			continue
+		if s[0] == "at":
+			var from := s[2].split_floats(",")
+			var way := s[3].split_floats(",")
+			player.call("go_home", Transform3D(Basis(Vector3.UP, deg_to_rad(way[0])), (world.get_node(s[1]) as Node3D).global_transform * Vector3(from[0], from[1], from[2])))
+			player.set("pitch", deg_to_rad(way[1]))
+			continue
+		if s[0] == "home":
+			var where := s[1].split_floats(",")
+			_home = load("res://workshop/home_stage.gd").build(world, where[0], where[1], where[2])
+			continue
+		if s[0] == "in":
+			var from := s[1].split_floats(",")
+			var way := s[2].split_floats(",")
+			player.call("go_home", Transform3D(_home.global_transform.basis * Basis(Vector3.UP, deg_to_rad(way[0])), _home.global_transform * Vector3(from[0], from[1], from[2])))
+			player.set("pitch", deg_to_rad(way[1]))
+			continue
 		if s[0] == "tool":
 			(player.get("hands") as Node).call("give", StringName(s[1]))
 			continue
@@ -75,6 +97,42 @@ func _run() -> void:
 			for kind: StringName in load("res://scripts/catalogue.gd").GOODS: # by its file, or it would be read before the sea is there
 				all[kind] = int(s[1])
 			(player.get("pockets") as Node).call("add_all", all, true)
+			continue
+		if s[0] == "wear":
+			(player.get("pockets") as Node).call("add_all", {StringName(s[1]): 1}, true)
+			(player.get("outfit") as Node).call("put_on", StringName(s[1]))
+			continue
+		if s[0] == "body":
+			world.call("_give_a_body", player)
+			free.cull_mask = 0xFFFFF & ~(0b11 << 10)
+			continue
+		if s[0] == "thing":
+			var t := s[1].split(",")
+			((world.get("ship") as Node).get("deck") as Object).call("add_thing", StringName(t[0]), Vector2i(int(t[1]), int(t[2])), int(t[3]))
+			continue
+		if s[0] == "two":
+			var at := s[1].split_floats(",")
+			var way := s[2].split_floats(",")
+			var other: Node3D = world.call("come_in", 2, 1)
+			(other.get("pockets") as Node).call("add_all", {&"head_torch": 1}, true)
+			(other.get("head") as Node).get_node("Torch").call("press")
+			other.call("go_home", Transform3D(Basis(Vector3.UP, deg_to_rad(way[0])), Vector3(at[0], at[1], at[2])))
+			other.set("pitch", deg_to_rad(way[1]))
+			continue
+		if s[0] == "hose":
+			for n in get_nodes_in_group(&"things"):
+				if n.get("kind") == &"pump":
+					n.set("air", float(s[1]))
+					n.call("_take", player)
+			continue
+		if s[0] == "lift":
+			var t := s[1].split(",")
+			for n in get_nodes_in_group(&"heavy"):
+				if n.get("kind") == StringName(t[0]):
+					var lift := n.get_node("Lift")
+					for i in int(lift.get("room")):
+						lift.call("tie_on", clampf(float(t[1]) * float(lift.get("bagfuls")) - i, 0.0, 1.0))
+					break
 			continue
 		if s[0] == "press" or s[0] == "let_go": # press:W  holds a key down until  let_go:W
 			var e := InputEventKey.new()
@@ -107,8 +165,9 @@ func _run() -> void:
 		await RenderingServer.frame_post_draw
 		var image := root.get_texture().get_image()
 		image.save_png("%s/%s.png" % [_folder, s[0]])
-		print("saved %s %s, %d draws, %d things, %.2f million triangles" % [s[0], image.get_size(), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
-				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6])
+		print("saved %s %s, %d draws, %d things, %.2f million triangles, %d MB of pictures and %d MB of shapes" % [s[0], image.get_size(), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6,
+				RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_BUFFER_MEM_USED) / 1048576])
 		_draw(false)
 	_draw(true)
 	quit()

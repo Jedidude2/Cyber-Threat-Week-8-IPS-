@@ -39,9 +39,6 @@ void vertex() {
 #endif
 	high = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
 #ifdef HELD
-	if (CAMERA_POSITION_WORLD.y > 0.4) { // as long as your eyes are in the air so is what you hold, even a spade held low on a beach
-		high = max(high, 0.0);
-	}
 	// Drawn at a third of the distance and a third of the size, which looks the same but never pokes through a wall.
 	POSITION = PROJECTION_MATRIX * vec4((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz * 0.33, 1.0);
 #endif
@@ -64,6 +61,9 @@ void fragment() {
 	// the pen that draws round everything can't see where one finger lies on another, so ink the edge where the skin turns away
 	float turned = max(dot(NORMAL, VIEW), 0.0);
 	c *= smoothstep(0.7, 1.9, turned / max(fwidth(turned), 0.0001)) * 0.92 + 0.08;
+#ifndef HELD // your own left arm is the right one in a mirror, where front and back change places
+	c *= FRONT_FACING ? 1.0 : 0.10; // it is dark inside clothes
+#endif
 #else
 	c *= COLOR.rgb;
 #endif

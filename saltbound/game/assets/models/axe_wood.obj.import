@@ -16,7 +16,7 @@ dest_files=["res://.godot/imported/axe_wood.obj-32c764377190825aac9b64dc493b0e48
 [params]
 
 generate_tangents=true
-generate_lods=true
+generate_lods=false
 generate_shadow_mesh=true
 generate_lightmap_uv2=false
 generate_lightmap_uv2_texel_size=0.2

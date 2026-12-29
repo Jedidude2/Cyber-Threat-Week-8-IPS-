@@ -44,7 +44,9 @@ var short := 0.0 ## 0 with air to spare, and up to 1 with none. The dark at the 
 var beat := 0.0 ## jumps to 1 with each heartbeat you can hear, and dies away
 var under := false ## you are holding your breath just now
 var fed := 0.0 ## seconds of air still coming down a hose. While this lasts your lungs fill up instead of running out
-var has_torch := false ## a light on your head. diver.gd lights it
+var tank := 0.0 ## how full the tank at the other end of that hose is, 0 to 1
+var has_torch: bool: ## a light on your head, or in your bag. See head_torch.gd
+	get: return player.outfit.wears(&"head_torch") or player.pockets.have(&"head_torch") > 0
 
 var _since_hurt := 99.0
 var _out := false
@@ -81,6 +83,10 @@ func _physics_process(delta: float) -> void:
 ## How many seconds you have left if you go on swimming about as you are used to.
 func air_left() -> float:
 	return air / 100.0 * _lungs()
+
+
+func is_out() -> bool:
+	return _out
 
 
 ## Fills your lungs with this many seconds of air, from a hose, a bell or a friend.
@@ -172,12 +178,16 @@ func _pound(delta: float) -> void:
 
 # ---------------------------------------------------------------- the torch
 
-## Puts a torch on your head, however you came by it. See diver.gd.
+## Puts a torch on your head, however you came by it. If there is one there already this one goes in your bag.
 func give_torch() -> void:
-	if has_torch:
-		return
-	has_torch = true
-	player.say("A torch for your head. Press [%s] to light it" % player.controls.button_name(&"torch"), 6.0)
+	var o := player.outfit
+	if o.worn.get(&"light", &"") == &"":
+		o.worn[&"light"] = &"head_torch"
+		o.changed.emit()
+		player.pockets.changed.emit()
+		player.say("A torch for your head. Press [%s] to light it" % player.controls.button_name(&"torch"), 6.0)
+	else:
+		player.pockets.add(&"head_torch", 1)
 
 
 # ---------------------------------------------------------------- food, water and harm
@@ -253,9 +263,8 @@ func _give_out() -> void:
 # ---------------------------------------------------------------- saving. Health, water and food are in saves.gd
 
 func pack() -> Dictionary:
-	return {"torch": has_torch, "air": snappedf(air, 1.0)}
+	return {"air": snappedf(air, 1.0)}
 
 
 func unpack(d: Dictionary) -> void:
-	has_torch = Saves.yes(d, "torch")
 	air = Saves.number(d, "air", 100.0, 40.0, 100.0)

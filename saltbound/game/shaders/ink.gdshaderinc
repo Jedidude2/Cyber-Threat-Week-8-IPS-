@@ -50,13 +50,17 @@ vec3 ink_day(vec3 n, float y, vec3 _light_colour, float sun) {
 
 // Light from a lamp, added on top. The browser version adds lamps and daylight up as screen colours, where the same lamp
 // counts for far too much. So work out how much brighter it makes the light that is there already, and add only that.
-vec3 ink_lamp(vec3 light_colour, float amount) {
+// "day" is that light. Give it for places that are darker than the open sea, such as a room in the wreck.
+vec3 ink_lamp_on(vec3 day, vec3 light_colour, float amount) {
 	vec3 lamp = light_colour / PI * amount;
 #ifdef SCREEN_COLOURS
-	vec3 day = light_above * 0.75 + light_sun * 0.3;
 	lamp = mix(paint_in(paint_out(day + lamp) - paint_out(day)), lamp * 0.55, flat_light);
 #endif
 	return lamp;
+}
+
+vec3 ink_lamp(vec3 light_colour, float amount) {
+	return ink_lamp_on(light_above * 0.75 + light_sun * 0.3, light_colour, amount);
 }
 
 // Rain darkens whatever it has soaked, most of all what lies open to the sky. n is the way it faces, in the world.

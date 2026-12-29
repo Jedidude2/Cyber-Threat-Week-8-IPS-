@@ -205,7 +205,7 @@ def dress_up(p):
         skin("SkinFore" + side, fores & one, limb["arm" + side], 200, "arm")
         skin("SkinFingers" + side, ends & one, limb["hand" + side], 640, "hand")
         skin("SkinPalm" + side, hands & ~ends & one, limb["hand" + side], 260, "hand")
-        skin("SkinThigh" + side, thighs & one, limb["leg" + side], 160, "leg")
+        skin("SkinThigh" + side, thighs & one & (thigh > 0.60), limb["leg" + side], 110, "leg")         # only ever seen below shorts
         skin("SkinShin" + side, shins & one, limb["leg" + side], 260, "leg")
         skin("SkinFoot" + side, feet & one, limb["foot" + side], 560, "foot")
     # ---- clothes

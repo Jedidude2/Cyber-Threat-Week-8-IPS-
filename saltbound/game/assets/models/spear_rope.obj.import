@@ -16,7 +16,7 @@ dest_files=["res://.godot/imported/spear_rope.obj-7dfb903118b8a1b23a4611a1de642c
 [params]
 
 generate_tangents=true
-generate_lods=true
+generate_lods=false
 generate_shadow_mesh=true
 generate_lightmap_uv2=false
 generate_lightmap_uv2_texel_size=0.2

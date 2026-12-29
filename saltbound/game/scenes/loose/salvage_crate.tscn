@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/heavy.gd" id="1_6braw"]
+[ext_resource type="Material" path="res://materials/goods.tres" id="2_l7jex"]
+[ext_resource type="ArrayMesh" path="res://assets/models/salvage_crate.obj" id="3_dwmkq"]
+[ext_resource type="Script" path="res://scripts/lift.gd" id="4_qu463"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="5_mwh1s"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="6_cy8jx"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="7_rap33"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7en7y"]
+size = Vector3(0.72, 0.5, 0.94)
+
+[sub_resource type="MultiMesh" id="MultiMesh_1lwp8"]
+mesh = ExtResource("6_cy8jx")
+
+[node name="SalvageCrate" type="RigidBody3D" unique_id=1481425331]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_6braw")
+holds = Dictionary[StringName, int]({
+&"cloth": 3,
+&"glass": 2,
+&"metal": 2,
+&"wires": 2
+})
+opening = "break the crate open"
+kind = &"salvage_crate"
+title = "salvage crate"
+size = Vector3(0.72, 0.5, 0.94)
+density = 1.6
+precious = true
+
+[node name="Look" type="MeshInstance3D" parent="." unique_id=1421618214]
+material_override = ExtResource("2_l7jex")
+mesh = ExtResource("3_dwmkq")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1548672341]
+shape = SubResource("BoxShape3D_7en7y")
+
+[node name="Lift" type="Node3D" parent="." unique_id=1921972745]
+script = ExtResource("4_qu463")
+tie = Vector3(0, 0.25, 0)
+
+[node name="Rope" type="MultiMeshInstance3D" parent="Lift" unique_id=531354168]
+material_override = ExtResource("5_mwh1s")
+multimesh = SubResource("MultiMesh_1lwp8")
+script = ExtResource("7_rap33")

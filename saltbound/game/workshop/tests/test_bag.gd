@@ -370,7 +370,7 @@ func full() -> void:
 func backpack() -> void:
 	await start_with({&"backpack": 1, &"timber": 40})
 	await turn_to(&"wear")
-	await go_to(wear.right, 1)
+	await go_to(wear.right, WearPage.RIGHT.find(&"back"))
 	await press(KEY_SPACE)
 	check("Space on an empty slot goes to what fits", wear.on == wear.choices)
 	await press(KEY_SPACE)

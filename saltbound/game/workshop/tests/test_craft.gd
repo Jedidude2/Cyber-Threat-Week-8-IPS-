@@ -139,8 +139,13 @@ func go_to_line(kind: StringName) -> void:
 	if not list.open:
 		await tap(KEY_TAB)
 		await ticks(2)
+	if not list.open: # the bag opens at the page you had last, and that may be another one
+		list.show_list()
+		await ticks(2)
 	var want := line_of(kind)
-	while want >= 0 and list.at != want:
+	for i in 400:
+		if want < 0 or list.at == want:
+			break
 		await tap(KEY_S if want > list.at else KEY_W)
 		await ticks(2)
 

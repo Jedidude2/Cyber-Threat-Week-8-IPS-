@@ -1258,3 +1258,7 @@ squall={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
+swimmers={
+"type": "vec4",
+"value": Vector4(100000, 100000, 100000, 100000)
+}

@@ -77,8 +77,22 @@ func _button_words() -> String:
 	return "      ".join(parts)
 
 
+## A dark strip behind the row, or nobody could read it over grass and sand.
+func _draw_strip() -> void:
+	var from := 1e6
+	var to := -1e6
+	for n: Control in group.get_children():
+		from = minf(from, n.position.x)
+		to = maxf(to, n.position.x + n.size.x)
+	if to > from:
+		group.draw_rect(Rect2(from - 16.0, -3.0, to - from + 32.0, group.size.y + 6.0), Color(0.06, 0.13, 0.17, 0.86))
+
+
 ## The name of the group and a small picture of every piece in it.
 func _show_group() -> void:
+	if not group.draw.is_connected(_draw_strip):
+		group.draw.connect(_draw_strip)
+	group.queue_redraw()
 	var which := Builder.group_of(builder.kind)
 	var all := builder.in_group(which)
 	var key := hud.player.controls.button_name(&"torch")
@@ -106,7 +120,7 @@ func _show_group() -> void:
 	for n in group.get_children():
 		if n is TextureRect:
 			var mine := n.name == String(builder.kind)
-			(n as TextureRect).modulate.a = 1.0 if mine else 0.45
+			(n as TextureRect).modulate.a = 1.0 if mine else 0.6
 			(n as TextureRect).scale = Vector2.ONE * (1.15 if mine else 0.9)
 
 
@@ -114,3 +128,6 @@ func _fit() -> void:
 	var room := (get_parent() as Control).size
 	var s := minf(1.0, minf(room.x / SPACE.x, room.y / SPACE.y))
 	scale = Vector2(s, s)
+	var lift := -175.0 if room.x < Hud.NARROW else 0.0 # beside the other player it has to sit over the bars
+	offset_top = lift
+	offset_bottom = lift

@@ -9,7 +9,7 @@ signal changed
 
 const KEPT_AS := "outfit"
 const START: Dictionary[StringName, StringName] = {&"body": &"work_shirt", &"legs": &"shorts", &"hands": &"work_gloves"}
-const SLOTS: Array[StringName] = [&"head", &"face", &"body", &"legs", &"feet", &"hands", &"back"]
+const SLOTS: Array[StringName] = [&"head", &"face", &"body", &"legs", &"feet", &"hands", &"back", &"light"]
 
 ## bite, sting, cut, knock, fall: how much of that gets through. 0.3 is less than a third of it
 ## head, legs, feet, hands: the same for anything that gets you right there, if the game knows where it got you
@@ -35,6 +35,7 @@ const DOES: Dictionary[StringName, Dictionary] = {
 	&"work_gloves": {"cut": 0.95, "says": "Good for rope and timber"},
 	&"mesh_gloves": {"hands": 0.0, "cut": 0.9, "bite": 0.95, "swim": 0.96, "says": "Pick up crabs and spiny fish without harm, and no moray gets your fingers. A little heavy"},
 	&"backpack": {"swim": 0.92, "says": "Room for 8 more piles. It drags a little in the water"},
+	&"head_torch": {"says": "Light where you look, in the dark and under water. It goes with any hat or mask"},
 }
 
 var worn: Dictionary[StringName, StringName] = START.duplicate() ## slot: what is in it

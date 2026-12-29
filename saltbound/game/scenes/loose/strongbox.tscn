@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/heavy.gd" id="1_o8jq2"]
+[ext_resource type="Material" path="res://materials/goods.tres" id="2_6aiml"]
+[ext_resource type="ArrayMesh" path="res://assets/models/strongbox.obj" id="3_gke7r"]
+[ext_resource type="Script" path="res://scripts/lift.gd" id="4_6uppb"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="5_cmygp"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="6_wu71x"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="7_5xfi4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_allc8"]
+size = Vector3(0.6, 0.46, 0.44)
+
+[sub_resource type="MultiMesh" id="MultiMesh_7c7ow"]
+mesh = ExtResource("6_wu71x")
+
+[node name="Strongbox" type="RigidBody3D" unique_id=1188040447]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_o8jq2")
+holds = Dictionary[StringName, int]({
+&"gold_ring": 2,
+&"medal": 1,
+&"old_coin": 9
+})
+opening = "force the lock"
+kind = &"strongbox"
+title = "strongbox"
+size = Vector3(0.6, 0.46, 0.44)
+density = 2.6
+precious = true
+
+[node name="Look" type="MeshInstance3D" parent="." unique_id=296652239]
+material_override = ExtResource("2_6aiml")
+mesh = ExtResource("3_gke7r")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1404448037]
+shape = SubResource("BoxShape3D_allc8")
+
+[node name="Lift" type="Node3D" parent="." unique_id=448636133]
+script = ExtResource("4_6uppb")
+bagfuls = 0.5
+tie = Vector3(0, 0.27, 0)
+
+[node name="Rope" type="MultiMeshInstance3D" parent="Lift" unique_id=1320865053]
+material_override = ExtResource("5_cmygp")
+multimesh = SubResource("MultiMesh_7c7ow")
+script = ExtResource("7_5xfi4")

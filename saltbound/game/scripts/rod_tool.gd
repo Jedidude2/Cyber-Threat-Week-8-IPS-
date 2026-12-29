@@ -153,7 +153,7 @@ func work(delta: float) -> void:
 			if c.take(&"aim", 0.2): # cut it loose
 				_lose(&"cut")
 		State.BESIDE:
-			if c.take(&"interact", 0.3) and _in_reach(player):
+			if c.take(&"interact", 0.3) and can_lift(player):
 				lift(player)
 			elif c.take(&"aim", 0.2):
 				_lose(&"cut")
@@ -649,7 +649,7 @@ func _open_spot(open: bool) -> void:
 	(spot.get_child(0) as CollisionShape3D).set_deferred(&"disabled", not open)
 
 
-func _in_reach(who: Player) -> bool:
+func can_lift(who: Player) -> bool:
 	return state == State.BESIDE and who.carrying == null and who.mode == Player.Mode.WALK \
 		and Vector2(_fish.global_position.x - who.global_position.x, _fish.global_position.z - who.global_position.z).length() < 3.0 + _fish.metres * 0.4
 
@@ -657,11 +657,11 @@ func _in_reach(who: Player) -> bool:
 func prompt(who: Player) -> String:
 	if state != State.BESIDE:
 		return ""
-	return "Lift the %s out" % String(Species.ALL[fight.kind].name).to_lower() if _in_reach(who) else "Get closer"
+	return "Lift the %s out" % String(Species.ALL[fight.kind].name).to_lower() if can_lift(who) else "Get closer"
 
 
 func use(who: Player) -> void:
-	if _in_reach(who):
+	if can_lift(who):
 		lift(who)
 
 

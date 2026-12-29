@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/thing.gd" id="1_7lhcj"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_gc555"]
+[ext_resource type="ArrayMesh" path="res://assets/models/stool_wood.obj" id="3_jn4oy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_60w0l"]
+size = Vector3(0.32, 0.46, 0.32)
+
+[node name="Stool" type="Node3D" unique_id=108658852]
+script = ExtResource("1_7lhcj")
+kind = &"stool"
+
+[node name="StoolWood" type="MeshInstance3D" parent="." unique_id=204383686]
+material_override = ExtResource("2_gc555")
+mesh = ExtResource("3_jn4oy")
+
+[node name="Solid" type="Node3D" parent="." unique_id=61898505]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=125353651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+shape = SubResource("BoxShape3D_60w0l")

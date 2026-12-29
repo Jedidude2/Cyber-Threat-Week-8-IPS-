@@ -53,6 +53,7 @@ const GOODS: Dictionary[StringName, String] = {
 	&"work_gloves": "Work gloves",
 	&"mesh_gloves": "Steel mesh gloves",
 	&"backpack": "Backpack",
+	&"head_torch": "Head torch",
 	# to use up
 	&"lift_bag": "Lift bag",
 	# found in the sand
@@ -86,6 +87,7 @@ const WEAR: Dictionary[StringName, StringName] = {
 	&"boots": &"feet", &"flippers": &"feet",
 	&"work_gloves": &"hands", &"mesh_gloves": &"hands",
 	&"backpack": &"back",
+	&"head_torch": &"light",
 }
 
 ## What you can make, in the order it is shown.
@@ -134,9 +136,9 @@ const RECIPES: Dictionary[StringName, Dictionary] = {
 	# spearfishing
 	&"spear_gun": {"name": "Spear gun", "goes": &"hand", "cost": {&"timber": 3, &"metal": 2, &"rubber": 2, &"rope": 2}, "at": &"workbench", "says": "Shoots a spear on a line under water, a long way"},
 	# diving
-	&"head_torch": {"name": "Head torch", "goes": &"bag", "cost": {&"wires": 1, &"glass": 1, &"plastic": 1}, "at": &"workbench", "says": "Light where you look, wet or dry", "needs": &"head_torch", "ready": false},
-	&"pump": {"name": "Air pump", "goes": &"on", "cost": {&"timber": 4, &"rubber": 2, &"scrap": 3, &"rope": 4}, "at": &"workbench", "says": "Air down a hose for as long as someone pumps", "ready": false},
-	&"lift_bag": {"name": "Lift bag", "goes": &"bag", "cost": {&"cloth": 2, &"rope": 1}, "says": "Fill it with your breath and it lifts heavy things off the bottom", "ready": false},
+	&"head_torch": {"name": "Head torch", "goes": &"bag", "cost": {&"wires": 1, &"glass": 1, &"plastic": 1}, "at": &"workbench", "says": "Light where you look, wet or dry", "needs": &"head_torch"},
+	&"pump": {"name": "Air pump", "goes": &"on", "cost": {&"timber": 4, &"rubber": 2, &"scrap": 3, &"rope": 4}, "at": &"workbench", "says": "Air down a hose for as long as someone pumps"},
+	&"lift_bag": {"name": "Lift bag", "goes": &"bag", "cost": {&"cloth": 2, &"rope": 1}, "says": "Fill it with your breath and it lifts heavy things off the bottom"},
 	# sailing
 	&"paddle": {"name": "Paddle", "goes": &"hand", "cost": {&"timber": 3}, "says": "Moves the raft, a stroke at a time"},
 	&"sail": {"name": "Sail", "goes": &"on", "cost": {&"cloth": 6, &"timber": 4, &"rope": 4}, "says": "Turn it to the wind and go", "needs": &"sail"},
@@ -172,8 +174,16 @@ const RECIPES: Dictionary[StringName, Dictionary] = {
 	&"roof_palm": {"name": "Thatched roof", "short": "roof", "goes": &"roof", "group": &"roofs", "sound": &"thatch", "cost": {&"palm_leaf": 3, &"timber": 1}, "says": "Shapes itself to the house. Keeps the rain off"},
 	&"roof_tin": {"name": "Sheet metal roof", "short": "roof", "goes": &"roof", "group": &"roofs", "sound": &"metal_step", "cost": {&"scrap": 2, &"timber": 1}, "says": "Shapes itself to the house. Loud in the rain"},
 	# home
-	&"cabinet": {"name": "Trophy cabinet", "goes": &"on", "cost": {&"timber": 6, &"glass": 2}, "says": "Shows off your treasure and your best fish"},
-	&"tank": {"name": "Fish tank", "goes": &"on", "cost": {&"glass": 3, &"scrap": 1}, "says": "Small fish live here. Put tanks side by side and they join up"},
+	&"cabinet": {"name": "Trophy cabinet", "goes": &"on", "group": &"home", "cost": {&"timber": 6, &"glass": 2}, "says": "Shows off your treasure and your best fish"},
+	&"tank": {"name": "Fish tank", "goes": &"on", "group": &"home", "cost": {&"glass": 3, &"scrap": 1}, "says": "Small fish live here. Put tanks side by side and they join up"},
+	&"table": {"name": "Table", "goes": &"on", "group": &"home", "cost": {&"timber": 5}, "says": "Room on top for four small things, such as a torch"},
+	&"stool": {"name": "Stool", "goes": &"small", "group": &"home", "cost": {&"timber": 2}, "says": "Three legs, so it never wobbles"},
+	&"seat": {"name": "Bench seat", "goes": &"on", "group": &"home", "cost": {&"timber": 4}, "says": "Half a log with room for two"},
+	&"shelf": {"name": "Shelf", "goes": &"on", "group": &"home", "cost": {&"timber": 6, &"cloth": 1}, "says": "Books, blankets and a tin mug. Somebody lives here"},
+	&"rug": {"name": "Rag rug", "goes": &"flat", "group": &"home", "cost": {&"cloth": 2, &"twine": 2}, "says": "Lies under everything else"},
+	&"sign": {"name": "Painted sign", "goes": &"small", "group": &"home", "cost": {&"timber": 2}, "says": "A fish, an arrow, the sun or an anchor. Use it to paint another"},
+	&"torch": {"name": "Torch", "goes": &"small", "group": &"home", "cost": {&"timber": 2, &"cloth": 1}, "says": "Light for a path, a beach or a dark corner"},
+	&"flagpole": {"name": "Flagpole", "goes": &"small", "group": &"home", "cost": {&"timber": 3, &"cloth": 1, &"rope": 1}, "says": "So everyone knows whose island this is"},
 }
 
 

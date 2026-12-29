@@ -108,7 +108,7 @@ static func item(b: SceneTree, id: StringName) -> void:
 	var c: RigidBody3D = Lie.thing(b, String(id).to_pascal_case(), d.get("script", "treasure_item"), Vector3.ONE, d.density)
 	c.set("kind", StringName("treasure_" + id))
 	c.set("what", id)
-	c.set("swims", true)
+	c.set("swims", id != &"ship_bell") # that one takes a lift bag
 	c.set("slows", d.get("slows", 0.08 if not d.both else 0.2))
 	for key: String in ["both", "held", "face", "close", "under"]:
 		c.set(key, d[key])
@@ -138,6 +138,8 @@ static func item(b: SceneTree, id: StringName) -> void:
 	look.position = -room.get_center()
 	var solid := room.size.max(Vector3.ONE * 0.035)
 	c.set("size", d.get("body", solid))
+	if id == &"ship_bell":
+		c.add_child(load("res://workshop/build/dive.gd").lift(b, 0.7, 1, Vector3(0, solid.y * 0.5, 0)))
 	c.add_child(b.box_shape("Shape", solid, Vector3.ZERO))
 	c.add_child(glint(b, 0.07 if solid.length() < 0.25 else 0.11))
 	(c.get_node("Glint") as Node3D).position.y = solid.y * 0.32
@@ -471,7 +473,7 @@ static func gull_top(b: SceneTree, _l: LandMap, sand: Mesh) -> void:
 	var m := MeshInstance3D.new()
 	m.name = "Picture"
 	m.mesh = sand
-	m.material_override = b.paint.get("bright_sand", b.paint["ground"])
+	m.material_override = b.paint["ground"] # like the grit that lies next to it
 	body.add_child(m)
 	var c := CollisionShape3D.new()
 	c.name = "Shape"
@@ -606,6 +608,11 @@ static func in_hands(b: SceneTree, hands: Node3D) -> void:
 	wood.position.z = -0.47
 	spade.add_child(wood)
 	var load_: MeshInstance3D = People.call(&"held", b, "sand_heap", "loose_sand", "Load")
+	var shape := (load_.mesh as Mesh).surface_get_arrays(0)
+	shape[Mesh.ARRAY_COLOR] = null # its colours tell the ground's own shader where the sand is wet
+	var plain := ArrayMesh.new()
+	plain.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, shape)
+	load_.mesh = b.keep(plain, "res://scenes/treasure/spade_load.res")
 	load_.position = Vector3(0, 0.012, -0.47 - 0.375)
 	load_.scale = Vector3(0.21, 0.30, 0.27)
 	load_.hide()

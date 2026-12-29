@@ -69,6 +69,13 @@ func _ready() -> void:
 		_wait_for_play()
 		return
 	_catch_mouse() # in a browser this has to wait for a click
+	if WarmUp.at_work:
+		player.controls.asleep = true
+		get_tree().paused = true # nothing may happen to a raft that nobody can see yet
+		while WarmUp.at_work:
+			await get_tree().process_frame
+		get_tree().paused = menu.visible
+		player.controls.asleep = false
 	_begin()
 
 
@@ -92,7 +99,7 @@ func _wait_for_play() -> void:
 	else:
 		player.controls.asleep = true
 		get_tree().paused = true # nothing may happen to a raft that nobody is looking at
-		while page.body.className != "playing":
+		while page.body.className != "playing" or WarmUp.at_work:
 			await get_tree().process_frame
 		get_tree().paused = false
 		player.controls.asleep = false
@@ -165,6 +172,7 @@ func go_out() -> void:
 	var who := players[1]
 	who.builder.leave()
 	who.hands.drop_everything()
+	who.let_go()
 	who.put_down()
 	player.mate.other = null # if they were waiting to be helped up, they pass out now
 	for p in players:
@@ -190,6 +198,7 @@ func swap_places() -> void:
 	for who in players:
 		who.builder.leave()
 		who.hands.drop_everything()
+		who.let_go() # of the tiller or a rope
 		who.put_down()
 	var was := [saves.pack_person(a), saves.pack_person(b)]
 	var at := [Transform3D(Basis(Vector3.UP, a.head.global_rotation.y), a.global_position), Transform3D(Basis(Vector3.UP, b.head.global_rotation.y), b.global_position)]
@@ -243,6 +252,20 @@ func _spot_beside(first: Player) -> Transform3D:
 	return best
 
 
+## Two people with one bunk would get up inside each other, so the second one stands a step to the side.
+func _not_inside(at: Transform3D, who: Player) -> Transform3D:
+	var other := who.mate.other
+	if other == null or other.global_position.distance_to(at.origin) > 0.6:
+		return at
+	for step: float in [0.7, -0.7]:
+		var spot := at.origin + at.basis.x * step
+		var down := PhysicsRayQueryParameters3D.create(spot + Vector3.UP * 0.6, spot + Vector3.DOWN * 0.6, 1)
+		var hit := get_world_3d().direct_space_state.intersect_ray(down)
+		if hit and hit.normal.y > 0.7 and who.has_room(hit.position):
+			return Transform3D(at.basis, hit.position + Vector3.UP * 0.05)
+	return _spot_beside(other)
+
+
 ## Has anyone begun to play? The web page keeps its title up until they do.
 func started() -> bool:
 	return _started
@@ -284,7 +307,7 @@ func _pass_out(who: Player) -> void:
 	var bag := drift.drop_bag(at, holding) if not holding.is_empty() else null
 	await _go_dark(who, 1.0)
 	who.mate.up_again()
-	who.go_home(home_spot(who))
+	who.go_home(_not_inside(home_spot(who), who))
 	who.needs.recover()
 	_shoo_the_shark(CALM_WAKE)
 	saves.save_now()
@@ -331,7 +354,7 @@ func _rest(bunk: Bunk, who: Player) -> void:
 	for p in beds:
 		if is_instance_valid(p):
 			p.mate.up_again()
-			p.go_home(beds[p].bedside() if is_instance_valid(beds[p]) else home_spot())
+			p.go_home(_not_inside(beds[p].bedside() if is_instance_valid(beds[p]) else home_spot(), p))
 	var a_while := create_tween() # not a timer, which would outlast this world if someone starts again now
 	a_while.tween_interval(0.7)
 	await a_while.finished
@@ -353,8 +376,9 @@ func _rest(bunk: Bunk, who: Player) -> void:
 ## The first of two to lie down. They rest, and can get up again whenever they like.
 func _lie_and_wait(bunk: Bunk, who: Player) -> void:
 	_resting[who] = bunk
-	who.go_home(Transform3D(Basis(Vector3.UP, bunk.global_rotation.y + PI * 0.5), bunk.to_global(Vector3(0.0, 0.62, -0.32))))
+	who.go_home(Transform3D(Basis(Vector3.UP, bunk.global_rotation.y - PI * 0.5), bunk.to_global(Vector3(-0.54, 0.62, -0.36)))) # head on the pillow
 	who.lie_down()
+	who.in_bed = true
 	who.controls.in_list = true
 	who.hud.fade(0.45, 0.8)
 	var c := who.controls
@@ -371,6 +395,7 @@ func _lie_and_wait(bunk: Bunk, who: Player) -> void:
 		await get_tree().physics_frame
 	if is_instance_valid(who):
 		who.controls.in_list = false
+		who.in_bed = false
 
 
 ## The current turns people round at EDGE, so nothing may be left further out than that.

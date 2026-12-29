@@ -13,7 +13,7 @@ extends Node3D
 ##   hold    a fist round 3.5 cm         thick  round 7 cm            fist   round a rope, 2.5 cm, or tight round a handle
 ##   pinch   finger and thumb, the thing runs along z                 rest   relaxed, fingers along -z, palm in
 ##   open    flat, fingers along -z, palm in, 0 is the palm           cradle palm up, fingers along -z, 0 is on the palm
-##   none    out of the picture
+##   fore    round the fore end of a gun, 4.5 cm, open on top   none   out of the picture
 ## Your elbows take care of themselves: arm.gd keeps them below the edge of the picture, however wide or tall it is.
 
 signal swapped(tool: StringName)
@@ -318,6 +318,9 @@ func _show(tool: StringName) -> void:
 	for hand: Node3D in [right, left]:
 		for n: Node3D in hand.find_children("*InHand", "Node3D", false, false):
 			n.visible = n.name == name_now
+	if tool == &"load" and player.carrying: # this near, it needs all its triangles
+		for m: GeometryInstance3D in player.carrying.find_children("*", "GeometryInstance3D", true, false):
+			m.lod_bias = 100.0
 	var pose := _pose()
 	left.visible = pose[1].origin.y > -0.7
 	right.transform = pose[0]

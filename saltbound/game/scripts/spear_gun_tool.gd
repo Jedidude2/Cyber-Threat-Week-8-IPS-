@@ -144,7 +144,7 @@ func _process(delta: float) -> void:
 func _gun() -> Transform3D:
 	if _loading or (loaded > 0.0 and loaded < 1.0): # the back end against your hip, the front end up in front of you
 		var heave := sin(minf(fmod(loaded, 0.5) * 2.0, 1.0) * PI) if _loading else 0.0 # it gives a little under the pull
-		return Hands.at(Vector3(0.09, -0.275 - 0.012 * heave, -0.35 + 0.02 * heave), Vector3(24.0 + 3.0 * heave, 13, 8))
+		return Hands.at(Vector3(0.10, -0.300 - 0.012 * heave, -0.21 + 0.02 * heave), Vector3(26.0 + 3.0 * heave, 13, 8)) # any further out and you would see your own elbow
 	var k := smoothstep(0.0, 1.0, _aims)
 	var low := Hands.at(Vector3(0.20, -0.245, -0.33), Vector3(5, 7, 0))
 	var high := Hands.at(Vector3(0.006, -0.158, -0.24), Vector3(0.6, 0, 0))
@@ -165,7 +165,7 @@ func pose() -> Array[Transform3D]:
 		return [right, gun * Transform3D(Basis(Vector3.UP, deg_to_rad(8.0)), Vector3(-0.055 - 0.05 * float(pull[1]), 0.10, -0.42 - float(pull[0]) * 1.1))]
 	if _loading or (loaded > 0.0 and loaded < 1.0): # the left hand has the wire
 		return [right, gun * Transform3D(Basis(Vector3.UP, deg_to_rad(90.0)), _wire.position + Vector3(-0.015, 0.020, 0.030))]
-	return [right, gun * Transform3D(Basis.from_euler(Vector3(0.0, deg_to_rad(-38.0), 0.0)), Vector3(-0.004, 0.045, -0.30))]
+	return [right, gun * Transform3D(Basis.IDENTITY, Vector3(0.003, 0.074, -0.30))] # under the fore end
 
 
 func grips() -> Array[StringName]:
@@ -175,4 +175,4 @@ func grips() -> Array[StringName]:
 		return [&"hold", &"rest" if _haul(_pulls)[1] > 0.25 else &"fist"]
 	if _loading or (loaded > 0.0 and loaded < 1.0):
 		return [&"hold", &"fist"]
-	return [&"hold", &"cradle"]
+	return [&"hold", &"fore"]

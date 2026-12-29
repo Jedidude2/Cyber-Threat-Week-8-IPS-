@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/thing.gd" id="1_f3h2w"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_018m1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/table_wood.obj" id="3_7l387"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ra6k2"]
+size = Vector3(1.26, 0.75, 0.8)
+
+[node name="Table" type="Node3D" unique_id=1844482364]
+script = ExtResource("1_f3h2w")
+kind = &"table"
+top = 0.75
+
+[node name="TableWood" type="MeshInstance3D" parent="." unique_id=328646670]
+material_override = ExtResource("2_018m1")
+mesh = ExtResource("3_7l387")
+
+[node name="Solid" type="Node3D" parent="." unique_id=642066408]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=295193676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("BoxShape3D_ra6k2")

@@ -205,25 +205,15 @@ static func _light(b: SceneTree, stern: Node3D) -> void:
 	glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	stern.add_child(glow)
 
-	var down := stern.transform.basis.inverse() * Vector3(0.10, -1.0, 0.05).normalized()
+	var down := (stern.transform.basis.inverse() * Vector3(0.10, -1.0, 0.05).normalized()) * 7.0
 	var s := SurfaceTool.new()
 	s.begin(Mesh.PRIMITIVE_TRIANGLES)
 	# x from and to, f from and to, how strong, and whether it waits for the hatch to open
-	for h: Array in [[-2.22, -1.67, 30.5, 31.3, 1.0, 0.0], [0.48, 0.88, 30.27, 30.9, 1.0, 0.0], [1.58, 2.03, 31.07, 31.57, 0.9, 0.0], [-2.62, -2.27, 32.7, 33.4, 1.0, 0.0],
-			[-0.82, -0.17, 32.2, 32.75, 0.9, 0.0], [-3.2, 3.2, 29.62, 29.95, 0.45, 0.0], [-3.2, 3.2, 25.3, 29.5, 0.55, 1.0]]:
-		var c := [Vector3(h[0], 8.3, -h[2]), Vector3(h[1], 8.3, -h[2]), Vector3(h[1], 8.3, -h[3]), Vector3(h[0], 8.3, -h[3])]
-		var mid: Vector3 = (c[0] + c[2]) * 0.5
-		s.set_color(Color(h[4], h[5], 0.0))
-		for i in 4:
-			var p: Vector3 = c[i]
-			var q: Vector3 = c[(i + 1) % 4]
-			var p2 := mid + (p - mid) * 1.35 + down * 7.0
-			var q2 := mid + (q - mid) * 1.35 + down * 7.0
-			s.set_normal((q - p).cross(p2 - p).normalized())
-			var wide := p.distance_to(q)
-			for v: Array in [[p, Vector2(i, 0)], [q, Vector2(i + wide, 0)], [q2, Vector2(i + wide, 1)], [p, Vector2(i, 0)], [q2, Vector2(i + wide, 1)], [p2, Vector2(i, 1)]]:
-				s.set_uv(v[1])
-				s.add_vertex(v[0])
+	for h: Array in [[-2.22, -1.67, 30.5, 31.3, 0.7, 0.0], [0.48, 0.88, 30.27, 30.9, 0.7, 0.0], [1.58, 2.03, 31.07, 31.57, 0.65, 0.0], [-2.62, -2.27, 32.7, 33.4, 0.7, 0.0],
+			[-0.82, -0.17, 32.2, 32.75, 0.65, 0.0], [-3.2, 3.2, 29.62, 29.95, 0.35, 0.0], [-3.2, 3.2, 25.3, 29.5, 0.45, 1.0]]:
+		_beam(s, [Vector3(h[0], 8.3, -h[2]), Vector3(h[1], 8.3, -h[2]), Vector3(h[1], 8.3, -h[3]), Vector3(h[0], 8.3, -h[3])], down, h[4], h[5])
+	# and one through the hole in the side of the mess, which shows the way out
+	_beam(s, [Vector3(-5.35, 9.3, -14.05), Vector3(-5.35, 9.3, -15.75), Vector3(-5.25, 7.7, -15.75), Vector3(-5.25, 7.7, -14.05)], Vector3(3.9, -0.7, 0.9), 0.75, 0.0)
 	var lights := Node3D.new()
 	lights.name = "Lights"
 	lights.set_script(load("res://scripts/wreck_lights.gd"))
@@ -245,6 +235,22 @@ static func _light(b: SceneTree, stern: Node3D) -> void:
 	beams.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	beams.visibility_range_end = 60.0
 	stern.add_child(beams)
+
+
+## Light that comes in through an opening with four corners, and gets wider and weaker on its way.
+static func _beam(s: SurfaceTool, c: Array[Vector3], way: Vector3, strong: float, waits: float) -> void:
+	var mid := (c[0] + c[2]) * 0.5
+	s.set_color(Color(strong, waits, 0.0))
+	for i in 4:
+		var p := c[i]
+		var q := c[(i + 1) % 4]
+		var p2 := mid + (p - mid) * 1.35 + way
+		var q2 := mid + (q - mid) * 1.35 + way
+		s.set_normal((q - p).cross(p2 - p).normalized())
+		var wide := p.distance_to(q)
+		for v: Array in [[p, Vector2(i, 0)], [q, Vector2(i + wide, 0)], [q2, Vector2(i + wide, 1)], [p, Vector2(i, 0)], [q2, Vector2(i + wide, 1)], [p2, Vector2(i, 1)]]:
+			s.set_uv(v[1])
+			s.add_vertex(v[0])
 
 
 ## Empties that other builders look for: TreasureSpot1 to 4, BellSpot, FishSpot1 to 5 and DangerSpot1 to 3.

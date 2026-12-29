@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/air_pump.gd" id="1_oh471"]
+[ext_resource type="Material" path="res://materials/goods.tres" id="2_cj7sj"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pump_wood.obj" id="3_xkmpr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pump_iron.obj" id="4_03c76"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pump_beam.obj" id="5_0msf5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pump_skin.obj" id="6_8cvxc"]
+[ext_resource type="ArrayMesh" path="res://assets/models/pump_needle.obj" id="7_u1uf8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hose_coil.obj" id="8_qwfqg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mouthpiece.obj" id="9_bpvqp"]
+[ext_resource type="Material" path="res://materials/air_hose.tres" id="10_on4tr"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="11_vgmcq"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="12_72knr"]
+[ext_resource type="Script" path="res://scripts/bench_spot.gd" id="13_q680b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k2kuv"]
+size = Vector3(0.8, 0.09, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_05sqv"]
+size = Vector3(0.34, 0.74, 0.76)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wjybb"]
+size = Vector3(0.24, 0.72, 0.24)
+
+[sub_resource type="MultiMesh" id="MultiMesh_e1tcr"]
+mesh = ExtResource("11_vgmcq")
+
+[sub_resource type="MultiMesh" id="MultiMesh_jwe6u"]
+mesh = ExtResource("11_vgmcq")
+
+[sub_resource type="MultiMesh" id="MultiMesh_mufw3"]
+mesh = ExtResource("11_vgmcq")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u1epi"]
+size = Vector3(0.98, 1.08, 1.2)
+
+[node name="Pump" type="Node3D" unique_id=2119998006]
+process_physics_priority = 2
+script = ExtResource("1_oh471")
+kind = &"pump"
+
+[node name="Solid" type="Node3D" parent="." unique_id=2109047981]
+
+[node name="Base" type="CollisionShape3D" parent="Solid" unique_id=1354610529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -0.08)
+shape = SubResource("BoxShape3D_k2kuv")
+
+[node name="Frame" type="CollisionShape3D" parent="Solid" unique_id=248748505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, -0.08)
+shape = SubResource("BoxShape3D_05sqv")
+
+[node name="Tank" type="CollisionShape3D" parent="Solid" unique_id=1948523036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, 0.45, -0.1)
+shape = SubResource("BoxShape3D_wjybb")
+
+[node name="Wood" type="MeshInstance3D" parent="." unique_id=45479810]
+material_override = ExtResource("2_cj7sj")
+mesh = ExtResource("3_xkmpr")
+
+[node name="Iron" type="MeshInstance3D" parent="." unique_id=729600659]
+material_override = ExtResource("2_cj7sj")
+mesh = ExtResource("4_03c76")
+
+[node name="Beam" type="MeshInstance3D" parent="." unique_id=2054784242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.08)
+material_override = ExtResource("2_cj7sj")
+mesh = ExtResource("5_0msf5")
+
+[node name="Skin1" type="MeshInstance3D" parent="." unique_id=403605892]
+transform = Transform3D(1, 0, 0, 0, 0.54, 0, 0, 0, 1, 0, 0.098, -0.34)
+material_override = ExtResource("2_cj7sj")
+mesh = ExtResource("6_8cvxc")
+
+[node name="Skin2" type="MeshInstance3D" parent="." unique_id=2143387670]
+transform = Transform3D(1, 0, 0, 0, 0.54, 0, 0, 0, 1, 0, 0.098, 0.18)
+material_override = ExtResource("2_cj7sj")
+mesh = ExtResource("6_8cvxc")
+
+[node name="Needle" type="MeshInstance3D" parent="." unique_id=1598075470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, 0.755, -0.049)
+material_override = ExtResource("2_cj7sj")
+mesh = ExtResource("7_u1uf8")
+
+[node name="Coil" type="MeshInstance3D" parent="." unique_id=1722162211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.66, -0.26)
+material_override = ExtResource("2_cj7sj")
+mesh = ExtResource("8_qwfqg")
+
+[node name="Mouthpiece" type="MeshInstance3D" parent="." unique_id=3779903]
+transform = Transform3D(0.9396926, 0.3213938, 0.11697777, 0, 0.34202015, -0.9396926, -0.34202012, 0.8830222, 0.32139382, -0.375, 0.4, -0.14)
+material_override = ExtResource("2_cj7sj")
+mesh = ExtResource("9_bpvqp")
+
+[node name="HoseOnDeck" type="MultiMeshInstance3D" parent="." unique_id=1398622349]
+material_override = ExtResource("10_on4tr")
+multimesh = SubResource("MultiMesh_e1tcr")
+script = ExtResource("12_72knr")
+
+[node name="Hose" type="MultiMeshInstance3D" parent="." unique_id=881110852]
+material_override = ExtResource("10_on4tr")
+multimesh = SubResource("MultiMesh_jwe6u")
+script = ExtResource("12_72knr")
+
+[node name="HoseSeen" type="MultiMeshInstance3D" parent="." unique_id=940776040]
+material_override = ExtResource("10_on4tr")
+multimesh = SubResource("MultiMesh_mufw3")
+script = ExtResource("12_72knr")
+
+[node name="Use" type="Area3D" parent="." unique_id=680777044 node_paths=PackedStringArray("of")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0.05)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("13_q680b")
+part = &"bar"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=151685564]
+shape = SubResource("BoxShape3D_u1epi")

@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://scenes/bits/scale.res" id="1_vk0pn"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/spark.res" id="2_67knc"]
-[ext_resource type="SphereMesh" path="res://scenes/bits/sand.res" id="3_mj0o5"]
-[ext_resource type="SphereMesh" path="res://scenes/bits/smoke.res" id="4_hve2m"]
-[ext_resource type="SphereMesh" path="res://scenes/bits/bubble.res" id="5_p8f44"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/spear_scale.res" id="1_vk0pn"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/spear_spark.res" id="2_67knc"]
+[ext_resource type="SphereMesh" path="res://scenes/bits/spear_sand.res" id="3_mj0o5"]
+[ext_resource type="SphereMesh" path="res://scenes/bits/spear_smoke.res" id="4_hve2m"]
+[ext_resource type="SphereMesh" path="res://scenes/bits/spear_bubble.res" id="5_p8f44"]
 [ext_resource type="Material" path="res://materials/spear_line.tres" id="6_x08ax"]
 [ext_resource type="ArrayMesh" path="res://scenes/bits/line_bit.res" id="7_jd830"]
 [ext_resource type="Script" path="res://scripts/spear_line.gd" id="8_ep3d3"]
@@ -22,76 +22,76 @@
 [sub_resource type="MultiMesh" id="MultiMesh_kpxg7"]
 mesh = ExtResource("7_jd830")
 
-[node name="SpearBits" type="Node3D" unique_id=875440648]
+[node name="SpearBits" type="Node3D" unique_id=182008548]
 
-[node name="Scale" type="CPUParticles3D" parent="." unique_id=850752386]
+[node name="Scale" type="CPUParticles3D" parent="." unique_id=1103872531]
 cast_shadow = 0
 emitting = false
 amount = 3
 mesh = ExtResource("1_vk0pn")
 
-[node name="Spark" type="CPUParticles3D" parent="." unique_id=436892831]
+[node name="Spark" type="CPUParticles3D" parent="." unique_id=1520921448]
 cast_shadow = 0
 emitting = false
 amount = 3
 mesh = ExtResource("2_67knc")
 
-[node name="Sand" type="CPUParticles3D" parent="." unique_id=27514443]
+[node name="Sand" type="CPUParticles3D" parent="." unique_id=779888950]
 cast_shadow = 0
 emitting = false
 amount = 3
 mesh = ExtResource("3_mj0o5")
 
-[node name="Smoke" type="CPUParticles3D" parent="." unique_id=370873830]
+[node name="Smoke" type="CPUParticles3D" parent="." unique_id=690578588]
 cast_shadow = 0
 emitting = false
 amount = 3
 mesh = ExtResource("4_hve2m")
 
-[node name="Bubble" type="CPUParticles3D" parent="." unique_id=178885286]
+[node name="Bubble" type="CPUParticles3D" parent="." unique_id=1375767327]
 cast_shadow = 0
 emitting = false
 amount = 3
 mesh = ExtResource("5_p8f44")
 
-[node name="Line" type="MultiMeshInstance3D" parent="." unique_id=307631464]
+[node name="Line" type="MultiMeshInstance3D" parent="." unique_id=1927701920]
 material_override = ExtResource("6_x08ax")
 multimesh = SubResource("MultiMesh_kpxg7")
 script = ExtResource("8_ep3d3")
 
-[node name="Pole" type="Node3D" parent="." unique_id=1763466677]
+[node name="Pole" type="Node3D" parent="." unique_id=983516332]
 
-[node name="SpearWood" type="MeshInstance3D" parent="Pole" unique_id=432724224]
+[node name="SpearWood" type="MeshInstance3D" parent="Pole" unique_id=1467218895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
 material_override = ExtResource("9_dh78a")
 extra_cull_margin = 2.8
 mesh = ExtResource("10_us58e")
 
-[node name="SpearIron" type="MeshInstance3D" parent="Pole" unique_id=1404852006]
+[node name="SpearIron" type="MeshInstance3D" parent="Pole" unique_id=1913237297]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
 material_override = ExtResource("11_nqsmc")
 extra_cull_margin = 2.8
 mesh = ExtResource("12_i165g")
 
-[node name="SpearRope" type="MeshInstance3D" parent="Pole" unique_id=38104268]
+[node name="SpearRope" type="MeshInstance3D" parent="Pole" unique_id=496936211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
 material_override = ExtResource("13_3wllr")
 extra_cull_margin = 2.8
 mesh = ExtResource("14_4af3q")
 
-[node name="SpearLoop" type="MeshInstance3D" parent="Pole" unique_id=1684894638]
+[node name="SpearLoop" type="MeshInstance3D" parent="Pole" unique_id=104421288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
 material_override = ExtResource("15_jofwh")
 extra_cull_margin = 2.8
 mesh = ExtResource("16_jpc1x")
 
-[node name="SpearTie" type="MeshInstance3D" parent="Pole" unique_id=1578668619]
+[node name="SpearTie" type="MeshInstance3D" parent="Pole" unique_id=2000029040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
 material_override = ExtResource("13_3wllr")
 extra_cull_margin = 2.8
 mesh = ExtResource("17_k8wto")
 
-[node name="Steel" type="MeshInstance3D" parent="." unique_id=407697953]
+[node name="Steel" type="MeshInstance3D" parent="." unique_id=1997322729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.185)
 material_override = ExtResource("11_nqsmc")
 extra_cull_margin = 2.8

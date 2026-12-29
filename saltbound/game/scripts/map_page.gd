@@ -16,6 +16,11 @@ func _init() -> void:
 	_words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_words.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_words.anchor_right = 0.5 # on one page, not over the fold
+	_words.offset_left = 46.0
+	_words.offset_right = -34.0
+	_words.add_theme_color_override(&"font_color", Letters.FADED)
+	_words.add_theme_constant_override(&"outline_size", 0)
 	_words.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 

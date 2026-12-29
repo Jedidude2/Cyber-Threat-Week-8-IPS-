@@ -29,6 +29,6 @@ void light() {
 	if (LIGHT_IS_DIRECTIONAL) {
 		DIFFUSE_LIGHT += wreck_day(mat3(INV_VIEW_MATRIX) * NORMAL, 0.45 * smoothstep(0.25, 0.6, ATTENUATION));
 	} else if (SPECULAR_AMOUNT > 0.01) {
-		DIFFUSE_LIGHT += ink_lamp(LIGHT_COLOR, 0.6 * ATTENUATION);
+		DIFFUSE_LIGHT += ink_lamp_on(wreck_day(mat3(INV_VIEW_MATRIX) * NORMAL, 0.0), LIGHT_COLOR, 0.6 * ATTENUATION);
 	}
 }

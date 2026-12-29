@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/heavy.gd" id="1_85ab1"]
+[ext_resource type="Material" path="res://materials/goods.tres" id="2_q0pxx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ships_anchor.obj" id="3_ulvlj"]
+[ext_resource type="Script" path="res://scripts/lift.gd" id="4_pcu84"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="5_7ka3i"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="6_x2115"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="7_0pdw7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dp5ew"]
+size = Vector3(0.8, 0.2, 1.45)
+
+[sub_resource type="MultiMesh" id="MultiMesh_tbbwv"]
+mesh = ExtResource("6_x2115")
+
+[node name="ShipsAnchor" type="RigidBody3D" unique_id=1280653458]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_85ab1")
+holds = Dictionary[StringName, int]({
+&"metal": 5,
+&"rope": 3
+})
+opening = "cut the anchor up"
+kind = &"ships_anchor"
+title = "anchor"
+size = Vector3(0.8, 0.2, 1.45)
+density = 3.4
+precious = true
+
+[node name="Look" type="MeshInstance3D" parent="." unique_id=779346133]
+material_override = ExtResource("2_q0pxx")
+mesh = ExtResource("3_ulvlj")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1319192656]
+shape = SubResource("BoxShape3D_dp5ew")
+
+[node name="Lift" type="Node3D" parent="." unique_id=785508294]
+script = ExtResource("4_pcu84")
+bagfuls = 0.95
+tie = Vector3(0, 0.08, -0.62)
+
+[node name="Rope" type="MultiMeshInstance3D" parent="Lift" unique_id=871252446]
+material_override = ExtResource("5_7ka3i")
+multimesh = SubResource("MultiMesh_tbbwv")
+script = ExtResource("7_0pdw7")

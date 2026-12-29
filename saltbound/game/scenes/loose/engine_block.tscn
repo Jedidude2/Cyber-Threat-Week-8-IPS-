@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/heavy.gd" id="1_0vi17"]
+[ext_resource type="Material" path="res://materials/goods.tres" id="2_07uae"]
+[ext_resource type="ArrayMesh" path="res://assets/models/engine_block.obj" id="3_vjhyh"]
+[ext_resource type="Script" path="res://scripts/lift.gd" id="4_1lfri"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="5_y7ee0"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="6_vab3j"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="7_jtp8w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xmjgk"]
+size = Vector3(0.42, 0.6, 0.88)
+
+[sub_resource type="MultiMesh" id="MultiMesh_af15e"]
+mesh = ExtResource("6_vab3j")
+
+[node name="EngineBlock" type="RigidBody3D" unique_id=1495283180]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_0vi17")
+holds = Dictionary[StringName, int]({
+&"metal": 6,
+&"wires": 3
+})
+opening = "take the engine apart"
+kind = &"engine_block"
+title = "engine"
+size = Vector3(0.42, 0.6, 0.88)
+density = 3.0
+precious = true
+
+[node name="Look" type="MeshInstance3D" parent="." unique_id=984512671]
+material_override = ExtResource("2_07uae")
+mesh = ExtResource("3_vjhyh")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1044519158]
+shape = SubResource("BoxShape3D_xmjgk")
+
+[node name="Lift" type="Node3D" parent="." unique_id=1042502984]
+script = ExtResource("4_1lfri")
+bagfuls = 1.5
+room = 2
+tie = Vector3(0, 0.345, 0)
+
+[node name="Rope" type="MultiMeshInstance3D" parent="Lift" unique_id=654611460]
+material_override = ExtResource("5_y7ee0")
+multimesh = SubResource("MultiMesh_af15e")
+script = ExtResource("7_jtp8w")

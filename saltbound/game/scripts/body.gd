@@ -43,8 +43,10 @@ var _in_air := 0.0
 var _arms := 0.0 # 1 when the hands are where a player's own arms have them
 var _lie := 0.0
 var _swims := 0.0
+static var _swimmers := Vector4(1e5, 1e5, 1e5, 1e5) # x and z of the first player and then the second, while they swim
 var _climbs := 0.0
 var _down := 0.0 # 1 when they lie on their back
+var _bed := 0.0 # 1 when that is in a bunk, which is shorter than they are, so the knees come up
 var _tool := &""
 var _stare: Variant = null
 var _turned := Vector2.ZERO # head and chest: up and round
@@ -128,6 +130,8 @@ func dress(worn: Dictionary) -> void:
 		worn_now.append("flippers_blade")
 	if worn.get(&"face", &"") == &"dive_mask":
 		worn_now.append_array(["dive_mask_glass", "dive_mask_strap"])
+	if worn.get(&"light", &"") == &"head_torch":
+		worn_now.append_array(["head_torch", "head_torch_lamp", "head_torch_lens"])
 	for m: MeshInstance3D in bones.get_children():
 		var title := String(m.name).trim_suffix("_R").trim_suffix("_L")
 		if title.begins_with("Skin"):
@@ -179,6 +183,20 @@ func _ease(x: float, want: float, rate: float, delta: float) -> float:
 	return lerpf(x, want, 1.0 - exp(-rate * delta))
 
 
+## The sea is white where it meets something, but not across the chest of a swimmer. See ocean.gdshader.
+func _tell_the_sea(swims: bool, at: Vector3) -> void:
+	var before := _swimmers
+	_swimmers[player.number * 2] = at.x if swims else 1e5
+	_swimmers[player.number * 2 + 1] = at.z if swims else 1e5
+	if _swimmers != before:
+		RenderingServer.global_shader_parameter_set(&"swimmers", _swimmers)
+
+
+func _exit_tree() -> void:
+	if player:
+		_tell_the_sea(false, Vector3.ZERO)
+
+
 ## Where a player is and what they are up to.
 func _follow(delta: float) -> void:
 	var cam := player.camera
@@ -188,6 +206,7 @@ func _follow(delta: float) -> void:
 	var walk := player.velocity * Vector3(1, 0, 1)
 	var fast := walk.length()
 	speed = 0.0 if player.mode != Player.Mode.WALK else fast
+	_tell_the_sea(player.mode != Player.Mode.WALK and player.depth > 0.4, feet + Basis(Vector3.UP, _yaw).z * 0.5 * _lie)
 	# Standing still, the feet stay put until you have turned a good way round. Then they step after you.
 	var off := wrapf(way - _yaw, -PI, PI)
 	if fast > 0.4 or swim:
@@ -201,13 +220,15 @@ func _follow(delta: float) -> void:
 		if _turning:
 			_yaw = lerp_angle(_yaw, way, 1.0 - exp(-6.0 * delta))
 			_phase += delta * 1.5
-		_yaw += clampf(wrapf(way - _yaw, -PI, PI), -1.2, 1.2) - wrapf(way - _yaw, -PI, PI) # never further than a neck can turn
+		off = wrapf(way - _yaw, -PI, PI)
+		_yaw += off - clampf(off, -1.2, 1.2) # never further than a neck can turn
 	off = wrapf(way - _yaw, -PI, PI)
 	_going = _going.lerp(Basis(Vector3.UP, -_yaw) * walk, 1.0 - exp(-10.0 * delta))
 	_in_air = _ease(_in_air, 1.0 if player.mode == Player.Mode.WALK and not player.is_on_floor() and absf(player.velocity.y) > 1.2 else 0.0, 9.0, delta)
 	_swims = _ease(_swims, float(swim), 7.0, delta)
 	_climbs = _ease(_climbs, float(player.mode == Player.Mode.CLIMB), 12.0, delta)
 	_down = _ease(_down, float(player.mode == Player.Mode.DOWN), 6.0, delta)
+	_bed = _ease(_bed, float(player.in_bed and player.mode == Player.Mode.DOWN), 6.0, delta)
 	_lie = _ease(_lie, maxf(player.flat, 0.55 * clampf(fast / 2.0, 0.0, 1.0)) if swim else 0.0, 5.0, delta)
 	_low = _ease(_low, clampf(EYES - (cam.global_position.y - feet.y), 0.0, 0.75) if not swim and _climbs < 0.1 and _down < 0.1 else 0.0, 16.0, delta)
 	_turned = Vector2(lerpf(player.pitch, clampf(player.pitch - PI * 0.5, -0.4, 0.2), _down), off)
@@ -223,6 +244,7 @@ func _follow(delta: float) -> void:
 	if _down > 0.01: # flat on their back, with the feet where they look
 		var flat := facing * Basis(Vector3.RIGHT, PI * 0.5)
 		global_transform = global_transform.interpolate_with(Transform3D(flat, cam.global_position - flat * (_eyes + Vector3(0.0, 0.02, -0.10))), _down)
+		global_position.y -= 0.15 * _bed # into the mattress, not on top of the frame
 
 
 ## Anybody else.
@@ -330,6 +352,8 @@ func _place_legs() -> void:
 		var pole := Vector3(s * 0.16, 0.0, -1.0)
 		tip = lerpf(tip * w, -0.5, maxf(_in_air, _down))
 		foot.x += s * 0.05 * _down
+		foot += Vector3(-s * 0.03, 0.40 + 0.05 * s, 0.06) * _bed
+		tip = lerpf(tip, -1.15, _bed)
 		if _climbs > 0.01: # one knee up, then stand on it
 			foot = foot.lerp(Vector3(s * 0.12, 0.42 if side == 0 else 0.05, -0.30 if side == 0 else 0.10), _climbs)
 		if _swims > 0.01:
@@ -441,7 +465,23 @@ func _players_hands(hands: Array[Transform3D], how: Array[StringName], delta: fl
 			var b: int = _finger[side][i]
 			if b >= 0:
 				bones.set_bone_pose_rotation(b, q)
+	_closer(hands, _arms)
 	how[0] = &"rest"
+
+
+## Someone with shorter arms holds a tool closer, or one of their hands would miss it. Both hands move together.
+func _closer(hands: Array[Transform3D], much: float) -> void:
+	var chest: int = _at["Chest"]
+	for i in 4:
+		var side := i % 2
+		var tail := "R" if side == 0 else "L"
+		var upper: int = _at["UpperArm" + tail]
+		var fore: int = _at["Forearm" + tail]
+		var long := _rest[upper].distance_to(_rest[fore]) + _rest[fore].distance_to(_rest[_at["Hand" + tail]])
+		var way := hands[side].origin - (_spot[chest] + _basis[chest] * (_rest[upper] - _rest[chest]))
+		var back := way.normalized() * maxf(way.length() - long, 0.0) * much
+		hands[0].origin -= back
+		hands[1].origin -= back
 
 
 ## How a finger of the arm model is bent, for one of this body.

@@ -9,6 +9,7 @@ render_mode cull_disabled, depth_draw_always, specular_disabled, shadows_disable
 #include "wind.gdshaderinc"
 #include "wreck_roof.gdshaderinc"
 
+global uniform vec4 swimmers; // where the two players are, while they swim. body.gd says so
 uniform sampler2D depth_picture : hint_depth_texture, repeat_disable, filter_nearest;
 uniform sampler2D strokes : filter_linear_mipmap_anisotropic, repeat_enable; // red: white strokes, green: ink, blue: height
 
@@ -208,7 +209,7 @@ void fragment() {
 			above = mix(above, sky_first(r, 5.5), cloud_grow.w);
 		}
 		vec3 mirror = mix(above, dot(above, vec3(0.30, 0.55, 0.15)) * vec3(0.42, 0.98, 1.02), sea_mirror.a) * sea_mirror.rgb;
-		float edge = pow(1.0 - facing, 4.0);
+		float edge = pow(clamp(1.0 - facing, 0.0, 1.0), 4.0);
 		c = mix(c, mirror, ink_steps(clamp(edge * 0.95 + 0.04 + wob * 0.12, 0.0, 0.999), 6.0) * sky_strength);
 
 		// the path of the sun or the moon, broken into strokes
@@ -247,6 +248,7 @@ void fragment() {
 		float second = (1.0 - smoothstep(0.03, 0.10 + soft, abs(shore - next))) * step(0.46, marks.b) * beach;
 		float outline = (1.0 - smoothstep(0.01, 0.05 + soft, abs(shore - lap - 0.05))) * 0.6;
 		float close = (1.0 - smoothstep(0.7, 1.4, down)); // only in the shallows
+		close *= smoothstep(0.55, 0.95, min(distance(p, swimmers.xy), distance(p, swimmers.zw))); // a swimmer's chest is no beach
 		c = mix(c, pen_ink, outline * close);
 		white = max(white, max(rim, second * 0.85) * close);
 		c = mix(c, paint_in(foam) * day, clamp(white, 0.0, 1.0));

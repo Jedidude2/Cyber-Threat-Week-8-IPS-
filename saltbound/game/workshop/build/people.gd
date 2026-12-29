@@ -122,13 +122,23 @@ static func hands(b: SceneTree) -> Node3D:
 	h.add_child(hook)
 	h.add_child(node("Spear", "spear_tool"))
 	b.ask(&"in_hands", [b, h])
+	for m: GeometryInstance3D in h.find_children("*", "GeometryInstance3D", true, false):
+		m.lod_bias = 100.0 # Never with fewer triangles. Godot goes by the far corner of a thing's box, so fingers right in front of you turned into claws
 	return h
 
 
 ## An arm with everything it can wear, from workshop/models/arm.glb. Its script picks what to show.
 static func arm(b: SceneTree, title: String) -> Node3D:
 	var a := node(title, "arm")
-	var bones := skeleton(b, "res://workshop/models/arm.glb", "arm", func(part: String) -> Material: return b.paint["arm_skin_held" if part.begins_with("Skin") else ("arm_suit_held" if part in SUITS else "arm_gear_held")])
+	var book: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://workshop/models/grips.json"))
+	var fore: Array = book["rest_frame"]["up_fore"]
+	var upper: Array = book["rest_frame"]["up_upper"]
+	# The arm can stretch. A bone can only do that along one of its own three axes, so these get one along the arm, and none hangs on another:
+	# the hand would go out of shape with the arm it hangs on.
+	var fore_way := Basis.looking_at(-Vector3(fore[0], fore[1], fore[2]).normalized())
+	var upper_way := Basis.looking_at(-Vector3(upper[0], upper[1], upper[2]).normalized())
+	var loose := {"UpperArm": upper_way, "Forearm": fore_way, "Twist": fore_way, "Wrist": Basis.IDENTITY, "Hand": Basis.IDENTITY}
+	var bones := skeleton(b, "res://workshop/models/arm.glb", "arm", func(part: String) -> Material: return b.paint["arm_skin_held" if part.begins_with("Skin") else ("arm_suit_held" if part in SUITS else "arm_gear_held")], loose)
 	for m: MeshInstance3D in bones.get_children():
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		m.custom_aabb = AABB(Vector3(-2, -2, -2), Vector3(4, 4, 4)) # it is right in front of you, so it is always drawn
@@ -177,6 +187,8 @@ static func body(b: SceneTree, p: Node) -> void:
 					return b.paint["body_gear"]
 			return b.paint["body_legs" if part.begins_with("shorts") or part.begins_with("work_trousers") or part == "legs_top" else "body_wear"])
 		bones.name = build.to_upper()
+		for m: MeshInstance3D in bones.get_children():
+			m.lod_bias = 3.0 # hands and faces stay whole at two metres
 		whole.add_child(bones)
 	var held_things := node("Held")
 	for side: String in ["Right", "Left"]:
@@ -196,6 +208,7 @@ static func body(b: SceneTree, p: Node) -> void:
 		eyes.append(Vector3(e[0], e[1], e[2]))
 	whole.set("eyes_at", eyes)
 	wear_scenes(b, whole, p.get_node("Camera/Hands/RightArm"))
+	b.ask(&"on_body", [b, whole])
 	b.pack(whole, "res://scenes/body.tscn")
 
 
@@ -237,6 +250,7 @@ static func out_in_the_world(b: SceneTree, n: Node) -> void:
 		var m := n as GeometryInstance3D
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		m.custom_aabb = AABB()
+		m.lod_bias = 1.0
 		var paint := m.material_override as ShaderMaterial
 		if paint and paint.resource_path.ends_with("_held.tres"):
 			var title := paint.resource_path.get_file().trim_suffix("_held.tres")
@@ -254,7 +268,7 @@ static func out_in_the_world(b: SceneTree, n: Node) -> void:
 
 
 ## The bones and skins out of a .glb, with the meshes saved by themselves so that every copy shares them.
-static func skeleton(b: SceneTree, file: String, title: String, paint_for: Callable) -> Skeleton3D:
+static func skeleton(b: SceneTree, file: String, title: String, paint_for: Callable, loose := {}) -> Skeleton3D:
 	var whole := (load(file) as PackedScene).instantiate()
 	var from := whole.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	var out := Skeleton3D.new()
@@ -262,14 +276,25 @@ static func skeleton(b: SceneTree, file: String, title: String, paint_for: Calla
 	for i in from.get_bone_count():
 		out.add_bone(from.get_bone_name(i))
 	for i in from.get_bone_count():
-		out.set_bone_parent(i, from.get_bone_parent(i))
-		out.set_bone_rest(i, from.get_bone_rest(i))
-		out.set_bone_pose(i, from.get_bone_rest(i))
+		var rest := from.get_bone_rest(i)
+		if loose.has(from.get_bone_name(i)):
+			rest = from.get_bone_global_rest(i) * Transform3D(loose[from.get_bone_name(i)] as Basis)
+		else:
+			out.set_bone_parent(i, from.get_bone_parent(i))
+		out.set_bone_rest(i, rest)
+		out.set_bone_pose(i, rest)
 	var skin: Skin = null
 	for m: MeshInstance3D in from.find_children("*", "MeshInstance3D", true, false):
 		if skin == null:
 			var at := "res://scenes/people/%s_bones.res" % title
-			skin = load(at) if ResourceLoader.exists(at) and _made.has(at) else b.keep(m.skin.duplicate(), at)
+			if ResourceLoader.exists(at) and _made.has(at):
+				skin = load(at)
+			else:
+				skin = m.skin.duplicate()
+				for i in skin.get_bind_count():
+					if loose.has(String(skin.get_bind_name(i))):
+						skin.set_bind_pose(i, Transform3D(loose[String(skin.get_bind_name(i))] as Basis).affine_inverse() * skin.get_bind_pose(i))
+				b.keep(skin, at)
 			_made[at] = true
 		var path := "res://scenes/people/%s_%s.res" % [title, String(m.name).to_snake_case()]
 		var n := MeshInstance3D.new()

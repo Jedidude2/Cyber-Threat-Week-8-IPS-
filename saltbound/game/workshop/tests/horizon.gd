@@ -13,6 +13,9 @@ func _run() -> void:
 	change_scene_to_file("res://scenes/world.tscn")
 	await process_frame
 	await process_frame
+	var warm := load("res://scripts/warm_up.gd") as GDScript
+	while warm.get("at_work"): # it draws one of everything first, behind a black screen
+		await process_frame
 	var world := current_scene
 	(world.get("hud") as Control).hide()
 	var frames := 140

@@ -12,7 +12,7 @@ const SHOULDER := Vector3(0.30, -0.52, 0.06) ## lower than a real one, so your u
 const OUTWARDS := Vector3(-0.85, -0.30, -0.1) ## the way a hand comes in when the handle points straight along the arm
 const LONG := 0.2333 ## metres from the elbow to the wrist
 const LONGEST := 1.45 ## how many times as long it can get, see _reach()
-const ROUND: Array[StringName] = [&"hold", &"thick", &"fist"] ## the fist can go any way round these
+const ROUND: Array[StringName] = [&"hold", &"thick", &"fist", &"fore"] ## the fist can go any way round these
 const MOST_OUT := 26.0 ## degrees the wrist can bend towards the little finger
 const MOST_IN := 16.0 ## and towards the thumb
 const BACK := 0.20 ## a gripping hand is bent back a little
@@ -193,14 +193,14 @@ func _place(hand: Transform3D, back: Vector3, long: float) -> void:
 	var up := _between(at_elbow * upper, (SHOULDER - elbow).normalized()) * at_elbow
 	# You never see your own shoulder, so the upper arm can stretch as far as it has to.
 	up = up * _along(upper, maxf((SHOULDER - elbow).length() / 0.24, 1.0))
-	var elbow_rest := bones.get_bone_global_rest(_part["Forearm"]).origin
-	var shoulder_rest := bones.get_bone_global_rest(_part["UpperArm"]).origin
-	bones.set_bone_global_pose(_part["UpperArm"], Transform3D(up, elbow + up * (shoulder_rest - elbow_rest)))
-	var longer := _along(fore, long / LONG)
-	bones.set_bone_global_pose(_part["Forearm"], Transform3D(at_elbow * longer, elbow))
-	bones.set_bone_global_pose(_part["Twist"], Transform3D(Basis(back, -twist * 0.5) * at_wrist * longer, hand.origin + back * long * 0.5))
-	bones.set_bone_global_pose(_part["Wrist"], Transform3D(at_wrist, hand.origin))
-	bones.set_bone_global_pose(_part["Hand"], hand)
+	var elbow_rest := bones.get_bone_rest(_part["Forearm"])
+	var shoulder_rest := bones.get_bone_rest(_part["UpperArm"])
+	bones.set_bone_pose(_part["UpperArm"], Transform3D(up * shoulder_rest.basis, elbow + up * (shoulder_rest.origin - elbow_rest.origin)))
+	var longer := _along(fore, long / LONG) * elbow_rest.basis
+	bones.set_bone_pose(_part["Forearm"], Transform3D(at_elbow * longer, elbow))
+	bones.set_bone_pose(_part["Twist"], Transform3D(Basis(back, -twist * 0.5) * at_wrist * longer, hand.origin + back * long * 0.5))
+	bones.set_bone_pose(_part["Wrist"], Transform3D(at_wrist, hand.origin))
+	bones.set_bone_pose(_part["Hand"], hand)
 
 
 ## Stretches along one direction, which has to be a metre long.

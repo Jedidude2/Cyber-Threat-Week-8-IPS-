@@ -13,7 +13,8 @@ A first-person ocean survival game in the making, drawn like a comic book. You s
 | Wear things | Clothes and armour with a job each, from a palm hat to a steel shark suit |
 | Meet what bites | Four sharks, a moray, a titan triggerfish, stonefish, stingrays and barracuda, each with its own ways |
 | Go places | A home island, a sandbar, gull rocks, a coral reef, and a wreck to swim into and bring back to life |
-| Settle down | Build a house on the home island, and hold off a rare raid |
+| Go deeper | A head torch, lift bags for what is too heavy to swim up with, and an air pump that one of you works while the other dives |
+| Settle down | Build a house on the home island, furnish it, and hold off a rare raid |
 | Collect | Living fish in a tank or a pond, treasure in a cabinet, and a log book that keeps count |
 | Trade | Three skippers come by from time to time to buy, sell and order |
 
@@ -89,7 +90,7 @@ These need Linux with Python, ffmpeg and xvfb. Set `GODOT` to where the Godot pr
 | --- | --- |
 | `./test.sh` | Plays the game by itself and checks more than 1,700 things: the hook, building any shape of raft by hand, every price, thirst, sharks, fishing, trees, houses, the wreck, trading, saving and loading, two players, every menu with a controller, and a very slow computer. Takes about 15 minutes. Add a name, such as `./test.sh shark`, to run only one |
 | `./test.sh horizon` | Sweeps the camera round and looks for glitches in the picture |
-| `./test.sh hitch` | Shows everything in the game for the first time and checks that none of it makes the picture stop |
+| `./test.sh hitch` | Shows everything in the game for the first time and checks that none of it makes the picture stop. Takes up to 15 minutes without a graphics card |
 | `./listen.sh` | Records what you hear in ten places and checks that none of them is too loud or too quiet. Also needs numpy |
 | `./export.sh` | Makes the Windows and browser versions in `builds` |
 | `./record.sh tour.mp4` | Records a short tour |

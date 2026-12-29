@@ -20,7 +20,7 @@ vec3 paint_out(vec3 c) { // a finished colour, or an amount of light, on its way
 #ifdef SCREEN_COLOURS
 	return pow(max(c, vec3(0.0)), vec3(1.0 / 2.2));
 #else
-	return c;
+	return max(c, vec3(0.0)); // one broken colour would become a white ball, because bright things glow
 #endif
 }
 

@@ -32,7 +32,7 @@ static func make(b: SceneTree) -> void:
 		var p := CPUParticles3D.new()
 		p.name = kind.to_pascal_case()
 		p.amount = 3
-		p.mesh = load("res://scenes/bits/%s.res" % kind)
+		p.mesh = load("res://scenes/bits/spear_%s.res" % kind)
 		p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		p.emitting = false
 		all.add_child(p)
@@ -151,7 +151,7 @@ static func _bit(b: SceneTree, title: String, mesh: Mesh, colour: Color, solid: 
 		(mesh as PrimitiveMesh).material = m
 	else:
 		(mesh as ArrayMesh).surface_set_material(0, m)
-	b.keep(mesh, "res://scenes/bits/%s.res" % title)
+	b.keep(mesh, "res://scenes/bits/spear_%s.res" % title)
 
 
 static func _flake(sides: int) -> ArrayMesh:

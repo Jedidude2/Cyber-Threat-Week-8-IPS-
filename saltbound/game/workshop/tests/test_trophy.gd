@@ -22,6 +22,7 @@ func run() -> void:
 	await a_cabinet()
 	await a_full_cabinet()
 	await cabinet_saved()
+	await on_land()
 	await building_the_pond()
 	await big_fish_in_the_pond()
 	await the_gate()
@@ -145,7 +146,7 @@ func joined_tanks() -> void:
 func tanks_saved() -> void:
 	var before := tank_at(-1).fish.size()
 	var kept: Variant = JSON.parse_string(JSON.stringify(ship.deck.pack()))
-	ship.deck.unpack(kept)
+	ship.deck.unpack(Saves.clean_deck(kept, false))
 	await ticks(6)
 	var tank := tank_at(-1)
 	check("tanks and their fish are saved", tank.fish.size() == before and before > 0 and tank._swimmers.size() == before, "%d fish" % before)
@@ -238,7 +239,7 @@ func treasure_here() -> Array:
 
 func cabinet_saved() -> void:
 	var kept: Variant = JSON.parse_string(JSON.stringify(ship.deck.pack()))
-	ship.deck.unpack(kept)
+	ship.deck.unpack(Saves.clean_deck(kept, false))
 	await seconds(0.4)
 	cabinet = ship.deck.floors[Vector2i(0, -1)].thing as TrophyCabinet
 	check("the cabinet is saved", cabinet.treasure.size() == 8 and cabinet.goods.get(&"old_coin") == 12)
@@ -250,6 +251,32 @@ func cabinet_saved() -> void:
 	for n: Node in out:
 		n.queue_free()
 	await ticks(3)
+
+
+# ---------------------------------------------------------------- the same in a house on land
+
+func on_land() -> void:
+	var land := Land.of(player)
+	var at := Vector3(-30.0, 0.0, -54.0)
+	at.y = land.ground_at(at) + 0.6
+	var plot := land.new_plot(Transform3D(Basis(Vector3.UP, 0.6), at))
+	for x in 3:
+		plot.deck.add_floor(&"floor", Vector2i(x, 0))
+	for x in 2:
+		plot.deck.add_thing(&"tank", Vector2i(x, 0), 0)
+	(plot.deck.add_thing(&"cabinet", Vector2i(2, 0), 0) as TrophyCabinet).put_in(&"old_dagger")
+	await ticks(6)
+	var tank := plot.deck.floors[Vector2i(0, 0)].thing as FishTank
+	check("tanks join up in a house on land too", tank._run.size() == 2, str(tank._run.size()))
+	tank.put_fish({"kind": &"moorish_idol", "kilos": 0.3, "by": 0})
+	land.unpack(JSON.parse_string(JSON.stringify(land.pack())))
+	await seconds(0.5)
+	var things := Land.all_things(player).filter(func(t: Thing) -> bool: return t is FishTank or t is TrophyCabinet)
+	check("and are saved there, with what is in them", things.size() == 3 and things.any(func(t: Thing) -> bool: return t is FishTank and (t as FishTank).fish.size() == 1)
+			and things.any(func(t: Thing) -> bool: return t is TrophyCabinet and (t as TrophyCabinet).treasure.has(&"old_dagger")), "%d things" % things.size())
+	check("and nothing has fallen out", loose.all().filter(func(n: Carried) -> bool: return (n is BigFish or n is TreasureItem) and n.global_position.distance_to(at) < 12.0).is_empty())
+	land.unpack({})
+	await seconds(0.3)
 
 
 # ---------------------------------------------------------------- the pond

@@ -42,6 +42,8 @@ func open_world(held_still := false) -> void:
 	get_tree().change_scene_to_file("res://scenes/world.tscn")
 	while not get_tree().current_scene is World:
 		await get_tree().process_frame
+	while WarmUp.at_work: # only when there is a picture
+		await get_tree().process_frame
 	await get_tree().process_frame
 	if held_still:
 		for i in 20:

@@ -111,7 +111,7 @@ func _bury_the_first() -> void:
 		if l == null or l.first.is_empty():
 			continue
 		var d := l.first.duplicate()
-		d.merge({"place": String(l.place), "what": String(id), "goods": _riches(5, 9), "map": false, "out": false})
+		d.merge({"place": String(l.place), "what": String(id), "goods": _riches(5, 9), "map": false, "out": false, "order": 0})
 		spots.append(d)
 
 
@@ -269,7 +269,7 @@ func _bury_more() -> int:
 	if all.is_empty():
 		return -1
 	var d: Dictionary = all[_dice.randi() % all.size()]
-	d.merge({"what": "", "goods": _riches(9, 18), "map": false, "out": false})
+	d.merge({"what": "", "goods": _riches(9, 18), "map": false, "out": false, "order": 0})
 	while spots.size() > 24: # the oldest ones that are done with
 		var old := spots.find_custom(func(s: Dictionary) -> bool: return s.out)
 		if old < 0:

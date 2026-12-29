@@ -16,7 +16,7 @@ dest_files=["res://.godot/imported/paddle_rope.obj-8c11ddc2bd412df444775c15a3741
 [params]
 
 generate_tangents=true
-generate_lods=true
+generate_lods=false
 generate_shadow_mesh=true
 generate_lightmap_uv2=false
 generate_lightmap_uv2_texel_size=0.2

@@ -60,7 +60,7 @@ func go(at: Vector3, most := 7.0, near := 0.55, backwards := false, low := false
 			player.yaw += PI
 			player.pitch = -player.pitch
 		# nobody dives backwards without this button. And low is along the floor, not down past the hole you want to go through
-		key(KEY_C, player.camera.global_position.y > at.y + (0.6 if backwards else -0.7) and (backwards or low))
+		key(KEY_C, player.camera.global_position.y > at.y + (0.6 if backwards else -0.3) and (backwards or low))
 		await get_tree().physics_frame
 		least_air = minf(least_air, player.needs.air)
 		var eyes := player.camera.global_position
@@ -269,7 +269,7 @@ func out_and_up() -> void:
 
 func bridge() -> void:
 	print("the bridge")
-	check("back on deck", await way([aboard(-3.0, 8.9, 23.0), aboard(-4.5, 11, 18.6)], 9.0) and player.mode == Player.Mode.WALK)
+	check("back on deck", await way([aboard(-3.0, 10.2, 23.0), aboard(-4.5, 11, 18.6)], 9.0) and player.mode == Player.Mode.WALK)
 	check("round to the stairs", await way([aboard(-4.5, 11, 9.0), aboard(-4.3, 11, 4.4), aboard(0.0, 11, 4.2), aboard(4.35, 11, 4.0)], 9.0))
 	check("up to the bridge", await way([aboard(4.35, 13, 8.6), aboard(1.6, 14, 10.6), aboard(1.6, 14, 13.6), aboard(-1.9, 14, 15.3)], 9.0))
 	var c := stern.get_node(^"Chart") as WreckThing
@@ -293,6 +293,9 @@ func loot() -> void:
 				if not Catalogue.GOODS.has(kind):
 					check("there is such a thing as " + kind, false)
 	check("lockers and boxes, with cloth enough for a sail", count >= 12 and cloth >= int(Catalogue.RECIPES[&"sail"].cost[&"cloth"]), "%d of them, %d cloth" % [count, cloth])
+	var light := stern.get_node(^"Torch") as WreckThing
+	light.use(player)
+	check("the head torch by the first dark doorway is yours", player.needs.has_torch and not light.usable(player))
 	var one := stern.get_node(^"LootLocker5") as WreckThing
 	var before := player.pockets.have(&"rope")
 	one.use(player)

@@ -211,9 +211,8 @@ func _tow_it(delta: float) -> void:
 		put_away()
 	elif pulling and (way.length() < load_on.size.z * 0.5 + 0.75 or _stuck_for > 0.8):
 		put_away()
-	else: # the prongs hold on to the near end
-		var along := load_on.global_basis.z * (1.0 if load_on.global_basis.z.dot(way) >= 0.0 else -1.0)
-		head.global_position = load_on.global_position + along * load_on.size.z * 0.42 + Vector3.UP * load_on.size.y * 0.5
+	else:
+		head.global_position = load_on.hook_place(way)
 		_turn_head(-way)
 
 
@@ -222,9 +221,7 @@ func _catch_big(at: Vector3, radius: float) -> void:
 		return
 	for thing in Loose.of(self).all():
 		if thing.hookable and thing.state == Carried.State.LOOSE:
-			var p := thing.global_transform.affine_inverse() * at
-			p.z -= clampf(p.z, -thing.size.z * 0.5, thing.size.z * 0.5)
-			if p.length() < radius:
+			if thing.hook_gap(at) < radius:
 				load_on = thing
 				_stuck_for = 0.0
 				thing.state = Carried.State.TOWED

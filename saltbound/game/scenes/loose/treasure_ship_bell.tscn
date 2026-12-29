@@ -1,26 +1,32 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/ship_bell.gd" id="1_66pf3"]
-[ext_resource type="Material" path="res://materials/bell.tres" id="2_wld7y"]
-[ext_resource type="ArrayMesh" path="res://assets/models/bell.obj" id="3_h3aqp"]
-[ext_resource type="Material" path="res://materials/iron.tres" id="4_blyhx"]
-[ext_resource type="ArrayMesh" path="res://assets/models/bell_clapper.obj" id="5_fy3e6"]
-[ext_resource type="Material" path="res://materials/rope.tres" id="6_scd31"]
-[ext_resource type="ArrayMesh" path="res://assets/models/bell_rope.obj" id="7_p6hth"]
-[ext_resource type="Material" path="res://materials/glint.tres" id="8_74d3r"]
+[ext_resource type="Script" path="res://scripts/ship_bell.gd" id="1_blyhx"]
+[ext_resource type="Material" path="res://materials/bell.tres" id="2_fy3e6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bell.obj" id="3_scd31"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="4_p6hth"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bell_clapper.obj" id="5_74d3r"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="6_y5eae"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bell_rope.obj" id="7_3f2jm"]
+[ext_resource type="Script" path="res://scripts/lift.gd" id="8_7kn0s"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="9_oq4yt"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="10_d6piq"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="11_agfs5"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_y5eae"]
+[sub_resource type="MultiMesh" id="MultiMesh_bbdut"]
+mesh = ExtResource("9_oq4yt")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rg5lp"]
 size = Vector3(0.424, 0.5069, 0.4216)
 
-[sub_resource type="QuadMesh" id="QuadMesh_3f2jm"]
+[sub_resource type="QuadMesh" id="QuadMesh_0hs1a"]
 size = Vector2(2, 2)
 
-[node name="ShipBell" type="RigidBody3D" unique_id=2028587856]
+[node name="ShipBell" type="RigidBody3D" unique_id=1716133736]
 freeze_mode = 1
 continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 4
-script = ExtResource("1_66pf3")
+script = ExtResource("1_blyhx")
 what = &"ship_bell"
 both = true
 held = Vector3(0, -0.36, -0.58)
@@ -31,34 +37,43 @@ kind = &"treasure_ship_bell"
 size = Vector3(0.29, 0.29, 0.29)
 density = 5.4
 slows = 0.6
-swims = true
 precious = true
 
-[node name="Look" type="Node3D" parent="." unique_id=669605155]
+[node name="Look" type="Node3D" parent="." unique_id=1416168790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14455, 0)
 
-[node name="Bell" type="MeshInstance3D" parent="Look" unique_id=1009168812]
-material_override = ExtResource("2_wld7y")
-mesh = ExtResource("3_h3aqp")
+[node name="Bell" type="MeshInstance3D" parent="Look" unique_id=1409411113]
+material_override = ExtResource("2_fy3e6")
+mesh = ExtResource("3_scd31")
 
-[node name="Clapper" type="Node3D" parent="Look" unique_id=1143598519]
+[node name="Clapper" type="Node3D" parent="Look" unique_id=1994249972]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.288, 0)
 
-[node name="Tongue" type="MeshInstance3D" parent="Look/Clapper" unique_id=740410233]
-material_override = ExtResource("4_blyhx")
-mesh = ExtResource("5_fy3e6")
+[node name="Tongue" type="MeshInstance3D" parent="Look/Clapper" unique_id=1258076884]
+material_override = ExtResource("4_p6hth")
+mesh = ExtResource("5_74d3r")
 
-[node name="Rope" type="MeshInstance3D" parent="Look/Clapper" unique_id=1506544710]
+[node name="Rope" type="MeshInstance3D" parent="Look/Clapper" unique_id=1984717859]
 visible = false
-material_override = ExtResource("6_scd31")
-mesh = ExtResource("7_p6hth")
+material_override = ExtResource("6_y5eae")
+mesh = ExtResource("7_3f2jm")
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=1051546733]
-shape = SubResource("BoxShape3D_y5eae")
+[node name="Lift" type="Node3D" parent="." unique_id=1254442088]
+script = ExtResource("8_7kn0s")
+bagfuls = 0.7
+tie = Vector3(0, 0.25345, 0)
 
-[node name="Glint" type="MeshInstance3D" parent="." unique_id=1873363035]
+[node name="Rope" type="MultiMeshInstance3D" parent="Lift" unique_id=133370495]
+material_override = ExtResource("6_y5eae")
+multimesh = SubResource("MultiMesh_bbdut")
+script = ExtResource("10_d6piq")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=766780698]
+shape = SubResource("BoxShape3D_rg5lp")
+
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=700815723]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.162208, 0)
-material_override = ExtResource("8_74d3r")
+material_override = ExtResource("11_agfs5")
 cast_shadow = 0
 custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
-mesh = SubResource("QuadMesh_3f2jm")
+mesh = SubResource("QuadMesh_0hs1a")

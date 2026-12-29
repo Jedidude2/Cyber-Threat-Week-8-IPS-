@@ -66,7 +66,8 @@ func _process(delta: float) -> void:
 	if _hint_time > 0.0 or player.velocity.length() > 1.0:
 		_hint_time += delta
 	hints.modulate.a = clampf(1.0 - (_hint_time - 16.0) / 2.0, 0.0, 1.0)
-	hints.visible = hints.modulate.a > 0.0
+	var card := get_node_or_null(^"SpeechCard") as CanvasItem # on half a screen it lies where the hints are
+	hints.visible = hints.modulate.a > 0.0 and not ((is_narrow() or is_low()) and card != null and card.visible)
 	_message_time -= delta
 	message.modulate.a = clampf(_message_time, 0.0, 1.0)
 	under.visible = player.eyes_under

@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/standing_torch.gd" id="1_yvj3d"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_ijqsj"]
+[ext_resource type="ArrayMesh" path="res://assets/models/torch_wood.obj" id="3_n4phy"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="4_wf05v"]
+[ext_resource type="ArrayMesh" path="res://assets/models/torch_rope.obj" id="5_ge8wy"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="6_8nm25"]
+[ext_resource type="ArrayMesh" path="res://assets/models/torch_cloth.obj" id="7_dt5vb"]
+[ext_resource type="PackedScene" path="res://scenes/bits/fire.tscn" id="8_oe83q"]
+[ext_resource type="Script" path="res://scripts/fire.gd" id="9_20xne"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="10_vtw2u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vqy3b"]
+size = Vector3(0.1, 1.6, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xevaf"]
+size = Vector3(0.34, 0.9, 0.34)
+
+[node name="Torch" type="Node3D" unique_id=855561921]
+script = ExtResource("1_yvj3d")
+kind = &"torch"
+
+[node name="TorchWood" type="MeshInstance3D" parent="." unique_id=1979072168]
+material_override = ExtResource("2_ijqsj")
+mesh = ExtResource("3_n4phy")
+
+[node name="TorchRope" type="MeshInstance3D" parent="." unique_id=1050984793]
+material_override = ExtResource("4_wf05v")
+mesh = ExtResource("5_ge8wy")
+
+[node name="TorchCloth" type="MeshInstance3D" parent="." unique_id=523311711]
+material_override = ExtResource("6_8nm25")
+mesh = ExtResource("7_dt5vb")
+
+[node name="Solid" type="Node3D" parent="." unique_id=793078399]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=1426213520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_vqy3b")
+
+[node name="Fire" type="Node3D" parent="." unique_id=1639263524 instance=ExtResource("8_oe83q")]
+transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, 0, 1.52, 0)
+script = ExtResource("9_20xne")
+smokes = 0.3
+reach = 7.5
+loud = -24.0
+
+[node name="Use" type="Area3D" parent="." unique_id=75870409 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("10_vtw2u")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=1027763997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+shape = SubResource("BoxShape3D_xevaf")

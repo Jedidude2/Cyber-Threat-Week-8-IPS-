@@ -177,8 +177,12 @@ func _look_after_plants() -> void:
 	_bury_stumps()
 
 
-## The same for the stumps of felled palms.
+## The same for the stumps of felled palms, and for the flax, stones and sticks you could have picked up there.
 func _bury_stumps() -> void:
+	for one: Forage in get_tree().get_nodes_in_group(&"forage"):
+		one.bury(plots.any(func(p: Plot) -> bool:
+			var spot := p.to_local(one.global_position)
+			return p.deck.covers(Vector3(spot.x, 0.0, spot.z), 0.3)))
 	for palm: Palm in get_tree().get_nodes_in_group(&"palms"):
 		if palm.state != Palm.State.STUMP and not palm.buried:
 			continue

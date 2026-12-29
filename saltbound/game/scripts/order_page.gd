@@ -8,7 +8,7 @@ var visits: Visits
 func _draw() -> void:
 	var some := visits.open_orders() if is_instance_valid(visits) else []
 	if some.is_empty():
-		Letters.write_all(self, "Nobody has asked you for anything. When a trader comes by, look for a note among their goods.", Vector2(46, 60), 27, size.x - 92.0, Letters.FADED)
+		Letters.write_all(self, "Nobody has asked you for anything. When a trader comes by, look for a note among their goods.", Vector2(46, 60), 27, size.x * 0.5 - 80.0, Letters.FADED) # on one page, not over the fold
 		return
 	var y := 30.0
 	var tall := minf((size.y - 60.0) / maxf(some.size(), 1.0), 190.0)

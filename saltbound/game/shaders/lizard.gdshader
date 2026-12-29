@@ -43,7 +43,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 c = pow(COLOR.rgb, vec3(2.2));
+	vec3 c = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2));
 	if (part < 1.5) {
 		float up = smoothstep(-0.1, 0.4, normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz).y);
 		float blot = texture(strokes, on_it.xz * vec2(3.0, 1.6)).b;

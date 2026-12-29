@@ -4,9 +4,9 @@ extends SceneTree
 ## side  low    how the screen is shared, for the pictures that come after it          one   the second player leaves
 ## hour=21.5    the time of day                                                       goods=20  fills both pairs of pockets
 ## graphics=2   how good it looks, for all of them. 3 is what everyone gets, 2 is quicker to draw
-## raft  under  menu  menu2  build  craft  land  down  far  offer  unplugged  words  feel  news  bag  meet  bagone  haul    each of these is a picture
+## raft  under  menu  menu2  build  craft  land  down  far  offer  unplugged  words  feel  news  bag  meet  bagone  haul bed    each of these is a picture
 
-const NAMES := ["raft", "under", "menu", "menu2", "build", "craft", "land", "down", "far", "offer", "unplugged", "words", "alone", "feel", "news", "bag", "meet", "bagone", "haul"]
+const NAMES := ["raft", "under", "menu", "menu2", "build", "craft", "land", "down", "far", "offer", "unplugged", "words", "alone", "feel", "news", "bag", "meet", "bagone", "haul", "bed"]
 
 var _folder := ""
 var _way := "side"
@@ -175,6 +175,15 @@ func _meet() -> void:
 	_put(one, Vector3(-1.15, 0, 1.15), -90.0, -8.0)
 	_put(two, Vector3(1.15, 0, 1.15), 90.0, -8.0)
 	await _wait(1.0)
+
+
+## One lies in a bunk and waits, and the other looks on.
+func _bed() -> void:
+	_put(two, Vector3(0.7, 0.1, 0.9), 0.0)
+	var bunk: Node3D = (world.get("ship").get("deck") as Object).call("add_thing", &"bunk", Vector2i(-1, 0), 0)
+	world.call("_lie_and_wait", bunk, two)
+	_put(one, Vector3(0.95, 0.05, 1.2), 72.0, -30.0)
+	await _wait(1.6)
 
 
 ## One has the bag open, and the other looks on.

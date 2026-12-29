@@ -7,6 +7,7 @@ extends SceneTree
 ##   boom:90  turns every boom        free:1  the anchor is up        go:x,z  speed in metres a second      turn:20  the tiller
 ##   me:x,z:yaw,pitch  puts the player there       tool:paddle       hold:use_tool  keeps a button down     press:interact
 ##   at:x,z   puts the raft there       hour:12   wind:5,2           load:x,z,kilos  something heavy
+##   shark:x,y,z:90   the raft's shark is there, turned that way        body:on   shows how others see the player
 
 var _load := Vector3.ZERO
 var _go := Vector2.ZERO
@@ -97,6 +98,13 @@ func _run() -> void:
 				continue
 			"hour", "rain", "wind":
 				root.get_node("Weather").call("pose", s[0], s[1])
+				continue
+			"body": # shows how others see the player
+				world.call("_give_a_body", me)
+				continue
+			"shark": # shows it there, measured on the raft, turned that way
+				world.shark.show()
+				world.shark.global_transform = ship.global_transform * Transform3D(Basis(Vector3.UP, deg_to_rad(float(s[2]))), _three(s[1]))
 				continue
 			"tool":
 				me.hands.give(StringName(s[1]))

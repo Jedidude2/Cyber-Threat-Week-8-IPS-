@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lift_bag.gd" id="1_lkis1"]
+[ext_resource type="Material" path="res://materials/goods.tres" id="2_rlemy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lift_ropes.obj" id="3_aalsw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lift_bag.obj" id="4_bg4b0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0y1j3"]
+size = Vector3(0.62, 0.95, 0.62)
+
+[node name="LiftBag" type="Area3D" unique_id=1772017466]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_lkis1")
+
+[node name="Ropes" type="MeshInstance3D" parent="." unique_id=168801736]
+material_override = ExtResource("2_rlemy")
+mesh = ExtResource("3_aalsw")
+
+[node name="Cloth" type="MeshInstance3D" parent="." unique_id=1767705460]
+material_override = ExtResource("2_rlemy")
+mesh = ExtResource("4_bg4b0")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=482480869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_0y1j3")

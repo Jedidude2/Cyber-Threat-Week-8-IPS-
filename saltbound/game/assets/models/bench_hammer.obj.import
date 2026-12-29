@@ -16,7 +16,7 @@ dest_files=["res://.godot/imported/bench_hammer.obj-8eb48507cd9c1bc202f2d84be49a
 [params]
 
 generate_tangents=true
-generate_lods=true
+generate_lods=false
 generate_shadow_mesh=true
 generate_lightmap_uv2=false
 generate_lightmap_uv2_texel_size=0.2

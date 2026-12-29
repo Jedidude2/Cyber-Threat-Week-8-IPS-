@@ -175,7 +175,10 @@ func _draw_tags() -> void:
 			tags.draw_colored_polygon(PackedVector2Array([at + Vector2(-4, tall * 0.62), at + Vector2(3, 2.5), at + Vector2(long - 2.5, 2.5), at + Vector2(long - 2.5, tall + 3.5), at + Vector2(3, tall + 3.5)]), paper)
 			Letters.write(tags, words, at + Vector2(4.0, 1.0), int(tall), Letters.INK, 0)
 	var y := -52.0
-	var right := tags.size.x
+	# on a low screen the top right has the help in it, so the money sits over their things instead
+	var right := theirs.position.x + theirs.takes().x if screen.low else tags.size.x
+	if screen.low:
+		y = -46.0
 	right -= Letters.write(tags, "$%d" % roundi(_money), Vector2(right, y), 42, Letters.GOLD, 12, Letters.RIGHT, true)
 	if _change_time > 0.0:
 		var fade := clampf(_change_time, 0.0, 1.0)

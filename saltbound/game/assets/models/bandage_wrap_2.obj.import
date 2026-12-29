@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c8cmnyml6f86s"
+path="res://.godot/imported/bandage_wrap_2.obj-e76decf0fa7d094e4fe34d7cba7a989e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bandage_wrap_2.obj-e76decf0fa7d094e4fe34d7cba7a989e.mesh"]
+
+source_file="res://assets/models/bandage_wrap_2.obj"
+dest_files=["res://.godot/imported/bandage_wrap_2.obj-e76decf0fa7d094e4fe34d7cba7a989e.mesh", "res://.godot/imported/bandage_wrap_2.obj-e76decf0fa7d094e4fe34d7cba7a989e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=false
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

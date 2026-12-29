@@ -365,24 +365,35 @@ func goals_in_order() -> void:
 		[&"drink", func() -> void: player.pockets.pay(Catalogue.RECIPES[&"still"].cost); ship.deck.add_thing(&"still", Vector2i(0, -1), 0)],
 		[&"spear", _drink_from_the_still],
 		[&"floor", func() -> void: player.hands.give(&"spear")],
-		[&"net", func() -> void: ship.deck.add_floor(&"floor", Vector2i(1, 0))],
-		[&"guard", func() -> void: ship.deck.add_floor(&"net", Vector2i(-1, -2))],
+		[&"axe", func() -> void: ship.deck.add_floor(&"floor", Vector2i(1, 0))],
 		[&"shark", func() -> void: _shark_is(Shark.State.CIRCLE); ship.deck.floors[Vector2i(1, 0)].bitten(); world.shark.bit.emit(Vector2i(1, 0))], # it bites, so that comes first
 		[&"mend", func() -> void: _shark_is(Shark.State.AWAY)], # it has gone for now, so there are other things to do
 		[&"shark", func() -> void: _shark_is(Shark.State.CIRCLE)],
 		[&"mend", func() -> void: world.shark.driven_off.emit(player)],
-		[&"guard", func() -> void: ship.deck.floors[Vector2i(1, 0)].mend(); player.mended.emit()],
-		[&"locker", func() -> void: ship.deck.guard(Vector2i(1, 0))],
-		[&"bunk", func() -> void: ship.deck.add_thing(&"locker", Vector2i(-1, -1), 0)],
-		[&"raft_16", func() -> void: ship.deck.add_thing(&"bunk", Vector2i(1, 0), 0)],
-		[&"raft_25", func() -> void: for x in range(-2, 2): for y in range(1, 4): ship.deck.add_floor(&"floor", Vector2i(x, y))],
-		[&"home", func() -> void: for x in range(-3, 3): for y in range(4, 6): ship.deck.add_floor(&"floor", Vector2i(x, y))],
+		[&"axe", func() -> void: ship.deck.floors[Vector2i(1, 0)].mend(); player.mended.emit()],
+		[&"fell", func() -> void: player.hands.give(&"axe")],
+		[&"rod", func() -> void: (get_tree().get_first_node_in_group(&"palms") as Palm).state = Palm.State.STUMP],
+		[&"fish", func() -> void: player.hands.give(&"rod")],
+		[&"grill", func() -> void: Crew.of(player).fish[&"coral_trout"] = {"kilos": 2.0, "by": 0}],
+		[&"cook", func() -> void: ship.deck.add_thing(&"grill", Vector2i(-1, -1), 0)],
+		[&"locker", func() -> void: player.pockets.add_all({&"grilled_fish": 1})],
+		[&"bunk", func() -> void: ship.deck.add_thing(&"locker", Vector2i(-1, 0), 0)],
+		[&"net", func() -> void: ship.deck.add_thing(&"bunk", Vector2i(1, 0), 0)],
+		[&"guard", func() -> void: ship.deck.add_floor(&"net", Vector2i(-1, -2))],
+		[&"raft_16", func() -> void: ship.deck.guard(Vector2i(1, 0))],
+		[&"paddle", func() -> void: for x in range(-2, 2): for y in range(1, 4): ship.deck.add_floor(&"floor", Vector2i(x, y))],
+		[&"travel", func() -> void: player.hands.give(&"paddle")],
 	]
 	for step: Array in steps:
 		await (step[1] as Callable).call()
 		await next(step[0])
-	check("each one done is ticked off out loud", chimes[0] == 14, "%d ticks" % chimes[0])
-	check("the last line says it is a home", g.now.contains("home"), "%s / %s" % [g.now, g.how])
+	check("each one done is ticked off out loud", chimes[0] == 20, "%d ticks" % chimes[0])
+	var mute: Array[StringName] = []
+	for id in Goals.LIST:
+		var words := g._word_it(id)
+		if words[0] == "" or words[1] == "" or not Goals.TITLES.has(id):
+			mute.append(id)
+	check("every other goal has words as well, and a line in the book", mute.is_empty(), "%d goals %s" % [Goals.LIST.size(), mute])
 
 
 ## Waits for the next goal and checks that it is the right one.
@@ -426,12 +437,12 @@ func goals_done_early() -> void:
 	check("still on the hook, without a fuss", player.goals.which == &"hook" and chimes[0] == 0)
 	player.hooked.emit(null)
 	player.grabbed.emit(null)
-	await next(&"net")
+	await next(&"axe")
 	check("goals already done are skipped quietly", chimes[0] == 1, "%d ticks" % chimes[0])
 	var kept := player.goals.pack()
 	Saves.in_tests_too = true
 	world.saves.save_now()
 	await fresh()
-	await next(&"net")
+	await next(&"axe")
 	check("and stay done when you come back", player.goals.pack().done.size() >= kept.done.size(), str(player.goals.pack().done))
 	Saves.in_tests_too = false

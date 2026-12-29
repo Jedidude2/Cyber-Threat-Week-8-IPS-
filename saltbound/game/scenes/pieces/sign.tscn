@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/sign_board.gd" id="1_3c44y"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_xeu44"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sign_wood.obj" id="3_7e1c6"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="4_5y3kd"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sign_fish.obj" id="5_wubc4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sign_arrow.obj" id="6_ufidb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sign_sun.obj" id="7_bw558"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sign_anchor.obj" id="8_g6imx"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="9_skl8v"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5hnuw"]
+size = Vector3(0.1, 1.36, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ejatg"]
+size = Vector3(0.74, 0.56, 0.2)
+
+[node name="Sign" type="Node3D" unique_id=615819707]
+script = ExtResource("1_3c44y")
+kind = &"sign"
+
+[node name="SignWood" type="MeshInstance3D" parent="." unique_id=1699308244]
+material_override = ExtResource("2_xeu44")
+mesh = ExtResource("3_7e1c6")
+
+[node name="Solid" type="Node3D" parent="." unique_id=1273388749]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=1132541660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+shape = SubResource("BoxShape3D_5hnuw")
+
+[node name="Fish" type="MeshInstance3D" parent="." unique_id=586420899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.072, 0)
+material_override = ExtResource("4_5y3kd")
+cast_shadow = 0
+mesh = ExtResource("5_wubc4")
+
+[node name="Arrow" type="MeshInstance3D" parent="." unique_id=1340947787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.072, 0)
+visible = false
+material_override = ExtResource("4_5y3kd")
+cast_shadow = 0
+mesh = ExtResource("6_ufidb")
+
+[node name="Sun" type="MeshInstance3D" parent="." unique_id=1718523692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.072, 0)
+visible = false
+material_override = ExtResource("4_5y3kd")
+cast_shadow = 0
+mesh = ExtResource("7_bw558")
+
+[node name="Anchor" type="MeshInstance3D" parent="." unique_id=1076893321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.072, 0)
+visible = false
+material_override = ExtResource("4_5y3kd")
+cast_shadow = 0
+mesh = ExtResource("8_g6imx")
+
+[node name="Use" type="Area3D" parent="." unique_id=1162593169 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("9_skl8v")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=1085325773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0.03)
+shape = SubResource("BoxShape3D_ejatg")

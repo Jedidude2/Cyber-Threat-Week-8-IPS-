@@ -35,9 +35,10 @@ func run() -> void:
 				how.append("in" + (" backwards" if backwards else ""))
 			if not await go(a, 6.0, 0.6, not backwards):
 				how.append("out" + ("" if backwards else " backwards"))
-		if not await go(b, 7.0, 0.6, false, true):
-			how.append("in, low")
-		if not await go(a, 7.0, 0.6, false, true):
-			how.append("out, low")
+		if absf(WAYS[title][0].y - WAYS[title][1].y) < 1.9: # not up and down the stairs, where nobody would dive to get up
+			if not await go(b, 7.0, 0.6, false, true):
+				how.append("in, low")
+			if not await go(a, 7.0, 0.6, false, true):
+				how.append("out, low")
 		await ticks(20)
 		check(title, how.is_empty(), "both ways" if how.is_empty() else "stuck: " + ", ".join(how))

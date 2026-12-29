@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/thing.gd" id="1_wd54b"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_ixlbf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/flagpole_wood.obj" id="3_3pjj2"]
+[ext_resource type="Material" path="res://materials/flag.tres" id="4_10nhn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/flag.obj" id="5_8tvsp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2j7rb"]
+size = Vector3(0.1, 2.9, 0.1)
+
+[node name="Flagpole" type="Node3D" unique_id=2123723228]
+script = ExtResource("1_wd54b")
+kind = &"flagpole"
+
+[node name="FlagpoleWood" type="MeshInstance3D" parent="." unique_id=85934798]
+material_override = ExtResource("2_ixlbf")
+mesh = ExtResource("3_3pjj2")
+
+[node name="Solid" type="Node3D" parent="." unique_id=1715421863]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=852679368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+shape = SubResource("BoxShape3D_2j7rb")
+
+[node name="Flag" type="MeshInstance3D" parent="." unique_id=1371882335]
+transform = Transform3D(0.9135454, 0, -0.40673664, 0, 1, 0, 0.40673664, 0, 0.9135454, 0.03, 2.86, 0)
+material_override = ExtResource("4_10nhn")
+cast_shadow = 2
+mesh = ExtResource("5_8tvsp")

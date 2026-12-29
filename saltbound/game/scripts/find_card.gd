@@ -2,7 +2,7 @@ class_name FindCard
 extends Control
 ## A short card on the finder's own screen: what it is, and how many of the eight that makes.
 
-const SHOWS := 4.6 ## seconds
+const SHOWS := 3.0 ## seconds, as long as the thing is up in front of your eyes
 const LATE := 0.75 ## it waits until the thing is up in front of your eyes
 
 @export var hud: Hud
@@ -62,4 +62,4 @@ func _place() -> void:
 	var fits := minf(minf(size.x / 660.0, size.y / 560.0), 1.0)
 	_box.scale = Vector2.ONE * fits * lerpf(0.86, 1.0, on)
 	_box.pivot_offset = _box.size * Vector2(0.5, 1.0)
-	_box.position = Vector2((size.x - _box.size.x) * 0.5, size.y * 0.905 - _box.size.y + (1.0 - on) * 26.0)
+	_box.position = Vector2((size.x - _box.size.x) * 0.5, size.y * (0.80 if size.x < Hud.NARROW else 0.905) - _box.size.y + (1.0 - on) * 26.0)

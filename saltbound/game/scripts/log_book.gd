@@ -230,8 +230,10 @@ func _known(kind: StringName) -> bool:
 func _draw_grid(on: Control) -> void:
 	var list := _list()
 	var found := list.filter(func(k: StringName) -> bool: return _known(k)).size()
-	on.draw_string(_marker, Vector2(-528, -262), "%d of %d" % [found, list.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 44, INK)
-	on.draw_string(_label, Vector2(-390, -264), "caught" if tab == 0 else "found", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, FADED)
+	var count := "%d of %d" % [found, list.size()]
+	on.draw_string(_marker, Vector2(-528, -262), count, HORIZONTAL_ALIGNMENT_LEFT, -1, 44, INK)
+	var after := -528.0 + _marker.get_string_size(count, HORIZONTAL_ALIGNMENT_LEFT, -1, 44).x + 16.0
+	on.draw_string(_label, Vector2(after, -264), "caught" if tab == 0 else "found", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, FADED)
 	var rows := ceili(list.size() / float(COLUMNS))
 	var cell := Vector2(172, minf(530.0 / rows, 168.0))
 	for i in list.size():

@@ -603,6 +603,9 @@ def grips(arm):
     small = {f: (a + 6, m + 14, t + 8) for f, (a, m, t) in G.LIKE.items()}
     pose, middle, way = G.wrap(hand, 0.0125, 14, tris, like=small, downs=(-0.072, -0.078, -0.084), first=first, thumb_at=0.024)
     out["fist"] = (pose, G.frame(middle, way))
+    some = {"Index": (38, 50, 30), "Middle": (46, 54, 34), "Ring": (54, 54, 34), "Little": (62, 48, 32)}
+    pose, middle, way = G.wrap(hand, 0.0225, 14, tris, like=some, downs=(-0.068, -0.076, -0.084), first=(24, -6, 8, 20, -8), thumb_at=0.034, thumb_like=(20, -4, 6, 18, 0), pull=(0.4, 1, 1))
+    out["fore"] = (pose, G.frame(middle, way))
     wide = {"Index": (24, 42, 24), "Middle": (30, 46, 28), "Ring": (36, 46, 28), "Little": (42, 42, 26)}
     pose, middle, way = G.wrap(hand, 0.0350, 16, tris, like=wide, downs=(-0.070, -0.078, -0.086), first=(24, -6, 8, 20, -8), thumb_at=0.036, thumb_like=(20, -4, 6, 18, 0), pull=(0.5, 1, 1))
     out["thick"] = (pose, G.frame(middle, way))

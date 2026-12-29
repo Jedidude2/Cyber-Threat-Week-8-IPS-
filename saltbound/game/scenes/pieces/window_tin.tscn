@@ -4,30 +4,30 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/window_tin.obj" id="2_3byiu"]
 [ext_resource type="Material" path="res://materials/wood.tres" id="3_rfdu8"]
 [ext_resource type="ArrayMesh" path="res://assets/models/window_tin_wood.obj" id="4_tb1pm"]
-[ext_resource type="Material" path="res://materials/pane.tres" id="5_ls1do"]
+[ext_resource type="Material" path="res://materials/window_pane.tres" id="5_ls1do"]
 [ext_resource type="ArrayMesh" path="res://assets/models/window_glass.obj" id="6_eunb2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_63yei"]
 size = Vector3(1.38, 2.35, 0.11)
 
-[node name="WindowTin" type="Node3D" unique_id=888754677]
+[node name="WindowTin" type="Node3D" unique_id=945957957]
 
-[node name="Look1" type="Node3D" parent="." unique_id=1724718915]
+[node name="Look1" type="Node3D" parent="." unique_id=1506039615]
 
-[node name="WindowTin" type="MeshInstance3D" parent="Look1" unique_id=570443298]
+[node name="WindowTin" type="MeshInstance3D" parent="Look1" unique_id=1873967227]
 material_override = ExtResource("1_uvmgy")
 mesh = ExtResource("2_3byiu")
 
-[node name="WindowTinWood" type="MeshInstance3D" parent="Look1" unique_id=1486511826]
+[node name="WindowTinWood" type="MeshInstance3D" parent="Look1" unique_id=301852640]
 material_override = ExtResource("3_rfdu8")
 mesh = ExtResource("4_tb1pm")
 
-[node name="WindowGlass" type="MeshInstance3D" parent="Look1" unique_id=1130069333]
+[node name="WindowGlass" type="MeshInstance3D" parent="Look1" unique_id=2104984078]
 material_override = ExtResource("5_ls1do")
 mesh = ExtResource("6_eunb2")
 
-[node name="Solid" type="Node3D" parent="." unique_id=1538543732]
+[node name="Solid" type="Node3D" parent="." unique_id=671766896]
 
-[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=1647374675]
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=539603093]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 shape = SubResource("BoxShape3D_63yei")

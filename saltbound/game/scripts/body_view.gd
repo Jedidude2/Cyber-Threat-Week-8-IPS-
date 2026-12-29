@@ -118,7 +118,7 @@ func _draw() -> void:
 	draw_polyline(line, Letters.PAPER, 3.0, true)
 	draw_circle(foot + Vector2(0, -0.880) * tall, tall * 0.072, Color(Letters.PAPER, 0.16))
 	draw_arc(foot + Vector2(0, -0.880) * tall, tall * 0.072, 0.0, TAU, 40, Letters.PAPER, 3.0, true)
-	var spots := {&"head": Vector2(0, 0.965), &"face": Vector2(0, 0.885), &"body": Vector2(0, 0.660), &"legs": Vector2(0, 0.330), &"feet": Vector2(0, 0.045), &"hands": Vector2(0.17, 0.450), &"back": Vector2(-0.13, 0.700)}
+	var spots := {&"head": Vector2(0, 0.965), &"face": Vector2(0, 0.885), &"body": Vector2(0, 0.660), &"legs": Vector2(0, 0.330), &"feet": Vector2(0, 0.045), &"hands": Vector2(0.17, 0.450), &"back": Vector2(-0.13, 0.700), &"light": Vector2(0.11, 0.965)}
 	for part: StringName in spots:
 		if _worn.has(part):
 			var big := tall * (0.20 if part in [&"body", &"legs"] else 0.13)

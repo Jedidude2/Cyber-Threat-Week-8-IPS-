@@ -5,18 +5,26 @@ extends Node3D
 ## The first time something new is drawn the graphics card has to get ready for it. In a browser that can stop the game
 ## for half a second, just as you put your first net down, so it is better to get it over with before anyone is playing.
 ## Each kind of paint has to be made ready four times: with the lantern's light on it and without, above water and below.
+## There are hundreds of them, so it goes in small lots with a line of words that says how far it is. The lots get bigger by
+## themselves on a quick computer, or when the graphics card still knows them all from last time.
 ## ./test.sh hitch  shows whether anything was forgotten.
 
 const FOLDERS: Array[String] = ["pieces", "adrift", "house", "catch", "loose", "treasure"] ## everything in these is drawn once
 const PICTURES := 2 ## how many pictures to draw it in, each way
+const LOT := 6 ## how many things to draw in the first lot
+const QUICK := 110 ## milliseconds longer than with nothing new. After a quicker lot than this, the next one is twice as big
+const SLOW := 380 ## and after a slower one it is half as big, or the words on the screen would hardly move
 const ANYWHERE := 9999.0 ## makes it count as in view, and in the light, wherever it is
 const AHEAD := 25.0 ## metres in front of the camera, well out of the lantern's light
 
+static var at_work := false ## the screen is still black, so nothing should happen yet
 static var _kept: Dictionary[String, Resource] = {} # or the graphics card would forget them all again
 
 var _lit := Node3D.new()
 var _unlit := Node3D.new()
 var _seen := {} # kinds of paint that have had their turn
+var _waiting: Array[Array] = [] # what is still to be drawn: the thing, and whose child it becomes
+var _words := Label.new()
 
 @onready var world: World = get_parent()
 
@@ -26,7 +34,16 @@ func _ready() -> void:
 		queue_free()
 		return
 	process_mode = Node.PROCESS_MODE_ALWAYS # in a browser the game stands still behind the title page
-	world.hud.fader.modulate.a = 1.0
+	at_work = true
+	var hud := world.hud
+	hud.fader.modulate.a = 1.0
+	_words.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_words.add_theme_font_size_override(&"font_size", 30)
+	_words.add_theme_color_override(&"font_color", Color(0.93, 0.88, 0.76))
+	hud.fader.add_child(_words)
+	_say(0.0)
 	await get_tree().process_frame # nothing may be added to the world while it is still being put together
 	add_child(_lit)
 	world.player.camera.add_child(_unlit)
@@ -34,10 +51,14 @@ func _ready() -> void:
 	for home: Node3D in [_lit, _unlit]:
 		home.scale = Vector3.ONE * 0.001
 	_copy(world) # the island, the hands, the mast. Any of it may first be seen from somewhere darker, or brighter
+	var since := Time.get_ticks_msec()
 	for folder in FOLDERS:
 		for file in ResourceLoader.list_directory("res://scenes/%s" % folder):
 			if file.ends_with(".tscn"):
 				_copy_scene("res://scenes/%s/%s" % [folder, file])
+				if Time.get_ticks_msec() - since > QUICK:
+					await get_tree().process_frame
+					since = Time.get_ticks_msec()
 	var boards := _keep("res://assets/models/deck_a.obj") as Mesh
 	for paint: String in ["ghost", "ghost_no"]:
 		_show(boards, _keep("res://materials/%s.tres" % paint))
@@ -45,23 +66,86 @@ func _ready() -> void:
 	_show_many(_keep("res://scenes/bits/drops.res") as Mesh, null, true, true)
 	_show_many(_keep("res://scenes/bits/chips.res") as Mesh, null, true, true)
 	_show_many(_keep("res://scenes/bits/dust.res") as Mesh, null, true, true)
-	for i in PICTURES:
-		await get_tree().process_frame
-	var hud := world.hud
-	world.set_process(false) # they would put this back to how it should be
+	_show_many(_keep("res://scenes/bits/air_bubble.res") as Mesh, null, true, true)
+	world.set_process(false) # they would put the light back to how it should be
 	hud.set_process(false)
-	world.player.camera.environment = world.below
 	(hud.hurt.material as ShaderMaterial).set_shader_parameter(&"amount", 0.01)
-	hud.under.show()
-	hud.hurt.show()
-	for i in PICTURES + 1:
-		await get_tree().process_frame
+	await _draw([])
+	var usual := await _draw([]) # how long it takes on this computer with nothing new in it
+	var all := _waiting.size()
+	var lot := LOT
+	while not _waiting.is_empty():
+		var now := _waiting.slice(maxi(0, _waiting.size() - lot))
+		_waiting.resize(_waiting.size() - now.size())
+		var longer := await _draw(now) - usual
+		if longer < maxi(QUICK, usual):
+			lot *= 2
+		elif longer > maxi(SLOW, usual * 2):
+			lot = maxi(lot / 2, 4)
+		_say(1.0 - float(_waiting.size()) / all)
+	world.player.camera.environment = null
+	hud.under.hide()
+	hud.hurt.hide()
+	await _open_the_bag()
 	world.set_process(true)
 	hud.set_process(true)
-	world.player.camera.environment = null
+	_words.queue_free()
 	_unlit.queue_free()
 	queue_free()
+	at_work = false
 	hud.fade(0.0, 0.5)
+
+
+## The person on the page for clothes stands in a light of their own. Nobody sees or hears this.
+func _open_the_bag() -> void:
+	var bag := BagScreen.of(world.player)
+	var page_before := bag.now
+	var quiet := AudioServer.is_bus_mute(0)
+	AudioServer.set_bus_mute(0, true)
+	bag.process_mode = Node.PROCESS_MODE_ALWAYS
+	bag.modulate.a = 0.02
+	for page in BagScreen.PAGES:
+		bag.open_at(page)
+		for i in 150: # until the person has been read from the disk
+			await get_tree().process_frame
+			if bag.find_children("*", "BodyView", true, false).all(func(v: Node) -> bool: return not (v as Control).is_visible_in_tree() or v.get(&"_body") != null):
+				break
+		for i in PICTURES * 2:
+			await get_tree().process_frame
+	bag.close()
+	bag.now = page_before
+	bag.modulate.a = 1.0
+	bag.process_mode = Node.PROCESS_MODE_INHERIT
+	AudioServer.set_bus_mute(0, quiet)
+
+
+func _exit_tree() -> void:
+	at_work = false
+	for one in _waiting:
+		(one[0] as Node).free()
+	_waiting.clear()
+
+
+## Draws these for a moment, above water and below. Gives back how many milliseconds that took.
+func _draw(things: Array) -> int:
+	var from := Time.get_ticks_msec()
+	for one: Array in things:
+		(one[1] as Node3D).add_child(one[0])
+		if one[0] is CPUParticles3D or one[0] is GPUParticles3D:
+			(one[0] as Node).set(&"emitting", true)
+	for under: bool in [false, true]:
+		world.player.camera.environment = world.below if under else null
+		world.hud.under.visible = under
+		world.hud.hurt.visible = under
+		for i in PICTURES:
+			await get_tree().process_frame
+	for one: Array in things:
+		(one[0] as Node).queue_free()
+	return Time.get_ticks_msec() - from
+
+
+func _say(part: float) -> void:
+	_words.text = "Getting everything ready, %d%%\nThis takes longest the first time" % roundi(part * 100.0)
 
 
 func _copy_scene(path: String) -> void:
@@ -84,8 +168,6 @@ func _copy(from: Node) -> void:
 			for home: Node3D in [_lit, _unlit]:
 				var other := n.duplicate(0) as GeometryInstance3D # without its script
 				other.visible = true
-				if other is CPUParticles3D or other is GPUParticles3D:
-					other.set(&"emitting", true)
 				_put(other, home)
 
 
@@ -148,4 +230,4 @@ func _show_many(mesh: Mesh, paint: Material, coloured: bool, more: bool, shadow 
 func _put(m: GeometryInstance3D, home: Node3D) -> void:
 	if home == _lit:
 		m.extra_cull_margin = ANYWHERE
-	home.add_child(m)
+	_waiting.append([m, home])

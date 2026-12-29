@@ -46,7 +46,7 @@ func _process(delta: float) -> void:
 	var beside := _rod.state == RodTool.State.BESIDE
 	words.visible = beside and not hud.use_label.visible and not player.controls.in_list
 	if beside:
-		words.text = "[%s]  Lift it out" % player.controls.button_name(&"interact") if _rod._in_reach(player) else "Go and get it"
+		words.text = "[%s]  Lift it out" % player.controls.button_name(&"interact") if _rod.can_lift(player) else "Go and get it"
 	visible = _shown > 0.0 or beside or _rod.state == RodTool.State.SWINGING
 	if visible:
 		queue_redraw()

@@ -1,497 +1,583 @@
-[gd_scene format=3]
+[gd_scene format=4]
 
-[ext_resource type="Script" path="res://scripts/player.gd" id="1_6ptwb"]
-[ext_resource type="Script" path="res://scripts/player_input.gd" id="2_8pj6w"]
-[ext_resource type="Script" path="res://scripts/player_sounds.gd" id="3_08upi"]
-[ext_resource type="Script" path="res://scripts/pockets.gd" id="4_4tsya"]
-[ext_resource type="Script" path="res://scripts/needs.gd" id="5_68qdx"]
-[ext_resource type="Script" path="res://scripts/builder.gd" id="6_ccnn6"]
-[ext_resource type="Script" path="res://scripts/goals.gd" id="7_mcvyg"]
-[ext_resource type="Script" path="res://scripts/outfit.gd" id="8_ealyq"]
-[ext_resource type="Script" path="res://scripts/hands.gd" id="9_qms75"]
-[ext_resource type="Material" path="res://materials/iron_held.tres" id="10_1lovq"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hook_iron.obj" id="11_0usgs"]
-[ext_resource type="Material" path="res://materials/rope_held.tres" id="12_c7iw1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hook_rope.obj" id="13_fccsy"]
-[ext_resource type="Material" path="res://materials/wood_held.tres" id="14_e4c5e"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_wood.obj" id="15_72noi"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_iron.obj" id="16_0j382"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_rope.obj" id="17_b3jfe"]
-[ext_resource type="Material" path="res://materials/scuffed_held.tres" id="18_gvigm"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_loop.obj" id="19_5ej1x"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_tie.obj" id="20_tlfvf"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_band.obj" id="21_i18u8"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_web.obj" id="22_46bxm"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hammer_wood.obj" id="23_llmf1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hammer_iron.obj" id="24_qywrh"]
-[ext_resource type="Material" path="res://materials/fabric_held.tres" id="25_jopkk"]
-[ext_resource type="ArrayMesh" path="res://assets/models/bandage_roll.obj" id="26_5l1xu"]
-[ext_resource type="ArrayMesh" path="res://assets/models/tongs.obj" id="27_inwxp"]
-[ext_resource type="Material" path="res://materials/bar_held.tres" id="28_eb62r"]
-[ext_resource type="ArrayMesh" path="res://assets/models/bar.obj" id="29_5tfe1"]
-[ext_resource type="Material" path="res://materials/bench_hammer_held.tres" id="30_tfrof"]
-[ext_resource type="ArrayMesh" path="res://assets/models/bench_hammer.obj" id="31_vsqmb"]
-[ext_resource type="Material" path="res://materials/bench_knife_held.tres" id="32_8cesh"]
-[ext_resource type="ArrayMesh" path="res://assets/models/bench_knife.obj" id="33_uew4u"]
-[ext_resource type="Material" path="res://materials/rod_scuffed_held.tres" id="34_3thuw"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rod_blank.obj" id="35_44dms"]
-[ext_resource type="Material" path="res://materials/rod_rope_held.tres" id="36_36p4m"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rod_rope.obj" id="37_1nht2"]
-[ext_resource type="Material" path="res://materials/rod_iron_held.tres" id="38_kkgei"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rod_iron.obj" id="39_r8o87"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rod_crank.obj" id="40_w8noa"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rod_knob.obj" id="41_3l24j"]
-[ext_resource type="ArrayMesh" path="res://assets/models/paddle_wood.obj" id="42_drj81"]
-[ext_resource type="ArrayMesh" path="res://assets/models/paddle_rope.obj" id="43_4em36"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="44_yc32c"]
-[ext_resource type="Material" path="res://materials/rope.tres" id="45_nswu7"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gun_wood.obj" id="46_p5nqv"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gun_iron.obj" id="47_1pym2"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gun_rope.obj" id="48_pgdua"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gun_rubber.obj" id="49_bbgjx"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gun_shaft.obj" id="50_6n82y"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gun_band.obj" id="51_gjsjf"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gun_wire.obj" id="52_xxg78"]
-[ext_resource type="Material" path="res://materials/axe_wood_held.tres" id="53_tnpkv"]
-[ext_resource type="ArrayMesh" path="res://assets/models/axe_wood.obj" id="54_ep0wi"]
-[ext_resource type="Material" path="res://materials/axe_iron_held.tres" id="55_tpmi1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/axe_iron.obj" id="56_7ehci"]
-[ext_resource type="Material" path="res://materials/axe_edge_held.tres" id="57_j7i68"]
-[ext_resource type="ArrayMesh" path="res://assets/models/axe_edge.obj" id="58_6nj3f"]
-[ext_resource type="Material" path="res://materials/axe_rope_held.tres" id="59_k8oxv"]
-[ext_resource type="ArrayMesh" path="res://assets/models/axe_rope.obj" id="60_4cgac"]
-[ext_resource type="Material" path="res://materials/spade_held.tres" id="61_r7b2j"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spade.obj" id="62_bjhuq"]
-[ext_resource type="Material" path="res://materials/loose_sand_held.tres" id="63_jwvtp"]
-[ext_resource type="ArrayMesh" path="res://assets/models/sand_heap.obj" id="64_1w2jg"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rope_coil.obj" id="65_c740o"]
-[ext_resource type="Script" path="res://scripts/arm.gd" id="66_e2o4r"]
-[ext_resource type="Material" path="res://materials/arm_skin_held.tres" id="67_tj70q"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_tips.res" id="68_wvc5d"]
-[ext_resource type="Skin" path="res://scenes/people/arm_bones.res" id="69_27c74"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_palm.res" id="70_68nro"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_fore.res" id="71_frm6w"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_elbow.res" id="72_xdd7v"]
-[ext_resource type="Material" path="res://materials/arm_gear_held.tres" id="73_lapqr"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_work_gloves.res" id="74_dygpo"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_work_shirt.res" id="75_vso6i"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_watch.res" id="76_20122"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_cord.res" id="77_apmd0"]
-[ext_resource type="Material" path="res://materials/arm_suit_held.tres" id="78_slfds"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_mesh_gloves.res" id="79_7ey6w"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_wetsuit.res" id="80_abqxg"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_shark_suit.res" id="81_6pxcr"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/arm_tyre_vest.res" id="82_uifsl"]
-[ext_resource type="Script" path="res://scripts/hook_tool.gd" id="83_xbcgd"]
-[ext_resource type="Material" path="res://materials/iron.tres" id="84_wmsk0"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="85_4ofje"]
-[ext_resource type="Script" path="res://scripts/rope_line.gd" id="86_iee07"]
-[ext_resource type="Script" path="res://scripts/spear_tool.gd" id="87_rbo1h"]
-[ext_resource type="Script" path="res://scripts/spear_shaft.gd" id="88_hhfsc"]
-[ext_resource type="Material" path="res://materials/wood_wet.tres" id="89_4sdvf"]
-[ext_resource type="Material" path="res://materials/iron_wet.tres" id="90_xam8b"]
-[ext_resource type="Material" path="res://materials/rope_wet.tres" id="91_xy0l7"]
-[ext_resource type="Material" path="res://materials/scuffed_wet.tres" id="92_um52d"]
-[ext_resource type="Material" path="res://materials/spear_line.tres" id="93_oke0v"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/line_bit.res" id="94_w5oev"]
-[ext_resource type="Script" path="res://scripts/spear_line.gd" id="95_5uixd"]
-[ext_resource type="Script" path="res://scripts/bandage_tool.gd" id="96_p6pc0"]
-[ext_resource type="Script" path="res://scripts/bench_work.gd" id="97_god42"]
-[ext_resource type="Script" path="res://scripts/rod_tool.gd" id="98_m4v07"]
-[ext_resource type="Material" path="res://materials/fishing_line.tres" id="99_3rsyo"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/line.res" id="100_5lhw1"]
-[ext_resource type="Script" path="res://scripts/fishing_line.gd" id="101_cwl8n"]
-[ext_resource type="Material" path="res://materials/ripple.tres" id="102_wtpuy"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/ripple.res" id="103_kp546"]
-[ext_resource type="Script" path="res://scripts/ripples.gd" id="104_8ddhv"]
-[ext_resource type="Material" path="res://materials/scuffed.tres" id="105_ypfsk"]
-[ext_resource type="ArrayMesh" path="res://assets/models/float_cork.obj" id="106_h8fhv"]
-[ext_resource type="ArrayMesh" path="res://assets/models/float_hook.obj" id="107_1776x"]
-[ext_resource type="ArrayMesh" path="res://assets/models/float_line.obj" id="108_b6n08"]
-[ext_resource type="ArrayMesh" path="res://assets/models/bait_fish.obj" id="109_gik8q"]
-[ext_resource type="ArrayMesh" path="res://assets/models/bait_crab.obj" id="110_4cvqp"]
-[ext_resource type="Script" path="res://scripts/use_spot.gd" id="111_cev0d"]
-[ext_resource type="Script" path="res://scripts/paddle_tool.gd" id="112_4tr32"]
-[ext_resource type="Material" path="res://materials/swirl.tres" id="113_calqp"]
-[ext_resource type="Script" path="res://scripts/spear_gun_tool.gd" id="114_2tnnx"]
-[ext_resource type="Script" path="res://scripts/axe_tool.gd" id="115_q60f8"]
-[ext_resource type="Material" path="res://materials/ghost.tres" id="116_hsoij"]
-[ext_resource type="Script" path="res://scripts/spade_tool.gd" id="117_txvuj"]
-[ext_resource type="Script" path="res://scripts/map_tool.gd" id="118_446j8"]
-[ext_resource type="Material" path="res://materials/map_paper.tres" id="119_nrd1h"]
-[ext_resource type="Script" path="res://scripts/map_sheet.gd" id="120_il6c1"]
-[ext_resource type="Script" path="res://scripts/first_aid.gd" id="121_nqgeo"]
-[ext_resource type="Script" path="res://scripts/edges.gd" id="122_eacfl"]
-[ext_resource type="Script" path="res://scripts/queasy.gd" id="123_2t4xi"]
-[ext_resource type="Script" path="res://scripts/sleeper.gd" id="124_4ybkv"]
-[ext_resource type="Script" path="res://scripts/feel.gd" id="125_c0ija"]
-[ext_resource type="Script" path="res://scripts/nerves.gd" id="126_uc5i5"]
-[ext_resource type="Script" path="res://scripts/fish_string.gd" id="127_gl364"]
-[ext_resource type="Script" path="res://scripts/mate.gd" id="128_64ww5"]
-[ext_resource type="Script" path="res://scripts/flinch.gd" id="129_r0x2e"]
-[ext_resource type="Script" path="res://scripts/wits.gd" id="130_wgof3"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_qms75"]
+[ext_resource type="Script" path="res://scripts/player_input.gd" id="2_1lovq"]
+[ext_resource type="Script" path="res://scripts/player_sounds.gd" id="3_0usgs"]
+[ext_resource type="Script" path="res://scripts/pockets.gd" id="4_c7iw1"]
+[ext_resource type="Script" path="res://scripts/needs.gd" id="5_fccsy"]
+[ext_resource type="Script" path="res://scripts/builder.gd" id="6_e4c5e"]
+[ext_resource type="Script" path="res://scripts/goals.gd" id="7_72noi"]
+[ext_resource type="Script" path="res://scripts/outfit.gd" id="8_0j382"]
+[ext_resource type="Script" path="res://scripts/hands.gd" id="9_b3jfe"]
+[ext_resource type="Material" path="res://materials/iron_held.tres" id="10_gvigm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hook_iron.obj" id="11_5ej1x"]
+[ext_resource type="Material" path="res://materials/rope_held.tres" id="12_tlfvf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hook_rope.obj" id="13_i18u8"]
+[ext_resource type="Material" path="res://materials/wood_held.tres" id="14_46bxm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_wood.obj" id="15_llmf1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_iron.obj" id="16_qywrh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_rope.obj" id="17_jopkk"]
+[ext_resource type="Material" path="res://materials/scuffed_held.tres" id="18_5l1xu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_loop.obj" id="19_inwxp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_tie.obj" id="20_eb62r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_band.obj" id="21_5tfe1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_web.obj" id="22_tfrof"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hammer_wood.obj" id="23_vsqmb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hammer_iron.obj" id="24_8cesh"]
+[ext_resource type="Material" path="res://materials/fabric_held.tres" id="25_uew4u"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bandage_roll.obj" id="26_3thuw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tongs.obj" id="27_44dms"]
+[ext_resource type="Material" path="res://materials/bar_held.tres" id="28_36p4m"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bar.obj" id="29_1nht2"]
+[ext_resource type="Material" path="res://materials/bench_hammer_held.tres" id="30_kkgei"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bench_hammer.obj" id="31_r8o87"]
+[ext_resource type="Material" path="res://materials/bench_knife_held.tres" id="32_w8noa"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bench_knife.obj" id="33_3l24j"]
+[ext_resource type="Material" path="res://materials/rod_scuffed_held.tres" id="34_drj81"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_blank.obj" id="35_4em36"]
+[ext_resource type="Material" path="res://materials/rod_rope_held.tres" id="36_yc32c"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_rope.obj" id="37_nswu7"]
+[ext_resource type="Material" path="res://materials/rod_iron_held.tres" id="38_p5nqv"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_iron.obj" id="39_1pym2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_crank.obj" id="40_pgdua"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_knob.obj" id="41_bbgjx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/paddle_wood.obj" id="42_6n82y"]
+[ext_resource type="ArrayMesh" path="res://assets/models/paddle_rope.obj" id="43_gjsjf"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="44_xxg78"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="45_tnpkv"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_wood.obj" id="46_ep0wi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_iron.obj" id="47_tpmi1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_rope.obj" id="48_7ehci"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_rubber.obj" id="49_j7i68"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_shaft.obj" id="50_6nj3f"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_band.obj" id="51_k8oxv"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_wire.obj" id="52_4cgac"]
+[ext_resource type="Material" path="res://materials/axe_wood_held.tres" id="53_r7b2j"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axe_wood.obj" id="54_bjhuq"]
+[ext_resource type="Material" path="res://materials/axe_iron_held.tres" id="55_jwvtp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axe_iron.obj" id="56_1w2jg"]
+[ext_resource type="Material" path="res://materials/axe_edge_held.tres" id="57_c740o"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axe_edge.obj" id="58_e2o4r"]
+[ext_resource type="Material" path="res://materials/axe_rope_held.tres" id="59_tj70q"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axe_rope.obj" id="60_wvc5d"]
+[ext_resource type="Material" path="res://materials/spade_held.tres" id="61_27c74"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spade.obj" id="62_68nro"]
+[ext_resource type="Material" path="res://materials/loose_sand_held.tres" id="63_frm6w"]
+[ext_resource type="ArrayMesh" path="res://scenes/treasure/spade_load.res" id="64_xdd7v"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rope_coil.obj" id="65_lapqr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bandage_wrap_1.obj" id="66_dygpo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bandage_wrap_2.obj" id="67_vso6i"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bandage_wrap_3.obj" id="68_20122"]
+[ext_resource type="Script" path="res://scripts/arm.gd" id="69_apmd0"]
+[ext_resource type="Material" path="res://materials/arm_skin_held.tres" id="70_slfds"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_tips.res" id="71_7ey6w"]
+[ext_resource type="Skin" path="res://scenes/people/arm_bones.res" id="72_abqxg"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_palm.res" id="73_6pxcr"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_fore.res" id="74_uifsl"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_elbow.res" id="75_xbcgd"]
+[ext_resource type="Material" path="res://materials/arm_gear_held.tres" id="76_wmsk0"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_work_gloves.res" id="77_4ofje"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_work_shirt.res" id="78_iee07"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_watch.res" id="79_rbo1h"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_cord.res" id="80_hhfsc"]
+[ext_resource type="Material" path="res://materials/arm_suit_held.tres" id="81_4sdvf"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_mesh_gloves.res" id="82_xam8b"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_wetsuit.res" id="83_xy0l7"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_shark_suit.res" id="84_um52d"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_tyre_vest.res" id="85_oke0v"]
+[ext_resource type="Script" path="res://scripts/hook_tool.gd" id="86_w5oev"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="87_5uixd"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="88_p6pc0"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="89_god42"]
+[ext_resource type="Script" path="res://scripts/spear_tool.gd" id="90_m4v07"]
+[ext_resource type="Script" path="res://scripts/spear_shaft.gd" id="91_3rsyo"]
+[ext_resource type="Material" path="res://materials/wood_wet.tres" id="92_5lhw1"]
+[ext_resource type="Material" path="res://materials/iron_wet.tres" id="93_cwl8n"]
+[ext_resource type="Material" path="res://materials/rope_wet.tres" id="94_wtpuy"]
+[ext_resource type="Material" path="res://materials/scuffed_wet.tres" id="95_kp546"]
+[ext_resource type="Material" path="res://materials/spear_line.tres" id="96_8ddhv"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/line_bit.res" id="97_ypfsk"]
+[ext_resource type="Script" path="res://scripts/spear_line.gd" id="98_h8fhv"]
+[ext_resource type="Script" path="res://scripts/bandage_tool.gd" id="99_1776x"]
+[ext_resource type="Script" path="res://scripts/bench_work.gd" id="100_b6n08"]
+[ext_resource type="Script" path="res://scripts/rod_tool.gd" id="101_gik8q"]
+[ext_resource type="Material" path="res://materials/fishing_line.tres" id="102_4cvqp"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/line.res" id="103_cev0d"]
+[ext_resource type="Script" path="res://scripts/fishing_line.gd" id="104_4tr32"]
+[ext_resource type="Material" path="res://materials/ripple.tres" id="105_calqp"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/ripple.res" id="106_2tnnx"]
+[ext_resource type="Script" path="res://scripts/ripples.gd" id="107_q60f8"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="108_hsoij"]
+[ext_resource type="ArrayMesh" path="res://assets/models/float_cork.obj" id="109_txvuj"]
+[ext_resource type="ArrayMesh" path="res://assets/models/float_hook.obj" id="110_446j8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/float_line.obj" id="111_nrd1h"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bait_fish.obj" id="112_il6c1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bait_crab.obj" id="113_nqgeo"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="114_eacfl"]
+[ext_resource type="Script" path="res://scripts/paddle_tool.gd" id="115_2t4xi"]
+[ext_resource type="Material" path="res://materials/swirl.tres" id="116_4ybkv"]
+[ext_resource type="Script" path="res://scripts/spear_gun_tool.gd" id="117_c0ija"]
+[ext_resource type="Script" path="res://scripts/axe_tool.gd" id="118_uc5i5"]
+[ext_resource type="Material" path="res://materials/ghost.tres" id="119_gl364"]
+[ext_resource type="Script" path="res://scripts/spade_tool.gd" id="120_64ww5"]
+[ext_resource type="Script" path="res://scripts/map_tool.gd" id="121_r0x2e"]
+[ext_resource type="Material" path="res://materials/map_paper.tres" id="122_wgof3"]
+[ext_resource type="Script" path="res://scripts/map_sheet.gd" id="123_37cei"]
+[ext_resource type="Script" path="res://scripts/head_torch.gd" id="124_stxmr"]
+[ext_resource type="Material" path="res://materials/torch_beam.tres" id="125_682xl"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/torch_beam.res" id="126_go1u0"]
+[ext_resource type="Material" path="res://materials/torch_glare.tres" id="127_swia0"]
+[ext_resource type="Material" path="res://materials/torch_specks.tres" id="128_onbmp"]
+[ext_resource type="Script" path="res://scripts/first_aid.gd" id="129_406d8"]
+[ext_resource type="Script" path="res://scripts/edges.gd" id="130_1yt45"]
+[ext_resource type="Script" path="res://scripts/queasy.gd" id="131_8iei4"]
+[ext_resource type="Script" path="res://scripts/sleeper.gd" id="132_kgfsc"]
+[ext_resource type="Script" path="res://scripts/feel.gd" id="133_xt5ia"]
+[ext_resource type="Script" path="res://scripts/nerves.gd" id="134_od10n"]
+[ext_resource type="Script" path="res://scripts/fish_string.gd" id="135_bucin"]
+[ext_resource type="Script" path="res://scripts/mate.gd" id="136_eael2"]
+[ext_resource type="Script" path="res://scripts/flinch.gd" id="137_ktl01"]
+[ext_resource type="Script" path="res://scripts/wits.gd" id="138_br2wr"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_37cei"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b2vg5"]
 radius = 0.3
 height = 1.75
 
-[sub_resource type="MultiMesh" id="MultiMesh_stxmr"]
-mesh = ExtResource("85_4ofje")
+[sub_resource type="MultiMesh" id="MultiMesh_3e3rs"]
+mesh = ExtResource("88_p6pc0")
 
-[sub_resource type="MultiMesh" id="MultiMesh_682xl"]
-mesh = ExtResource("85_4ofje")
+[sub_resource type="MultiMesh" id="MultiMesh_c7ju7"]
+mesh = ExtResource("88_p6pc0")
 
-[sub_resource type="MultiMesh" id="MultiMesh_go1u0"]
-mesh = ExtResource("85_4ofje")
+[sub_resource type="MultiMesh" id="MultiMesh_3usut"]
+mesh = ExtResource("88_p6pc0")
 
-[sub_resource type="MultiMesh" id="MultiMesh_swia0"]
-mesh = ExtResource("94_w5oev")
+[sub_resource type="MultiMesh" id="MultiMesh_tiji2"]
+mesh = ExtResource("97_ypfsk")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_onbmp"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_032dp"]
 size = Vector3(1.3, 1, 1.6)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_406d8"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_ger1r"]
 size = Vector2(1.7, 1.7)
 subdivide_width = 5
 subdivide_depth = 5
 
-[sub_resource type="MultiMesh" id="MultiMesh_1yt45"]
-mesh = ExtResource("94_w5oev")
+[sub_resource type="MultiMesh" id="MultiMesh_6y1f2"]
+mesh = ExtResource("97_ypfsk")
 
-[sub_resource type="TorusMesh" id="TorusMesh_8iei4"]
+[sub_resource type="TorusMesh" id="TorusMesh_54uvk"]
 inner_radius = 0.97
 outer_radius = 1.07
 rings = 28
 ring_segments = 5
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_kgfsc"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_yc6hx"]
 size = Vector2(0.42, 0.315)
 subdivide_width = 47
 subdivide_depth = 9
 orientation = 2
 
-[sub_resource type="MultiMesh" id="MultiMesh_xt5ia"]
-mesh = ExtResource("94_w5oev")
+[sub_resource type="QuadMesh" id="QuadMesh_lu8fb"]
 
-[node name="Player" type="CharacterBody3D" unique_id=2038812828 groups=["players"]]
+[sub_resource type="ArrayMesh" id="ArrayMesh_in1ty"]
+_surfaces = [{
+"aabb": AABB(0.0064540016, 0.0018234968, 3.4452678e-05, 0.9928988, 0.9939961, 0.99914235),
+"attribute_data": PackedByteArray("AADk/wAAAAAAAAAAAADk/wAAgD8AAAAAAADk/wAAAAAAAIA/AADk/wAAgD8AAIA/AQDk/wAAAAAAAAAAAQDk/wAAgD8AAAAAAQDk/wAAAAAAAIA/AQDk/wAAgD8AAIA/AQAe/wAAAAAAAAAAAQAe/wAAgD8AAAAAAQAe/wAAAAAAAIA/AQAe/wAAgD8AAIA/AQC2/wAAAAAAAAAAAQC2/wAAgD8AAAAAAQC2/wAAAAAAAIA/AQC2/wAAgD8AAIA/AgAX/wAAAAAAAAAAAgAX/wAAgD8AAAAAAgAX/wAAAAAAAIA/AgAX/wAAgD8AAIA/AwAu/wAAAAAAAAAAAwAu/wAAgD8AAAAAAwAu/wAAAAAAAIA/AwAu/wAAgD8AAIA/AwCx/wAAAAAAAAAAAwCx/wAAgD8AAAAAAwCx/wAAAAAAAIA/AwCx/wAAgD8AAIA/BABB/wAAAAAAAAAABABB/wAAgD8AAAAABABB/wAAAAAAAIA/BABB/wAAgD8AAIA/BQC3/wAAAAAAAAAABQC3/wAAgD8AAAAABQC3/wAAAAAAAIA/BQC3/wAAgD8AAIA/BQDk/wAAAAAAAAAABQDk/wAAgD8AAAAABQDk/wAAAAAAAIA/BQDk/wAAgD8AAIA/BgCE/wAAAAAAAAAABgCE/wAAgD8AAAAABgCE/wAAAAAAAIA/BgCE/wAAgD8AAIA/BgBL/wAAAAAAAAAABgBL/wAAgD8AAAAABgBL/wAAAAAAAIA/BgBL/wAAgD8AAIA/BwBZ/wAAAAAAAAAABwBZ/wAAgD8AAAAABwBZ/wAAAAAAAIA/BwBZ/wAAgD8AAIA/CACk/wAAAAAAAAAACACk/wAAgD8AAAAACACk/wAAAAAAAIA/CACk/wAAgD8AAIA/CAAm/wAAAAAAAAAACAAm/wAAgD8AAAAACAAm/wAAAAAAAIA/CAAm/wAAgD8AAIA/CQCe/wAAAAAAAAAACQCe/wAAgD8AAAAACQCe/wAAAAAAAIA/CQCe/wAAgD8AAIA/CQDn/wAAAAAAAAAACQDn/wAAgD8AAAAACQDn/wAAAAAAAIA/CQDn/wAAgD8AAIA/CgBj/wAAAAAAAAAACgBj/wAAgD8AAAAACgBj/wAAAAAAAIA/CgBj/wAAgD8AAIA/CwBE/wAAAAAAAAAACwBE/wAAgD8AAAAACwBE/wAAAAAAAIA/CwBE/wAAgD8AAIA/CwD9/wAAAAAAAAAACwD9/wAAgD8AAAAACwD9/wAAAAAAAIA/CwD9/wAAgD8AAIA/DAB5/wAAAAAAAAAADAB5/wAAgD8AAAAADAB5/wAAAAAAAIA/DAB5/wAAgD8AAIA/DQDI/wAAAAAAAAAADQDI/wAAgD8AAAAADQDI/wAAAAAAAIA/DQDI/wAAgD8AAIA/DQAn/wAAAAAAAAAADQAn/wAAgD8AAAAADQAn/wAAAAAAAIA/DQAn/wAAgD8AAIA/DgB0/wAAAAAAAAAADgB0/wAAgD8AAAAADgB0/wAAAAAAAIA/DgB0/wAAgD8AAIA/DgA7/wAAAAAAAAAADgA7/wAAgD8AAAAADgA7/wAAAAAAAIA/DgA7/wAAgD8AAIA/DwCv/wAAAAAAAAAADwCv/wAAgD8AAAAADwCv/wAAAAAAAIA/DwCv/wAAgD8AAIA/EAA2/wAAAAAAAAAAEAA2/wAAgD8AAAAAEAA2/wAAAAAAAIA/EAA2/wAAgD8AAIA/EAA+/wAAAAAAAAAAEAA+/wAAgD8AAAAAEAA+/wAAAAAAAIA/EAA+/wAAgD8AAIA/EQDh/wAAAAAAAAAAEQDh/wAAgD8AAAAAEQDh/wAAAAAAAIA/EQDh/wAAgD8AAIA/EQBS/wAAAAAAAAAAEQBS/wAAgD8AAAAAEQBS/wAAAAAAAIA/EQBS/wAAgD8AAIA/EgAV/wAAAAAAAAAAEgAV/wAAgD8AAAAAEgAV/wAAAAAAAIA/EgAV/wAAgD8AAIA/EwDG/wAAAAAAAAAAEwDG/wAAgD8AAAAAEwDG/wAAAAAAAIA/EwDG/wAAgD8AAIA/EwA4/wAAAAAAAAAAEwA4/wAAgD8AAAAAEwA4/wAAAAAAAIA/EwA4/wAAgD8AAIA/FACn/wAAAAAAAAAAFACn/wAAgD8AAAAAFACn/wAAAAAAAIA/FACn/wAAgD8AAIA/FABl/wAAAAAAAAAAFABl/wAAgD8AAAAAFABl/wAAAAAAAIA/FABl/wAAgD8AAIA/FQC3/wAAAAAAAAAAFQC3/wAAgD8AAAAAFQC3/wAAAAAAAIA/FQC3/wAAgD8AAIA/FgDJ/wAAAAAAAAAAFgDJ/wAAgD8AAAAAFgDJ/wAAAAAAAIA/FgDJ/wAAgD8AAIA/FgBF/wAAAAAAAAAAFgBF/wAAgD8AAAAAFgBF/wAAAAAAAIA/FgBF/wAAgD8AAIA/FwCB/wAAAAAAAAAAFwCB/wAAgD8AAAAAFwCB/wAAAAAAAIA/FwCB/wAAgD8AAIA/GADU/wAAAAAAAAAAGADU/wAAgD8AAAAAGADU/wAAAAAAAIA/GADU/wAAgD8AAIA/GAAd/wAAAAAAAAAAGAAd/wAAgD8AAAAAGAAd/wAAAAAAAIA/GAAd/wAAgD8AAIA/GAA3/wAAAAAAAAAAGAA3/wAAgD8AAAAAGAA3/wAAAAAAAIA/GAA3/wAAgD8AAIA/GgDg/wAAAAAAAAAAGgDg/wAAgD8AAAAAGgDg/wAAAAAAAIA/GgDg/wAAgD8AAIA/GgBL/wAAAAAAAAAAGgBL/wAAgD8AAAAAGgBL/wAAAAAAAIA/GgBL/wAAgD8AAIA/GwBP/wAAAAAAAAAAGwBP/wAAgD8AAAAAGwBP/wAAAAAAAIA/GwBP/wAAgD8AAIA/GwDO/wAAAAAAAAAAGwDO/wAAgD8AAAAAGwDO/wAAAAAAAIA/GwDO/wAAgD8AAIA/HAAl/wAAAAAAAAAAHAAl/wAAgD8AAAAAHAAl/wAAAAAAAIA/HAAl/wAAgD8AAIA/HAAb/wAAAAAAAAAAHAAb/wAAgD8AAAAAHAAb/wAAAAAAAIA/HAAb/wAAgD8AAIA/HQDo/wAAAAAAAAAAHQDo/wAAgD8AAAAAHQDo/wAAAAAAAIA/HQDo/wAAgD8AAIA/HQDs/wAAAAAAAAAAHQDs/wAAgD8AAAAAHQDs/wAAAAAAAIA/HQDs/wAAgD8AAIA/HgB3/wAAAAAAAAAAHgB3/wAAgD8AAAAAHgB3/wAAAAAAAIA/HgB3/wAAgD8AAIA/HwAC/wAAAAAAAAAAHwAC/wAAgD8AAAAAHwAC/wAAAAAAAIA/HwAC/wAAgD8AAIA/HwCn/wAAAAAAAAAAHwCn/wAAgD8AAAAAHwCn/wAAAAAAAIA/HwCn/wAAgD8AAIA/IACi/wAAAAAAAAAAIACi/wAAgD8AAAAAIACi/wAAAAAAAIA/IACi/wAAgD8AAIA/IABP/wAAAAAAAAAAIABP/wAAgD8AAAAAIABP/wAAAAAAAIA/IABP/wAAgD8AAIA/IQCt/wAAAAAAAAAAIQCt/wAAgD8AAAAAIQCt/wAAAAAAAIA/IQCt/wAAgD8AAIA/IgDk/wAAAAAAAAAAIgDk/wAAgD8AAAAAIgDk/wAAAAAAAIA/IgDk/wAAgD8AAIA/IwA9/wAAAAAAAAAAIwA9/wAAgD8AAAAAIwA9/wAAAAAAAIA/IwA9/wAAgD8AAIA/IwCV/wAAAAAAAAAAIwCV/wAAgD8AAAAAIwCV/wAAAAAAAIA/IwCV/wAAgD8AAIA/JADN/wAAAAAAAAAAJADN/wAAgD8AAAAAJADN/wAAAAAAAIA/JADN/wAAgD8AAIA/JADy/wAAAAAAAAAAJADy/wAAgD8AAAAAJADy/wAAAAAAAIA/JADy/wAAgD8AAIA/JQD+/wAAAAAAAAAAJQD+/wAAgD8AAAAAJQD+/wAAAAAAAIA/JQD+/wAAgD8AAIA/JgAZ/wAAAAAAAAAAJgAZ/wAAgD8AAAAAJgAZ/wAAAAAAAIA/JgAZ/wAAgD8AAIA/JgCu/wAAAAAAAAAAJgCu/wAAgD8AAAAAJgCu/wAAAAAAAIA/JgCu/wAAgD8AAIA/JwAf/wAAAAAAAAAAJwAf/wAAgD8AAAAAJwAf/wAAAAAAAIA/JwAf/wAAgD8AAIA/JwDE/wAAAAAAAAAAJwDE/wAAgD8AAAAAJwDE/wAAAAAAAIA/JwDE/wAAgD8AAIA/KAAr/wAAAAAAAAAAKAAr/wAAgD8AAAAAKAAr/wAAAAAAAIA/KAAr/wAAgD8AAIA/KQDT/wAAAAAAAAAAKQDT/wAAgD8AAAAAKQDT/wAAAAAAAIA/KQDT/wAAgD8AAIA/KQAR/wAAAAAAAAAAKQAR/wAAgD8AAAAAKQAR/wAAAAAAAIA/KQAR/wAAgD8AAIA/KgAr/wAAAAAAAAAAKgAr/wAAgD8AAAAAKgAr/wAAAAAAAIA/KgAr/wAAgD8AAIA/KgA9/wAAAAAAAAAAKgA9/wAAgD8AAAAAKgA9/wAAAAAAAIA/KgA9/wAAgD8AAIA/KwCm/wAAAAAAAAAAKwCm/wAAgD8AAAAAKwCm/wAAAAAAAIA/KwCm/wAAgD8AAIA/LADz/wAAAAAAAAAALADz/wAAgD8AAAAALADz/wAAAAAAAIA/LADz/wAAgD8AAIA/LAAG/wAAAAAAAAAALAAG/wAAgD8AAAAALAAG/wAAAAAAAIA/LAAG/wAAgD8AAIA/LQCc/wAAAAAAAAAALQCc/wAAgD8AAAAALQCc/wAAAAAAAIA/LQCc/wAAgD8AAIA/LQDN/wAAAAAAAAAALQDN/wAAgD8AAAAALQDN/wAAAAAAAIA/LQDN/wAAgD8AAIA/LgDW/wAAAAAAAAAALgDW/wAAgD8AAAAALgDW/wAAAAAAAIA/LgDW/wAAgD8AAIA/LwAY/wAAAAAAAAAALwAY/wAAgD8AAAAALwAY/wAAAAAAAIA/LwAY/wAAgD8AAIA/LwDj/wAAAAAAAAAALwDj/wAAgD8AAAAALwDj/wAAAAAAAIA/LwDj/wAAgD8AAIA/MABF/wAAAAAAAAAAMABF/wAAgD8AAAAAMABF/wAAAAAAAIA/MABF/wAAgD8AAIA/MQAA/wAAAAAAAAAAMQAA/wAAgD8AAAAAMQAA/wAAAAAAAIA/MQAA/wAAgD8AAIA/MQAk/wAAAAAAAAAAMQAk/wAAgD8AAAAAMQAk/wAAAAAAAIA/MQAk/wAAgD8AAIA/MgD+/wAAAAAAAAAAMgD+/wAAgD8AAAAAMgD+/wAAAAAAAIA/MgD+/wAAgD8AAIA/MgBY/wAAAAAAAAAAMgBY/wAAgD8AAAAAMgBY/wAAAAAAAIA/MgBY/wAAgD8AAIA/MwCs/wAAAAAAAAAAMwCs/wAAgD8AAAAAMwCs/wAAAAAAAIA/MwCs/wAAgD8AAIA/MwAc/wAAAAAAAAAAMwAc/wAAgD8AAAAAMwAc/wAAAAAAAIA/MwAc/wAAgD8AAIA/NAAK/wAAAAAAAAAANAAK/wAAgD8AAAAANAAK/wAAAAAAAIA/NAAK/wAAgD8AAIA/NQA3/wAAAAAAAAAANQA3/wAAgD8AAAAANQA3/wAAAAAAAIA/NQA3/wAAgD8AAIA/NQBv/wAAAAAAAAAANQBv/wAAgD8AAAAANQBv/wAAAAAAAIA/NQBv/wAAgD8AAIA/NgDf/wAAAAAAAAAANgDf/wAAgD8AAAAANgDf/wAAAAAAAIA/NgDf/wAAgD8AAIA/NgB9/wAAAAAAAAAANgB9/wAAgD8AAAAANgB9/wAAAAAAAIA/NgB9/wAAgD8AAIA/NwDp/wAAAAAAAAAANwDp/wAAgD8AAAAANwDp/wAAAAAAAIA/NwDp/wAAgD8AAIA/NwCg/wAAAAAAAAAANwCg/wAAgD8AAAAANwCg/wAAAAAAAIA/NwCg/wAAgD8AAIA/OACZ/wAAAAAAAAAAOACZ/wAAgD8AAAAAOACZ/wAAAAAAAIA/OACZ/wAAgD8AAIA/OQCu/wAAAAAAAAAAOQCu/wAAgD8AAAAAOQCu/wAAAAAAAIA/OQCu/wAAgD8AAIA/OgCV/wAAAAAAAAAAOgCV/wAAgD8AAAAAOgCV/wAAAAAAAIA/OgCV/wAAgD8AAIA/OgDj/wAAAAAAAAAAOgDj/wAAgD8AAAAAOgDj/wAAAAAAAIA/OgDj/wAAgD8AAIA/OwDZ/wAAAAAAAAAAOwDZ/wAAgD8AAAAAOwDZ/wAAAAAAAIA/OwDZ/wAAgD8AAIA/OwCi/wAAAAAAAAAAOwCi/wAAgD8AAAAAOwCi/wAAAAAAAIA/OwCi/wAAgD8AAIA/PACR/wAAAAAAAAAAPACR/wAAgD8AAAAAPACR/wAAAAAAAIA/PACR/wAAgD8AAIA/PQC//wAAAAAAAAAAPQC//wAAgD8AAAAAPQC//wAAAAAAAIA/PQC//wAAgD8AAIA/PQAU/wAAAAAAAAAAPQAU/wAAgD8AAAAAPQAU/wAAAAAAAIA/PQAU/wAAgD8AAIA/PgA1/wAAAAAAAAAAPgA1/wAAgD8AAAAAPgA1/wAAAAAAAIA/PgA1/wAAgD8AAIA/PgD7/wAAAAAAAAAAPgD7/wAAgD8AAAAAPgD7/wAAAAAAAIA/PgD7/wAAgD8AAIA/PwD+/wAAAAAAAAAAPwD+/wAAgD8AAAAAPwD+/wAAAAAAAIA/PwD+/wAAgD8AAIA/QABH/wAAAAAAAAAAQABH/wAAgD8AAAAAQABH/wAAAAAAAIA/QABH/wAAgD8AAIA/QACM/wAAAAAAAAAAQACM/wAAgD8AAAAAQACM/wAAAAAAAIA/QACM/wAAgD8AAIA/QQBy/wAAAAAAAAAAQQBy/wAAgD8AAAAAQQBy/wAAAAAAAIA/QQBy/wAAgD8AAIA/QQB1/wAAAAAAAAAAQQB1/wAAgD8AAAAAQQB1/wAAAAAAAIA/QQB1/wAAgD8AAIA/QgA+/wAAAAAAAAAAQgA+/wAAgD8AAAAAQgA+/wAAAAAAAIA/QgA+/wAAgD8AAIA/QwAZ/wAAAAAAAAAAQwAZ/wAAgD8AAAAAQwAZ/wAAAAAAAIA/QwAZ/wAAgD8AAIA/QwAg/wAAAAAAAAAAQwAg/wAAgD8AAAAAQwAg/wAAAAAAAIA/QwAg/wAAgD8AAIA/RADI/wAAAAAAAAAARADI/wAAgD8AAAAARADI/wAAAAAAAIA/RADI/wAAgD8AAIA/RQBA/wAAAAAAAAAARQBA/wAAgD8AAAAARQBA/wAAAAAAAIA/RQBA/wAAgD8AAIA/RQC6/wAAAAAAAAAARQC6/wAAgD8AAAAARQC6/wAAAAAAAIA/RQC6/wAAgD8AAIA/RgCF/wAAAAAAAAAARgCF/wAAgD8AAAAARgCF/wAAAAAAAIA/RgCF/wAAgD8AAIA/RgAb/wAAAAAAAAAARgAb/wAAgD8AAAAARgAb/wAAAAAAAIA/RgAb/wAAgD8AAIA/RwBU/wAAAAAAAAAARwBU/wAAgD8AAAAARwBU/wAAAAAAAIA/RwBU/wAAgD8AAIA/RwD5/wAAAAAAAAAARwD5/wAAgD8AAAAARwD5/wAAAAAAAIA/RwD5/wAAgD8AAIA/SADe/wAAAAAAAAAASADe/wAAgD8AAAAASADe/wAAAAAAAIA/SADe/wAAgD8AAIA/SQCw/wAAAAAAAAAASQCw/wAAgD8AAAAASQCw/wAAAAAAAIA/SQCw/wAAgD8AAIA/SQC1/wAAAAAAAAAASQC1/wAAgD8AAAAASQC1/wAAAAAAAIA/SQC1/wAAgD8AAIA/SgC9/wAAAAAAAAAASgC9/wAAgD8AAAAASgC9/wAAAAAAAIA/SgC9/wAAgD8AAIA/SwAY/wAAAAAAAAAASwAY/wAAgD8AAAAASwAY/wAAAAAAAIA/SwAY/wAAgD8AAIA/SwCD/wAAAAAAAAAASwCD/wAAgD8AAAAASwCD/wAAAAAAAIA/SwCD/wAAgD8AAIA/SwDh/wAAAAAAAAAASwDh/wAAgD8AAAAASwDh/wAAAAAAAIA/SwDh/wAAgD8AAIA/TACD/wAAAAAAAAAATACD/wAAgD8AAAAATACD/wAAAAAAAIA/TACD/wAAgD8AAIA/TQAA/wAAAAAAAAAATQAA/wAAgD8AAAAATQAA/wAAAAAAAIA/TQAA/wAAgD8AAIA/TgC1/wAAAAAAAAAATgC1/wAAgD8AAAAATgC1/wAAAAAAAIA/TgC1/wAAgD8AAIA/TgB8/wAAAAAAAAAATgB8/wAAgD8AAAAATgB8/wAAAAAAAIA/TgB8/wAAgD8AAIA/TwD6/wAAAAAAAAAATwD6/wAAgD8AAAAATwD6/wAAAAAAAIA/TwD6/wAAgD8AAIA/TwBt/wAAAAAAAAAATwBt/wAAgD8AAAAATwBt/wAAAAAAAIA/TwBt/wAAgD8AAIA/UABz/wAAAAAAAAAAUABz/wAAgD8AAAAAUABz/wAAAAAAAIA/UABz/wAAgD8AAIA/UQC4/wAAAAAAAAAAUQC4/wAAgD8AAAAAUQC4/wAAAAAAAIA/UQC4/wAAgD8AAIA/UQCP/wAAAAAAAAAAUQCP/wAAgD8AAAAAUQCP/wAAAAAAAIA/UQCP/wAAgD8AAIA/UgDI/wAAAAAAAAAAUgDI/wAAgD8AAAAAUgDI/wAAAAAAAIA/UgDI/wAAgD8AAIA/UwBD/wAAAAAAAAAAUwBD/wAAgD8AAAAAUwBD/wAAAAAAAIA/UwBD/wAAgD8AAIA/UwCc/wAAAAAAAAAAUwCc/wAAgD8AAAAAUwCc/wAAAAAAAIA/UwCc/wAAgD8AAIA/UwBA/wAAAAAAAAAAUwBA/wAAgD8AAAAAUwBA/wAAAAAAAIA/UwBA/wAAgD8AAIA/VADs/wAAAAAAAAAAVADs/wAAgD8AAAAAVADs/wAAAAAAAIA/VADs/wAAgD8AAIA/VQCk/wAAAAAAAAAAVQCk/wAAgD8AAAAAVQCk/wAAAAAAAIA/VQCk/wAAgD8AAIA/VQBb/wAAAAAAAAAAVQBb/wAAgD8AAAAAVQBb/wAAAAAAAIA/VQBb/wAAgD8AAIA/VgDr/wAAAAAAAAAAVgDr/wAAgD8AAAAAVgDr/wAAAAAAAIA/VgDr/wAAgD8AAIA/VgDZ/wAAAAAAAAAAVgDZ/wAAgD8AAAAAVgDZ/wAAAAAAAIA/VgDZ/wAAgD8AAIA/VwBL/wAAAAAAAAAAVwBL/wAAgD8AAAAAVwBL/wAAAAAAAIA/VwBL/wAAgD8AAIA/WAAq/wAAAAAAAAAAWAAq/wAAgD8AAAAAWAAq/wAAAAAAAIA/WAAq/wAAgD8AAIA/WQDC/wAAAAAAAAAAWQDC/wAAgD8AAAAAWQDC/wAAAAAAAIA/WQDC/wAAgD8AAIA/WQDR/wAAAAAAAAAAWQDR/wAAgD8AAAAAWQDR/wAAAAAAAIA/WQDR/wAAgD8AAIA/WQAo/wAAAAAAAAAAWQAo/wAAgD8AAAAAWQAo/wAAAAAAAIA/WQAo/wAAgD8AAIA/WwCI/wAAAAAAAAAAWwCI/wAAgD8AAAAAWwCI/wAAAAAAAIA/WwCI/wAAgD8AAIA/WwB7/wAAAAAAAAAAWwB7/wAAgD8AAAAAWwB7/wAAAAAAAIA/WwB7/wAAgD8AAIA/XAC+/wAAAAAAAAAAXAC+/wAAgD8AAAAAXAC+/wAAAAAAAIA/XAC+/wAAgD8AAIA/XADi/wAAAAAAAAAAXADi/wAAgD8AAAAAXADi/wAAAAAAAIA/XADi/wAAgD8AAIA/XAAS/wAAAAAAAAAAXAAS/wAAgD8AAAAAXAAS/wAAAAAAAIA/XAAS/wAAgD8AAIA/XQC+/wAAAAAAAAAAXQC+/wAAgD8AAAAAXQC+/wAAAAAAAIA/XQC+/wAAgD8AAIA/XgAd/wAAAAAAAAAAXgAd/wAAgD8AAAAAXgAd/wAAAAAAAIA/XgAd/wAAgD8AAIA/XwCk/wAAAAAAAAAAXwCk/wAAgD8AAAAAXwCk/wAAAAAAAIA/XwCk/wAAgD8AAIA/XwDv/wAAAAAAAAAAXwDv/wAAgD8AAAAAXwDv/wAAAAAAAIA/XwDv/wAAgD8AAIA/YACT/wAAAAAAAAAAYACT/wAAgD8AAAAAYACT/wAAAAAAAIA/YACT/wAAgD8AAIA/YAAp/wAAAAAAAAAAYAAp/wAAgD8AAAAAYAAp/wAAAAAAAIA/YAAp/wAAgD8AAIA/YQBp/wAAAAAAAAAAYQBp/wAAgD8AAAAAYQBp/wAAAAAAAIA/YQBp/wAAgD8AAIA/YQBV/wAAAAAAAAAAYQBV/wAAgD8AAAAAYQBV/wAAAAAAAIA/YQBV/wAAgD8AAIA/YgBw/wAAAAAAAAAAYgBw/wAAgD8AAAAAYgBw/wAAAAAAAIA/YgBw/wAAgD8AAIA/YwAY/wAAAAAAAAAAYwAY/wAAgD8AAAAAYwAY/wAAAAAAAIA/YwAY/wAAgD8AAIA/YwCM/wAAAAAAAAAAYwCM/wAAgD8AAAAAYwCM/wAAAAAAAIA/YwCM/wAAgD8AAIA/ZADS/wAAAAAAAAAAZADS/wAAgD8AAAAAZADS/wAAAAAAAIA/ZADS/wAAgD8AAIA/ZABW/wAAAAAAAAAAZABW/wAAgD8AAAAAZABW/wAAAAAAAIA/ZABW/wAAgD8AAIA/ZQAs/wAAAAAAAAAAZQAs/wAAgD8AAAAAZQAs/wAAAAAAAIA/ZQAs/wAAgD8AAIA/ZgBr/wAAAAAAAAAAZgBr/wAAgD8AAAAAZgBr/wAAAAAAAIA/ZgBr/wAAgD8AAIA/ZgBr/wAAAAAAAAAAZgBr/wAAgD8AAAAAZgBr/wAAAAAAAIA/ZgBr/wAAgD8AAIA/ZwCH/wAAAAAAAAAAZwCH/wAAgD8AAAAAZwCH/wAAAAAAAIA/ZwCH/wAAgD8AAIA/aABg/wAAAAAAAAAAaABg/wAAgD8AAAAAaABg/wAAAAAAAIA/aABg/wAAgD8AAIA/aAAn/wAAAAAAAAAAaAAn/wAAgD8AAAAAaAAn/wAAAAAAAIA/aAAn/wAAgD8AAIA/aQBw/wAAAAAAAAAAaQBw/wAAgD8AAAAAaQBw/wAAAAAAAIA/aQBw/wAAgD8AAIA/agDX/wAAAAAAAAAAagDX/wAAgD8AAAAAagDX/wAAAAAAAIA/agDX/wAAgD8AAIA/agA1/wAAAAAAAAAAagA1/wAAgD8AAAAAagA1/wAAAAAAAIA/agA1/wAAgD8AAIA/agA6/wAAAAAAAAAAagA6/wAAgD8AAAAAagA6/wAAAAAAAIA/agA6/wAAgD8AAIA/awCk/wAAAAAAAAAAawCk/wAAgD8AAAAAawCk/wAAAAAAAIA/awCk/wAAgD8AAIA/bADC/wAAAAAAAAAAbADC/wAAgD8AAAAAbADC/wAAAAAAAIA/bADC/wAAgD8AAIA/bACF/wAAAAAAAAAAbACF/wAAgD8AAAAAbACF/wAAAAAAAIA/bACF/wAAgD8AAIA/bQBS/wAAAAAAAAAAbQBS/wAAgD8AAAAAbQBS/wAAAAAAAIA/bQBS/wAAgD8AAIA/bgCX/wAAAAAAAAAAbgCX/wAAgD8AAAAAbgCX/wAAAAAAAIA/bgCX/wAAgD8AAIA/bgDU/wAAAAAAAAAAbgDU/wAAgD8AAAAAbgDU/wAAAAAAAIA/bgDU/wAAgD8AAIA/bwCS/wAAAAAAAAAAbwCS/wAAgD8AAAAAbwCS/wAAAAAAAIA/bwCS/wAAgD8AAIA/cADE/wAAAAAAAAAAcADE/wAAgD8AAAAAcADE/wAAAAAAAIA/cADE/wAAgD8AAIA/cAAC/wAAAAAAAAAAcAAC/wAAgD8AAAAAcAAC/wAAAAAAAIA/cAAC/wAAgD8AAIA/cQDx/wAAAAAAAAAAcQDx/wAAgD8AAAAAcQDx/wAAAAAAAIA/cQDx/wAAgD8AAIA/cQBH/wAAAAAAAAAAcQBH/wAAgD8AAAAAcQBH/wAAAAAAAIA/cQBH/wAAgD8AAIA/cgA+/wAAAAAAAAAAcgA+/wAAgD8AAAAAcgA+/wAAAAAAAIA/cgA+/wAAgD8AAIA/cwDh/wAAAAAAAAAAcwDh/wAAgD8AAAAAcwDh/wAAAAAAAIA/cwDh/wAAgD8AAIA/cwAa/wAAAAAAAAAAcwAa/wAAgD8AAAAAcwAa/wAAAAAAAIA/cwAa/wAAgD8AAIA/dABj/wAAAAAAAAAAdABj/wAAgD8AAAAAdABj/wAAAAAAAIA/dABj/wAAgD8AAIA/dAA//wAAAAAAAAAAdAA//wAAgD8AAAAAdAA//wAAAAAAAIA/dAA//wAAgD8AAIA/dQD5/wAAAAAAAAAAdQD5/wAAgD8AAAAAdQD5/wAAAAAAAIA/dQD5/wAAgD8AAIA/dgCx/wAAAAAAAAAAdgCx/wAAgD8AAAAAdgCx/wAAAAAAAIA/dgCx/wAAgD8AAIA/dgCk/wAAAAAAAAAAdgCk/wAAgD8AAAAAdgCk/wAAAAAAAIA/dgCk/wAAgD8AAIA/dwC1/wAAAAAAAAAAdwC1/wAAgD8AAAAAdwC1/wAAAAAAAIA/dwC1/wAAgD8AAIA/eADa/wAAAAAAAAAAeADa/wAAgD8AAAAAeADa/wAAAAAAAIA/eADa/wAAgD8AAIA/eADF/wAAAAAAAAAAeADF/wAAgD8AAAAAeADF/wAAAAAAAIA/eADF/wAAgD8AAIA/eQDF/wAAAAAAAAAAeQDF/wAAgD8AAAAAeQDF/wAAAAAAAIA/eQDF/wAAgD8AAIA/eQBw/wAAAAAAAAAAeQBw/wAAgD8AAAAAeQBw/wAAAAAAAIA/eQBw/wAAgD8AAIA/egB2/wAAAAAAAAAAegB2/wAAgD8AAAAAegB2/wAAAAAAAIA/egB2/wAAgD8AAIA/egDX/wAAAAAAAAAAegDX/wAAgD8AAAAAegDX/wAAAAAAAIA/egDX/wAAgD8AAIA/ewD3/wAAAAAAAAAAewD3/wAAgD8AAAAAewD3/wAAAAAAAIA/ewD3/wAAgD8AAIA/fABJ/wAAAAAAAAAAfABJ/wAAgD8AAAAAfABJ/wAAAAAAAIA/fABJ/wAAgD8AAIA/fAD3/wAAAAAAAAAAfAD3/wAAgD8AAAAAfAD3/wAAAAAAAIA/fAD3/wAAgD8AAIA/fQCK/wAAAAAAAAAAfQCK/wAAgD8AAAAAfQCK/wAAAAAAAIA/fQCK/wAAgD8AAIA/fgC9/wAAAAAAAAAAfgC9/wAAgD8AAAAAfgC9/wAAAAAAAIA/fgC9/wAAgD8AAIA/fgBc/wAAAAAAAAAAfgBc/wAAgD8AAAAAfgBc/wAAAAAAAIA/fgBc/wAAgD8AAIA/fwBT/wAAAAAAAAAAfwBT/wAAgD8AAAAAfwBT/wAAAAAAAIA/fwBT/wAAgD8AAIA/gAAJ/wAAAAAAAAAAgAAJ/wAAgD8AAAAAgAAJ/wAAAAAAAIA/gAAJ/wAAgD8AAIA/gABi/wAAAAAAAAAAgABi/wAAgD8AAAAAgABi/wAAAAAAAIA/gABi/wAAgD8AAIA/gABM/wAAAAAAAAAAgABM/wAAgD8AAAAAgABM/wAAAAAAAIA/gABM/wAAgD8AAIA/gQC1/wAAAAAAAAAAgQC1/wAAgD8AAAAAgQC1/wAAAAAAAIA/gQC1/wAAgD8AAIA/ggBt/wAAAAAAAAAAggBt/wAAgD8AAAAAggBt/wAAAAAAAIA/ggBt/wAAgD8AAIA/ggD8/wAAAAAAAAAAggD8/wAAgD8AAAAAggD8/wAAAAAAAIA/ggD8/wAAgD8AAIA/gwBN/wAAAAAAAAAAgwBN/wAAgD8AAAAAgwBN/wAAAAAAAIA/gwBN/wAAgD8AAIA/hACd/wAAAAAAAAAAhACd/wAAgD8AAAAAhACd/wAAAAAAAIA/hACd/wAAgD8AAIA/hAAQ/wAAAAAAAAAAhAAQ/wAAgD8AAAAAhAAQ/wAAAAAAAIA/hAAQ/wAAgD8AAIA/hQDg/wAAAAAAAAAAhQDg/wAAgD8AAAAAhQDg/wAAAAAAAIA/hQDg/wAAgD8AAIA/hgDN/wAAAAAAAAAAhgDN/wAAgD8AAAAAhgDN/wAAAAAAAIA/hgDN/wAAgD8AAIA/hgBm/wAAAAAAAAAAhgBm/wAAgD8AAAAAhgBm/wAAAAAAAIA/hgBm/wAAgD8AAIA/hwB5/wAAAAAAAAAAhwB5/wAAgD8AAAAAhwB5/wAAAAAAAIA/hwB5/wAAgD8AAIA/hwDS/wAAAAAAAAAAhwDS/wAAgD8AAAAAhwDS/wAAAAAAAIA/hwDS/wAAgD8AAIA/iADn/wAAAAAAAAAAiADn/wAAgD8AAAAAiADn/wAAAAAAAIA/iADn/wAAgD8AAIA/iQB5/wAAAAAAAAAAiQB5/wAAgD8AAAAAiQB5/wAAAAAAAIA/iQB5/wAAgD8AAIA/iQDK/wAAAAAAAAAAiQDK/wAAgD8AAAAAiQDK/wAAAAAAAIA/iQDK/wAAgD8AAIA/iQB7/wAAAAAAAAAAiQB7/wAAgD8AAAAAiQB7/wAAAAAAAIA/iQB7/wAAgD8AAIA/igBV/wAAAAAAAAAAigBV/wAAgD8AAAAAigBV/wAAAAAAAIA/igBV/wAAgD8AAIA/iwD8/wAAAAAAAAAAiwD8/wAAgD8AAAAAiwD8/wAAAAAAAIA/iwD8/wAAgD8AAIA/iwAq/wAAAAAAAAAAiwAq/wAAgD8AAAAAiwAq/wAAAAAAAIA/iwAq/wAAgD8AAIA/jADp/wAAAAAAAAAAjADp/wAAgD8AAAAAjADp/wAAAAAAAIA/jADp/wAAgD8AAIA/jQDp/wAAAAAAAAAAjQDp/wAAgD8AAAAAjQDp/wAAAAAAAIA/jQDp/wAAgD8AAIA/jQDP/wAAAAAAAAAAjQDP/wAAgD8AAAAAjQDP/wAAAAAAAIA/jQDP/wAAgD8AAIA/jgAy/wAAAAAAAAAAjgAy/wAAgD8AAAAAjgAy/wAAAAAAAIA/jgAy/wAAgD8AAIA/jwC+/wAAAAAAAAAAjwC+/wAAgD8AAAAAjwC+/wAAAAAAAIA/jwC+/wAAgD8AAIA/jwBc/wAAAAAAAAAAjwBc/wAAgD8AAAAAjwBc/wAAAAAAAIA/jwBc/wAAgD8AAIA/kAC8/wAAAAAAAAAAkAC8/wAAgD8AAAAAkAC8/wAAAAAAAIA/kAC8/wAAgD8AAIA/kAAt/wAAAAAAAAAAkAAt/wAAgD8AAAAAkAAt/wAAAAAAAIA/kAAt/wAAgD8AAIA/kQAJ/wAAAAAAAAAAkQAJ/wAAgD8AAAAAkQAJ/wAAAAAAAIA/kQAJ/wAAgD8AAIA/kQCA/wAAAAAAAAAAkQCA/wAAgD8AAAAAkQCA/wAAAAAAAIA/kQCA/wAAgD8AAIA/kgC+/wAAAAAAAAAAkgC+/wAAgD8AAAAAkgC+/wAAAAAAAIA/kgC+/wAAgD8AAIA/kwCp/wAAAAAAAAAAkwCp/wAAgD8AAAAAkwCp/wAAAAAAAIA/kwCp/wAAgD8AAIA/kwA2/wAAAAAAAAAAkwA2/wAAgD8AAAAAkwA2/wAAAAAAAIA/kwA2/wAAgD8AAIA/lAAL/wAAAAAAAAAAlAAL/wAAgD8AAAAAlAAL/wAAAAAAAIA/lAAL/wAAgD8AAIA/lADa/wAAAAAAAAAAlADa/wAAgD8AAAAAlADa/wAAAAAAAIA/lADa/wAAgD8AAIA/lQAh/wAAAAAAAAAAlQAh/wAAgD8AAAAAlQAh/wAAAAAAAIA/lQAh/wAAgD8AAIA/lgD0/wAAAAAAAAAAlgD0/wAAgD8AAAAAlgD0/wAAAAAAAIA/lgD0/wAAgD8AAIA/lgCV/wAAAAAAAAAAlgCV/wAAgD8AAAAAlgCV/wAAAAAAAIA/lgCV/wAAgD8AAIA/lwBB/wAAAAAAAAAAlwBB/wAAgD8AAAAAlwBB/wAAAAAAAIA/lwBB/wAAgD8AAIA/lwB3/wAAAAAAAAAAlwB3/wAAgD8AAAAAlwB3/wAAAAAAAIA/lwB3/wAAgD8AAIA/mADh/wAAAAAAAAAAmADh/wAAgD8AAAAAmADh/wAAAAAAAIA/mADh/wAAgD8AAIA/mQA1/wAAAAAAAAAAmQA1/wAAgD8AAAAAmQA1/wAAAAAAAIA/mQA1/wAAgD8AAIA/mQBg/wAAAAAAAAAAmQBg/wAAgD8AAAAAmQBg/wAAAAAAAIA/mQBg/wAAgD8AAIA/mgCq/wAAAAAAAAAAmgCq/wAAgD8AAAAAmgCq/wAAAAAAAIA/mgCq/wAAgD8AAIA/mgDh/wAAAAAAAAAAmgDh/wAAgD8AAAAAmgDh/wAAAAAAAIA/mgDh/wAAgD8AAIA/mwAN/wAAAAAAAAAAmwAN/wAAgD8AAAAAmwAN/wAAAAAAAIA/mwAN/wAAgD8AAIA/nABp/wAAAAAAAAAAnABp/wAAgD8AAAAAnABp/wAAAAAAAIA/nABp/wAAgD8AAIA/nAC7/wAAAAAAAAAAnAC7/wAAgD8AAAAAnAC7/wAAAAAAAIA/nAC7/wAAgD8AAIA/nQAn/wAAAAAAAAAAnQAn/wAAgD8AAAAAnQAn/wAAAAAAAIA/nQAn/wAAgD8AAIA/ngC4/wAAAAAAAAAAngC4/wAAgD8AAAAAngC4/wAAAAAAAIA/ngC4/wAAgD8AAIA/ngC3/wAAAAAAAAAAngC3/wAAgD8AAAAAngC3/wAAAAAAAIA/ngC3/wAAgD8AAIA/nwAQ/wAAAAAAAAAAnwAQ/wAAgD8AAAAAnwAQ/wAAAAAAAIA/nwAQ/wAAgD8AAIA/nwA4/wAAAAAAAAAAnwA4/wAAgD8AAAAAnwA4/wAAAAAAAIA/nwA4/wAAgD8AAIA/oADq/wAAAAAAAAAAoADq/wAAgD8AAAAAoADq/wAAAAAAAIA/oADq/wAAgD8AAIA/oQBK/wAAAAAAAAAAoQBK/wAAgD8AAAAAoQBK/wAAAAAAAIA/oQBK/wAAgD8AAIA/oQAF/wAAAAAAAAAAoQAF/wAAgD8AAAAAoQAF/wAAAAAAAIA/oQAF/wAAgD8AAIA/ogBl/wAAAAAAAAAAogBl/wAAgD8AAAAAogBl/wAAAAAAAIA/ogBl/wAAgD8AAIA/ogDC/wAAAAAAAAAAogDC/wAAgD8AAAAAogDC/wAAAAAAAIA/ogDC/wAAgD8AAIA/owDq/wAAAAAAAAAAowDq/wAAgD8AAAAAowDq/wAAAAAAAIA/owDq/wAAgD8AAIA/owCR/wAAAAAAAAAAowCR/wAAgD8AAAAAowCR/wAAAAAAAIA/owCR/wAAgD8AAIA/pQCI/wAAAAAAAAAApQCI/wAAgD8AAAAApQCI/wAAAAAAAIA/pQCI/wAAgD8AAIA/pQDe/wAAAAAAAAAApQDe/wAAgD8AAAAApQDe/wAAAAAAAIA/pQDe/wAAgD8AAIA/pgDf/wAAAAAAAAAApgDf/wAAgD8AAAAApgDf/wAAAAAAAIA/pgDf/wAAgD8AAIA/pgB8/wAAAAAAAAAApgB8/wAAgD8AAAAApgB8/wAAAAAAAIA/pgB8/wAAgD8AAIA/pgBK/wAAAAAAAAAApgBK/wAAgD8AAAAApgBK/wAAAAAAAIA/pgBK/wAAgD8AAIA/qAAg/wAAAAAAAAAAqAAg/wAAgD8AAAAAqAAg/wAAAAAAAIA/qAAg/wAAgD8AAIA/qAC7/wAAAAAAAAAAqAC7/wAAgD8AAAAAqAC7/wAAAAAAAIA/qAC7/wAAgD8AAIA/qACr/wAAAAAAAAAAqACr/wAAgD8AAAAAqACr/wAAAAAAAIA/qACr/wAAgD8AAIA/qQD5/wAAAAAAAAAAqQD5/wAAgD8AAAAAqQD5/wAAAAAAAIA/qQD5/wAAgD8AAIA/qgBw/wAAAAAAAAAAqgBw/wAAgD8AAAAAqgBw/wAAAAAAAIA/qgBw/wAAgD8AAIA/qgBf/wAAAAAAAAAAqgBf/wAAgD8AAAAAqgBf/wAAAAAAAIA/qgBf/wAAgD8AAIA/qwCb/wAAAAAAAAAAqwCb/wAAgD8AAAAAqwCb/wAAAAAAAIA/qwCb/wAAgD8AAIA/qwDO/wAAAAAAAAAAqwDO/wAAgD8AAAAAqwDO/wAAAAAAAIA/qwDO/wAAgD8AAIA/rACX/wAAAAAAAAAArACX/wAAgD8AAAAArACX/wAAAAAAAIA/rACX/wAAgD8AAIA/rQBZ/wAAAAAAAAAArQBZ/wAAgD8AAAAArQBZ/wAAAAAAAIA/rQBZ/wAAgD8AAIA/rQCp/wAAAAAAAAAArQCp/wAAgD8AAAAArQCp/wAAAAAAAIA/rQCp/wAAgD8AAIA/rgDr/wAAAAAAAAAArgDr/wAAgD8AAAAArgDr/wAAAAAAAIA/rgDr/wAAgD8AAIA/rwAf/wAAAAAAAAAArwAf/wAAgD8AAAAArwAf/wAAAAAAAIA/rwAf/wAAgD8AAIA/rwCe/wAAAAAAAAAArwCe/wAAgD8AAAAArwCe/wAAAAAAAIA/rwCe/wAAgD8AAIA/sAAu/wAAAAAAAAAAsAAu/wAAgD8AAAAAsAAu/wAAAAAAAIA/sAAu/wAAgD8AAIA/sQBY/wAAAAAAAAAAsQBY/wAAgD8AAAAAsQBY/wAAAAAAAIA/sQBY/wAAgD8AAIA/sQCu/wAAAAAAAAAAsQCu/wAAgD8AAAAAsQCu/wAAAAAAAIA/sQCu/wAAgD8AAIA/sgAb/wAAAAAAAAAAsgAb/wAAgD8AAAAAsgAb/wAAAAAAAIA/sgAb/wAAgD8AAIA/swBI/wAAAAAAAAAAswBI/wAAgD8AAAAAswBI/wAAAAAAAIA/swBI/wAAgD8AAIA/swC1/wAAAAAAAAAAswC1/wAAgD8AAAAAswC1/wAAAAAAAIA/swC1/wAAgD8AAIA/swB//wAAAAAAAAAAswB//wAAgD8AAAAAswB//wAAAAAAAIA/swB//wAAgD8AAIA/tADU/wAAAAAAAAAAtADU/wAAgD8AAAAAtADU/wAAAAAAAIA/tADU/wAAgD8AAIA/tQDr/wAAAAAAAAAAtQDr/wAAgD8AAAAAtQDr/wAAAAAAAIA/tQDr/wAAgD8AAIA/tQC4/wAAAAAAAAAAtQC4/wAAgD8AAAAAtQC4/wAAAAAAAIA/tQC4/wAAgD8AAIA/tgDC/wAAAAAAAAAAtgDC/wAAgD8AAAAAtgDC/wAAAAAAAIA/tgDC/wAAgD8AAIA/tgBt/wAAAAAAAAAAtgBt/wAAgD8AAAAAtgBt/wAAAAAAAIA/tgBt/wAAgD8AAIA/twBP/wAAAAAAAAAAtwBP/wAAgD8AAAAAtwBP/wAAAAAAAIA/twBP/wAAgD8AAIA/uACt/wAAAAAAAAAAuACt/wAAgD8AAAAAuACt/wAAAAAAAIA/uACt/wAAgD8AAIA/uQAG/wAAAAAAAAAAuQAG/wAAgD8AAAAAuQAG/wAAAAAAAIA/uQAG/wAAgD8AAIA/uQAc/wAAAAAAAAAAuQAc/wAAgD8AAAAAuQAc/wAAAAAAAIA/uQAc/wAAgD8AAIA/uQAA/wAAAAAAAAAAuQAA/wAAgD8AAAAAuQAA/wAAAAAAAIA/uQAA/wAAgD8AAIA/ugBU/wAAAAAAAAAAugBU/wAAgD8AAAAAugBU/wAAAAAAAIA/ugBU/wAAgD8AAIA/uwDx/wAAAAAAAAAAuwDx/wAAgD8AAAAAuwDx/wAAAAAAAIA/uwDx/wAAgD8AAIA/uwAQ/wAAAAAAAAAAuwAQ/wAAgD8AAAAAuwAQ/wAAAAAAAIA/uwAQ/wAAgD8AAIA/vADc/wAAAAAAAAAAvADc/wAAgD8AAAAAvADc/wAAAAAAAIA/vADc/wAAgD8AAIA/vQB+/wAAAAAAAAAAvQB+/wAAgD8AAAAAvQB+/wAAAAAAAIA/vQB+/wAAgD8AAIA/vgA1/wAAAAAAAAAAvgA1/wAAgD8AAAAAvgA1/wAAAAAAAIA/vgA1/wAAgD8AAIA/vgDh/wAAAAAAAAAAvgDh/wAAgD8AAAAAvgDh/wAAAAAAAIA/vgDh/wAAgD8AAIA/vwAZ/wAAAAAAAAAAvwAZ/wAAgD8AAAAAvwAZ/wAAAAAAAIA/vwAZ/wAAgD8AAIA/vwCi/wAAAAAAAAAAvwCi/wAAgD8AAAAAvwCi/wAAAAAAAIA/vwCi/wAAgD8AAIA/wACZ/wAAAAAAAAAAwACZ/wAAgD8AAAAAwACZ/wAAAAAAAIA/wACZ/wAAgD8AAIA/wAB1/wAAAAAAAAAAwAB1/wAAgD8AAAAAwAB1/wAAAAAAAIA/wAB1/wAAgD8AAIA/wQDj/wAAAAAAAAAAwQDj/wAAgD8AAAAAwQDj/wAAAAAAAIA/wQDj/wAAgD8AAIA/wgBg/wAAAAAAAAAAwgBg/wAAgD8AAAAAwgBg/wAAAAAAAIA/wgBg/wAAgD8AAIA/wgAM/wAAAAAAAAAAwgAM/wAAgD8AAAAAwgAM/wAAAAAAAIA/wgAM/wAAgD8AAIA/wwDS/wAAAAAAAAAAwwDS/wAAgD8AAAAAwwDS/wAAAAAAAIA/wwDS/wAAgD8AAIA/wwBt/wAAAAAAAAAAwwBt/wAAgD8AAAAAwwBt/wAAAAAAAIA/wwBt/wAAgD8AAIA/xABh/wAAAAAAAAAAxABh/wAAgD8AAAAAxABh/wAAAAAAAIA/xABh/wAAgD8AAIA/xQDJ/wAAAAAAAAAAxQDJ/wAAgD8AAAAAxQDJ/wAAAAAAAIA/xQDJ/wAAgD8AAIA/xQAK/wAAAAAAAAAAxQAK/wAAgD8AAAAAxQAK/wAAAAAAAIA/xQAK/wAAgD8AAIA/xgA6/wAAAAAAAAAAxgA6/wAAgD8AAAAAxgA6/wAAAAAAAIA/xgA6/wAAgD8AAIA/xwAd/wAAAAAAAAAAxwAd/wAAgD8AAAAAxwAd/wAAAAAAAIA/xwAd/wAAgD8AAIA/xwDQ/wAAAAAAAAAAxwDQ/wAAgD8AAAAAxwDQ/wAAAAAAAIA/xwDQ/wAAgD8AAIA/xwB0/wAAAAAAAAAAxwB0/wAAgD8AAAAAxwB0/wAAAAAAAIA/xwB0/wAAgD8AAIA/yABf/wAAAAAAAAAAyABf/wAAgD8AAAAAyABf/wAAAAAAAIA/yABf/wAAgD8AAIA/yQAR/wAAAAAAAAAAyQAR/wAAgD8AAAAAyQAR/wAAAAAAAIA/yQAR/wAAgD8AAIA/yQCt/wAAAAAAAAAAyQCt/wAAgD8AAAAAyQCt/wAAAAAAAIA/yQCt/wAAgD8AAIA/ygDy/wAAAAAAAAAAygDy/wAAgD8AAAAAygDy/wAAAAAAAIA/ygDy/wAAgD8AAIA/ywBV/wAAAAAAAAAAywBV/wAAgD8AAAAAywBV/wAAAAAAAIA/ywBV/wAAgD8AAIA/ywCK/wAAAAAAAAAAywCK/wAAgD8AAAAAywCK/wAAAAAAAIA/ywCK/wAAgD8AAIA/zABq/wAAAAAAAAAAzABq/wAAgD8AAAAAzABq/wAAAAAAAIA/zABq/wAAgD8AAIA/zQB4/wAAAAAAAAAAzQB4/wAAgD8AAAAAzQB4/wAAAAAAAIA/zQB4/wAAgD8AAIA/zQAf/wAAAAAAAAAAzQAf/wAAgD8AAAAAzQAf/wAAAAAAAIA/zQAf/wAAgD8AAIA/zgBo/wAAAAAAAAAAzgBo/wAAgD8AAAAAzgBo/wAAAAAAAIA/zgBo/wAAgD8AAIA/zgDZ/wAAAAAAAAAAzgDZ/wAAgD8AAAAAzgDZ/wAAAAAAAIA/zgDZ/wAAgD8AAIA/zwA//wAAAAAAAAAAzwA//wAAgD8AAAAAzwA//wAAAAAAAIA/zwA//wAAgD8AAIA/0ABq/wAAAAAAAAAA0ABq/wAAgD8AAAAA0ABq/wAAAAAAAIA/0ABq/wAAgD8AAIA/0AAM/wAAAAAAAAAA0AAM/wAAgD8AAAAA0AAM/wAAAAAAAIA/0AAM/wAAgD8AAIA/0QB0/wAAAAAAAAAA0QB0/wAAgD8AAAAA0QB0/wAAAAAAAIA/0QB0/wAAgD8AAIA/0QD5/wAAAAAAAAAA0QD5/wAAgD8AAAAA0QD5/wAAAAAAAIA/0QD5/wAAgD8AAIA/0gAA/wAAAAAAAAAA0gAA/wAAgD8AAAAA0gAA/wAAAAAAAIA/0gAA/wAAgD8AAIA/0gBb/wAAAAAAAAAA0gBb/wAAgD8AAAAA0gBb/wAAAAAAAIA/0gBb/wAAgD8AAIA/0wAe/wAAAAAAAAAA0wAe/wAAgD8AAAAA0wAe/wAAAAAAAIA/0wAe/wAAgD8AAIA/1ACt/wAAAAAAAAAA1ACt/wAAgD8AAAAA1ACt/wAAAAAAAIA/1ACt/wAAgD8AAIA/1ACh/wAAAAAAAAAA1ACh/wAAgD8AAAAA1ACh/wAAAAAAAIA/1ACh/wAAgD8AAIA/1QCZ/wAAAAAAAAAA1QCZ/wAAgD8AAAAA1QCZ/wAAAAAAAIA/1QCZ/wAAgD8AAIA/1gAK/wAAAAAAAAAA1gAK/wAAgD8AAAAA1gAK/wAAAAAAAIA/1gAK/wAAgD8AAIA/1gCr/wAAAAAAAAAA1gCr/wAAgD8AAAAA1gCr/wAAAAAAAIA/1gCr/wAAgD8AAIA/1gB5/wAAAAAAAAAA1gB5/wAAgD8AAAAA1gB5/wAAAAAAAIA/1gB5/wAAgD8AAIA/1wCC/wAAAAAAAAAA1wCC/wAAgD8AAAAA1wCC/wAAAAAAAIA/1wCC/wAAgD8AAIA/2AAT/wAAAAAAAAAA2AAT/wAAgD8AAAAA2AAT/wAAAAAAAIA/2AAT/wAAgD8AAIA/2AAG/wAAAAAAAAAA2AAG/wAAgD8AAAAA2AAG/wAAAAAAAIA/2AAG/wAAgD8AAIA/2QBc/wAAAAAAAAAA2QBc/wAAgD8AAAAA2QBc/wAAAAAAAIA/2QBc/wAAgD8AAIA/2gDp/wAAAAAAAAAA2gDp/wAAgD8AAAAA2gDp/wAAAAAAAIA/2gDp/wAAgD8AAIA/2wBN/wAAAAAAAAAA2wBN/wAAgD8AAAAA2wBN/wAAAAAAAIA/2wBN/wAAgD8AAIA/2wAC/wAAAAAAAAAA2wAC/wAAgD8AAAAA2wAC/wAAAAAAAIA/2wAC/wAAgD8AAIA/3AAn/wAAAAAAAAAA3AAn/wAAgD8AAAAA3AAn/wAAAAAAAIA/3AAn/wAAgD8AAIA/3ACj/wAAAAAAAAAA3ACj/wAAgD8AAAAA3ACj/wAAAAAAAIA/3ACj/wAAgD8AAIA/3QB7/wAAAAAAAAAA3QB7/wAAgD8AAAAA3QB7/wAAAAAAAIA/3QB7/wAAgD8AAIA/3gBa/wAAAAAAAAAA3gBa/wAAgD8AAAAA3gBa/wAAAAAAAIA/3gBa/wAAgD8AAIA/3gCu/wAAAAAAAAAA3gCu/wAAgD8AAAAA3gCu/wAAAAAAAIA/3gCu/wAAgD8AAIA/3wDF/wAAAAAAAAAA3wDF/wAAgD8AAAAA3wDF/wAAAAAAAIA/3wDF/wAAgD8AAIA/3wAb/wAAAAAAAAAA3wAb/wAAgD8AAAAA3wAb/wAAAAAAAIA/3wAb/wAAgD8AAIA/4ADb/wAAAAAAAAAA4ADb/wAAgD8AAAAA4ADb/wAAAAAAAIA/4ADb/wAAgD8AAIA/4AC5/wAAAAAAAAAA4AC5/wAAgD8AAAAA4AC5/wAAAAAAAIA/4AC5/wAAgD8AAIA/4QCr/wAAAAAAAAAA4QCr/wAAgD8AAAAA4QCr/wAAAAAAAIA/4QCr/wAAgD8AAIA/4gB+/wAAAAAAAAAA4gB+/wAAgD8AAAAA4gB+/wAAAAAAAIA/4gB+/wAAgD8AAIA/4gD9/wAAAAAAAAAA4gD9/wAAgD8AAAAA4gD9/wAAAAAAAIA/4gD9/wAAgD8AAIA/4wBG/wAAAAAAAAAA4wBG/wAAgD8AAAAA4wBG/wAAAAAAAIA/4wBG/wAAgD8AAIA/5ABr/wAAAAAAAAAA5ABr/wAAgD8AAAAA5ABr/wAAAAAAAIA/5ABr/wAAgD8AAIA/5AAY/wAAAAAAAAAA5AAY/wAAgD8AAAAA5AAY/wAAAAAAAIA/5AAY/wAAgD8AAIA/5QDJ/wAAAAAAAAAA5QDJ/wAAgD8AAAAA5QDJ/wAAAAAAAIA/5QDJ/wAAgD8AAIA/5QBN/wAAAAAAAAAA5QBN/wAAgD8AAAAA5QBN/wAAAAAAAIA/5QBN/wAAgD8AAIA/5gDk/wAAAAAAAAAA5gDk/wAAgD8AAAAA5gDk/wAAAAAAAIA/5gDk/wAAgD8AAIA/5gDE/wAAAAAAAAAA5gDE/wAAgD8AAAAA5gDE/wAAAAAAAIA/5gDE/wAAgD8AAIA/5wCy/wAAAAAAAAAA5wCy/wAAgD8AAAAA5wCy/wAAAAAAAIA/5wCy/wAAgD8AAIA/5wBV/wAAAAAAAAAA5wBV/wAAgD8AAAAA5wBV/wAAAAAAAIA/5wBV/wAAgD8AAIA/6ACE/wAAAAAAAAAA6ACE/wAAgD8AAAAA6ACE/wAAAAAAAIA/6ACE/wAAgD8AAIA/6QCn/wAAAAAAAAAA6QCn/wAAgD8AAAAA6QCn/wAAAAAAAIA/6QCn/wAAgD8AAIA/6QCo/wAAAAAAAAAA6QCo/wAAgD8AAAAA6QCo/wAAAAAAAIA/6QCo/wAAgD8AAIA/6gAO/wAAAAAAAAAA6gAO/wAAgD8AAAAA6gAO/wAAAAAAAIA/6gAO/wAAgD8AAIA/6wDi/wAAAAAAAAAA6wDi/wAAgD8AAAAA6wDi/wAAAAAAAIA/6wDi/wAAgD8AAIA/6wBF/wAAAAAAAAAA6wBF/wAAgD8AAAAA6wBF/wAAAAAAAIA/6wBF/wAAgD8AAIA/7AD4/wAAAAAAAAAA7AD4/wAAgD8AAAAA7AD4/wAAAAAAAIA/7AD4/wAAgD8AAIA/7QDm/wAAAAAAAAAA7QDm/wAAgD8AAAAA7QDm/wAAAAAAAIA/7QDm/wAAgD8AAIA/7QDr/wAAAAAAAAAA7QDr/wAAgD8AAAAA7QDr/wAAAAAAAIA/7QDr/wAAgD8AAIA/7gC3/wAAAAAAAAAA7gC3/wAAgD8AAAAA7gC3/wAAAAAAAIA/7gC3/wAAgD8AAIA/7gBn/wAAAAAAAAAA7gBn/wAAgD8AAAAA7gBn/wAAAAAAAIA/7gBn/wAAgD8AAIA/7wA6/wAAAAAAAAAA7wA6/wAAgD8AAAAA7wA6/wAAAAAAAIA/7wA6/wAAgD8AAIA/8ABW/wAAAAAAAAAA8ABW/wAAgD8AAAAA8ABW/wAAAAAAAIA/8ABW/wAAgD8AAIA/8ADH/wAAAAAAAAAA8ADH/wAAgD8AAAAA8ADH/wAAAAAAAIA/8ADH/wAAgD8AAIA/8QDv/wAAAAAAAAAA8QDv/wAAgD8AAAAA8QDv/wAAAAAAAIA/8QDv/wAAgD8AAIA/8gCM/wAAAAAAAAAA8gCM/wAAgD8AAAAA8gCM/wAAAAAAAIA/8gCM/wAAgD8AAIA/8gDF/wAAAAAAAAAA8gDF/wAAgD8AAAAA8gDF/wAAAAAAAIA/8gDF/wAAgD8AAIA/8wDw/wAAAAAAAAAA8wDw/wAAgD8AAAAA8wDw/wAAAAAAAIA/8wDw/wAAgD8AAIA/8wAz/wAAAAAAAAAA8wAz/wAAgD8AAAAA8wAz/wAAAAAAAIA/8wAz/wAAgD8AAIA/9ACl/wAAAAAAAAAA9ACl/wAAgD8AAAAA9ACl/wAAAAAAAIA/9ACl/wAAgD8AAIA/9QCo/wAAAAAAAAAA9QCo/wAAgD8AAAAA9QCo/wAAAAAAAIA/9QCo/wAAgD8AAIA/9QAe/wAAAAAAAAAA9QAe/wAAgD8AAAAA9QAe/wAAAAAAAIA/9QAe/wAAgD8AAIA/9QAD/wAAAAAAAAAA9QAD/wAAgD8AAAAA9QAD/wAAAAAAAIA/9QAD/wAAgD8AAIA/9gDI/wAAAAAAAAAA9gDI/wAAgD8AAAAA9gDI/wAAAAAAAIA/9gDI/wAAgD8AAIA/9wBw/wAAAAAAAAAA9wBw/wAAgD8AAAAA9wBw/wAAAAAAAIA/9wBw/wAAgD8AAIA/9wBQ/wAAAAAAAAAA9wBQ/wAAgD8AAAAA9wBQ/wAAAAAAAIA/9wBQ/wAAgD8AAIA/+ABu/wAAAAAAAAAA+ABu/wAAgD8AAAAA+ABu/wAAAAAAAIA/+ABu/wAAgD8AAIA/+QBW/wAAAAAAAAAA+QBW/wAAgD8AAAAA+QBW/wAAAAAAAIA/+QBW/wAAgD8AAIA/+QDP/wAAAAAAAAAA+QDP/wAAgD8AAAAA+QDP/wAAAAAAAIA/+QDP/wAAgD8AAIA/+gD0/wAAAAAAAAAA+gD0/wAAgD8AAAAA+gD0/wAAAAAAAIA/+gD0/wAAgD8AAIA/+wB3/wAAAAAAAAAA+wB3/wAAgD8AAAAA+wB3/wAAAAAAAIA/+wB3/wAAgD8AAIA/+wAX/wAAAAAAAAAA+wAX/wAAgD8AAAAA+wAX/wAAAAAAAIA/+wAX/wAAgD8AAIA//AAb/wAAAAAAAAAA/AAb/wAAgD8AAAAA/AAb/wAAAAAAAIA//AAb/wAAgD8AAIA//ABp/wAAAAAAAAAA/ABp/wAAgD8AAAAA/ABp/wAAAAAAAIA//ABp/wAAgD8AAIA//QC//wAAAAAAAAAA/QC//wAAgD8AAAAA/QC//wAAAAAAAIA//QC//wAAgD8AAIA//gDo/wAAAAAAAAAA/gDo/wAAgD8AAAAA/gDo/wAAAAAAAIA//gDo/wAAgD8AAIA//gBy/wAAAAAAAAAA/gBy/wAAgD8AAAAA/gBy/wAAAAAAAIA//gBy/wAAgD8AAIA/"),
+"format": 34359742489,
+"index_count": 2520,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4AYABhAGIAYQBjAGIAZABlAGYAZQBnAGYAaABpAGoAaQBrAGoAbABtAG4AbQBvAG4AcABxAHIAcQBzAHIAdAB1AHYAdQB3AHYAeAB5AHoAeQB7AHoAfAB9AH4AfQB/AH4AgACBAIIAgQCDAIIAhACFAIYAhQCHAIYAiACJAIoAiQCLAIoAjACNAI4AjQCPAI4AkACRAJIAkQCTAJIAlACVAJYAlQCXAJYAmACZAJoAmQCbAJoAnACdAJ4AnQCfAJ4AoAChAKIAoQCjAKIApAClAKYApQCnAKYAqACpAKoAqQCrAKoArACtAK4ArQCvAK4AsACxALIAsQCzALIAtAC1ALYAtQC3ALYAuAC5ALoAuQC7ALoAvAC9AL4AvQC/AL4AwADBAMIAwQDDAMIAxADFAMYAxQDHAMYAyADJAMoAyQDLAMoAzADNAM4AzQDPAM4A0ADRANIA0QDTANIA1ADVANYA1QDXANYA2ADZANoA2QDbANoA3ADdAN4A3QDfAN4A4ADhAOIA4QDjAOIA5ADlAOYA5QDnAOYA6ADpAOoA6QDrAOoA7ADtAO4A7QDvAO4A8ADxAPIA8QDzAPIA9AD1APYA9QD3APYA+AD5APoA+QD7APoA/AD9AP4A/QD/AP4AAAEBAQIBAQEDAQIBBAEFAQYBBQEHAQYBCAEJAQoBCQELAQoBDAENAQ4BDQEPAQ4BEAERARIBEQETARIBFAEVARYBFQEXARYBGAEZARoBGQEbARoBHAEdAR4BHQEfAR4BIAEhASIBIQEjASIBJAElASYBJQEnASYBKAEpASoBKQErASoBLAEtAS4BLQEvAS4BMAExATIBMQEzATIBNAE1ATYBNQE3ATYBOAE5AToBOQE7AToBPAE9AT4BPQE/AT4BQAFBAUIBQQFDAUIBRAFFAUYBRQFHAUYBSAFJAUoBSQFLAUoBTAFNAU4BTQFPAU4BUAFRAVIBUQFTAVIBVAFVAVYBVQFXAVYBWAFZAVoBWQFbAVoBXAFdAV4BXQFfAV4BYAFhAWIBYQFjAWIBZAFlAWYBZQFnAWYBaAFpAWoBaQFrAWoBbAFtAW4BbQFvAW4BcAFxAXIBcQFzAXIBdAF1AXYBdQF3AXYBeAF5AXoBeQF7AXoBfAF9AX4BfQF/AX4BgAGBAYIBgQGDAYIBhAGFAYYBhQGHAYYBiAGJAYoBiQGLAYoBjAGNAY4BjQGPAY4BkAGRAZIBkQGTAZIBlAGVAZYBlQGXAZYBmAGZAZoBmQGbAZoBnAGdAZ4BnQGfAZ4BoAGhAaIBoQGjAaIBpAGlAaYBpQGnAaYBqAGpAaoBqQGrAaoBrAGtAa4BrQGvAa4BsAGxAbIBsQGzAbIBtAG1AbYBtQG3AbYBuAG5AboBuQG7AboBvAG9Ab4BvQG/Ab4BwAHBAcIBwQHDAcIBxAHFAcYBxQHHAcYByAHJAcoByQHLAcoBzAHNAc4BzQHPAc4B0AHRAdIB0QHTAdIB1AHVAdYB1QHXAdYB2AHZAdoB2QHbAdoB3AHdAd4B3QHfAd4B4AHhAeIB4QHjAeIB5AHlAeYB5QHnAeYB6AHpAeoB6QHrAeoB7AHtAe4B7QHvAe4B8AHxAfIB8QHzAfIB9AH1AfYB9QH3AfYB+AH5AfoB+QH7AfoB/AH9Af4B/QH/Af4BAAIBAgICAQIDAgICBAIFAgYCBQIHAgYCCAIJAgoCCQILAgoCDAINAg4CDQIPAg4CEAIRAhICEQITAhICFAIVAhYCFQIXAhYCGAIZAhoCGQIbAhoCHAIdAh4CHQIfAh4CIAIhAiICIQIjAiICJAIlAiYCJQInAiYCKAIpAioCKQIrAioCLAItAi4CLQIvAi4CMAIxAjICMQIzAjICNAI1AjYCNQI3AjYCOAI5AjoCOQI7AjoCPAI9Aj4CPQI/Aj4CQAJBAkICQQJDAkICRAJFAkYCRQJHAkYCSAJJAkoCSQJLAkoCTAJNAk4CTQJPAk4CUAJRAlICUQJTAlICVAJVAlYCVQJXAlYCWAJZAloCWQJbAloCXAJdAl4CXQJfAl4CYAJhAmICYQJjAmICZAJlAmYCZQJnAmYCaAJpAmoCaQJrAmoCbAJtAm4CbQJvAm4CcAJxAnICcQJzAnICdAJ1AnYCdQJ3AnYCeAJ5AnoCeQJ7AnoCfAJ9An4CfQJ/An4CgAKBAoICgQKDAoIChAKFAoYChQKHAoYCiAKJAooCiQKLAooCjAKNAo4CjQKPAo4CkAKRApICkQKTApIClAKVApYClQKXApYCmAKZApoCmQKbApoCnAKdAp4CnQKfAp4CoAKhAqICoQKjAqICpAKlAqYCpQKnAqYCqAKpAqoCqQKrAqoCrAKtAq4CrQKvAq4CsAKxArICsQKzArICtAK1ArYCtQK3ArYCuAK5AroCuQK7AroCvAK9Ar4CvQK/Ar4CwALBAsICwQLDAsICxALFAsYCxQLHAsYCyALJAsoCyQLLAsoCzALNAs4CzQLPAs4C0ALRAtIC0QLTAtIC1ALVAtYC1QLXAtYC2ALZAtoC2QLbAtoC3ALdAt4C3QLfAt4C4ALhAuIC4QLjAuIC5ALlAuYC5QLnAuYC6ALpAuoC6QLrAuoC7ALtAu4C7QLvAu4C8ALxAvIC8QLzAvIC9AL1AvYC9QL3AvYC+AL5AvoC+QL7AvoC/AL9Av4C/QL/Av4CAAMBAwIDAQMDAwIDBAMFAwYDBQMHAwYDCAMJAwoDCQMLAwoDDAMNAw4DDQMPAw4DEAMRAxIDEQMTAxIDFAMVAxYDFQMXAxYDGAMZAxoDGQMbAxoDHAMdAx4DHQMfAx4DIAMhAyIDIQMjAyIDJAMlAyYDJQMnAyYDKAMpAyoDKQMrAyoDLAMtAy4DLQMvAy4DMAMxAzIDMQMzAzIDNAM1AzYDNQM3AzYDOAM5AzoDOQM7AzoDPAM9Az4DPQM/Az4DQANBA0IDQQNDA0IDRANFA0YDRQNHA0YDSANJA0oDSQNLA0oDTANNA04DTQNPA04DUANRA1IDUQNTA1IDVANVA1YDVQNXA1YDWANZA1oDWQNbA1oDXANdA14DXQNfA14DYANhA2IDYQNjA2IDZANlA2YDZQNnA2YDaANpA2oDaQNrA2oDbANtA24DbQNvA24DcANxA3IDcQNzA3IDdAN1A3YDdQN3A3YDeAN5A3oDeQN7A3oDfAN9A34DfQN/A34DgAOBA4IDgQODA4IDhAOFA4YDhQOHA4YDiAOJA4oDiQOLA4oDjAONA44DjQOPA44DkAORA5IDkQOTA5IDlAOVA5YDlQOXA5YDmAOZA5oDmQObA5oDnAOdA54DnQOfA54DoAOhA6IDoQOjA6IDpAOlA6YDpQOnA6YDqAOpA6oDqQOrA6oDrAOtA64DrQOvA64DsAOxA7IDsQOzA7IDtAO1A7YDtQO3A7YDuAO5A7oDuQO7A7oDvAO9A74DvQO/A74DwAPBA8IDwQPDA8IDxAPFA8YDxQPHA8YDyAPJA8oDyQPLA8oDzAPNA84DzQPPA84D0APRA9ID0QPTA9ID1APVA9YD1QPXA9YD2APZA9oD2QPbA9oD3APdA94D3QPfA94D4APhA+ID4QPjA+ID5APlA+YD5QPnA+YD6APpA+oD6QPrA+oD7APtA+4D7QPvA+4D8APxA/ID8QPzA/ID9AP1A/YD9QP3A/YD+AP5A/oD+QP7A/oD/AP9A/4D/QP/A/4DAAQBBAIEAQQDBAIEBAQFBAYEBQQHBAYECAQJBAoECQQLBAoEDAQNBA4EDQQPBA4EEAQRBBIEEQQTBBIEFAQVBBYEFQQXBBYEGAQZBBoEGQQbBBoEHAQdBB4EHQQfBB4EIAQhBCIEIQQjBCIEJAQlBCYEJQQnBCYEKAQpBCoEKQQrBCoELAQtBC4ELQQvBC4EMAQxBDIEMQQzBDIENAQ1BDYENQQ3BDYEOAQ5BDoEOQQ7BDoEPAQ9BD4EPQQ/BD4EQARBBEIEQQRDBEIERARFBEYERQRHBEYESARJBEoESQRLBEoETARNBE4ETQRPBE4EUARRBFIEUQRTBFIEVARVBFYEVQRXBFYEWARZBFoEWQRbBFoEXARdBF4EXQRfBF4EYARhBGIEYQRjBGIEZARlBGYEZQRnBGYEaARpBGoEaQRrBGoEbARtBG4EbQRvBG4EcARxBHIEcQRzBHIEdAR1BHYEdQR3BHYEeAR5BHoEeQR7BHoEfAR9BH4EfQR/BH4EgASBBIIEgQSDBIIEhASFBIYEhQSHBIYEiASJBIoEiQSLBIoEjASNBI4EjQSPBI4EkASRBJIEkQSTBJIElASVBJYElQSXBJYEmASZBJoEmQSbBJoEnASdBJ4EnQSfBJ4EoAShBKIEoQSjBKIEpASlBKYEpQSnBKYEqASpBKoEqQSrBKoErAStBK4ErQSvBK4EsASxBLIEsQSzBLIEtAS1BLYEtQS3BLYEuAS5BLoEuQS7BLoEvAS9BL4EvQS/BL4EwATBBMIEwQTDBMIExATFBMYExQTHBMYEyATJBMoEyQTLBMoEzATNBM4EzQTPBM4E0ATRBNIE0QTTBNIE1ATVBNYE1QTXBNYE2ATZBNoE2QTbBNoE3ATdBN4E3QTfBN4E4AThBOIE4QTjBOIE5ATlBOYE5QTnBOYE6ATpBOoE6QTrBOoE7ATtBO4E7QTvBO4E8ATxBPIE8QTzBPIE9AT1BPYE9QT3BPYE+AT5BPoE+QT7BPoE/AT9BP4E/QT/BP4EAAUBBQIFAQUDBQIFBAUFBQYFBQUHBQYFCAUJBQoFCQULBQoFDAUNBQ4FDQUPBQ4FEAURBRIFEQUTBRIFFAUVBRYFFQUXBRYFGAUZBRoFGQUbBRoFHAUdBR4FHQUfBR4FIAUhBSIFIQUjBSIFJAUlBSYFJQUnBSYFKAUpBSoFKQUrBSoFLAUtBS4FLQUvBS4FMAUxBTIFMQUzBTIFNAU1BTYFNQU3BTYFOAU5BToFOQU7BToFPAU9BT4FPQU/BT4FQAVBBUIFQQVDBUIFRAVFBUYFRQVHBUYFSAVJBUoFSQVLBUoFTAVNBU4FTQVPBU4FUAVRBVIFUQVTBVIFVAVVBVYFVQVXBVYFWAVZBVoFWQVbBVoFXAVdBV4FXQVfBV4FYAVhBWIFYQVjBWIFZAVlBWYFZQVnBWYFaAVpBWoFaQVrBWoFbAVtBW4FbQVvBW4FcAVxBXIFcQVzBXIFdAV1BXYFdQV3BXYFeAV5BXoFeQV7BXoFfAV9BX4FfQV/BX4FgAWBBYIFgQWDBYIFhAWFBYYFhQWHBYYFiAWJBYoFiQWLBYoFjAWNBY4FjQWPBY4FkAWRBZIFkQWTBZIFlAWVBZYFlQWXBZYFmAWZBZoFmQWbBZoFnAWdBZ4FnQWfBZ4FoAWhBaIFoQWjBaIFpAWlBaYFpQWnBaYFqAWpBaoFqQWrBaoFrAWtBa4FrQWvBa4FsAWxBbIFsQWzBbIFtAW1BbYFtQW3BbYFuAW5BboFuQW7BboFvAW9Bb4FvQW/Bb4FwAXBBcIFwQXDBcIFxAXFBcYFxQXHBcYFyAXJBcoFyQXLBcoFzAXNBc4FzQXPBc4F0AXRBdIF0QXTBdIF1AXVBdYF1QXXBdYF2AXZBdoF2QXbBdoF3AXdBd4F3QXfBd4F4AXhBeIF4QXjBeIF5AXlBeYF5QXnBeYF6AXpBeoF6QXrBeoF7AXtBe4F7QXvBe4F8AXxBfIF8QXzBfIF9AX1BfYF9QX3BfYF+AX5BfoF+QX7BfoF/AX9Bf4F/QX/Bf4FAAYBBgIGAQYDBgIGBAYFBgYGBQYHBgYGCAYJBgoGCQYLBgoGDAYNBg4GDQYPBg4GEAYRBhIGEQYTBhIGFAYVBhYGFQYXBhYGGAYZBhoGGQYbBhoGHAYdBh4GHQYfBh4GIAYhBiIGIQYjBiIGJAYlBiYGJQYnBiYGKAYpBioGKQYrBioGLAYtBi4GLQYvBi4GMAYxBjIGMQYzBjIGNAY1BjYGNQY3BjYGOAY5BjoGOQY7BjoGPAY9Bj4GPQY/Bj4GQAZBBkIGQQZDBkIGRAZFBkYGRQZHBkYGSAZJBkoGSQZLBkoGTAZNBk4GTQZPBk4GUAZRBlIGUQZTBlIGVAZVBlYGVQZXBlYGWAZZBloGWQZbBloGXAZdBl4GXQZfBl4GYAZhBmIGYQZjBmIGZAZlBmYGZQZnBmYGaAZpBmoGaQZrBmoGbAZtBm4GbQZvBm4GcAZxBnIGcQZzBnIGdAZ1BnYGdQZ3BnYGeAZ5BnoGeQZ7BnoGfAZ9Bn4GfQZ/Bn4GgAaBBoIGgQaDBoIGhAaFBoYGhQaHBoYGiAaJBooGiQaLBooGjAaNBo4GjQaPBo4G"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 1680,
+"vertex_data": PackedByteArray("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")
+}]
+
+[sub_resource type="MultiMesh" id="MultiMesh_504wp"]
+mesh = ExtResource("97_ypfsk")
+
+[node name="Player" type="CharacterBody3D" unique_id=999840993 groups=["players"]]
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("1_6ptwb")
+script = ExtResource("1_qms75")
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=117797137]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1185622329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
-shape = SubResource("CapsuleShape3D_37cei")
+shape = SubResource("CapsuleShape3D_b2vg5")
 
-[node name="Controls" type="Node" parent="." unique_id=1043797491]
-script = ExtResource("2_8pj6w")
+[node name="Controls" type="Node" parent="." unique_id=2071877015]
+script = ExtResource("2_1lovq")
 
-[node name="Sounds" type="Node" parent="." unique_id=731055621]
-script = ExtResource("3_08upi")
+[node name="Sounds" type="Node" parent="." unique_id=1140642550]
+script = ExtResource("3_0usgs")
 
-[node name="Pockets" type="Node" parent="." unique_id=437377043]
-script = ExtResource("4_4tsya")
+[node name="Pockets" type="Node" parent="." unique_id=710268557]
+script = ExtResource("4_c7iw1")
 
-[node name="Needs" type="Node" parent="." unique_id=249571771]
-script = ExtResource("5_68qdx")
+[node name="Needs" type="Node" parent="." unique_id=357871217]
+script = ExtResource("5_fccsy")
 
-[node name="Builder" type="Node" parent="." unique_id=562309159]
-script = ExtResource("6_ccnn6")
+[node name="Builder" type="Node" parent="." unique_id=854080805]
+script = ExtResource("6_e4c5e")
 
-[node name="Goals" type="Node" parent="." unique_id=632192875]
-script = ExtResource("7_mcvyg")
+[node name="Goals" type="Node" parent="." unique_id=1935487700]
+script = ExtResource("7_72noi")
 
-[node name="Outfit" type="Node" parent="." unique_id=207894767]
-script = ExtResource("8_ealyq")
+[node name="Outfit" type="Node" parent="." unique_id=442782074]
+script = ExtResource("8_0j382")
 
-[node name="Camera" type="Camera3D" parent="." unique_id=1644930407]
+[node name="Camera" type="Camera3D" parent="." unique_id=1952266308]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
 current = true
 fov = 68.0
 
-[node name="UseRay" type="RayCast3D" parent="Camera" unique_id=74369478]
+[node name="UseRay" type="RayCast3D" parent="Camera" unique_id=1287064207]
 target_position = Vector3(0, 0, -2.6)
 collision_mask = 11
 collide_with_areas = true
 
-[node name="Hands" type="Node3D" parent="Camera" unique_id=260141345]
-script = ExtResource("9_qms75")
+[node name="Hands" type="Node3D" parent="Camera" unique_id=610413002]
+script = ExtResource("9_b3jfe")
 
-[node name="Right" type="Node3D" parent="Camera/Hands" unique_id=492666363]
+[node name="Right" type="Node3D" parent="Camera/Hands" unique_id=1401038195]
 
-[node name="HookInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=360068380]
+[node name="HookInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=2040584207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.085)
 
-[node name="HookIron" type="MeshInstance3D" parent="Camera/Hands/Right/HookInHand" unique_id=374018457]
-material_override = ExtResource("10_1lovq")
+[node name="HookIron" type="MeshInstance3D" parent="Camera/Hands/Right/HookInHand" unique_id=737737551]
+material_override = ExtResource("10_gvigm")
 cast_shadow = 0
-mesh = ExtResource("11_0usgs")
+lod_bias = 100.0
+mesh = ExtResource("11_5ej1x")
 
-[node name="HookRope" type="MeshInstance3D" parent="Camera/Hands/Right/HookInHand" unique_id=399705695]
-material_override = ExtResource("12_c7iw1")
+[node name="HookRope" type="MeshInstance3D" parent="Camera/Hands/Right/HookInHand" unique_id=176290416]
+material_override = ExtResource("12_tlfvf")
 cast_shadow = 0
-mesh = ExtResource("13_fccsy")
+lod_bias = 100.0
+mesh = ExtResource("13_i18u8")
 
-[node name="SpearInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=455518223]
+[node name="SpearInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1767416642]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
 
-[node name="SpearWood" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=473138693]
-material_override = ExtResource("14_e4c5e")
+[node name="SpearWood" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=449185194]
+material_override = ExtResource("14_46bxm")
 cast_shadow = 0
-mesh = ExtResource("15_72noi")
+lod_bias = 100.0
+mesh = ExtResource("15_llmf1")
 
-[node name="SpearIron" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=1928388981]
-material_override = ExtResource("10_1lovq")
+[node name="SpearIron" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=508863201]
+material_override = ExtResource("10_gvigm")
 cast_shadow = 0
-mesh = ExtResource("16_0j382")
+lod_bias = 100.0
+mesh = ExtResource("16_qywrh")
 
-[node name="SpearRope" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=1918697010]
-material_override = ExtResource("12_c7iw1")
+[node name="SpearRope" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=1340998360]
+material_override = ExtResource("12_tlfvf")
 cast_shadow = 0
-mesh = ExtResource("17_b3jfe")
+lod_bias = 100.0
+mesh = ExtResource("17_jopkk")
 
-[node name="Loop" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=501260491]
-material_override = ExtResource("18_gvigm")
+[node name="Loop" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=1198457380]
+material_override = ExtResource("18_5l1xu")
 cast_shadow = 0
-mesh = ExtResource("19_5ej1x")
+lod_bias = 100.0
+mesh = ExtResource("19_inwxp")
 
-[node name="Tie" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=1646785459]
-material_override = ExtResource("12_c7iw1")
+[node name="Tie" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=1757829909]
+material_override = ExtResource("12_tlfvf")
 cast_shadow = 0
-mesh = ExtResource("20_tlfvf")
+lod_bias = 100.0
+mesh = ExtResource("20_eb62r")
 
-[node name="Band" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=372046045]
+[node name="Band" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=570802411]
 visible = false
-material_override = ExtResource("18_gvigm")
+material_override = ExtResource("18_5l1xu")
 cast_shadow = 0
-mesh = ExtResource("21_i18u8")
+lod_bias = 100.0
+mesh = ExtResource("21_5tfe1")
 
-[node name="Web" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=905438873]
+[node name="Web" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=293125960]
 visible = false
-material_override = ExtResource("18_gvigm")
+material_override = ExtResource("18_5l1xu")
 cast_shadow = 0
-mesh = ExtResource("22_46bxm")
+lod_bias = 100.0
+mesh = ExtResource("22_tfrof")
 
-[node name="HammerInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1462769203]
+[node name="HammerInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=539989622]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, -0.03)
 
-[node name="HammerWood" type="MeshInstance3D" parent="Camera/Hands/Right/HammerInHand" unique_id=1017407914]
-material_override = ExtResource("14_e4c5e")
+[node name="HammerWood" type="MeshInstance3D" parent="Camera/Hands/Right/HammerInHand" unique_id=1344756332]
+material_override = ExtResource("14_46bxm")
 cast_shadow = 0
-mesh = ExtResource("23_llmf1")
+lod_bias = 100.0
+mesh = ExtResource("23_vsqmb")
 
-[node name="HammerIron" type="MeshInstance3D" parent="Camera/Hands/Right/HammerInHand" unique_id=847953490]
-material_override = ExtResource("10_1lovq")
+[node name="HammerIron" type="MeshInstance3D" parent="Camera/Hands/Right/HammerInHand" unique_id=685465304]
+material_override = ExtResource("10_gvigm")
 cast_shadow = 0
-mesh = ExtResource("24_qywrh")
+lod_bias = 100.0
+mesh = ExtResource("24_8cesh")
 
-[node name="BandageInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=206037493]
+[node name="BandageInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1048773090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.03)
 
-[node name="Roll" type="MeshInstance3D" parent="Camera/Hands/Right/BandageInHand" unique_id=862477839]
-material_override = ExtResource("25_jopkk")
+[node name="Roll" type="MeshInstance3D" parent="Camera/Hands/Right/BandageInHand" unique_id=278095755]
+material_override = ExtResource("25_uew4u")
 cast_shadow = 0
-mesh = ExtResource("26_5l1xu")
+lod_bias = 100.0
+mesh = ExtResource("26_3thuw")
 
-[node name="BenchWorkInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1318920467]
+[node name="BenchWorkInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1578429256]
 
-[node name="Tongs" type="Node3D" parent="Camera/Hands/Right/BenchWorkInHand" unique_id=451639222]
+[node name="Tongs" type="Node3D" parent="Camera/Hands/Right/BenchWorkInHand" unique_id=1406413575]
 
-[node name="Iron" type="MeshInstance3D" parent="Camera/Hands/Right/BenchWorkInHand/Tongs" unique_id=1177703831]
-material_override = ExtResource("10_1lovq")
+[node name="Iron" type="MeshInstance3D" parent="Camera/Hands/Right/BenchWorkInHand/Tongs" unique_id=1717209411]
+material_override = ExtResource("10_gvigm")
 cast_shadow = 0
-mesh = ExtResource("27_inwxp")
+lod_bias = 100.0
+mesh = ExtResource("27_44dms")
 
-[node name="Bar" type="MeshInstance3D" parent="Camera/Hands/Right/BenchWorkInHand/Tongs" unique_id=1207997963]
+[node name="Bar" type="MeshInstance3D" parent="Camera/Hands/Right/BenchWorkInHand/Tongs" unique_id=1133152354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, -0.505)
-material_override = ExtResource("28_eb62r")
+material_override = ExtResource("28_36p4m")
 cast_shadow = 0
-mesh = ExtResource("29_5tfe1")
+lod_bias = 100.0
+mesh = ExtResource("29_1nht2")
 
-[node name="Hammer" type="Node3D" parent="Camera/Hands/Right/BenchWorkInHand" unique_id=897033791]
+[node name="Hammer" type="Node3D" parent="Camera/Hands/Right/BenchWorkInHand" unique_id=455827787]
 
-[node name="Hammer" type="MeshInstance3D" parent="Camera/Hands/Right/BenchWorkInHand/Hammer" unique_id=1461832206]
-material_override = ExtResource("30_tfrof")
+[node name="Hammer" type="MeshInstance3D" parent="Camera/Hands/Right/BenchWorkInHand/Hammer" unique_id=742550724]
+material_override = ExtResource("30_kkgei")
 cast_shadow = 0
-mesh = ExtResource("31_vsqmb")
+lod_bias = 100.0
+mesh = ExtResource("31_r8o87")
 
-[node name="Knife" type="Node3D" parent="Camera/Hands/Right/BenchWorkInHand" unique_id=287399446]
+[node name="Knife" type="Node3D" parent="Camera/Hands/Right/BenchWorkInHand" unique_id=2027233513]
 
-[node name="Blade" type="MeshInstance3D" parent="Camera/Hands/Right/BenchWorkInHand/Knife" unique_id=1636513010]
-material_override = ExtResource("32_8cesh")
+[node name="Blade" type="MeshInstance3D" parent="Camera/Hands/Right/BenchWorkInHand/Knife" unique_id=1448123266]
+material_override = ExtResource("32_w8noa")
 cast_shadow = 0
-mesh = ExtResource("33_uew4u")
+lod_bias = 100.0
+mesh = ExtResource("33_3l24j")
 
-[node name="RodInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=210929610]
+[node name="RodInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=716485781]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="Blank" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand" unique_id=1014052141]
-material_override = ExtResource("34_3thuw")
+[node name="Blank" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand" unique_id=1371038090]
+material_override = ExtResource("34_drj81")
 cast_shadow = 0
-mesh = ExtResource("35_44dms")
+lod_bias = 100.0
+mesh = ExtResource("35_4em36")
 
-[node name="Rope" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand" unique_id=1393435081]
-material_override = ExtResource("36_36p4m")
+[node name="Rope" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand" unique_id=1982144354]
+material_override = ExtResource("36_yc32c")
 cast_shadow = 0
-mesh = ExtResource("37_1nht2")
+lod_bias = 100.0
+mesh = ExtResource("37_nswu7")
 
-[node name="Iron" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand" unique_id=633470448]
-material_override = ExtResource("38_kkgei")
+[node name="Iron" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand" unique_id=1966806641]
+material_override = ExtResource("38_p5nqv")
 cast_shadow = 0
-mesh = ExtResource("39_r8o87")
+lod_bias = 100.0
+mesh = ExtResource("39_1pym2")
 
-[node name="Crank" type="Node3D" parent="Camera/Hands/Right/RodInHand" unique_id=595004626]
+[node name="Crank" type="Node3D" parent="Camera/Hands/Right/RodInHand" unique_id=1908662150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042, 0.066, -0.155)
 
-[node name="Arm" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand/Crank" unique_id=486517079]
+[node name="Arm" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand/Crank" unique_id=2052402715]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-material_override = ExtResource("10_1lovq")
+material_override = ExtResource("10_gvigm")
 cast_shadow = 0
-mesh = ExtResource("40_w8noa")
+lod_bias = 100.0
+mesh = ExtResource("40_pgdua")
 
-[node name="Knob" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand/Crank" unique_id=1512178498]
+[node name="Knob" type="MeshInstance3D" parent="Camera/Hands/Right/RodInHand/Crank" unique_id=1192234324]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-material_override = ExtResource("18_gvigm")
+material_override = ExtResource("18_5l1xu")
 cast_shadow = 0
-mesh = ExtResource("41_3l24j")
+lod_bias = 100.0
+mesh = ExtResource("41_bbgjx")
 
-[node name="PaddleInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=263097974]
+[node name="PaddleInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=45660783]
 
-[node name="Idle" type="Node3D" parent="Camera/Hands/Right/PaddleInHand" unique_id=225621937]
+[node name="Idle" type="Node3D" parent="Camera/Hands/Right/PaddleInHand" unique_id=1997097556]
 
-[node name="PaddleWood" type="MeshInstance3D" parent="Camera/Hands/Right/PaddleInHand/Idle" unique_id=1522097055]
-material_override = ExtResource("14_e4c5e")
+[node name="PaddleWood" type="MeshInstance3D" parent="Camera/Hands/Right/PaddleInHand/Idle" unique_id=604168845]
+material_override = ExtResource("14_46bxm")
 cast_shadow = 0
-mesh = ExtResource("42_drj81")
+lod_bias = 100.0
+mesh = ExtResource("42_6n82y")
 
-[node name="PaddleRope" type="MeshInstance3D" parent="Camera/Hands/Right/PaddleInHand/Idle" unique_id=1710973140]
-material_override = ExtResource("12_c7iw1")
+[node name="PaddleRope" type="MeshInstance3D" parent="Camera/Hands/Right/PaddleInHand/Idle" unique_id=1428578490]
+material_override = ExtResource("12_tlfvf")
 cast_shadow = 0
-mesh = ExtResource("43_4em36")
+lod_bias = 100.0
+mesh = ExtResource("43_gjsjf")
 
-[node name="Real" type="Node3D" parent="Camera/Hands/Right/PaddleInHand" unique_id=1866627637]
+[node name="Real" type="Node3D" parent="Camera/Hands/Right/PaddleInHand" unique_id=240038736]
 visible = false
 
-[node name="PaddleWood" type="MeshInstance3D" parent="Camera/Hands/Right/PaddleInHand/Real" unique_id=1789037909]
-material_override = ExtResource("44_yc32c")
+[node name="PaddleWood" type="MeshInstance3D" parent="Camera/Hands/Right/PaddleInHand/Real" unique_id=572978845]
+material_override = ExtResource("44_xxg78")
 cast_shadow = 0
-mesh = ExtResource("42_drj81")
+lod_bias = 100.0
+mesh = ExtResource("42_6n82y")
 
-[node name="PaddleRope" type="MeshInstance3D" parent="Camera/Hands/Right/PaddleInHand/Real" unique_id=232753579]
-material_override = ExtResource("45_nswu7")
+[node name="PaddleRope" type="MeshInstance3D" parent="Camera/Hands/Right/PaddleInHand/Real" unique_id=789137595]
+material_override = ExtResource("45_tnpkv")
 cast_shadow = 0
-mesh = ExtResource("43_4em36")
+lod_bias = 100.0
+mesh = ExtResource("43_gjsjf")
 
-[node name="SpearGunInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=537246729]
+[node name="SpearGunInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1958341362]
 transform = Transform3D(1, 0, 0, 0, 0.30901697, 0.95105654, 0, -0.95105654, 0.30901697, 0, 0, 0)
 
-[node name="GunWood" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=1267012107]
-material_override = ExtResource("14_e4c5e")
+[node name="GunWood" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=124549329]
+material_override = ExtResource("14_46bxm")
 cast_shadow = 0
-mesh = ExtResource("46_p5nqv")
+lod_bias = 100.0
+mesh = ExtResource("46_ep0wi")
 
-[node name="GunIron" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=1162724555]
-material_override = ExtResource("10_1lovq")
+[node name="GunIron" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=2114387819]
+material_override = ExtResource("10_gvigm")
 cast_shadow = 0
-mesh = ExtResource("47_1pym2")
+lod_bias = 100.0
+mesh = ExtResource("47_tpmi1")
 
-[node name="GunRope" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=815545142]
-material_override = ExtResource("12_c7iw1")
+[node name="GunRope" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=2013672202]
+material_override = ExtResource("12_tlfvf")
 cast_shadow = 0
-mesh = ExtResource("48_pgdua")
+lod_bias = 100.0
+mesh = ExtResource("48_7ehci")
 
-[node name="GunRubber" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=12380017]
-material_override = ExtResource("18_gvigm")
+[node name="GunRubber" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=389654428]
+material_override = ExtResource("18_5l1xu")
 cast_shadow = 0
-mesh = ExtResource("49_bbgjx")
+lod_bias = 100.0
+mesh = ExtResource("49_j7i68")
 
-[node name="Shaft" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=1369054119]
+[node name="Shaft" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=1785564743]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.098, 0.055)
-material_override = ExtResource("10_1lovq")
+material_override = ExtResource("10_gvigm")
 cast_shadow = 0
-mesh = ExtResource("50_6n82y")
+lod_bias = 100.0
+mesh = ExtResource("50_6nj3f")
 
-[node name="Band" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=1690757289]
-material_override = ExtResource("18_gvigm")
+[node name="Band" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=357229180]
+material_override = ExtResource("18_5l1xu")
 cast_shadow = 0
-mesh = ExtResource("51_gjsjf")
+lod_bias = 100.0
+mesh = ExtResource("51_k8oxv")
 
-[node name="Wire" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=2077113755]
-material_override = ExtResource("18_gvigm")
+[node name="Wire" type="MeshInstance3D" parent="Camera/Hands/Right/SpearGunInHand" unique_id=1383618276]
+material_override = ExtResource("18_5l1xu")
 cast_shadow = 0
-mesh = ExtResource("52_xxg78")
+lod_bias = 100.0
+mesh = ExtResource("52_4cgac")
 
-[node name="AxeInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=2111473380]
+[node name="AxeInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1133179206]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3)
 
-[node name="Wood" type="MeshInstance3D" parent="Camera/Hands/Right/AxeInHand" unique_id=1141657555]
-material_override = ExtResource("53_tnpkv")
+[node name="Wood" type="MeshInstance3D" parent="Camera/Hands/Right/AxeInHand" unique_id=1229373268]
+material_override = ExtResource("53_r7b2j")
 cast_shadow = 0
-mesh = ExtResource("54_ep0wi")
+lod_bias = 100.0
+mesh = ExtResource("54_bjhuq")
 
-[node name="Iron" type="MeshInstance3D" parent="Camera/Hands/Right/AxeInHand" unique_id=1855835369]
-material_override = ExtResource("55_tpmi1")
+[node name="Iron" type="MeshInstance3D" parent="Camera/Hands/Right/AxeInHand" unique_id=1030879911]
+material_override = ExtResource("55_jwvtp")
 cast_shadow = 0
-mesh = ExtResource("56_7ehci")
+lod_bias = 100.0
+mesh = ExtResource("56_1w2jg")
 
-[node name="Edge" type="MeshInstance3D" parent="Camera/Hands/Right/AxeInHand" unique_id=1286010101]
-material_override = ExtResource("57_j7i68")
+[node name="Edge" type="MeshInstance3D" parent="Camera/Hands/Right/AxeInHand" unique_id=1037070786]
+material_override = ExtResource("57_c740o")
 cast_shadow = 0
-mesh = ExtResource("58_6nj3f")
+lod_bias = 100.0
+mesh = ExtResource("58_e2o4r")
 
-[node name="Rope" type="MeshInstance3D" parent="Camera/Hands/Right/AxeInHand" unique_id=587492338]
-material_override = ExtResource("59_k8oxv")
+[node name="Rope" type="MeshInstance3D" parent="Camera/Hands/Right/AxeInHand" unique_id=1229495854]
+material_override = ExtResource("59_tj70q")
 cast_shadow = 0
-mesh = ExtResource("60_4cgac")
+lod_bias = 100.0
+mesh = ExtResource("60_wvc5d")
 
-[node name="SpadeInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1971867308]
+[node name="SpadeInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=2069308921]
 
-[node name="Spade" type="MeshInstance3D" parent="Camera/Hands/Right/SpadeInHand" unique_id=1107507378]
+[node name="Spade" type="MeshInstance3D" parent="Camera/Hands/Right/SpadeInHand" unique_id=894583976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.47)
-material_override = ExtResource("61_r7b2j")
+material_override = ExtResource("61_27c74")
 cast_shadow = 0
-mesh = ExtResource("62_bjhuq")
+lod_bias = 100.0
+mesh = ExtResource("62_68nro")
 
-[node name="Load" type="MeshInstance3D" parent="Camera/Hands/Right/SpadeInHand" unique_id=341576164]
+[node name="Load" type="MeshInstance3D" parent="Camera/Hands/Right/SpadeInHand" unique_id=1265138696]
 transform = Transform3D(0.21, 0, 0, 0, 0.3, 0, 0, 0, 0.27, 0, 0.012, -0.845)
 visible = false
-material_override = ExtResource("63_jwvtp")
+material_override = ExtResource("63_frm6w")
 cast_shadow = 0
-mesh = ExtResource("64_1w2jg")
+lod_bias = 100.0
+mesh = ExtResource("64_xdd7v")
 
-[node name="MapInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=135402845]
+[node name="MapInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1789480089]
 
-[node name="Left" type="Node3D" parent="Camera/Hands" unique_id=1250837740]
+[node name="Left" type="Node3D" parent="Camera/Hands" unique_id=856518506]
 
-[node name="HookInHand" type="Node3D" parent="Camera/Hands/Left" unique_id=278699679]
+[node name="HookInHand" type="Node3D" parent="Camera/Hands/Left" unique_id=2019143576]
 transform = Transform3D(-2.7101061e-08, 0.62, 0, -0.62, -2.7101061e-08, 0, 0, 0, 0.62, 0, -0.105, 0)
 
-[node name="Coil" type="MeshInstance3D" parent="Camera/Hands/Left/HookInHand" unique_id=356346972]
-material_override = ExtResource("12_c7iw1")
+[node name="Coil" type="MeshInstance3D" parent="Camera/Hands/Left/HookInHand" unique_id=1597334075]
+material_override = ExtResource("12_tlfvf")
 cast_shadow = 0
-mesh = ExtResource("65_c740o")
+lod_bias = 100.0
+mesh = ExtResource("65_lapqr")
 
-[node name="BandageInHand" type="Node3D" parent="Camera/Hands/Left" unique_id=380306619]
+[node name="BandageInHand" type="Node3D" parent="Camera/Hands/Left" unique_id=120762853]
 
-[node name="BenchWorkInHand" type="Node3D" parent="Camera/Hands/Left" unique_id=1147035427]
-
-[node name="Tongs" type="Node3D" parent="Camera/Hands/Left/BenchWorkInHand" unique_id=241435784]
-
-[node name="Iron" type="MeshInstance3D" parent="Camera/Hands/Left/BenchWorkInHand/Tongs" unique_id=935072792]
-material_override = ExtResource("10_1lovq")
+[node name="Turn1" type="MeshInstance3D" parent="Camera/Hands/Left/BandageInHand" unique_id=736736786]
+visible = false
+material_override = ExtResource("25_uew4u")
 cast_shadow = 0
-mesh = ExtResource("27_inwxp")
+lod_bias = 100.0
+mesh = ExtResource("66_dygpo")
 
-[node name="Bar" type="MeshInstance3D" parent="Camera/Hands/Left/BenchWorkInHand/Tongs" unique_id=2086913856]
+[node name="Turn2" type="MeshInstance3D" parent="Camera/Hands/Left/BandageInHand" unique_id=289642041]
+visible = false
+material_override = ExtResource("25_uew4u")
+cast_shadow = 0
+lod_bias = 100.0
+mesh = ExtResource("67_vso6i")
+
+[node name="Turn3" type="MeshInstance3D" parent="Camera/Hands/Left/BandageInHand" unique_id=783632394]
+visible = false
+material_override = ExtResource("25_uew4u")
+cast_shadow = 0
+lod_bias = 100.0
+mesh = ExtResource("68_20122")
+
+[node name="BenchWorkInHand" type="Node3D" parent="Camera/Hands/Left" unique_id=2113090470]
+
+[node name="Tongs" type="Node3D" parent="Camera/Hands/Left/BenchWorkInHand" unique_id=375572194]
+
+[node name="Iron" type="MeshInstance3D" parent="Camera/Hands/Left/BenchWorkInHand/Tongs" unique_id=1746813383]
+material_override = ExtResource("10_gvigm")
+cast_shadow = 0
+lod_bias = 100.0
+mesh = ExtResource("27_44dms")
+
+[node name="Bar" type="MeshInstance3D" parent="Camera/Hands/Left/BenchWorkInHand/Tongs" unique_id=853538520]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, -0.505)
-material_override = ExtResource("28_eb62r")
+material_override = ExtResource("28_36p4m")
 cast_shadow = 0
-mesh = ExtResource("29_5tfe1")
+lod_bias = 100.0
+mesh = ExtResource("29_1nht2")
 
-[node name="RightArm" type="Node3D" parent="Camera/Hands" unique_id=207011162]
-script = ExtResource("66_e2o4r")
+[node name="RightArm" type="Node3D" parent="Camera/Hands" unique_id=1252744402]
+script = ExtResource("69_apmd0")
 grips = {
 "cradle": [Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.002, -0.022, 0.066), Array[Quaternion]([Quaternion(-0.03270007, 0.06131013, 0.018460039, 0.99741215), Quaternion(-0.016120061, 0.06602025, 0.01575006, 0.99756384), Quaternion(-0.012089996, 0.04952998, 0.011809995, 0.9986296), Quaternion(-0.0016900072, 0.087140374, 0.0008400036, 0.9961943), Quaternion(-0.0013500055, 0.06974028, 0.0006700027, 0.9975641), Quaternion(-0.0010199997, 0.05231999, 0.0004999999, 0.99862975), Quaternion(0.021550018, 0.10468009, -0.0135000115, 0.99418086), Quaternion(-0.0032999904, 0.078029774, -0.0075299786, 0.9969171), Quaternion(-0.0021999988, 0.052049972, -0.0050199977, 0.9986295), Quaternion(0.12101978, 0.09294984, -0.048289914, 0.98710823), Quaternion(0.012690063, 0.075360365, -0.041900206, 0.9961949), Quaternion(0.007619998, 0.045249987, -0.025159994, 0.99862975), Quaternion(0.043610025, -0.043840025, -0.04059002, 0.9972606), Quaternion(-0.032550026, -0.002240002, 0.01239001, 0.99939084), Quaternion(-0.048809983, -0.0033599988, 0.018579993, 0.9986296)])],
 "fist": [Transform3D(0.9702975, 0.23472986, -0.058520608, -5.8338046e-06, 0.24192852, 0.97029406, 0.24191478, -0.94147354, 0.23474401, 0.02328, 0.0815, 0.02675), Array[Quaternion]([Quaternion(-0.097589985, 0.21578997, 0.053439993, 0.9700799), Quaternion(-0.15593009, 0.63860035, 0.15232009, 0.7380204), Quaternion(-0.0077399933, 0.031689975, 0.0075599933, 0.9994392), Quaternion(-0.016820002, 0.42639005, 0.0023000003, 0.90438014), Quaternion(-0.012420047, 0.63997245, 0.0061400235, 0.76827294), Quaternion(-0.008020013, 0.4132107, 0.0039600064, 0.9105915), Quaternion(0.026900042, 0.5371708, -0.03467005, 0.8423313), Quaternion(-0.026020046, 0.61621106, -0.05947011, 0.78490144), Quaternion(-0.006250003, 0.14796008, -0.014280006, 0.9888705), Quaternion(0.24720132, 0.59230316, -0.20185108, 0.739814), Quaternion(0.085550144, 0.50812083, -0.28249046, 0.8091314), Quaternion(0.014990045, 0.08905027, -0.049510147, 0.99468297), Quaternion(0.16187015, 0.023220023, 0.28693026, 0.94389087), Quaternion(-0.31395176, -0.02162012, 0.11954067, 0.9416353), Quaternion(-0.25220978, -0.017369986, 0.096029915, 0.9627392)])],
+"fore": [Transform3D(0.9702975, 0.23472986, -0.058520608, -5.8338046e-06, 0.24192852, 0.97029406, 0.24191478, -0.94147354, 0.23474401, 0.0392, 0.0815, 0.03072), Array[Quaternion]([Quaternion(-0.1127396, 0.27839902, 0.06531977, 0.9515866), Quaternion(-0.06962005, 0.2851102, 0.068010055, 0.9535407), Quaternion(-0.049240187, 0.20166078, 0.04810018, 0.97703373), Quaternion(-0.01613005, 0.3872212, 0.002290007, 0.9218429), Quaternion(-0.005479976, 0.28209877, 0.0026999884, 0.9593659), Quaternion(-0.0068600327, 0.3533117, 0.003390016, 0.93547446), Quaternion(0.031039948, 0.46747923, -0.032019947, 0.8828785), Quaternion(-0.009989995, 0.23650986, -0.022829987, 0.9713094), Quaternion(-0.010499976, 0.24853943, -0.023989946, 0.9682678), Quaternion(0.24436085, 0.46663162, -0.16232057, 0.83438283), Quaternion(0.036530025, 0.21696015, -0.12062009, 0.9680107), Quaternion(0.008639983, 0.051309902, -0.028519945, 0.9982381), Quaternion(0.10307036, 0.12437045, 0.23429084, 0.95865345), Quaternion(-0.05890021, -0.0040600146, 0.02243008, 0.9980036), Quaternion(-0.1948597, -0.013419979, 0.074199885, 0.9779285)])],
 "hold_0": [Transform3D(0.97029346, 0.24060562, -0.025289342, -1.8551946e-06, 0.10453862, 0.99452084, 0.241931, -0.96497697, 0.101433635, 0.0306, 0.07757, 0.01603), Array[Quaternion]([Quaternion(-0.14362079, 0.40902224, 0.08991049, 0.8966549), Quaternion(-0.12769945, 0.52301776, 0.12474947, 0.8334164), Quaternion(-0.028800048, 0.11796019, 0.028140046, 0.9922017), Quaternion(-0.018259965, 0.5114291, 0.0022999956, 0.8591284), Quaternion(-0.010199997, 0.5252698, 0.0050399983, 0.8508597), Quaternion(-0.008559969, 0.4409584, 0.004229985, 0.8974768), Quaternion(0.022689948, 0.6017286, -0.037049916, 0.7975182), Quaternion(-0.020159936, 0.47748846, -0.04607985, 0.8771972), Quaternion(-0.0118600335, 0.2809608, -0.027120078, 0.9592627), Quaternion(0.24721132, 0.58814317, -0.20055108, 0.743474), Quaternion(0.069610365, 0.41344216, -0.2298612, 0.8782846), Quaternion(0.0072499905, 0.043069944, -0.023949968, 0.9987587), Quaternion(0.15405986, 0.05506995, 0.3007997, 0.9395491), Quaternion(-0.22687954, -0.015619968, 0.08638983, 0.969958), Quaternion(-0.42959136, -0.029580096, 0.16357052, 0.88759285)])],
 "hold_1": [Transform3D(0.970297, 0.22430375, -0.09061812, -8.493662e-06, 0.37461513, 0.92718035, 0.24191697, -0.89963955, 0.3634898, 0.02927, 0.07788, 0.03973), Array[Quaternion]([Quaternion(-0.11185039, 0.27470094, 0.06462023, 0.95281327), Quaternion(-0.10342009, 0.42355043, 0.1010301, 0.8942608), Quaternion(-0.07077011, 0.28986043, 0.0691401, 0.9519414), Quaternion(-0.01654002, 0.41027048, 0.0023000028, 0.91181105), Quaternion(-0.008620047, 0.4441824, 0.0042600227, 0.8958848), Quaternion(-0.009770012, 0.5034406, 0.0048300056, 0.86396104), Quaternion(0.026029842, 0.55089664, -0.03518979, 0.8334249), Quaternion(-0.017570067, 0.41616157, -0.040160153, 0.90823346), Quaternion(-0.014460057, 0.34242135, -0.03305013, 0.9388537), Quaternion(0.24707967, 0.6093992, -0.20719974, 0.72432905), Quaternion(0.045589857, 0.27076918, -0.15053953, 0.9497071), Quaternion(0.033910062, 0.20142038, -0.111980215, 0.97249186), Quaternion(0.14268981, 0.056879926, 0.3132696, 0.93715876), Quaternion(-0.25865075, -0.01781005, 0.098480284, 0.96077275), Quaternion(-0.22399947, -0.015419964, 0.0852898, 0.9707277)])],
 "hold_2": [Transform3D(0.99939096, 0.028228372, -0.020516021, 5.532056e-06, 0.58778656, 0.809016, 0.034896247, -0.8085234, 0.58742845, 0.0364, 0.0631, 0.04715), Array[Quaternion]([Quaternion(-0.07882015, 0.13938026, 0.038860075, 0.9863319), Quaternion(-0.12668979, 0.51884913, 0.12375979, 0.8363186), Quaternion(-0.06979004, 0.28583017, 0.06818004, 0.9533006), Quaternion(-0.016280014, 0.39582038, 0.002290002, 0.9181809), Quaternion(-0.010079986, 0.5195293, 0.004979993, 0.85437876), Quaternion(-0.0081699835, 0.42107913, 0.0040399916, 0.90697813), Quaternion(0.021410028, 0.62014085, -0.03771005, 0.78329104), Quaternion(-0.014539996, 0.3442699, -0.03322999, 0.9381698), Quaternion(-0.011869978, 0.2810095, -0.027119951, 0.95924824), Quaternion(0.2461194, 0.6515284, -0.22032945, 0.68292826), Quaternion(0.038980093, 0.23154055, -0.12873031, 0.9634823), Quaternion(0.007730001, 0.045900002, -0.025520004, 0.9985901), Quaternion(0.09943974, 0.004669988, 0.25270936, 0.96240747), Quaternion(-0.21671905, -0.014919934, 0.082519636, 0.97262573), Quaternion(-0.25559086, -0.01760006, 0.097320326, 0.9617132)])],
@@ -504,28 +590,28 @@ fore = Vector3(0.058034804, 0.09713518, 0.9935777)
 upper = Vector3(-0.15385033, 0.30863515, 0.9386556)
 fingers = PackedStringArray("Index1", "Index2", "Index3", "Middle1", "Middle2", "Middle3", "Ring1", "Ring2", "Ring3", "Little1", "Little2", "Little3", "Thumb1", "Thumb2", "Thumb3")
 
-[node name="Bones" type="Skeleton3D" parent="Camera/Hands/RightArm" unique_id=101918847]
+[node name="Bones" type="Skeleton3D" parent="Camera/Hands/RightArm" unique_id=824956551]
 bones/0/name = "UpperArm"
 bones/0/parent = -1
-bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028852383, 0.10770558, 0.49045548)
+bones/0/rest = Transform3D(0.9868323, 0.049920734, -0.15385035, 0, 0.9511806, 0.30863518, 0.16174674, -0.30457115, 0.9386557, -0.028852383, 0.10770558, 0.49045548)
 bones/0/enabled = true
 bones/0/position = Vector3(-0.028852383, 0.10770558, 0.49045548)
-bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/rotation = Quaternion(-0.15572104, -0.08014449, -0.012677149, 0.98446286)
 bones/0/scale = Vector3(1, 1, 1)
 bones/0/skin_scale = Vector3(1, 1, 1)
 bones/1/name = "Forearm"
-bones/1/parent = 0
-bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042392623, -0.08504274, -0.25864145)
+bones/1/parent = -1
+bones/1/rest = Transform3D(0.9982985, -0.005664006, 0.058034807, 0, 0.99527127, 0.097135186, -0.058310546, -0.09696991, 0.9935778, 0.01354024, 0.02266284, 0.23181403)
 bones/1/enabled = true
-bones/1/position = Vector3(0.042392623, -0.08504274, -0.25864145)
-bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/1/position = Vector3(0.01354024, 0.02266284, 0.23181403)
+bones/1/rotation = Quaternion(-0.048604418, 0.029133178, 0.0014182818, 0.99839216)
 bones/1/scale = Vector3(1, 1, 1)
 bones/1/skin_scale = Vector3(1, 1, 1)
 bones/2/name = "Hand"
-bones/2/parent = 1
-bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013540241, -0.022662843, -0.23181403)
+bones/2/parent = -1
+bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.313226e-10, -1.8626451e-09, 0)
 bones/2/enabled = true
-bones/2/position = Vector3(-0.013540241, -0.022662843, -0.23181403)
+bones/2/position = Vector3(-9.313226e-10, -1.8626451e-09, 0)
 bones/2/rotation = Quaternion(0, 0, 0, 1)
 bones/2/scale = Vector3(1, 1, 1)
 bones/2/skin_scale = Vector3(1, 1, 1)
@@ -650,124 +736,137 @@ bones/17/rotation = Quaternion(0, 0, 0, 1)
 bones/17/scale = Vector3(1, 1, 1)
 bones/17/skin_scale = Vector3(1, 1, 1)
 bones/18/name = "Twist"
-bones/18/parent = 1
-bones/18/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0067701205, -0.011331421, -0.11590701)
+bones/18/parent = -1
+bones/18/rest = Transform3D(0.9982985, -0.005664006, 0.058034807, 0, 0.99527127, 0.097135186, -0.058310546, -0.09696991, 0.9935778, 0.0067701195, 0.011331419, 0.11590701)
 bones/18/enabled = true
-bones/18/position = Vector3(-0.0067701205, -0.011331421, -0.11590701)
-bones/18/rotation = Quaternion(0, 0, 0, 1)
+bones/18/position = Vector3(0.0067701195, 0.011331419, 0.11590701)
+bones/18/rotation = Quaternion(-0.048604418, 0.029133178, 0.0014182818, 0.99839216)
 bones/18/scale = Vector3(1, 1, 1)
 bones/18/skin_scale = Vector3(1, 1, 1)
 bones/19/name = "Wrist"
-bones/19/parent = 1
-bones/19/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013540241, -0.022662843, -0.23181403)
+bones/19/parent = -1
+bones/19/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.313226e-10, -1.8626451e-09, 0)
 bones/19/enabled = true
-bones/19/position = Vector3(-0.013540241, -0.022662843, -0.23181403)
+bones/19/position = Vector3(-9.313226e-10, -1.8626451e-09, 0)
 bones/19/rotation = Quaternion(0, 0, 0, 1)
 bones/19/scale = Vector3(1, 1, 1)
 bones/19/skin_scale = Vector3(1, 1, 1)
 
-[node name="SkinTips" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=282063958]
-material_override = ExtResource("67_tj70q")
+[node name="SkinTips" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1576088968]
+material_override = ExtResource("70_slfds")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("68_wvc5d")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("71_7ey6w")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="SkinPalm" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1332731200]
-material_override = ExtResource("67_tj70q")
+[node name="SkinPalm" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=231525916]
+material_override = ExtResource("70_slfds")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("70_68nro")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("73_6pxcr")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="SkinFore" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1877176434]
-material_override = ExtResource("67_tj70q")
+[node name="SkinFore" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1816449141]
+material_override = ExtResource("70_slfds")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("71_frm6w")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("74_uifsl")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="SkinElbow" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1697868715]
-material_override = ExtResource("67_tj70q")
+[node name="SkinElbow" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=816750195]
+material_override = ExtResource("70_slfds")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("72_xdd7v")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("75_xbcgd")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="work_gloves" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=506549874]
-material_override = ExtResource("73_lapqr")
+[node name="work_gloves" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=2044970841]
+material_override = ExtResource("76_wmsk0")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("74_dygpo")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("77_4ofje")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="work_shirt" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=2096807845]
-material_override = ExtResource("73_lapqr")
+[node name="work_shirt" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1410562875]
+material_override = ExtResource("76_wmsk0")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("75_vso6i")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("78_iee07")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="Watch" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=675078560]
-material_override = ExtResource("73_lapqr")
+[node name="Watch" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1388716]
+material_override = ExtResource("76_wmsk0")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("76_20122")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("79_rbo1h")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="Cord" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1790723218]
-material_override = ExtResource("73_lapqr")
+[node name="Cord" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1967109147]
+material_override = ExtResource("76_wmsk0")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("77_apmd0")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("80_hhfsc")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="mesh_gloves" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1188967583]
-material_override = ExtResource("78_slfds")
+[node name="mesh_gloves" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1240954700]
+material_override = ExtResource("81_4sdvf")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("79_7ey6w")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("82_xam8b")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="wetsuit" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=933733524]
-material_override = ExtResource("78_slfds")
+[node name="wetsuit" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=645814329]
+material_override = ExtResource("81_4sdvf")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("80_abqxg")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("83_xy0l7")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="shark_suit" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1922931028]
-material_override = ExtResource("78_slfds")
+[node name="shark_suit" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=400784969]
+material_override = ExtResource("81_4sdvf")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("81_6pxcr")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("84_um52d")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="tyre_vest" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=105815441]
-material_override = ExtResource("78_slfds")
+[node name="tyre_vest" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1832645084]
+material_override = ExtResource("81_4sdvf")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("82_uifsl")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("85_oke0v")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="LeftArm" type="Node3D" parent="Camera/Hands" unique_id=228141735]
+[node name="LeftArm" type="Node3D" parent="Camera/Hands" unique_id=1993389920]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-script = ExtResource("66_e2o4r")
+script = ExtResource("69_apmd0")
 grips = {
 "cradle": [Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.002, -0.022, 0.066), Array[Quaternion]([Quaternion(-0.03270007, 0.06131013, 0.018460039, 0.99741215), Quaternion(-0.016120061, 0.06602025, 0.01575006, 0.99756384), Quaternion(-0.012089996, 0.04952998, 0.011809995, 0.9986296), Quaternion(-0.0016900072, 0.087140374, 0.0008400036, 0.9961943), Quaternion(-0.0013500055, 0.06974028, 0.0006700027, 0.9975641), Quaternion(-0.0010199997, 0.05231999, 0.0004999999, 0.99862975), Quaternion(0.021550018, 0.10468009, -0.0135000115, 0.99418086), Quaternion(-0.0032999904, 0.078029774, -0.0075299786, 0.9969171), Quaternion(-0.0021999988, 0.052049972, -0.0050199977, 0.9986295), Quaternion(0.12101978, 0.09294984, -0.048289914, 0.98710823), Quaternion(0.012690063, 0.075360365, -0.041900206, 0.9961949), Quaternion(0.007619998, 0.045249987, -0.025159994, 0.99862975), Quaternion(0.043610025, -0.043840025, -0.04059002, 0.9972606), Quaternion(-0.032550026, -0.002240002, 0.01239001, 0.99939084), Quaternion(-0.048809983, -0.0033599988, 0.018579993, 0.9986296)])],
 "fist": [Transform3D(0.9702975, 0.23472986, -0.058520608, -5.8338046e-06, 0.24192852, 0.97029406, 0.24191478, -0.94147354, 0.23474401, 0.02328, 0.0815, 0.02675), Array[Quaternion]([Quaternion(-0.097589985, 0.21578997, 0.053439993, 0.9700799), Quaternion(-0.15593009, 0.63860035, 0.15232009, 0.7380204), Quaternion(-0.0077399933, 0.031689975, 0.0075599933, 0.9994392), Quaternion(-0.016820002, 0.42639005, 0.0023000003, 0.90438014), Quaternion(-0.012420047, 0.63997245, 0.0061400235, 0.76827294), Quaternion(-0.008020013, 0.4132107, 0.0039600064, 0.9105915), Quaternion(0.026900042, 0.5371708, -0.03467005, 0.8423313), Quaternion(-0.026020046, 0.61621106, -0.05947011, 0.78490144), Quaternion(-0.006250003, 0.14796008, -0.014280006, 0.9888705), Quaternion(0.24720132, 0.59230316, -0.20185108, 0.739814), Quaternion(0.085550144, 0.50812083, -0.28249046, 0.8091314), Quaternion(0.014990045, 0.08905027, -0.049510147, 0.99468297), Quaternion(0.16187015, 0.023220023, 0.28693026, 0.94389087), Quaternion(-0.31395176, -0.02162012, 0.11954067, 0.9416353), Quaternion(-0.25220978, -0.017369986, 0.096029915, 0.9627392)])],
+"fore": [Transform3D(0.9702975, 0.23472986, -0.058520608, -5.8338046e-06, 0.24192852, 0.97029406, 0.24191478, -0.94147354, 0.23474401, 0.0392, 0.0815, 0.03072), Array[Quaternion]([Quaternion(-0.1127396, 0.27839902, 0.06531977, 0.9515866), Quaternion(-0.06962005, 0.2851102, 0.068010055, 0.9535407), Quaternion(-0.049240187, 0.20166078, 0.04810018, 0.97703373), Quaternion(-0.01613005, 0.3872212, 0.002290007, 0.9218429), Quaternion(-0.005479976, 0.28209877, 0.0026999884, 0.9593659), Quaternion(-0.0068600327, 0.3533117, 0.003390016, 0.93547446), Quaternion(0.031039948, 0.46747923, -0.032019947, 0.8828785), Quaternion(-0.009989995, 0.23650986, -0.022829987, 0.9713094), Quaternion(-0.010499976, 0.24853943, -0.023989946, 0.9682678), Quaternion(0.24436085, 0.46663162, -0.16232057, 0.83438283), Quaternion(0.036530025, 0.21696015, -0.12062009, 0.9680107), Quaternion(0.008639983, 0.051309902, -0.028519945, 0.9982381), Quaternion(0.10307036, 0.12437045, 0.23429084, 0.95865345), Quaternion(-0.05890021, -0.0040600146, 0.02243008, 0.9980036), Quaternion(-0.1948597, -0.013419979, 0.074199885, 0.9779285)])],
 "hold_0": [Transform3D(0.97029346, 0.24060562, -0.025289342, -1.8551946e-06, 0.10453862, 0.99452084, 0.241931, -0.96497697, 0.101433635, 0.0306, 0.07757, 0.01603), Array[Quaternion]([Quaternion(-0.14362079, 0.40902224, 0.08991049, 0.8966549), Quaternion(-0.12769945, 0.52301776, 0.12474947, 0.8334164), Quaternion(-0.028800048, 0.11796019, 0.028140046, 0.9922017), Quaternion(-0.018259965, 0.5114291, 0.0022999956, 0.8591284), Quaternion(-0.010199997, 0.5252698, 0.0050399983, 0.8508597), Quaternion(-0.008559969, 0.4409584, 0.004229985, 0.8974768), Quaternion(0.022689948, 0.6017286, -0.037049916, 0.7975182), Quaternion(-0.020159936, 0.47748846, -0.04607985, 0.8771972), Quaternion(-0.0118600335, 0.2809608, -0.027120078, 0.9592627), Quaternion(0.24721132, 0.58814317, -0.20055108, 0.743474), Quaternion(0.069610365, 0.41344216, -0.2298612, 0.8782846), Quaternion(0.0072499905, 0.043069944, -0.023949968, 0.9987587), Quaternion(0.15405986, 0.05506995, 0.3007997, 0.9395491), Quaternion(-0.22687954, -0.015619968, 0.08638983, 0.969958), Quaternion(-0.42959136, -0.029580096, 0.16357052, 0.88759285)])],
 "hold_1": [Transform3D(0.970297, 0.22430375, -0.09061812, -8.493662e-06, 0.37461513, 0.92718035, 0.24191697, -0.89963955, 0.3634898, 0.02927, 0.07788, 0.03973), Array[Quaternion]([Quaternion(-0.11185039, 0.27470094, 0.06462023, 0.95281327), Quaternion(-0.10342009, 0.42355043, 0.1010301, 0.8942608), Quaternion(-0.07077011, 0.28986043, 0.0691401, 0.9519414), Quaternion(-0.01654002, 0.41027048, 0.0023000028, 0.91181105), Quaternion(-0.008620047, 0.4441824, 0.0042600227, 0.8958848), Quaternion(-0.009770012, 0.5034406, 0.0048300056, 0.86396104), Quaternion(0.026029842, 0.55089664, -0.03518979, 0.8334249), Quaternion(-0.017570067, 0.41616157, -0.040160153, 0.90823346), Quaternion(-0.014460057, 0.34242135, -0.03305013, 0.9388537), Quaternion(0.24707967, 0.6093992, -0.20719974, 0.72432905), Quaternion(0.045589857, 0.27076918, -0.15053953, 0.9497071), Quaternion(0.033910062, 0.20142038, -0.111980215, 0.97249186), Quaternion(0.14268981, 0.056879926, 0.3132696, 0.93715876), Quaternion(-0.25865075, -0.01781005, 0.098480284, 0.96077275), Quaternion(-0.22399947, -0.015419964, 0.0852898, 0.9707277)])],
 "hold_2": [Transform3D(0.99939096, 0.028228372, -0.020516021, 5.532056e-06, 0.58778656, 0.809016, 0.034896247, -0.8085234, 0.58742845, 0.0364, 0.0631, 0.04715), Array[Quaternion]([Quaternion(-0.07882015, 0.13938026, 0.038860075, 0.9863319), Quaternion(-0.12668979, 0.51884913, 0.12375979, 0.8363186), Quaternion(-0.06979004, 0.28583017, 0.06818004, 0.9533006), Quaternion(-0.016280014, 0.39582038, 0.002290002, 0.9181809), Quaternion(-0.010079986, 0.5195293, 0.004979993, 0.85437876), Quaternion(-0.0081699835, 0.42107913, 0.0040399916, 0.90697813), Quaternion(0.021410028, 0.62014085, -0.03771005, 0.78329104), Quaternion(-0.014539996, 0.3442699, -0.03322999, 0.9381698), Quaternion(-0.011869978, 0.2810095, -0.027119951, 0.95924824), Quaternion(0.2461194, 0.6515284, -0.22032945, 0.68292826), Quaternion(0.038980093, 0.23154055, -0.12873031, 0.9634823), Quaternion(0.007730001, 0.045900002, -0.025520004, 0.9985901), Quaternion(0.09943974, 0.004669988, 0.25270936, 0.96240747), Quaternion(-0.21671905, -0.014919934, 0.082519636, 0.97262573), Quaternion(-0.25559086, -0.01760006, 0.097320326, 0.9617132)])],
@@ -780,28 +879,28 @@ fore = Vector3(0.058034804, 0.09713518, 0.9935777)
 upper = Vector3(-0.15385033, 0.30863515, 0.9386556)
 fingers = PackedStringArray("Index1", "Index2", "Index3", "Middle1", "Middle2", "Middle3", "Ring1", "Ring2", "Ring3", "Little1", "Little2", "Little3", "Thumb1", "Thumb2", "Thumb3")
 
-[node name="Bones" type="Skeleton3D" parent="Camera/Hands/LeftArm" unique_id=1407320722]
+[node name="Bones" type="Skeleton3D" parent="Camera/Hands/LeftArm" unique_id=1006727755]
 bones/0/name = "UpperArm"
 bones/0/parent = -1
-bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028852383, 0.10770558, 0.49045548)
+bones/0/rest = Transform3D(0.9868323, 0.049920734, -0.15385035, 0, 0.9511806, 0.30863518, 0.16174674, -0.30457115, 0.9386557, -0.028852383, 0.10770558, 0.49045548)
 bones/0/enabled = true
 bones/0/position = Vector3(-0.028852383, 0.10770558, 0.49045548)
-bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/rotation = Quaternion(-0.15572104, -0.08014449, -0.012677149, 0.98446286)
 bones/0/scale = Vector3(1, 1, 1)
 bones/0/skin_scale = Vector3(1, 1, 1)
 bones/1/name = "Forearm"
-bones/1/parent = 0
-bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042392623, -0.08504274, -0.25864145)
+bones/1/parent = -1
+bones/1/rest = Transform3D(0.9982985, -0.005664006, 0.058034807, 0, 0.99527127, 0.097135186, -0.058310546, -0.09696991, 0.9935778, 0.01354024, 0.02266284, 0.23181403)
 bones/1/enabled = true
-bones/1/position = Vector3(0.042392623, -0.08504274, -0.25864145)
-bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/1/position = Vector3(0.01354024, 0.02266284, 0.23181403)
+bones/1/rotation = Quaternion(-0.048604418, 0.029133178, 0.0014182818, 0.99839216)
 bones/1/scale = Vector3(1, 1, 1)
 bones/1/skin_scale = Vector3(1, 1, 1)
 bones/2/name = "Hand"
-bones/2/parent = 1
-bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013540241, -0.022662843, -0.23181403)
+bones/2/parent = -1
+bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.313226e-10, -1.8626451e-09, 0)
 bones/2/enabled = true
-bones/2/position = Vector3(-0.013540241, -0.022662843, -0.23181403)
+bones/2/position = Vector3(-9.313226e-10, -1.8626451e-09, 0)
 bones/2/rotation = Quaternion(0, 0, 0, 1)
 bones/2/scale = Vector3(1, 1, 1)
 bones/2/skin_scale = Vector3(1, 1, 1)
@@ -926,364 +1025,429 @@ bones/17/rotation = Quaternion(0, 0, 0, 1)
 bones/17/scale = Vector3(1, 1, 1)
 bones/17/skin_scale = Vector3(1, 1, 1)
 bones/18/name = "Twist"
-bones/18/parent = 1
-bones/18/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0067701205, -0.011331421, -0.11590701)
+bones/18/parent = -1
+bones/18/rest = Transform3D(0.9982985, -0.005664006, 0.058034807, 0, 0.99527127, 0.097135186, -0.058310546, -0.09696991, 0.9935778, 0.0067701195, 0.011331419, 0.11590701)
 bones/18/enabled = true
-bones/18/position = Vector3(-0.0067701205, -0.011331421, -0.11590701)
-bones/18/rotation = Quaternion(0, 0, 0, 1)
+bones/18/position = Vector3(0.0067701195, 0.011331419, 0.11590701)
+bones/18/rotation = Quaternion(-0.048604418, 0.029133178, 0.0014182818, 0.99839216)
 bones/18/scale = Vector3(1, 1, 1)
 bones/18/skin_scale = Vector3(1, 1, 1)
 bones/19/name = "Wrist"
-bones/19/parent = 1
-bones/19/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013540241, -0.022662843, -0.23181403)
+bones/19/parent = -1
+bones/19/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.313226e-10, -1.8626451e-09, 0)
 bones/19/enabled = true
-bones/19/position = Vector3(-0.013540241, -0.022662843, -0.23181403)
+bones/19/position = Vector3(-9.313226e-10, -1.8626451e-09, 0)
 bones/19/rotation = Quaternion(0, 0, 0, 1)
 bones/19/scale = Vector3(1, 1, 1)
 bones/19/skin_scale = Vector3(1, 1, 1)
 
-[node name="SkinTips" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=394094298]
-material_override = ExtResource("67_tj70q")
+[node name="SkinTips" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1666529148]
+material_override = ExtResource("70_slfds")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("68_wvc5d")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("71_7ey6w")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="SkinPalm" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=918776892]
-material_override = ExtResource("67_tj70q")
+[node name="SkinPalm" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=727710411]
+material_override = ExtResource("70_slfds")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("70_68nro")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("73_6pxcr")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="SkinFore" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1359445096]
-material_override = ExtResource("67_tj70q")
+[node name="SkinFore" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=621242480]
+material_override = ExtResource("70_slfds")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("71_frm6w")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("74_uifsl")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="SkinElbow" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1317708765]
-material_override = ExtResource("67_tj70q")
+[node name="SkinElbow" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=66780192]
+material_override = ExtResource("70_slfds")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("72_xdd7v")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("75_xbcgd")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="work_gloves" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=2054793270]
-material_override = ExtResource("73_lapqr")
+[node name="work_gloves" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=2001135835]
+material_override = ExtResource("76_wmsk0")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("74_dygpo")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("77_4ofje")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="work_shirt" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=53583058]
-material_override = ExtResource("73_lapqr")
+[node name="work_shirt" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1675561548]
+material_override = ExtResource("76_wmsk0")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("75_vso6i")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("78_iee07")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="Watch" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1646317897]
-material_override = ExtResource("73_lapqr")
+[node name="Watch" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1490954509]
+material_override = ExtResource("76_wmsk0")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("76_20122")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("79_rbo1h")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="Cord" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1376233888]
-material_override = ExtResource("73_lapqr")
+[node name="Cord" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=280146538]
+material_override = ExtResource("76_wmsk0")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("77_apmd0")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("80_hhfsc")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="mesh_gloves" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1004014724]
-material_override = ExtResource("78_slfds")
+[node name="mesh_gloves" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=51269490]
+material_override = ExtResource("81_4sdvf")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("79_7ey6w")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("82_xam8b")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="wetsuit" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=377111780]
-material_override = ExtResource("78_slfds")
+[node name="wetsuit" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=2015555064]
+material_override = ExtResource("81_4sdvf")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("80_abqxg")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("83_xy0l7")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="shark_suit" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1030773689]
-material_override = ExtResource("78_slfds")
+[node name="shark_suit" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=421084325]
+material_override = ExtResource("81_4sdvf")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("81_6pxcr")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("84_um52d")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="tyre_vest" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=201045595]
-material_override = ExtResource("78_slfds")
+[node name="tyre_vest" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=239404975]
+material_override = ExtResource("81_4sdvf")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = ExtResource("82_uifsl")
-skin = ExtResource("69_27c74")
+lod_bias = 100.0
+mesh = ExtResource("85_oke0v")
+skin = ExtResource("72_abqxg")
 skeleton = NodePath("..")
 
-[node name="Hook" type="Node3D" parent="Camera/Hands" unique_id=1485089858]
-script = ExtResource("83_xbcgd")
+[node name="Hook" type="Node3D" parent="Camera/Hands" unique_id=857485797]
+script = ExtResource("86_w5oev")
 
-[node name="Head" type="Node3D" parent="Camera/Hands/Hook" unique_id=1557158444]
+[node name="Head" type="Node3D" parent="Camera/Hands/Hook" unique_id=1145844216]
 
-[node name="HookIron" type="MeshInstance3D" parent="Camera/Hands/Hook/Head" unique_id=819798704]
-material_override = ExtResource("84_wmsk0")
-mesh = ExtResource("11_0usgs")
+[node name="HookIron" type="MeshInstance3D" parent="Camera/Hands/Hook/Head" unique_id=1494825334]
+material_override = ExtResource("87_5uixd")
+lod_bias = 100.0
+mesh = ExtResource("11_5ej1x")
 
-[node name="HookRope" type="MeshInstance3D" parent="Camera/Hands/Hook/Head" unique_id=393246738]
-material_override = ExtResource("45_nswu7")
-mesh = ExtResource("13_fccsy")
+[node name="HookRope" type="MeshInstance3D" parent="Camera/Hands/Hook/Head" unique_id=1369512280]
+material_override = ExtResource("45_tnpkv")
+lod_bias = 100.0
+mesh = ExtResource("13_i18u8")
 
-[node name="Line" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=624535250]
-material_override = ExtResource("45_nswu7")
-multimesh = SubResource("MultiMesh_stxmr")
-script = ExtResource("86_iee07")
+[node name="Line" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=701594640]
+material_override = ExtResource("45_tnpkv")
+lod_bias = 100.0
+multimesh = SubResource("MultiMesh_3e3rs")
+script = ExtResource("89_god42")
 
-[node name="Slack" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=26860196]
-material_override = ExtResource("12_c7iw1")
-multimesh = SubResource("MultiMesh_682xl")
-script = ExtResource("86_iee07")
+[node name="Slack" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=1250090274]
+material_override = ExtResource("12_tlfvf")
+lod_bias = 100.0
+multimesh = SubResource("MultiMesh_c7ju7")
+script = ExtResource("89_god42")
 
-[node name="Tail" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=1753288261]
-material_override = ExtResource("12_c7iw1")
-multimesh = SubResource("MultiMesh_go1u0")
-script = ExtResource("86_iee07")
+[node name="Tail" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=245303087]
+material_override = ExtResource("12_tlfvf")
+lod_bias = 100.0
+multimesh = SubResource("MultiMesh_3usut")
+script = ExtResource("89_god42")
 
-[node name="Spear" type="Node3D" parent="Camera/Hands" unique_id=311219650]
-script = ExtResource("87_rbo1h")
+[node name="Spear" type="Node3D" parent="Camera/Hands" unique_id=287336185]
+script = ExtResource("90_m4v07")
 
-[node name="Shaft" type="Node3D" parent="Camera/Hands/Spear" unique_id=1057162530]
-script = ExtResource("88_hhfsc")
+[node name="Shaft" type="Node3D" parent="Camera/Hands/Spear" unique_id=245693007]
+script = ExtResource("91_3rsyo")
 
-[node name="Pole" type="Node3D" parent="Camera/Hands/Spear/Shaft" unique_id=1111335292]
+[node name="Pole" type="Node3D" parent="Camera/Hands/Spear/Shaft" unique_id=1035083380]
 
-[node name="SpearWood" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=247624382]
+[node name="SpearWood" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=971966462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
-material_override = ExtResource("89_4sdvf")
+material_override = ExtResource("92_5lhw1")
 extra_cull_margin = 2.8
-mesh = ExtResource("15_72noi")
+lod_bias = 100.0
+mesh = ExtResource("15_llmf1")
 
-[node name="SpearIron" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=153134197]
+[node name="SpearIron" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=1452983658]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
-material_override = ExtResource("90_xam8b")
+material_override = ExtResource("93_cwl8n")
 extra_cull_margin = 2.8
-mesh = ExtResource("16_0j382")
+lod_bias = 100.0
+mesh = ExtResource("16_qywrh")
 
-[node name="SpearRope" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=317190398]
+[node name="SpearRope" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=1662784784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
-material_override = ExtResource("91_xy0l7")
+material_override = ExtResource("94_wtpuy")
 extra_cull_margin = 2.8
-mesh = ExtResource("17_b3jfe")
+lod_bias = 100.0
+mesh = ExtResource("17_jopkk")
 
-[node name="SpearLoop" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=1313104213]
+[node name="SpearLoop" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=1469743954]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
-material_override = ExtResource("92_um52d")
+material_override = ExtResource("95_kp546")
 extra_cull_margin = 2.8
-mesh = ExtResource("19_5ej1x")
+lod_bias = 100.0
+mesh = ExtResource("19_inwxp")
 
-[node name="SpearTie" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=2026088425]
+[node name="SpearTie" type="MeshInstance3D" parent="Camera/Hands/Spear/Shaft/Pole" unique_id=1394794308]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.46)
-material_override = ExtResource("91_xy0l7")
+material_override = ExtResource("94_wtpuy")
 extra_cull_margin = 2.8
-mesh = ExtResource("20_tlfvf")
+lod_bias = 100.0
+mesh = ExtResource("20_eb62r")
 
-[node name="Line" type="MultiMeshInstance3D" parent="Camera/Hands/Spear/Shaft" unique_id=1322890565]
-material_override = ExtResource("93_oke0v")
-multimesh = SubResource("MultiMesh_swia0")
-script = ExtResource("95_5uixd")
+[node name="Line" type="MultiMeshInstance3D" parent="Camera/Hands/Spear/Shaft" unique_id=1991380071]
+material_override = ExtResource("96_8ddhv")
+lod_bias = 100.0
+multimesh = SubResource("MultiMesh_tiji2")
+script = ExtResource("98_h8fhv")
 
-[node name="Bandage" type="Node3D" parent="Camera/Hands" unique_id=1978786907]
-script = ExtResource("96_p6pc0")
+[node name="Bandage" type="Node3D" parent="Camera/Hands" unique_id=1110067590]
+script = ExtResource("99_1776x")
 
-[node name="BenchWork" type="Node3D" parent="Camera/Hands" unique_id=562264995]
-script = ExtResource("97_god42")
+[node name="BenchWork" type="Node3D" parent="Camera/Hands" unique_id=615842446]
+script = ExtResource("100_b6n08")
 
-[node name="Rod" type="Node3D" parent="Camera/Hands" unique_id=1347111488]
-script = ExtResource("98_m4v07")
+[node name="Rod" type="Node3D" parent="Camera/Hands" unique_id=1289421559]
+script = ExtResource("101_gik8q")
 
-[node name="Line" type="MeshInstance3D" parent="Camera/Hands/Rod" unique_id=1698171239]
-material_override = ExtResource("99_3rsyo")
+[node name="Line" type="MeshInstance3D" parent="Camera/Hands/Rod" unique_id=2051324282]
+material_override = ExtResource("102_4cvqp")
 cast_shadow = 0
-mesh = ExtResource("100_5lhw1")
-script = ExtResource("101_cwl8n")
+lod_bias = 100.0
+mesh = ExtResource("103_cev0d")
+script = ExtResource("104_4tr32")
 
-[node name="Rings" type="MeshInstance3D" parent="Camera/Hands/Rod" unique_id=1599678218]
-material_override = ExtResource("102_wtpuy")
+[node name="Rings" type="MeshInstance3D" parent="Camera/Hands/Rod" unique_id=1323401535]
+material_override = ExtResource("105_calqp")
 cast_shadow = 0
-mesh = ExtResource("103_kp546")
-script = ExtResource("104_8ddhv")
+lod_bias = 100.0
+mesh = ExtResource("106_2tnnx")
+script = ExtResource("107_q60f8")
 
-[node name="MoreRings" type="MeshInstance3D" parent="Camera/Hands/Rod" unique_id=1638437722]
-material_override = ExtResource("102_wtpuy")
+[node name="MoreRings" type="MeshInstance3D" parent="Camera/Hands/Rod" unique_id=938303782]
+material_override = ExtResource("105_calqp")
 cast_shadow = 0
-mesh = ExtResource("103_kp546")
-script = ExtResource("104_8ddhv")
+lod_bias = 100.0
+mesh = ExtResource("106_2tnnx")
+script = ExtResource("107_q60f8")
 
-[node name="Float" type="Node3D" parent="Camera/Hands/Rod" unique_id=967622266]
+[node name="Float" type="Node3D" parent="Camera/Hands/Rod" unique_id=81811835]
 
-[node name="Cork" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=277712671]
-material_override = ExtResource("105_ypfsk")
-mesh = ExtResource("106_h8fhv")
+[node name="Cork" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=687399521]
+material_override = ExtResource("108_hsoij")
+lod_bias = 100.0
+mesh = ExtResource("109_txvuj")
 
-[node name="Hook" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=1475787866]
-material_override = ExtResource("84_wmsk0")
-mesh = ExtResource("107_1776x")
+[node name="Hook" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=923935795]
+material_override = ExtResource("87_5uixd")
+lod_bias = 100.0
+mesh = ExtResource("110_446j8")
 
-[node name="Snood" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=799388809]
-material_override = ExtResource("105_ypfsk")
-mesh = ExtResource("108_b6n08")
+[node name="Snood" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=1952361703]
+material_override = ExtResource("108_hsoij")
+lod_bias = 100.0
+mesh = ExtResource("111_nrd1h")
 
-[node name="BaitFish" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=528208603]
-material_override = ExtResource("105_ypfsk")
-mesh = ExtResource("109_gik8q")
+[node name="BaitFish" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=853766884]
+material_override = ExtResource("108_hsoij")
+lod_bias = 100.0
+mesh = ExtResource("112_il6c1")
 
-[node name="BaitCrab" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=1190032180]
-material_override = ExtResource("105_ypfsk")
-mesh = ExtResource("110_4cvqp")
+[node name="BaitCrab" type="MeshInstance3D" parent="Camera/Hands/Rod/Float" unique_id=754989657]
+material_override = ExtResource("108_hsoij")
+lod_bias = 100.0
+mesh = ExtResource("113_nqgeo")
 
-[node name="Spot" type="Area3D" parent="Camera/Hands/Rod" unique_id=618403202 node_paths=PackedStringArray("of")]
+[node name="Spot" type="Area3D" parent="Camera/Hands/Rod" unique_id=554874609 node_paths=PackedStringArray("of")]
 collision_layer = 8
 collision_mask = 0
 monitoring = false
-script = ExtResource("111_cev0d")
+script = ExtResource("114_eacfl")
 of = NodePath("..")
 
-[node name="Shape" type="CollisionShape3D" parent="Camera/Hands/Rod/Spot" unique_id=1817138051]
-shape = SubResource("BoxShape3D_onbmp")
+[node name="Shape" type="CollisionShape3D" parent="Camera/Hands/Rod/Spot" unique_id=1997938310]
+shape = SubResource("BoxShape3D_032dp")
 
-[node name="Paddle" type="Node3D" parent="Camera/Hands" unique_id=173159264]
-script = ExtResource("112_4tr32")
+[node name="Paddle" type="Node3D" parent="Camera/Hands" unique_id=2049185008]
+script = ExtResource("115_2t4xi")
 
-[node name="Swirl1" type="MeshInstance3D" parent="Camera/Hands/Paddle" unique_id=1642490298]
+[node name="Swirl1" type="MeshInstance3D" parent="Camera/Hands/Paddle" unique_id=1167288347]
 visible = false
-material_override = ExtResource("113_calqp")
+material_override = ExtResource("116_4ybkv")
 cast_shadow = 0
-mesh = SubResource("PlaneMesh_406d8")
+lod_bias = 100.0
+mesh = SubResource("PlaneMesh_ger1r")
 
-[node name="Swirl2" type="MeshInstance3D" parent="Camera/Hands/Paddle" unique_id=419307002]
+[node name="Swirl2" type="MeshInstance3D" parent="Camera/Hands/Paddle" unique_id=1956467214]
 visible = false
-material_override = ExtResource("113_calqp")
+material_override = ExtResource("116_4ybkv")
 cast_shadow = 0
-mesh = SubResource("PlaneMesh_406d8")
+lod_bias = 100.0
+mesh = SubResource("PlaneMesh_ger1r")
 
-[node name="Swirl3" type="MeshInstance3D" parent="Camera/Hands/Paddle" unique_id=1431174851]
+[node name="Swirl3" type="MeshInstance3D" parent="Camera/Hands/Paddle" unique_id=1382299636]
 visible = false
-material_override = ExtResource("113_calqp")
+material_override = ExtResource("116_4ybkv")
 cast_shadow = 0
-mesh = SubResource("PlaneMesh_406d8")
+lod_bias = 100.0
+mesh = SubResource("PlaneMesh_ger1r")
 
-[node name="Swirl4" type="MeshInstance3D" parent="Camera/Hands/Paddle" unique_id=1611055183]
+[node name="Swirl4" type="MeshInstance3D" parent="Camera/Hands/Paddle" unique_id=1251417847]
 visible = false
-material_override = ExtResource("113_calqp")
+material_override = ExtResource("116_4ybkv")
 cast_shadow = 0
-mesh = SubResource("PlaneMesh_406d8")
+lod_bias = 100.0
+mesh = SubResource("PlaneMesh_ger1r")
 
-[node name="SpearGun" type="Node3D" parent="Camera/Hands" unique_id=1180436480]
-script = ExtResource("114_2tnnx")
+[node name="SpearGun" type="Node3D" parent="Camera/Hands" unique_id=2051026204]
+script = ExtResource("117_c0ija")
 
-[node name="Shaft" type="Node3D" parent="Camera/Hands/SpearGun" unique_id=1951774285]
-script = ExtResource("88_hhfsc")
+[node name="Shaft" type="Node3D" parent="Camera/Hands/SpearGun" unique_id=1507072214]
+script = ExtResource("91_3rsyo")
 fastest = 26.0
 drag = 1.6
 line_long = 9.0
 long = 1.16
 comes_back = false
 
-[node name="Steel" type="MeshInstance3D" parent="Camera/Hands/SpearGun/Shaft" unique_id=1810680113]
+[node name="Steel" type="MeshInstance3D" parent="Camera/Hands/SpearGun/Shaft" unique_id=1721451738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.185)
-material_override = ExtResource("90_xam8b")
+material_override = ExtResource("93_cwl8n")
 extra_cull_margin = 2.8
-mesh = ExtResource("50_6n82y")
+lod_bias = 100.0
+mesh = ExtResource("50_6nj3f")
 
-[node name="Line" type="MultiMeshInstance3D" parent="Camera/Hands/SpearGun/Shaft" unique_id=1879345315]
-material_override = ExtResource("93_oke0v")
-multimesh = SubResource("MultiMesh_1yt45")
-script = ExtResource("95_5uixd")
+[node name="Line" type="MultiMeshInstance3D" parent="Camera/Hands/SpearGun/Shaft" unique_id=1439773063]
+material_override = ExtResource("96_8ddhv")
+lod_bias = 100.0
+multimesh = SubResource("MultiMesh_6y1f2")
+script = ExtResource("98_h8fhv")
 
-[node name="Axe" type="Node3D" parent="Camera/Hands" unique_id=1635514284]
-script = ExtResource("115_q60f8")
+[node name="Axe" type="Node3D" parent="Camera/Hands" unique_id=1711038398]
+script = ExtResource("118_uc5i5")
 
-[node name="Mark" type="MeshInstance3D" parent="Camera/Hands/Axe" unique_id=67464039]
+[node name="Mark" type="MeshInstance3D" parent="Camera/Hands/Axe" unique_id=1373007359]
 visible = false
-material_override = ExtResource("116_hsoij")
+material_override = ExtResource("119_gl364")
 cast_shadow = 0
-mesh = SubResource("TorusMesh_8iei4")
+lod_bias = 100.0
+mesh = SubResource("TorusMesh_54uvk")
 
-[node name="Spade" type="Node3D" parent="Camera/Hands" unique_id=793881862]
-script = ExtResource("117_txvuj")
+[node name="Spade" type="Node3D" parent="Camera/Hands" unique_id=891650016]
+script = ExtResource("120_64ww5")
 
-[node name="Map" type="Node3D" parent="Camera/Hands" unique_id=229641722]
-script = ExtResource("118_446j8")
+[node name="Map" type="Node3D" parent="Camera/Hands" unique_id=429479031]
+script = ExtResource("121_r0x2e")
 
-[node name="Paper" type="MeshInstance3D" parent="Camera/Hands/Map" unique_id=353440856]
-material_override = ExtResource("119_nrd1h")
+[node name="Paper" type="MeshInstance3D" parent="Camera/Hands/Map" unique_id=352492109]
+material_override = ExtResource("122_wgof3")
 cast_shadow = 0
 custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
-mesh = SubResource("PlaneMesh_kgfsc")
+lod_bias = 100.0
+mesh = SubResource("PlaneMesh_yc6hx")
 
-[node name="View" type="SubViewport" parent="Camera/Hands/Map" unique_id=910107930]
+[node name="View" type="SubViewport" parent="Camera/Hands/Map" unique_id=1566300948]
 disable_3d = true
 transparent_bg = true
 size = Vector2i(1024, 768)
 render_target_update_mode = 0
 
-[node name="Sheet" type="Control" parent="Camera/Hands/Map/View" unique_id=1050541318]
+[node name="Sheet" type="Control" parent="Camera/Hands/Map/View" unique_id=1478346836]
 custom_minimum_size = Vector2(1024, 768)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1024.0
 offset_bottom = 768.0
 mouse_filter = 2
-script = ExtResource("120_il6c1")
+script = ExtResource("123_37cei")
 
-[node name="FirstAid" type="Node" parent="." unique_id=1425846165]
-script = ExtResource("121_nqgeo")
+[node name="Torch" type="Node3D" parent="Camera" unique_id=236764464]
+script = ExtResource("124_stxmr")
 
-[node name="Edges" type="Node" parent="." unique_id=1462827499]
-script = ExtResource("122_eacfl")
+[node name="Light" type="SpotLight3D" parent="Camera/Torch" unique_id=525004135]
+light_color = Color(1, 0.86, 0.66, 1)
+light_volumetric_fog_energy = 0.0
+spot_attenuation = 0.45
+spot_angle_attenuation = 0.9
 
-[node name="Queasy" type="Node" parent="." unique_id=1412491913]
-script = ExtResource("123_2t4xi")
+[node name="Beam" type="MeshInstance3D" parent="Camera/Torch" unique_id=1159079919]
+material_override = ExtResource("125_682xl")
+cast_shadow = 0
+mesh = ExtResource("126_go1u0")
 
-[node name="Sleeper" type="Node" parent="." unique_id=630477055]
-script = ExtResource("124_4ybkv")
+[node name="Glare" type="MeshInstance3D" parent="Camera/Torch" unique_id=188879864]
+material_override = ExtResource("127_swia0")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = SubResource("QuadMesh_lu8fb")
 
-[node name="Feel" type="Node" parent="." unique_id=1153118314]
-script = ExtResource("125_c0ija")
+[node name="Specks" type="MeshInstance3D" parent="Camera/Torch" unique_id=386681021]
+material_override = ExtResource("128_onbmp")
+cast_shadow = 0
+custom_aabb = AABB(-5000, -100, -5000, 10000, 600, 10000)
+mesh = SubResource("ArrayMesh_in1ty")
 
-[node name="Nerves" type="Node" parent="." unique_id=1162212782]
-script = ExtResource("126_uc5i5")
+[node name="FirstAid" type="Node" parent="." unique_id=223516996]
+script = ExtResource("129_406d8")
 
-[node name="FishString" type="Node3D" parent="." unique_id=1688673812]
-script = ExtResource("127_gl364")
+[node name="Edges" type="Node" parent="." unique_id=472247954]
+script = ExtResource("130_1yt45")
 
-[node name="Line" type="MultiMeshInstance3D" parent="FishString" unique_id=1948019233]
-material_override = ExtResource("93_oke0v")
-multimesh = SubResource("MultiMesh_xt5ia")
-script = ExtResource("95_5uixd")
+[node name="Queasy" type="Node" parent="." unique_id=1316855083]
+script = ExtResource("131_8iei4")
 
-[node name="Mate" type="Node" parent="." unique_id=923492896]
-script = ExtResource("128_64ww5")
+[node name="Sleeper" type="Node" parent="." unique_id=796866668]
+script = ExtResource("132_kgfsc")
 
-[node name="Flinch" type="Node" parent="." unique_id=242034071]
-script = ExtResource("129_r0x2e")
+[node name="Feel" type="Node" parent="." unique_id=1175971525]
+script = ExtResource("133_xt5ia")
 
-[node name="Wits" type="Node" parent="." unique_id=1016386667]
-script = ExtResource("130_wgof3")
+[node name="Nerves" type="Node" parent="." unique_id=1875850067]
+script = ExtResource("134_od10n")
+
+[node name="FishString" type="Node3D" parent="." unique_id=435578479]
+script = ExtResource("135_bucin")
+
+[node name="Line" type="MultiMeshInstance3D" parent="FishString" unique_id=995448448]
+material_override = ExtResource("96_8ddhv")
+multimesh = SubResource("MultiMesh_504wp")
+script = ExtResource("98_h8fhv")
+
+[node name="Mate" type="Node" parent="." unique_id=1364363746]
+script = ExtResource("136_eael2")
+
+[node name="Flinch" type="Node" parent="." unique_id=906841949]
+script = ExtResource("137_ktl01")
+
+[node name="Wits" type="Node" parent="." unique_id=337616077]
+script = ExtResource("138_br2wr")

@@ -30,7 +30,7 @@ const MAKES: Dictionary[StringName, StringName] = {
 	&"loom": &"loom", &"workbench": &"workbench", &"furnace": &"furnace", &"metal": &"furnace", &"tiller": &"tiller", &"sail": &"sail", &"tank": &"tank", &"cabinet": &"cabinet"}
 ## Where to look for what you are short of.
 const WHERE: Dictionary[StringName, String] = {
-	&"scrap": "look in barrels and crates", &"stone": "stones lie about on the island", &"twine": "cut the tall flax on the island", &"palm_leaf": "a felled palm has plenty",
+	&"scrap": "look in barrels and crates", &"stone": "stones lie about on the island", &"twine": "pull it from the flax on the island", &"palm_leaf": "a felled palm has plenty",
 	&"cloth": "weave it on a loom", &"metal": "melt scrap in a furnace", &"glass": "melt sand in a furnace", &"rubber": "cut up tyres at a workbench", &"sand": "scoop it up on a beach"}
 const TICK_TIME := 1.8 ## seconds a finished goal stays up with its tick
 
@@ -266,13 +266,13 @@ func _word_it(id: StringName) -> Array[String]:
 		&"loom":
 			return ["Make a loom", _make(&"loom", "It weaves twine into cloth")]
 		&"wear":
-			return ["Make something to wear", "Shoes, gloves, a mask or armour. Most of it is made at a loom or a workbench"]
+			return ["Make something to wear", "A palm leaf hat needs no bench. Most other things to wear need a loom or a workbench"]
 		&"workbench":
 			return ["Make a workbench", _make(&"workbench", "then choose where it goes")]
 		&"furnace":
 			return ["Make a furnace", _make(&"furnace", "then choose where it goes")]
 		&"metal":
-			return ["Pour a metal bar", "Put scrap and charcoal in the furnace, light it, and work the bellows" if _stands(&"furnace") else _make(&"furnace", "then choose where it goes")]
+			return ["Pour a metal bar", "Put in scrap, burn timber or charcoal under it, and work the bellows" if _stands(&"furnace") else _make(&"furnace", "then choose where it goes")]
 		&"wreck":
 			return ["Swim into the wreck", _way_to(&"wreck")]
 		&"power":

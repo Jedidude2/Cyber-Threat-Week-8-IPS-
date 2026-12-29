@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/thing.gd" id="1_b2cbc"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="2_n7r7h"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rug.obj" id="3_juwid"]
+
+[node name="Rug" type="Node3D" unique_id=298283027]
+script = ExtResource("1_b2cbc")
+kind = &"rug"
+
+[node name="Rug" type="MeshInstance3D" parent="." unique_id=564725446]
+material_override = ExtResource("2_n7r7h")
+mesh = ExtResource("3_juwid")
+
+[node name="Solid" type="Node3D" parent="." unique_id=1644121298]

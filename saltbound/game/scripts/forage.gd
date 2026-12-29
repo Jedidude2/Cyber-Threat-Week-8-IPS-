@@ -18,6 +18,7 @@ const CLOSE := 9.0 ## metres. Nothing comes back while somebody is this near
 var away := 0.0 ## hours until it is back
 var grown := 3 ## for flax: 0 is cut, 3 is whole
 var cut_for := 0.0 ## hours since it was cut
+var buried := false ## the floor of a house lies over it
 
 @onready var whole: Node3D = $Whole
 @onready var stub: Node3D = get_node_or_null(^"Cut")
@@ -33,7 +34,7 @@ func _ready() -> void:
 
 
 func here() -> bool:
-	return away <= 0.0 and (kind != &"flax" or grown >= 2)
+	return not buried and away <= 0.0 and (kind != &"flax" or grown >= 2)
 
 
 func prompt(_who: Player) -> String:
@@ -87,22 +88,29 @@ func grow(by: float) -> void:
 			_show()
 
 
+## A house stands on it. It is there again once that floor is taken away.
+func bury(yes: bool) -> void:
+	if yes != buried:
+		buried = yes
+		_show()
+
+
 func _watched() -> bool:
 	return get_tree().get_nodes_in_group(&"players").any(func(p: Player) -> bool: return p.global_position.distance_to(global_position) < CLOSE)
 
 
 func _show() -> void:
-	whole.visible = away <= 0.0 and grown > 0
+	whole.visible = not buried and away <= 0.0 and grown > 0
 	whole.scale = Vector3.ONE * _size * [0.3, 0.45, 0.76, 1.0][grown]
 	if stub:
-		stub.visible = grown < 2
+		stub.visible = not buried and grown < 2
 	collision_layer = 8 if here() else 0
 
 
 # ---------------------------------------------------------------- the axe, for flax
 
 func axe_finds(from: Vector3, look: Vector3, reach: float, spare := 0.0) -> Dictionary:
-	if grown < 1 or global_position.distance_squared_to(from) > 16.0:
+	if buried or grown < 1 or global_position.distance_squared_to(from) > 16.0:
 		return {}
 	var to := global_position + Vector3.UP * 0.42 - from
 	var far := to.dot(look)

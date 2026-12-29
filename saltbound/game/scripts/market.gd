@@ -31,7 +31,7 @@ const BRINGS: Dictionary[StringName, Dictionary] = {
 	&"jasper": {&"cloth": [6, 16, 1.0], &"twine": [6, 14, 0.7], &"cap": [1, 2, 0.6], &"work_shirt": [1, 1, 0.7], &"shorts": [1, 2, 0.6], &"work_trousers": [1, 1, 0.6],
 		&"work_gloves": [1, 2, 0.6], &"backpack": [1, 1, 0.8], &"boots": [1, 1, 0.75], &"wetsuit": [1, 1, 0.5], &"life_jacket": [1, 1, 0.6], &"head_torch_plan": [1, 1, 1.0], &"idea": [2, 3, 1.0]},
 	&"boof": {&"metal": [4, 12, 1.0], &"glass": [4, 10, 1.0], &"wires": [4, 10, 1.0], &"rubber": [4, 12, 1.0], &"scrap": [8, 20, 0.8], &"plastic": [8, 20, 0.8],
-		&"welding_helmet": [1, 1, 0.5], &"mesh_gloves": [1, 1, 0.5], &"lift_bag": [1, 2, 0.6], &"spear_gun": [1, 1, 0.7], &"shark_suit": [1, 1, 0.55]},
+		&"welding_helmet": [1, 1, 0.5], &"mesh_gloves": [1, 1, 0.5], &"lift_bag": [1, 2, 0.6], &"head_torch": [1, 1, 0.4], &"spear_gun": [1, 1, 0.7], &"shark_suit": [1, 1, 0.55]},
 }
 
 ## What they buy, and how keen they are. 1 is the usual third of the price.
@@ -115,9 +115,10 @@ static func load_up(who: StringName, trust: float, crew: Crew) -> Dictionary[Str
 
 
 static func _is_real(kind: StringName, crew: Crew) -> bool:
-	match kind:
-		&"head_torch_plan": return crew != null and not crew.knows(&"head_torch")
-		&"spear_gun": return Catalogue.RECIPES.get(kind, {}).get("ready", true)
+	if not Catalogue.RECIPES.get(kind, {}).get("ready", true):
+		return false # nothing to do with it yet, so nobody sells it
+	if kind == &"head_torch_plan": # nor the plan for something that can't be made
+		return Catalogue.RECIPES.head_torch.get("ready", true) and crew != null and not crew.knows(&"head_torch")
 	return SPECIALS.has(kind) or Catalogue.GOODS.has(kind)
 
 

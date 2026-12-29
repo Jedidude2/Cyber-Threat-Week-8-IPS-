@@ -52,6 +52,7 @@ func _init() -> void:
 		"shader_globals/sea_waves_b": {"type": "mat4", "value": Projection.IDENTITY},
 		"shader_globals/sea_shelters": {"type": "mat4", "value": Projection.IDENTITY},
 		"shader_globals/sea_shelter_least": {"type": "vec4", "value": Vector4(1, 1, 1, 1)},
+		"shader_globals/swimmers": {"type": "vec4", "value": Vector4(1e5, 1e5, 1e5, 1e5)},
 	}
 	# What scripts/weather.gd tells every kind of paint about the hour. These values only count until it starts.
 	for part: String in ["sun_direction", "light_above", "light_below", "light_under", "light_sun", "sun_at", "moon_at", "sky_top", "sky_middle", "sky_low", "sky_haze",

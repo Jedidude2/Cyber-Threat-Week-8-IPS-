@@ -151,8 +151,7 @@ func _wide(place: StringName) -> float:
 ## Somebody lets out some air. You see it go, and so do the fish.
 func _air_from(how_much: float, who: Player) -> void:
 	noise(who.camera.global_position, 0.30 * how_much)
-	var mouth := who.camera.global_transform * Vector3(0.07, -0.20, -0.42)
-	SpearBits.bubbles(self, mouth, mouth + Vector3.UP * (0.10 + 0.25 * how_much), int(4 + 16 * how_much), 0.8 + 0.5 * how_much)
+	Bubbles.let_out(self, who.camera.global_transform * Vector3(0.10, -0.24, -0.48), how_much)
 
 
 func _physics_process(delta: float) -> void:

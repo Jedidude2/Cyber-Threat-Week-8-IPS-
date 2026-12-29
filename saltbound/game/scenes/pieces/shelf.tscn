@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/thing.gd" id="1_0hrjp"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_2ensh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/shelf_wood.obj" id="3_gb3rk"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="4_jkkng"]
+[ext_resource type="ArrayMesh" path="res://assets/models/shelf_things.obj" id="5_mg76c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5m1p0"]
+size = Vector3(1.24, 1.66, 0.28)
+
+[node name="Shelf" type="Node3D" unique_id=415536120]
+script = ExtResource("1_0hrjp")
+kind = &"shelf"
+
+[node name="ShelfWood" type="MeshInstance3D" parent="." unique_id=1069211127]
+material_override = ExtResource("2_2ensh")
+mesh = ExtResource("3_gb3rk")
+
+[node name="ShelfThings" type="MeshInstance3D" parent="." unique_id=498342336]
+material_override = ExtResource("4_jkkng")
+mesh = ExtResource("5_mg76c")
+
+[node name="Solid" type="Node3D" parent="." unique_id=1426936709]
+
+[node name="Box1" type="CollisionShape3D" parent="Solid" unique_id=2012341326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, -0.565)
+shape = SubResource("BoxShape3D_5m1p0")

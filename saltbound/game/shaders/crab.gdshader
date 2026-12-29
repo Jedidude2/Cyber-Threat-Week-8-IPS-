@@ -53,7 +53,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 c = pow(COLOR.rgb, vec3(2.2));
+	vec3 c = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2));
 	float blot = texture(strokes, on_it.xz * 5.5 + 0.3).b;
 	if (part < 0.5) { // marbled on top
 		c *= mix(1.0, 0.45 + 1.1 * smoothstep(0.38, 0.62, blot), spots);

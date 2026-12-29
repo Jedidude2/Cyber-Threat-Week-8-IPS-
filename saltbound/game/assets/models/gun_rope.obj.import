@@ -16,7 +16,7 @@ dest_files=["res://.godot/imported/gun_rope.obj-f4d5757ce50f22d90ae6a1713e565c81
 [params]
 
 generate_tangents=true
-generate_lods=true
+generate_lods=false
 generate_shadow_mesh=true
 generate_lightmap_uv2=false
 generate_lightmap_uv2_texel_size=0.2

@@ -1,164 +1,165 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://scripts/world.gd" id="1_scu3r"]
-[ext_resource type="Environment" path="res://materials/above_water.tres" id="2_7m3dx"]
-[ext_resource type="Environment" path="res://materials/below_water.tres" id="3_vevsf"]
-[ext_resource type="Material" path="res://materials/sea_floor.tres" id="4_vuv1g"]
-[ext_resource type="PackedScene" path="res://scenes/home_island.tscn" id="5_tuav7"]
-[ext_resource type="Material" path="res://materials/town.tres" id="6_cn8kp"]
-[ext_resource type="ArrayMesh" path="res://assets/models/town.obj" id="7_e5kln"]
-[ext_resource type="Material" path="res://materials/town_lights.tres" id="8_t1by1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/town_lights.obj" id="9_tq137"]
-[ext_resource type="PackedScene" path="res://scenes/raft.tscn" id="10_kloan"]
-[ext_resource type="Script" path="res://scripts/ship.gd" id="11_sonb8"]
-[ext_resource type="Script" path="res://scripts/floater.gd" id="12_fahuw"]
-[ext_resource type="Material" path="res://materials/buoy.tres" id="13_i688p"]
-[ext_resource type="ArrayMesh" path="res://assets/models/buoy.obj" id="14_yhtv1"]
-[ext_resource type="Script" path="res://scripts/drift.gd" id="15_c7mri"]
-[ext_resource type="PackedScene" path="res://scenes/shark.tscn" id="16_t2jyq"]
-[ext_resource type="Script" path="res://scripts/shark.gd" id="17_7n6r0"]
-[ext_resource type="Material" path="res://materials/sea.tres" id="18_gom0u"]
-[ext_resource type="Script" path="res://scripts/ocean.gd" id="19_iqfx1"]
-[ext_resource type="Material" path="res://materials/ink_outline.tres" id="20_x3v50"]
-[ext_resource type="Material" path="res://materials/ink_leaves.tres" id="21_3fb5j"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="22_sjp3e"]
-[ext_resource type="Script" path="res://scripts/player.gd" id="23_3r8ca"]
-[ext_resource type="Script" path="res://scripts/ambience.gd" id="24_2xejd"]
-[ext_resource type="Script" path="res://scripts/world_sounds.gd" id="25_5aihc"]
-[ext_resource type="Script" path="res://scripts/saves.gd" id="26_7echp"]
-[ext_resource type="Script" path="res://scripts/crew.gd" id="27_hg3bl"]
-[ext_resource type="Script" path="res://scripts/loose.gd" id="28_edbjg"]
-[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="29_hl1kq"]
-[ext_resource type="Script" path="res://scripts/hud.gd" id="30_8j4su"]
-[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="31_edwmm"]
-[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="32_cagmf"]
-[ext_resource type="Script" path="res://scripts/seats.gd" id="33_befh3"]
-[ext_resource type="Script" path="res://scripts/shoals.gd" id="34_a43o0"]
-[ext_resource type="Material" path="res://materials/shoal.tres" id="35_qk8ru"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/shoal.res" id="36_mvbsh"]
-[ext_resource type="Material" path="res://materials/silver.tres" id="37_crjim"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/sprat.res" id="38_mvdav"]
-[ext_resource type="Script" path="res://scripts/land.gd" id="39_pq1gm"]
-[ext_resource type="Script" path="res://scripts/raid.gd" id="40_6k861"]
-[ext_resource type="PackedScene" path="res://scenes/places/gull_rocks.tscn" id="41_onucu"]
-[ext_resource type="PackedScene" path="res://scenes/places/sandbar.tscn" id="42_byr1c"]
-[ext_resource type="PackedScene" path="res://scenes/animals/birds.tscn" id="43_4khmu"]
-[ext_resource type="Script" path="res://scripts/birds.gd" id="44_0tnqy"]
-[ext_resource type="ArrayMesh" path="res://scenes/animals/gull.res" id="45_u6w7b"]
-[ext_resource type="ArrayMesh" path="res://scenes/animals/tern.res" id="46_so2em"]
-[ext_resource type="ArrayMesh" path="res://scenes/animals/wader.res" id="47_0480k"]
-[ext_resource type="PackedScene" path="res://scenes/animals/crabs.tscn" id="48_t6th7"]
-[ext_resource type="Script" path="res://scripts/crabs.gd" id="49_47d22"]
-[ext_resource type="ArrayMesh" path="res://scenes/animals/ghost_crab.res" id="50_pwbvc"]
-[ext_resource type="ArrayMesh" path="res://scenes/animals/rock_crab.res" id="51_3xpef"]
-[ext_resource type="ArrayMesh" path="res://scenes/animals/hermit_crab.res" id="52_wrmdh"]
-[ext_resource type="PackedScene" path="res://scenes/animals/lizards.tscn" id="53_wcqvd"]
-[ext_resource type="Script" path="res://scripts/lizards.gd" id="54_18jt2"]
-[ext_resource type="ArrayMesh" path="res://scenes/animals/lizard.res" id="55_g8w3u"]
-[ext_resource type="PackedScene" path="res://scenes/reef/reef_garden.tscn" id="56_jsaxv"]
-[ext_resource type="Script" path="res://scripts/sea_floor.gd" id="57_q6ief"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/grove_4.tscn" id="58_j2dbt"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/heads_2.tscn" id="59_pafgt"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/heads_7.tscn" id="60_lr1th"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/meadow_3.tscn" id="61_bf6hq"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/rubble_5.tscn" id="62_wvi7e"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/sponges_6.tscn" id="63_ns15j"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/stones_1.tscn" id="64_tenok"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/stones_8.tscn" id="65_y17lw"]
-[ext_resource type="Script" path="res://scripts/rain.gd" id="66_dp0gy"]
-[ext_resource type="Material" path="res://materials/rain.tres" id="67_4p6ea"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/rain.res" id="68_nlld7"]
-[ext_resource type="Material" path="res://materials/motes.tres" id="69_d2675"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/motes.res" id="70_jt1kq"]
-[ext_resource type="Material" path="res://materials/squall.tres" id="71_6qqx6"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/curtain.res" id="72_rokwi"]
-[ext_resource type="Script" path="res://scripts/plankton.gd" id="73_lw1fr"]
-[ext_resource type="Script" path="res://scripts/hunt.gd" id="74_rc1pa"]
-[ext_resource type="Script" path="res://scripts/visits.gd" id="75_i0yob"]
-[ext_resource type="PackedScene" path="res://scenes/traders/trawler.tscn" id="76_6glxd"]
-[ext_resource type="Script" path="res://scripts/visitor.gd" id="77_6ajpc"]
-[ext_resource type="PackedScene" path="res://scenes/traders/catamaran.tscn" id="78_gvdqg"]
-[ext_resource type="PackedScene" path="res://scenes/traders/barge.tscn" id="79_y66fn"]
-[ext_resource type="PackedScene" path="res://scenes/trees.tscn" id="80_rw8n6"]
-[ext_resource type="Script" path="res://scripts/trees.gd" id="81_rsf7d"]
-[ext_resource type="PackedScene" path="res://scenes/wreck/wreck.tscn" id="82_v5ttb"]
-[ext_resource type="Script" path="res://scripts/wreck.gd" id="83_cdn11"]
-[ext_resource type="Material" path="res://materials/wreck.tres" id="84_86p1v"]
-[ext_resource type="Material" path="res://materials/wreck_inside.tres" id="85_oev46"]
-[ext_resource type="Material" path="res://materials/wreck_name.tres" id="86_bdqdu"]
-[ext_resource type="Material" path="res://materials/wreck_pane.tres" id="87_ui3ty"]
-[ext_resource type="Material" path="res://materials/wreck_glass.tres" id="88_l00xf"]
-[ext_resource type="Material" path="res://materials/wreck_daylight.tres" id="89_fd7ia"]
-[ext_resource type="Material" path="res://materials/wreck_weed.tres" id="90_gk1it"]
-[ext_resource type="Material" path="res://materials/wreck_lamp.tres" id="91_14gae"]
-[ext_resource type="Material" path="res://materials/wreck_halo.tres" id="92_fma4l"]
-[ext_resource type="Material" path="res://materials/wreck_beam.tres" id="93_2rjtl"]
-[ext_resource type="Material" path="res://materials/wreck_bed_in.tres" id="94_yuyu2"]
-[ext_resource type="Material" path="res://materials/wreck_desk_in.tres" id="95_cpfpx"]
-[ext_resource type="Material" path="res://materials/wreck_radio_in.tres" id="96_26tb0"]
-[ext_resource type="Material" path="res://materials/wreck_generator_in.tres" id="97_4lle5"]
-[ext_resource type="Material" path="res://materials/wreck_switchboard_in.tres" id="98_c1d6d"]
-[ext_resource type="Material" path="res://materials/wreck_shelves_in.tres" id="99_uyqyg"]
-[ext_resource type="Material" path="res://materials/wreck_tools_in.tres" id="100_l52mi"]
-[ext_resource type="Material" path="res://materials/wreck_stove_in.tres" id="101_dmfws"]
-[ext_resource type="Material" path="res://materials/wreck_stool_in.tres" id="102_16fcw"]
-[ext_resource type="Material" path="res://materials/wreck_compressor_in.tres" id="103_7v7vh"]
-[ext_resource type="Material" path="res://materials/wreck_suitcase_in.tres" id="104_4gnmx"]
-[ext_resource type="Material" path="res://materials/wreck_extinguisher_in.tres" id="105_v0wq5"]
-[ext_resource type="Material" path="res://materials/wreck_army_crate_in.tres" id="106_csw1j"]
-[ext_resource type="Material" path="res://materials/wreck_barrel_steel_in.tres" id="107_5wwn7"]
-[ext_resource type="Material" path="res://materials/wreck_barrel_steel_out.tres" id="108_nkpa0"]
-[ext_resource type="Material" path="res://materials/wreck_barrel_red_in.tres" id="109_bggw2"]
-[ext_resource type="Material" path="res://materials/wreck_barrel_red_out.tres" id="110_nk07f"]
-[ext_resource type="Material" path="res://materials/wreck_crate_wood_in.tres" id="111_rnfss"]
-[ext_resource type="Material" path="res://materials/wreck_crate_wood_out.tres" id="112_fdoxh"]
-[ext_resource type="Material" path="res://materials/wreck_paint_teal_in.tres" id="113_8or6s"]
-[ext_resource type="Material" path="res://materials/wreck_paint_teal_out.tres" id="114_oqtd2"]
-[ext_resource type="Material" path="res://materials/wreck_paint_red_in.tres" id="115_7bs20"]
-[ext_resource type="Material" path="res://materials/wreck_paint_red_out.tres" id="116_wxkub"]
-[ext_resource type="Material" path="res://materials/wreck_paint_yellow_in.tres" id="117_fq1he"]
-[ext_resource type="Material" path="res://materials/wreck_paint_yellow_out.tres" id="118_jk6sh"]
-[ext_resource type="Material" path="res://materials/wreck_boulder_a_in.tres" id="119_4acvy"]
-[ext_resource type="Material" path="res://materials/wreck_boulder_a_out.tres" id="120_javbc"]
-[ext_resource type="Material" path="res://materials/wreck_boulder_b_in.tres" id="121_ovula"]
-[ext_resource type="Material" path="res://materials/wreck_boulder_b_out.tres" id="122_5s2ng"]
-[ext_resource type="Material" path="res://materials/wreck_boulder_c_in.tres" id="123_jivnr"]
-[ext_resource type="Material" path="res://materials/wreck_boulder_c_out.tres" id="124_1m3io"]
-[ext_resource type="Material" path="res://materials/wreck_tyre_in.tres" id="125_5r2qc"]
-[ext_resource type="Material" path="res://materials/wreck_tyre_out.tres" id="126_t6xuv"]
-[ext_resource type="Script" path="res://scripts/treasure_hunt.gd" id="127_5qthx"]
-[ext_resource type="Script" path="res://scripts/land_map.gd" id="128_1f2dn"]
-[ext_resource type="Resource" path="res://scenes/treasure/land_home.res" id="129_dcnsa"]
-[ext_resource type="Resource" path="res://scenes/treasure/land_sandbar.res" id="130_xvlpp"]
-[ext_resource type="Resource" path="res://scenes/treasure/land_rocks.res" id="131_i84rs"]
-[ext_resource type="PackedScene" path="res://scenes/places/gull_top.tscn" id="132_qegb6"]
-[ext_resource type="Script" path="res://scripts/dangers.gd" id="133_otkld"]
-[ext_resource type="PackedScene" path="res://scenes/danger/tiger_shark.tscn" id="134_fbdy5"]
-[ext_resource type="Script" path="res://scripts/tiger_shark.gd" id="135_ptj2x"]
-[ext_resource type="PackedScene" path="res://scenes/danger/bull_shark.tscn" id="136_yq50p"]
-[ext_resource type="Script" path="res://scripts/bull_shark.gd" id="137_1h1dj"]
-[ext_resource type="PackedScene" path="res://scenes/danger/hammerhead.tscn" id="138_s3dpc"]
-[ext_resource type="Script" path="res://scripts/hammerhead.gd" id="139_a08km"]
-[ext_resource type="Script" path="res://scripts/barracuda.gd" id="140_alaob"]
-[ext_resource type="PackedScene" path="res://scenes/danger/triggerfish.tscn" id="141_ilggk"]
-[ext_resource type="Script" path="res://scripts/triggerfish.gd" id="142_fp0ld"]
-[ext_resource type="PackedScene" path="res://scenes/danger/stingray.tscn" id="143_xvuym"]
-[ext_resource type="Script" path="res://scripts/stingray.gd" id="144_t0s8i"]
-[ext_resource type="PackedScene" path="res://scenes/danger/moray.tscn" id="145_tmgyd"]
-[ext_resource type="Script" path="res://scripts/moray.gd" id="146_j63l0"]
-[ext_resource type="PackedScene" path="res://scenes/danger/stonefish.tscn" id="147_e81cq"]
-[ext_resource type="Script" path="res://scripts/stonefish.gd" id="148_u8l4y"]
+[ext_resource type="Script" path="res://scripts/world.gd" id="1_7m3dx"]
+[ext_resource type="Environment" path="res://materials/above_water.tres" id="2_vevsf"]
+[ext_resource type="Environment" path="res://materials/below_water.tres" id="3_vuv1g"]
+[ext_resource type="Material" path="res://materials/sea_floor.tres" id="4_tuav7"]
+[ext_resource type="PackedScene" path="res://scenes/home_island.tscn" id="5_cn8kp"]
+[ext_resource type="Material" path="res://materials/town.tres" id="6_e5kln"]
+[ext_resource type="ArrayMesh" path="res://assets/models/town.obj" id="7_t1by1"]
+[ext_resource type="Material" path="res://materials/town_lights.tres" id="8_tq137"]
+[ext_resource type="ArrayMesh" path="res://assets/models/town_lights.obj" id="9_kloan"]
+[ext_resource type="PackedScene" path="res://scenes/raft.tscn" id="10_sonb8"]
+[ext_resource type="Script" path="res://scripts/ship.gd" id="11_fahuw"]
+[ext_resource type="Script" path="res://scripts/floater.gd" id="12_i688p"]
+[ext_resource type="Material" path="res://materials/buoy.tres" id="13_yhtv1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/buoy.obj" id="14_c7mri"]
+[ext_resource type="Script" path="res://scripts/drift.gd" id="15_t2jyq"]
+[ext_resource type="PackedScene" path="res://scenes/shark.tscn" id="16_7n6r0"]
+[ext_resource type="Script" path="res://scripts/shark.gd" id="17_gom0u"]
+[ext_resource type="Material" path="res://materials/sea.tres" id="18_iqfx1"]
+[ext_resource type="Script" path="res://scripts/ocean.gd" id="19_x3v50"]
+[ext_resource type="Material" path="res://materials/ink_outline.tres" id="20_3fb5j"]
+[ext_resource type="Material" path="res://materials/ink_leaves.tres" id="21_sjp3e"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="22_3r8ca"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="23_2xejd"]
+[ext_resource type="Script" path="res://scripts/ambience.gd" id="24_5aihc"]
+[ext_resource type="Script" path="res://scripts/world_sounds.gd" id="25_7echp"]
+[ext_resource type="Script" path="res://scripts/saves.gd" id="26_hg3bl"]
+[ext_resource type="Script" path="res://scripts/crew.gd" id="27_edbjg"]
+[ext_resource type="Script" path="res://scripts/loose.gd" id="28_hl1kq"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="29_8j4su"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="30_edwmm"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="31_cagmf"]
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="32_befh3"]
+[ext_resource type="Script" path="res://scripts/seats.gd" id="33_a43o0"]
+[ext_resource type="Script" path="res://scripts/salvage.gd" id="34_qk8ru"]
+[ext_resource type="Script" path="res://scripts/shoals.gd" id="35_mvbsh"]
+[ext_resource type="Material" path="res://materials/shoal.tres" id="36_crjim"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/shoal.res" id="37_mvdav"]
+[ext_resource type="Material" path="res://materials/silver.tres" id="38_pq1gm"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/sprat.res" id="39_6k861"]
+[ext_resource type="Script" path="res://scripts/land.gd" id="40_onucu"]
+[ext_resource type="Script" path="res://scripts/raid.gd" id="41_byr1c"]
+[ext_resource type="PackedScene" path="res://scenes/places/gull_rocks.tscn" id="42_4khmu"]
+[ext_resource type="PackedScene" path="res://scenes/places/sandbar.tscn" id="43_0tnqy"]
+[ext_resource type="PackedScene" path="res://scenes/animals/birds.tscn" id="44_u6w7b"]
+[ext_resource type="Script" path="res://scripts/birds.gd" id="45_so2em"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/gull.res" id="46_0480k"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/tern.res" id="47_t6th7"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/wader.res" id="48_47d22"]
+[ext_resource type="PackedScene" path="res://scenes/animals/crabs.tscn" id="49_pwbvc"]
+[ext_resource type="Script" path="res://scripts/crabs.gd" id="50_3xpef"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/ghost_crab.res" id="51_wrmdh"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/rock_crab.res" id="52_wcqvd"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/hermit_crab.res" id="53_18jt2"]
+[ext_resource type="PackedScene" path="res://scenes/animals/lizards.tscn" id="54_g8w3u"]
+[ext_resource type="Script" path="res://scripts/lizards.gd" id="55_jsaxv"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/lizard.res" id="56_q6ief"]
+[ext_resource type="PackedScene" path="res://scenes/reef/reef_garden.tscn" id="57_j2dbt"]
+[ext_resource type="Script" path="res://scripts/sea_floor.gd" id="58_pafgt"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/grove_4.tscn" id="59_lr1th"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/heads_2.tscn" id="60_bf6hq"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/heads_7.tscn" id="61_wvi7e"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/meadow_3.tscn" id="62_ns15j"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/rubble_5.tscn" id="63_tenok"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/sponges_6.tscn" id="64_y17lw"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/stones_1.tscn" id="65_dp0gy"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/stones_8.tscn" id="66_4p6ea"]
+[ext_resource type="Script" path="res://scripts/rain.gd" id="67_nlld7"]
+[ext_resource type="Material" path="res://materials/rain.tres" id="68_d2675"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rain.res" id="69_jt1kq"]
+[ext_resource type="Material" path="res://materials/motes.tres" id="70_6qqx6"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/motes.res" id="71_rokwi"]
+[ext_resource type="Material" path="res://materials/squall.tres" id="72_lw1fr"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/curtain.res" id="73_rc1pa"]
+[ext_resource type="Script" path="res://scripts/plankton.gd" id="74_i0yob"]
+[ext_resource type="Script" path="res://scripts/hunt.gd" id="75_6glxd"]
+[ext_resource type="Script" path="res://scripts/visits.gd" id="76_6ajpc"]
+[ext_resource type="PackedScene" path="res://scenes/traders/trawler.tscn" id="77_gvdqg"]
+[ext_resource type="Script" path="res://scripts/visitor.gd" id="78_y66fn"]
+[ext_resource type="PackedScene" path="res://scenes/traders/catamaran.tscn" id="79_rw8n6"]
+[ext_resource type="PackedScene" path="res://scenes/traders/barge.tscn" id="80_rsf7d"]
+[ext_resource type="PackedScene" path="res://scenes/trees.tscn" id="81_v5ttb"]
+[ext_resource type="Script" path="res://scripts/trees.gd" id="82_cdn11"]
+[ext_resource type="PackedScene" path="res://scenes/wreck/wreck.tscn" id="83_86p1v"]
+[ext_resource type="Script" path="res://scripts/wreck.gd" id="84_oev46"]
+[ext_resource type="Material" path="res://materials/wreck.tres" id="85_bdqdu"]
+[ext_resource type="Material" path="res://materials/wreck_inside.tres" id="86_ui3ty"]
+[ext_resource type="Material" path="res://materials/wreck_name.tres" id="87_l00xf"]
+[ext_resource type="Material" path="res://materials/wreck_pane.tres" id="88_fd7ia"]
+[ext_resource type="Material" path="res://materials/wreck_glass.tres" id="89_gk1it"]
+[ext_resource type="Material" path="res://materials/wreck_daylight.tres" id="90_14gae"]
+[ext_resource type="Material" path="res://materials/wreck_weed.tres" id="91_fma4l"]
+[ext_resource type="Material" path="res://materials/wreck_lamp.tres" id="92_2rjtl"]
+[ext_resource type="Material" path="res://materials/wreck_halo.tres" id="93_yuyu2"]
+[ext_resource type="Material" path="res://materials/wreck_beam.tres" id="94_cpfpx"]
+[ext_resource type="Material" path="res://materials/wreck_bed_in.tres" id="95_26tb0"]
+[ext_resource type="Material" path="res://materials/wreck_desk_in.tres" id="96_4lle5"]
+[ext_resource type="Material" path="res://materials/wreck_radio_in.tres" id="97_c1d6d"]
+[ext_resource type="Material" path="res://materials/wreck_generator_in.tres" id="98_uyqyg"]
+[ext_resource type="Material" path="res://materials/wreck_switchboard_in.tres" id="99_l52mi"]
+[ext_resource type="Material" path="res://materials/wreck_shelves_in.tres" id="100_dmfws"]
+[ext_resource type="Material" path="res://materials/wreck_tools_in.tres" id="101_16fcw"]
+[ext_resource type="Material" path="res://materials/wreck_stove_in.tres" id="102_7v7vh"]
+[ext_resource type="Material" path="res://materials/wreck_stool_in.tres" id="103_4gnmx"]
+[ext_resource type="Material" path="res://materials/wreck_compressor_in.tres" id="104_v0wq5"]
+[ext_resource type="Material" path="res://materials/wreck_suitcase_in.tres" id="105_csw1j"]
+[ext_resource type="Material" path="res://materials/wreck_extinguisher_in.tres" id="106_5wwn7"]
+[ext_resource type="Material" path="res://materials/wreck_army_crate_in.tres" id="107_nkpa0"]
+[ext_resource type="Material" path="res://materials/wreck_barrel_steel_in.tres" id="108_bggw2"]
+[ext_resource type="Material" path="res://materials/wreck_barrel_steel_out.tres" id="109_nk07f"]
+[ext_resource type="Material" path="res://materials/wreck_barrel_red_in.tres" id="110_rnfss"]
+[ext_resource type="Material" path="res://materials/wreck_barrel_red_out.tres" id="111_fdoxh"]
+[ext_resource type="Material" path="res://materials/wreck_crate_wood_in.tres" id="112_8or6s"]
+[ext_resource type="Material" path="res://materials/wreck_crate_wood_out.tres" id="113_oqtd2"]
+[ext_resource type="Material" path="res://materials/wreck_paint_teal_in.tres" id="114_7bs20"]
+[ext_resource type="Material" path="res://materials/wreck_paint_teal_out.tres" id="115_wxkub"]
+[ext_resource type="Material" path="res://materials/wreck_paint_red_in.tres" id="116_fq1he"]
+[ext_resource type="Material" path="res://materials/wreck_paint_red_out.tres" id="117_jk6sh"]
+[ext_resource type="Material" path="res://materials/wreck_paint_yellow_in.tres" id="118_4acvy"]
+[ext_resource type="Material" path="res://materials/wreck_paint_yellow_out.tres" id="119_javbc"]
+[ext_resource type="Material" path="res://materials/wreck_boulder_a_in.tres" id="120_ovula"]
+[ext_resource type="Material" path="res://materials/wreck_boulder_a_out.tres" id="121_5s2ng"]
+[ext_resource type="Material" path="res://materials/wreck_boulder_b_in.tres" id="122_jivnr"]
+[ext_resource type="Material" path="res://materials/wreck_boulder_b_out.tres" id="123_1m3io"]
+[ext_resource type="Material" path="res://materials/wreck_boulder_c_in.tres" id="124_5r2qc"]
+[ext_resource type="Material" path="res://materials/wreck_boulder_c_out.tres" id="125_t6xuv"]
+[ext_resource type="Material" path="res://materials/wreck_tyre_in.tres" id="126_5qthx"]
+[ext_resource type="Material" path="res://materials/wreck_tyre_out.tres" id="127_1f2dn"]
+[ext_resource type="Script" path="res://scripts/treasure_hunt.gd" id="128_dcnsa"]
+[ext_resource type="Script" path="res://scripts/land_map.gd" id="129_xvlpp"]
+[ext_resource type="Resource" path="res://scenes/treasure/land_home.res" id="130_i84rs"]
+[ext_resource type="Resource" path="res://scenes/treasure/land_sandbar.res" id="131_qegb6"]
+[ext_resource type="Resource" path="res://scenes/treasure/land_rocks.res" id="132_otkld"]
+[ext_resource type="PackedScene" path="res://scenes/places/gull_top.tscn" id="133_fbdy5"]
+[ext_resource type="Script" path="res://scripts/dangers.gd" id="134_ptj2x"]
+[ext_resource type="PackedScene" path="res://scenes/danger/tiger_shark.tscn" id="135_yq50p"]
+[ext_resource type="Script" path="res://scripts/tiger_shark.gd" id="136_1h1dj"]
+[ext_resource type="PackedScene" path="res://scenes/danger/bull_shark.tscn" id="137_s3dpc"]
+[ext_resource type="Script" path="res://scripts/bull_shark.gd" id="138_a08km"]
+[ext_resource type="PackedScene" path="res://scenes/danger/hammerhead.tscn" id="139_alaob"]
+[ext_resource type="Script" path="res://scripts/hammerhead.gd" id="140_ilggk"]
+[ext_resource type="Script" path="res://scripts/barracuda.gd" id="141_fp0ld"]
+[ext_resource type="PackedScene" path="res://scenes/danger/triggerfish.tscn" id="142_xvuym"]
+[ext_resource type="Script" path="res://scripts/triggerfish.gd" id="143_t0s8i"]
+[ext_resource type="PackedScene" path="res://scenes/danger/stingray.tscn" id="144_tmgyd"]
+[ext_resource type="Script" path="res://scripts/stingray.gd" id="145_j63l0"]
+[ext_resource type="PackedScene" path="res://scenes/danger/moray.tscn" id="146_e81cq"]
+[ext_resource type="Script" path="res://scripts/moray.gd" id="147_u8l4y"]
+[ext_resource type="PackedScene" path="res://scenes/danger/stonefish.tscn" id="148_4gq8i"]
+[ext_resource type="Script" path="res://scripts/stonefish.gd" id="149_8qls1"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_4gq8i"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_mxos3"]
 size = Vector2(6000, 6000)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_8qls1"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_l60i8"]
 size = Vector3(700, 2, 700)
 
-[sub_resource type="QuadMesh" id="QuadMesh_mxos3"]
+[sub_resource type="QuadMesh" id="QuadMesh_ibppe"]
 size = Vector2(2, 2)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l60i8"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wp1vr"]
 content_margin_left = 34.0
 content_margin_top = 18.0
 content_margin_right = 38.0
@@ -171,15 +172,15 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.04, 0.05, 0.07, 1)
 
-[sub_resource type="MultiMesh" id="MultiMesh_ibppe"]
+[sub_resource type="MultiMesh" id="MultiMesh_x5o0m"]
 transform_format = 1
 custom_aabb = AABB(-200, -5, -200, 400, 10, 400)
 instance_count = 14
-mesh = ExtResource("38_mvdav")
+mesh = ExtResource("39_6k861")
 buffer = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="World" type="Node3D" unique_id=539063526 node_paths=PackedStringArray("player", "ship", "hud", "menu", "drift", "shark", "saves", "sun")]
-script = ExtResource("1_scu3r")
+[node name="World" type="Node3D" unique_id=723351036 node_paths=PackedStringArray("player", "ship", "hud", "menu", "drift", "shark", "saves", "sun")]
+script = ExtResource("1_7m3dx")
 player = NodePath("Player")
 ship = NodePath("Raft")
 hud = NodePath("Screen/Hud")
@@ -188,13 +189,13 @@ drift = NodePath("Drift")
 shark = NodePath("Shark")
 saves = NodePath("Saves")
 sun = NodePath("Sun")
-above = ExtResource("2_7m3dx")
-below = ExtResource("3_vevsf")
+above = ExtResource("2_vevsf")
+below = ExtResource("3_vuv1g")
 
-[node name="Air" type="WorldEnvironment" parent="." unique_id=1645093610]
-environment = ExtResource("2_7m3dx")
+[node name="Air" type="WorldEnvironment" parent="." unique_id=873365463]
+environment = ExtResource("2_vevsf")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=715016865]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=355689132]
 transform = Transform3D(-0.46947154, -0.34499508, 0.81275755, 0, 0.9205048, 0.39073113, -0.88294756, 0.18343714, -0.43215084, 0, 0, 0)
 light_color = Color(1, 0.86, 0.66, 1)
 light_energy = 1.35
@@ -205,259 +206,262 @@ directional_shadow_split_1 = 0.07
 directional_shadow_blend_splits = true
 directional_shadow_max_distance = 90.0
 
-[node name="SeaBed" type="MeshInstance3D" parent="." unique_id=1374768947]
+[node name="SeaBed" type="MeshInstance3D" parent="." unique_id=186841065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.03, 0)
-material_override = ExtResource("4_vuv1g")
-mesh = SubResource("PlaneMesh_4gq8i")
+material_override = ExtResource("4_tuav7")
+mesh = SubResource("PlaneMesh_mxos3")
 
-[node name="SeaBedFloor" type="StaticBody3D" parent="." unique_id=170845398]
+[node name="SeaBedFloor" type="StaticBody3D" parent="." unique_id=753711971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.03, 0)
 collision_layer = 17
 
-[node name="Shape" type="CollisionShape3D" parent="SeaBedFloor" unique_id=349681456]
+[node name="Shape" type="CollisionShape3D" parent="SeaBedFloor" unique_id=1364464259]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-shape = SubResource("BoxShape3D_8qls1")
+shape = SubResource("BoxShape3D_l60i8")
 
-[node name="HomeIsland" type="Node3D" parent="." unique_id=75298821 instance=ExtResource("5_tuav7")]
+[node name="HomeIsland" type="Node3D" parent="." unique_id=200395209 instance=ExtResource("5_cn8kp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0, -50)
 
-[node name="ContainerTown" type="Node3D" parent="." unique_id=1649885916]
+[node name="ContainerTown" type="Node3D" parent="." unique_id=1261122536]
 transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, 262, 0, -476)
 
-[node name="Town" type="MeshInstance3D" parent="ContainerTown" unique_id=547623694]
-material_override = ExtResource("6_cn8kp")
+[node name="Town" type="MeshInstance3D" parent="ContainerTown" unique_id=1131716648]
+material_override = ExtResource("6_e5kln")
 cast_shadow = 0
-mesh = ExtResource("7_e5kln")
+mesh = ExtResource("7_t1by1")
 
-[node name="TownLights" type="MeshInstance3D" parent="ContainerTown" unique_id=1086943080]
-material_override = ExtResource("8_t1by1")
+[node name="TownLights" type="MeshInstance3D" parent="ContainerTown" unique_id=271531060]
+material_override = ExtResource("8_tq137")
 cast_shadow = 0
-mesh = ExtResource("9_tq137")
+mesh = ExtResource("9_kloan")
 
-[node name="Raft" type="AnimatableBody3D" parent="." unique_id=820150794 node_paths=PackedStringArray("deck") groups=["ships"] instance=ExtResource("10_kloan")]
+[node name="Raft" type="AnimatableBody3D" parent="." unique_id=1458065127 node_paths=PackedStringArray("deck") groups=["ships"] instance=ExtResource("10_sonb8")]
 collision_layer = 2
 collision_mask = 0
 sync_to_physics = false
-script = ExtResource("11_sonb8")
+script = ExtResource("11_fahuw")
 deck = NodePath("Deck")
 
-[node name="Buoy1" type="Node3D" parent="." unique_id=1616242206]
+[node name="Buoy1" type="Node3D" parent="." unique_id=1298518407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -30)
-script = ExtResource("12_fahuw")
+script = ExtResource("12_i688p")
 sits_at = -0.5
 
-[node name="Picture" type="MeshInstance3D" parent="Buoy1" unique_id=290062569]
+[node name="Picture" type="MeshInstance3D" parent="Buoy1" unique_id=116463687]
 transform = Transform3D(0.9986295, -0.05233596, 0, 0.05233596, 0.9986295, 0, 0, 0, 1, 0, 0, 0)
-material_override = ExtResource("13_i688p")
-mesh = ExtResource("14_yhtv1")
+material_override = ExtResource("13_yhtv1")
+mesh = ExtResource("14_c7mri")
 
-[node name="Buoy2" type="Node3D" parent="." unique_id=1265051253]
+[node name="Buoy2" type="Node3D" parent="." unique_id=1606928268]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, -118)
-script = ExtResource("12_fahuw")
+script = ExtResource("12_i688p")
 sits_at = -0.5
 
-[node name="Picture" type="MeshInstance3D" parent="Buoy2" unique_id=212608400]
+[node name="Picture" type="MeshInstance3D" parent="Buoy2" unique_id=1300158429]
 transform = Transform3D(0.3418118, -0.011936331, 0.9396926, 0.034899496, 0.99939084, 0, -0.9391202, 0.0327948, 0.34202015, 0, 0, 0)
-material_override = ExtResource("13_i688p")
-mesh = ExtResource("14_yhtv1")
+material_override = ExtResource("13_yhtv1")
+mesh = ExtResource("14_c7mri")
 
-[node name="Drift" type="Node3D" parent="." unique_id=1945223315 node_paths=PackedStringArray("ship")]
-script = ExtResource("15_c7mri")
+[node name="Drift" type="Node3D" parent="." unique_id=140693747 node_paths=PackedStringArray("ship")]
+script = ExtResource("15_t2jyq")
 ship = NodePath("../Raft")
 
-[node name="Shark" type="Node3D" parent="." unique_id=1160537155 node_paths=PackedStringArray("ship") instance=ExtResource("16_t2jyq")]
+[node name="Shark" type="Node3D" parent="." unique_id=804756357 node_paths=PackedStringArray("ship") instance=ExtResource("16_7n6r0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -8, 30)
-script = ExtResource("17_7n6r0")
+script = ExtResource("17_gom0u")
 ship = NodePath("../Raft")
 
-[node name="Ocean" type="MeshInstance3D" parent="." unique_id=1779115916 node_paths=PackedStringArray("ship")]
-material_override = ExtResource("18_gom0u")
-script = ExtResource("19_iqfx1")
+[node name="Ocean" type="MeshInstance3D" parent="." unique_id=1882636599 node_paths=PackedStringArray("ship")]
+material_override = ExtResource("18_iqfx1")
+script = ExtResource("19_x3v50")
 ship = NodePath("../Raft")
 
-[node name="InkOutline" type="MeshInstance3D" parent="." unique_id=1846456816]
-material_override = ExtResource("20_x3v50")
+[node name="InkOutline" type="MeshInstance3D" parent="." unique_id=1362034724]
+material_override = ExtResource("20_3fb5j")
 cast_shadow = 0
 custom_aabb = AABB(-5000, -5000, -5000, 10000, 10000, 10000)
-mesh = SubResource("QuadMesh_mxos3")
+mesh = SubResource("QuadMesh_ibppe")
 
-[node name="InkLeaves" type="MeshInstance3D" parent="." unique_id=2033651406]
-material_override = ExtResource("21_3fb5j")
+[node name="InkLeaves" type="MeshInstance3D" parent="." unique_id=1674343865]
+material_override = ExtResource("21_sjp3e")
 cast_shadow = 0
 custom_aabb = AABB(-5000, -5000, -5000, 10000, 10000, 10000)
-mesh = SubResource("QuadMesh_mxos3")
+mesh = SubResource("QuadMesh_ibppe")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=2038812828 groups=["players"] instance=ExtResource("22_sjp3e")]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=999840993 groups=["players"] instance=ExtResource("22_3r8ca")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.5, 0.75)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("23_3r8ca")
+script = ExtResource("23_2xejd")
 
-[node name="Ambience" type="Node" parent="." unique_id=1517211831 node_paths=PackedStringArray("player", "ship", "island")]
-script = ExtResource("24_2xejd")
+[node name="Ambience" type="Node" parent="." unique_id=918434957 node_paths=PackedStringArray("player", "ship", "island")]
+script = ExtResource("24_5aihc")
 player = NodePath("../Player")
 ship = NodePath("../Raft")
 island = NodePath("../HomeIsland")
 
-[node name="WorldSounds" type="Node" parent="." unique_id=725229124]
-script = ExtResource("25_5aihc")
+[node name="WorldSounds" type="Node" parent="." unique_id=1674649006]
+script = ExtResource("25_7echp")
 
-[node name="Saves" type="Node" parent="." unique_id=1512547107 node_paths=PackedStringArray("world")]
-script = ExtResource("26_7echp")
+[node name="Saves" type="Node" parent="." unique_id=209138650 node_paths=PackedStringArray("world")]
+script = ExtResource("26_hg3bl")
 world = NodePath("..")
 
-[node name="Crew" type="Node" parent="." unique_id=1533400922]
-script = ExtResource("27_hg3bl")
+[node name="Crew" type="Node" parent="." unique_id=982781614]
+script = ExtResource("27_edbjg")
 
-[node name="Loose" type="Node3D" parent="." unique_id=647034165]
-script = ExtResource("28_edbjg")
+[node name="Loose" type="Node3D" parent="." unique_id=392225592]
+script = ExtResource("28_hl1kq")
 
-[node name="Screen" type="CanvasLayer" parent="." unique_id=246015751]
+[node name="Screen" type="CanvasLayer" parent="." unique_id=1315353901]
 
-[node name="Hud" type="Control" parent="Screen" unique_id=129476331 node_paths=PackedStringArray("player") instance=ExtResource("29_hl1kq")]
+[node name="Hud" type="Control" parent="Screen" unique_id=794214384 node_paths=PackedStringArray("player") instance=ExtResource("29_8j4su")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-script = ExtResource("30_8j4su")
+script = ExtResource("30_edwmm")
 player = NodePath("../../Player")
 
-[node name="PauseMenu" type="Control" parent="Screen" unique_id=1430821450 instance=ExtResource("31_edwmm")]
+[node name="PauseMenu" type="Control" parent="Screen" unique_id=665906033 instance=ExtResource("31_cagmf")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("32_cagmf")
+script = ExtResource("32_befh3")
 
-[node name="Seats" type="Control" parent="Screen" unique_id=592503841 node_paths=PackedStringArray("world")]
+[node name="Seats" type="Control" parent="Screen" unique_id=235926918 node_paths=PackedStringArray("world")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-script = ExtResource("33_befh3")
+script = ExtResource("33_a43o0")
 world = NodePath("../..")
 
-[node name="Shade" type="ColorRect" parent="Screen/Seats" unique_id=589586673]
+[node name="Shade" type="ColorRect" parent="Screen/Seats" unique_id=319829305]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.02, 0.06, 0.08, 0.62)
 
-[node name="Box" type="PanelContainer" parent="Screen/Seats" unique_id=1297116308]
+[node name="Box" type="PanelContainer" parent="Screen/Seats" unique_id=1266157492]
 layout_mode = 0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_l60i8")
+theme_override_styles/panel = SubResource("StyleBoxFlat_wp1vr")
 
-[node name="Rows" type="VBoxContainer" parent="Screen/Seats/Box" unique_id=1351579261]
+[node name="Rows" type="VBoxContainer" parent="Screen/Seats/Box" unique_id=400610337]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="CardTitle" type="Label" parent="Screen/Seats/Box/Rows" unique_id=1176775164]
+[node name="CardTitle" type="Label" parent="Screen/Seats/Box/Rows" unique_id=25208315]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
 theme_override_colors/font_color = Color(0.98, 0.72, 0.26, 1)
 
-[node name="CardLines" type="Label" parent="Screen/Seats/Box/Rows" unique_id=153009278]
+[node name="CardLines" type="Label" parent="Screen/Seats/Box/Rows" unique_id=1177352650]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 
-[node name="Shoals" type="Node3D" parent="." unique_id=652499564]
-script = ExtResource("34_a43o0")
+[node name="Salvage" type="Node" parent="." unique_id=157724956]
+script = ExtResource("34_qk8ru")
 
-[node name="Foam" type="MeshInstance3D" parent="Shoals" unique_id=701972586]
-material_override = ExtResource("35_qk8ru")
+[node name="Shoals" type="Node3D" parent="." unique_id=1039248575]
+script = ExtResource("35_mvbsh")
+
+[node name="Foam" type="MeshInstance3D" parent="Shoals" unique_id=394523961]
+material_override = ExtResource("36_crjim")
 cast_shadow = 0
-mesh = ExtResource("36_mvbsh")
+mesh = ExtResource("37_mvdav")
 
-[node name="Jumpers" type="MultiMeshInstance3D" parent="Shoals" unique_id=63524129]
-material_override = ExtResource("37_crjim")
+[node name="Jumpers" type="MultiMeshInstance3D" parent="Shoals" unique_id=48498917]
+material_override = ExtResource("38_pq1gm")
 cast_shadow = 0
-multimesh = SubResource("MultiMesh_ibppe")
+multimesh = SubResource("MultiMesh_x5o0m")
 
-[node name="Buildings" type="Node3D" parent="." unique_id=1781429091]
-script = ExtResource("39_pq1gm")
+[node name="Buildings" type="Node3D" parent="." unique_id=607685205]
+script = ExtResource("40_onucu")
 
-[node name="Raid" type="Node3D" parent="." unique_id=1847190019]
-script = ExtResource("40_6k861")
+[node name="Raid" type="Node3D" parent="." unique_id=1664712207]
+script = ExtResource("41_byr1c")
 
-[node name="GullRocks" type="Node3D" parent="." unique_id=1627188677 instance=ExtResource("41_onucu")]
+[node name="GullRocks" type="Node3D" parent="." unique_id=1187253379 instance=ExtResource("42_4khmu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -205)
 
-[node name="Sandbar" type="Node3D" parent="." unique_id=1828741923 instance=ExtResource("42_byr1c")]
+[node name="Sandbar" type="Node3D" parent="." unique_id=1213028624 instance=ExtResource("43_0tnqy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 0, 70)
 
-[node name="Birds" type="Node3D" parent="." unique_id=1053693191 instance=ExtResource("43_4khmu")]
-script = ExtResource("44_0tnqy")
-gull = ExtResource("45_u6w7b")
-tern = ExtResource("46_so2em")
-wader = ExtResource("47_0480k")
+[node name="Birds" type="Node3D" parent="." unique_id=1234570317 instance=ExtResource("44_u6w7b")]
+script = ExtResource("45_so2em")
+gull = ExtResource("46_0480k")
+tern = ExtResource("47_t6th7")
+wader = ExtResource("48_47d22")
 rock_perches = PackedVector3Array(23.880001, 17.65, -212.33, 26, 17.32, -208.43, 23, 17.61, -209.1, 22.59, 17.61, -211.22, 27.29, 16.84, -211.64, 27.61, 17.4, -211.04, 28.14, 16.68, -211.92, 23.14, 17.53, -209.94, 22.05, 16.5, -209.73, 26.15, 16.82, -212.21, 20.93, 16.16, -211.06, 27.619999, 16.21, -208.57, 24.82, 17.15, -210.07, 21.64, 16.35, -212.67, 24.53, 17.73, -213.26, 23.64, 17.7, -213.19, 25.9, 15.83, -214.32, 28.11, 15.91, -212.72, 21.26, 16.55, -211.75, 28.47, 16.12, -210.52, 22.92, 17.69, -212.05, 24.58, 17.1, -208.4, 26.34, 16.01, -213.53, 28.29, 15.19, -208.21, 25.78, 17.09, -209.88, 25.119999, 16.73, -207.63, 23.64, 13.46, -206.18, 27.67, 15.79, -213.58, 26.41, 17.29, -209.25, 22.2, 13.39, -207.02, 24.66, 17.46, -211.7, 19.95, 13.22, -212.72, 25.93, 16.09, -207.33, 30.32, 12.61, -210.5, 22.4, 16.23, -213.83, 53.89, 12.89, -198.58, 20.21, 12.23, -208.31, 53.21, 12.86, -199.32, 27, 16.11, -207.84, 41.79, 12.11, -210.65, 26.34, 12.48, -206.38, 40.260002, 11.84, -209.08, 43.08, 11.84, -206.28, 27.47, 11.13, -206.14, 30.46, 10.92, -209.47, 30.91, 10.93, -211.94, 44.34, 11.42, -207.57, 40.12, 11.93, -207.97, 34.18, 10.28, -208.67, 34.09, 10.32, -211.37, 20.86, 11.92, -207.66, 40.61, 11.94, -207.2, 38.15, 9.89, -207.47, 39.44, 10.08, -211.22, 41.98, 12.07, -209.32, 40.11, 11.59, -210.48, 35.35, 10.35, -211.83, 36.96, 9.76, -208.81, 33, 10.46, -209.4, 29.04, 12.77, -213.1, 42.66, 12.08, -210.35, 29.71, 10.82, -208.63, 32.4, 10.72, -210.6, 31.4, 10.8, -210.55, 35.56, 9.94, -210.35, 31.48, 10.73, -208.97, 43.2, 11.42, -208.79, 34.11, 10.19, -209.98, 43.47, 11.47, -210.25, 34.88, 10.15, -207.93, 15.1, 6.396904, -196.5, 11.135326, 6.3938713, -194.33392, 13.693687, 6.416176, -198.70511, 15.824146, 6.3781586, -193.46786, 10.716091, 6.402611, -196.99286, 15.047628, 6.4138527, -197.48407, 12.606022, 6.3920517, -193.17737, 12.372442, 6.4045525, -198.67241, 17.307974, 6.4050026, -195.10806, 10.670006, 6.3913918, -195.33292, 14.377202, 6.4232407, -198.37274, 14.598392, 6.38105, -192.9932, 11.180443, 6.405632, -197.8456, 15.149193, 6.403084, -196.86174)
 bar_perches = PackedVector3Array(-123.13, 0.76, 87.56, -123.54, 0.99, 90.020004, -124.56, 0.81, 92.01, -122.16, 0.87, 88.84, -121.95, 0.95, 91.03, -122.47, 0.81, 92.8, -119.69, 0.84, 89.17, -120.229996, 0.98, 91.270004, -121.31, 0.86, 92.53, -117.95, 0.76, 89.66, -119.04, 0.9, 91.95, -118.76, 0.81, 92.95, -116.18, 0.66, 89.75, -117.55, 0.87, 92.5, -116.69, 0.65, 94.2, -114.43, 0.62, 90.18, -115.11, 0.83, 92.57, -114.8, 0.61, 94.29, -112.66, 0.51, 89.9, -112.62, 0.65, 92.47, -113.06, 0.52, 94.13, -111.33, 0.28, 89.36, -111.479996, 0.49, 92.78, -111.85, 0.37, 94.32, -109.62, 0.2, 90.3, -108.91, 0.27, 92.270004, -109.63, 0.27, 94.05, -101.14, 0.12, 91.47, -101.46, 0.3, 88.07, -100.46, 0.39, 90.66, -99.22, 0.19, 90.65)
 
-[node name="Crabs" type="Node3D" parent="." unique_id=1180050484 instance=ExtResource("48_t6th7")]
-script = ExtResource("49_47d22")
-ghost = ExtResource("50_pwbvc")
-rock = ExtResource("51_3xpef")
-hermit = ExtResource("52_wrmdh")
+[node name="Crabs" type="Node3D" parent="." unique_id=1406751966 instance=ExtResource("49_pwbvc")]
+script = ExtResource("50_3xpef")
+ghost = ExtResource("51_wrmdh")
+rock = ExtResource("52_wcqvd")
+hermit = ExtResource("53_18jt2")
 holes = PackedVector3Array(-126.399, 0.847, 87.617004, -121.979004, 0.324, 84.449, -139.786, 0.794, 58.951, -130.533, 0.629, 87.742004, -126.349, 0.681, 91.99, -122.294, 0.775, 93.128, -140.819, 0.755, 54.457, -145.071, 0.65, 55.016, -119.492, 0.899, 89.869, -111.696, 0.571, 91.547, -124.422, 0.605, 85.481, -147.534, 0.503, 73.067, -125.59, 0.597, 84.891, -139.926, 0.756, 53.722, -127.97, 0.408, 92.838, -129.985, 0.51, 80.087, -136.552, 0.486, 66.804, -138.201, 0.324, 47.336, -131.685, 0.616, 87.108, -149.454, 0.51, 62.692, -137.352, 0.692, 82.722, -147.566, 0.767, 68.967, -100.282, 0.327, 91.313, -129.246, 0.763, 84.606, -145.699, 0.829, 71.224, -111.823, 0.455, 93.68, -120.981, 0.87, 89.156, -135.788, 0.644, 73.51, -120.742, 0.447, 85.716, -122.403, 0.717, 87.201004, -126.079, 0.757, 86.265, -142.73, 0.365, 80.449, -137.331, 0.699, 70.117, -118.013, 0.384, 86.558, -3.427, 0.952, -40.551, -42.174, 0.483, -69.394, -51.158, 0.877, -64.499, -3.4209995, 0.792, -34.521, -33.969, 0.521, -69.648, -24.668, 0.436, -27.421, -23.793, 0.357, -25.479, -37.711998, 0.832, -40.662, -53.205, 0.721, -52.711998, -15.889, 0.937, -22.774, -47.114998, 0.343, -68.875, -0.8560009, 0.497, -31.823, -4.4309998, 0.738, -25.679, -26.129, 0.449, -72.935, -8.1, 0.524, -45.215, -10.261999, 0.376, -46.452, -9.021999, 0.428, -60.637, -45.405, 0.5, -42.717, -8.389, 0.557, -56.792, -37.303, 0.668, -69.469, -29.578, 0.364, -33.957, -22.254, 0.381, -70.733, -53.124, 0.868, -62.34, -44.901, 0.816, -67.913, -2.6140003, 0.734, -25.685, -56.062, 0.356, -58.523, -47.575, 0.373, -43.122, -9.554001, 0.656, -55.123, -14.429, 0.582, -23.432, -54.493, 0.882, -58.081)
 strolls = PackedVector3Array(-8.927, 0.306, -62.461998, -55.871002, 0.442, -55.144, -47.094, 0.719, -45.79, -2.4960003, 0.669, -40.763, -39.176, 0.224, -37.562, -13.557, 0.678, -65.201996, -47.041, 0.261, -40.537, -34.455, 0.569, -69.515, -139.18599, 0.794, 59.351, -111.096, 0.571, 91.947, -135.952, 0.486, 67.204, -128.646, 0.763, 85.006004)
 
-[node name="Lizards" type="Node3D" parent="." unique_id=681144856 instance=ExtResource("53_wcqvd")]
-script = ExtResource("54_18jt2")
-mesh = ExtResource("55_g8w3u")
+[node name="Lizards" type="Node3D" parent="." unique_id=196617250 instance=ExtResource("54_g8w3u")]
+script = ExtResource("55_jsaxv")
+mesh = ExtResource("56_q6ief")
 
-[node name="ReefGarden" type="Node3D" parent="." unique_id=1720129143 instance=ExtResource("56_jsaxv")]
+[node name="ReefGarden" type="Node3D" parent="." unique_id=1822503611 instance=ExtResource("57_j2dbt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 75)
 
-[node name="SeaFloor" type="Node3D" parent="." unique_id=1983258711]
-script = ExtResource("57_q6ief")
-patches = Array[PackedScene]([ExtResource("58_j2dbt"), ExtResource("59_pafgt"), ExtResource("60_lr1th"), ExtResource("61_bf6hq"), ExtResource("62_wvi7e"), ExtResource("63_ns15j"), ExtResource("64_tenok"), ExtResource("65_y17lw")])
+[node name="SeaFloor" type="Node3D" parent="." unique_id=1148838164]
+script = ExtResource("58_pafgt")
+patches = Array[PackedScene]([ExtResource("59_lr1th"), ExtResource("60_bf6hq"), ExtResource("61_wvi7e"), ExtResource("62_ns15j"), ExtResource("63_tenok"), ExtResource("64_y17lw"), ExtResource("65_dp0gy"), ExtResource("66_4p6ea")])
 
-[node name="Rain" type="Node3D" parent="." unique_id=537014775 node_paths=PackedStringArray("streaks", "curtain", "motes", "island")]
-script = ExtResource("66_dp0gy")
+[node name="Rain" type="Node3D" parent="." unique_id=637329742 node_paths=PackedStringArray("streaks", "curtain", "motes", "island")]
+script = ExtResource("67_nlld7")
 streaks = NodePath("Streaks")
 curtain = NodePath("Curtain")
 motes = NodePath("Motes")
 island = NodePath("../HomeIsland")
 
-[node name="Streaks" type="MeshInstance3D" parent="Rain" unique_id=2008045232]
-material_override = ExtResource("67_4p6ea")
+[node name="Streaks" type="MeshInstance3D" parent="Rain" unique_id=693104150]
+material_override = ExtResource("68_d2675")
 cast_shadow = 0
 custom_aabb = AABB(-5000, -100, -5000, 10000, 600, 10000)
-mesh = ExtResource("68_nlld7")
+mesh = ExtResource("69_jt1kq")
 
-[node name="Motes" type="MeshInstance3D" parent="Rain" unique_id=34455499]
-material_override = ExtResource("69_d2675")
+[node name="Motes" type="MeshInstance3D" parent="Rain" unique_id=1930760990]
+material_override = ExtResource("70_6qqx6")
 cast_shadow = 0
 custom_aabb = AABB(-5000, -100, -5000, 10000, 600, 10000)
-mesh = ExtResource("70_jt1kq")
+mesh = ExtResource("71_rokwi")
 
-[node name="Curtain" type="MeshInstance3D" parent="Rain" unique_id=459579843]
+[node name="Curtain" type="MeshInstance3D" parent="Rain" unique_id=582216452]
 sorting_offset = -400.0
-material_override = ExtResource("71_6qqx6")
+material_override = ExtResource("72_lw1fr")
 cast_shadow = 0
 custom_aabb = AABB(-5000, -100, -5000, 10000, 600, 10000)
-mesh = ExtResource("72_rokwi")
+mesh = ExtResource("73_rc1pa")
 
-[node name="Plankton" type="Node3D" parent="." unique_id=1192453077]
-script = ExtResource("73_lw1fr")
+[node name="Plankton" type="Node3D" parent="." unique_id=1138347058]
+script = ExtResource("74_i0yob")
 
-[node name="Hunt" type="Node3D" parent="." unique_id=1173598199]
-script = ExtResource("74_rc1pa")
+[node name="Hunt" type="Node3D" parent="." unique_id=482055980]
+script = ExtResource("75_6glxd")
 
-[node name="Traders" type="Node3D" parent="." unique_id=521801572]
-script = ExtResource("75_i0yob")
+[node name="Traders" type="Node3D" parent="." unique_id=620714130]
+script = ExtResource("76_6ajpc")
 
-[node name="Trawler" type="AnimatableBody3D" parent="Traders" unique_id=1867264952 node_paths=PackedStringArray("boat_lamps", "boat_wake", "boat_smoke", "deck") instance=ExtResource("76_6glxd")]
+[node name="Trawler" type="AnimatableBody3D" parent="Traders" unique_id=2039907629 node_paths=PackedStringArray("boat_lamps", "boat_wake", "boat_smoke", "deck") instance=ExtResource("77_gvdqg")]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("77_6ajpc")
+script = ExtResource("78_y66fn")
 long = 10.5
 wide = 3.5
 boat_lamps = NodePath("Lamps")
@@ -466,10 +470,10 @@ boat_smoke = NodePath("Smoke")
 engine_at = Vector3(0, 0.6, -1)
 deck = NodePath("Deck")
 
-[node name="Catamaran" type="AnimatableBody3D" parent="Traders" unique_id=561621475 node_paths=PackedStringArray("boat_lamps", "boat_wake", "boat_sail", "deck") instance=ExtResource("78_gvdqg")]
+[node name="Catamaran" type="AnimatableBody3D" parent="Traders" unique_id=750025525 node_paths=PackedStringArray("boat_lamps", "boat_wake", "boat_sail", "deck") instance=ExtResource("79_rw8n6")]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("77_6ajpc")
+script = ExtResource("78_y66fn")
 long = 9.3
 wide = 4.7
 deck_height = 0.72
@@ -480,10 +484,10 @@ engine_at = Vector3(0, 0.4, 3.4)
 engine_loud = -26.0
 deck = NodePath("Deck")
 
-[node name="Barge" type="AnimatableBody3D" parent="Traders" unique_id=1745422247 node_paths=PackedStringArray("boat_lamps", "boat_wake", "boat_smoke", "boat_engine", "deck") instance=ExtResource("79_y66fn")]
+[node name="Barge" type="AnimatableBody3D" parent="Traders" unique_id=1476039222 node_paths=PackedStringArray("boat_lamps", "boat_wake", "boat_smoke", "boat_engine", "deck") instance=ExtResource("80_rsf7d")]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("77_6ajpc")
+script = ExtResource("78_y66fn")
 long = 11.2
 wide = 4.4
 deck_height = 0.55
@@ -496,110 +500,110 @@ engine_loud = -7.0
 engine_pitch = 0.82
 deck = NodePath("Deck")
 
-[node name="Trees" type="Node3D" parent="." unique_id=1852269378 instance=ExtResource("80_rw8n6")]
-script = ExtResource("81_rsf7d")
+[node name="Trees" type="Node3D" parent="." unique_id=1958079703 instance=ExtResource("81_v5ttb")]
+script = ExtResource("82_cdn11")
 
-[node name="Wreck" type="Node3D" parent="." unique_id=1099516799 instance=ExtResource("82_v5ttb")]
+[node name="Wreck" type="Node3D" parent="." unique_id=1676217846 instance=ExtResource("83_86p1v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, -78)
-script = ExtResource("83_cdn11")
+script = ExtResource("84_oev46")
 cable = 98.02005846972234
 ends = PackedFloat32Array(0.1749227, 0.51883227, 0.70855266, 1)
 lamps = PackedVector4Array(0.92, 11.55, -7.68, 0.078149214, 0.72, 12.01, -9.6, 0.10360372, 0.52, 9.55, -12.45, 0.14369518, 0.74, 9.56, -14.35, 0.16372345, 0.74, 9.56, -17.35, 0.19850576, 0, 9.56, -19.9, 0.23049454, -3.18, 9.56, -19.7, 0.26563904, -3.18, 6.1, -17.6, 0.31094706, -3.18, 3.2, -14.6, 0.35351998, 0, 1.79, -17, 0.4288281, 4.54, 3.85, -15.45, 0.5053189, 4.68, 5, -16.6, 0.5592966, 2.6, 3.55, -19.63, 0.61397564, 4.94, 4.5, -21.6, 0.65211004, 4.94, 4.45, -24.2, 0.6786401, 4.86, 6.3, -28.6, 0.7324098, 3.12, 7.7, -27.4, 0.76498777, 3.4, 8.66, -24.1, 0.799702, 3.62, 9.65, -20.32, 0.8634936, 3.64, 11.9, -20.34, 0.88645357, 4.54, 13.25, -18, 0.91539985, 4.54, 13.32, -15.4, 0.94193465, 3.4, 14.64, -12.36, 0.9853616, 2.6, 11.76, -2, 0.012, -3.2, 9.62, -12.6, 0.1949227, 3, 9.62, -13.8, 0.1829227, 3, 9.62, -18.8, 0.2249227, -2.6, 12.03, -16.8, 0.108452074, -1.9, 6.93, -9.6, 0.49883226, 0.2, 6.93, -13.4, 0.48883227, 3.6, 6.93, -11, 0.50683224)
-paints = Array[ShaderMaterial]([ExtResource("84_86p1v"), ExtResource("85_oev46"), ExtResource("86_bdqdu"), ExtResource("87_ui3ty"), ExtResource("88_l00xf"), ExtResource("89_fd7ia"), ExtResource("90_gk1it"), ExtResource("91_14gae"), ExtResource("92_fma4l"), ExtResource("93_2rjtl"), ExtResource("94_yuyu2"), ExtResource("95_cpfpx"), ExtResource("96_26tb0"), ExtResource("97_4lle5"), ExtResource("98_c1d6d"), ExtResource("99_uyqyg"), ExtResource("100_l52mi"), ExtResource("101_dmfws"), ExtResource("102_16fcw"), ExtResource("103_7v7vh"), ExtResource("104_4gnmx"), ExtResource("105_v0wq5"), ExtResource("106_csw1j"), ExtResource("107_5wwn7"), ExtResource("108_nkpa0"), ExtResource("109_bggw2"), ExtResource("110_nk07f"), ExtResource("111_rnfss"), ExtResource("112_fdoxh"), ExtResource("113_8or6s"), ExtResource("114_oqtd2"), ExtResource("115_7bs20"), ExtResource("116_wxkub"), ExtResource("117_fq1he"), ExtResource("118_jk6sh"), ExtResource("119_4acvy"), ExtResource("120_javbc"), ExtResource("121_ovula"), ExtResource("122_5s2ng"), ExtResource("123_jivnr"), ExtResource("124_1m3io"), ExtResource("125_5r2qc"), ExtResource("126_t6xuv")])
+paints = Array[ShaderMaterial]([ExtResource("85_bdqdu"), ExtResource("86_ui3ty"), ExtResource("87_l00xf"), ExtResource("88_fd7ia"), ExtResource("89_gk1it"), ExtResource("90_14gae"), ExtResource("91_fma4l"), ExtResource("92_2rjtl"), ExtResource("93_yuyu2"), ExtResource("94_cpfpx"), ExtResource("95_26tb0"), ExtResource("96_4lle5"), ExtResource("97_c1d6d"), ExtResource("98_uyqyg"), ExtResource("99_l52mi"), ExtResource("100_dmfws"), ExtResource("101_16fcw"), ExtResource("102_7v7vh"), ExtResource("103_4gnmx"), ExtResource("104_v0wq5"), ExtResource("105_csw1j"), ExtResource("106_5wwn7"), ExtResource("107_nkpa0"), ExtResource("108_bggw2"), ExtResource("109_nk07f"), ExtResource("110_rnfss"), ExtResource("111_fdoxh"), ExtResource("112_8or6s"), ExtResource("113_oqtd2"), ExtResource("114_7bs20"), ExtResource("115_wxkub"), ExtResource("116_fq1he"), ExtResource("117_jk6sh"), ExtResource("118_4acvy"), ExtResource("119_javbc"), ExtResource("120_ovula"), ExtResource("121_5s2ng"), ExtResource("122_jivnr"), ExtResource("123_1m3io"), ExtResource("124_5r2qc"), ExtResource("125_t6xuv"), ExtResource("126_5qthx"), ExtResource("127_1f2dn")])
 fallen = Transform3D(0.9986295, -0.05233596, 0, 0.051691618, 0.98633474, 0.15643448, -0.008187149, -0.15622008, 0.98768836, 2.62, 2.48, -20.42)
 fuse_at = Transform3D(-0.08715577, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715577, 2.9, 1.36, -24)
 
-[node name="TreasureHunt" type="Node3D" parent="." unique_id=1400907704]
-script = ExtResource("127_5qthx")
-lands = Array[ExtResource("128_1f2dn")]([ExtResource("129_dcnsa"), ExtResource("130_xvlpp"), ExtResource("131_i84rs")])
+[node name="TreasureHunt" type="Node3D" parent="." unique_id=1201169276]
+script = ExtResource("128_dcnsa")
+lands = Array[ExtResource("129_xvlpp")]([ExtResource("130_i84rs"), ExtResource("131_qegb6"), ExtResource("132_otkld")])
 
-[node name="GullTop" type="Node3D" parent="." unique_id=1106946754 instance=ExtResource("132_qegb6")]
+[node name="GullTop" type="Node3D" parent="." unique_id=1453194744 instance=ExtResource("133_fbdy5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -205)
 
-[node name="Dangers" type="Node3D" parent="." unique_id=1497207867]
-script = ExtResource("133_otkld")
+[node name="Dangers" type="Node3D" parent="." unique_id=1046672610]
+script = ExtResource("134_ptj2x")
 
-[node name="TigerShark" type="Node3D" parent="Dangers" unique_id=1071942748 instance=ExtResource("134_fbdy5")]
-script = ExtResource("135_ptj2x")
+[node name="TigerShark" type="Node3D" parent="Dangers" unique_id=1372150537 instance=ExtResource("135_yq50p")]
+script = ExtResource("136_1h1dj")
 mouth = Vector3(0, -0.0989, -1.4459)
 nose_at = -1.672
 tail_at = 2.128
 thick = 0.36
 
-[node name="BullShark" type="Node3D" parent="Dangers" unique_id=1586148636 instance=ExtResource("136_yq50p")]
-script = ExtResource("137_1h1dj")
+[node name="BullShark" type="Node3D" parent="Dangers" unique_id=1431491372 instance=ExtResource("137_s3dpc")]
+script = ExtResource("138_a08km")
 kind = &"bull_shark"
 mouth = Vector3(0, -0.0776, -0.9646)
 nose_at = -1.144
 tail_at = 1.4560000000000002
 thick = 0.28
 
-[node name="Hammerhead" type="Node3D" parent="Dangers" unique_id=1864393801 instance=ExtResource("138_s3dpc")]
-script = ExtResource("139_a08km")
+[node name="Hammerhead" type="Node3D" parent="Dangers" unique_id=1107776631 instance=ExtResource("139_alaob")]
+script = ExtResource("140_ilggk")
 kind = &"hammerhead"
 mouth = Vector3(0, -0.0941, -1.386)
 nose_at = -1.68
 tail_at = 2.3200000000000003
 
-[node name="Barracuda" type="Node3D" parent="Dangers" unique_id=1190919961]
-script = ExtResource("140_alaob")
+[node name="Barracuda" type="Node3D" parent="Dangers" unique_id=64458423]
+script = ExtResource("141_fp0ld")
 
-[node name="TriggerfishNestSpot1" type="Node3D" parent="Dangers" unique_id=321680032 instance=ExtResource("141_ilggk")]
+[node name="TriggerfishNestSpot1" type="Node3D" parent="Dangers" unique_id=582438057 instance=ExtResource("142_xvuym")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.8, -7.13, 71.1)
-script = ExtResource("142_fp0ld")
+script = ExtResource("143_t0s8i")
 
-[node name="StingrayRaySpot1" type="Node3D" parent="Dangers" unique_id=738678771 instance=ExtResource("143_xvuym")]
+[node name="StingrayRaySpot1" type="Node3D" parent="Dangers" unique_id=359420147 instance=ExtResource("144_tmgyd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.4, -7.13, 75.6)
-script = ExtResource("144_t0s8i")
+script = ExtResource("145_j63l0")
 
-[node name="StingrayRaySpot2" type="Node3D" parent="Dangers" unique_id=965648744 instance=ExtResource("143_xvuym")]
+[node name="StingrayRaySpot2" type="Node3D" parent="Dangers" unique_id=12433767 instance=ExtResource("144_tmgyd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.397, -11, 68.944)
-script = ExtResource("144_t0s8i")
+script = ExtResource("145_j63l0")
 
-[node name="StingrayRaySpot3" type="Node3D" parent="Dangers" unique_id=664665750 instance=ExtResource("143_xvuym")]
+[node name="StingrayRaySpot3" type="Node3D" parent="Dangers" unique_id=1482454288 instance=ExtResource("144_tmgyd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.817, -11, 98.386)
-script = ExtResource("144_t0s8i")
+script = ExtResource("145_j63l0")
 
-[node name="MorayEelHole1" type="Node3D" parent="Dangers" unique_id=2129205808 instance=ExtResource("145_tmgyd")]
+[node name="MorayEelHole1" type="Node3D" parent="Dangers" unique_id=857262134 instance=ExtResource("146_e81cq")]
 transform = Transform3D(0.94905216, 0.00014849634, -0.315119, 0, 0.9999999, 0.0004712389, 0.31511903, -0.0004472303, 0.94905204, 80.901, -7.114, 62.336)
-script = ExtResource("146_j63l0")
+script = ExtResource("147_u8l4y")
 
-[node name="MorayEelHole2" type="Node3D" parent="Dangers" unique_id=1234952552 instance=ExtResource("145_tmgyd")]
+[node name="MorayEelHole2" type="Node3D" parent="Dangers" unique_id=878606957 instance=ExtResource("146_e81cq")]
 transform = Transform3D(0.97534233, 0.0002850403, -0.22069725, 0, 0.99999917, 0.0012915434, 0.22069743, -0.0012596969, 0.9753415, 59.669, -4.896, 87.194)
-script = ExtResource("146_j63l0")
+script = ExtResource("147_u8l4y")
 
-[node name="MorayEelHole3" type="Node3D" parent="Dangers" unique_id=2098931073 instance=ExtResource("145_tmgyd")]
+[node name="MorayEelHole3" type="Node3D" parent="Dangers" unique_id=1619598916 instance=ExtResource("146_e81cq")]
 transform = Transform3D(0.03202137, 0.0026166483, -0.99948376, 0, 0.9999966, 0.0026179908, 0.99948716, -8.3831656e-05, 0.03202126, 75.181, -6.376, 88.323)
-script = ExtResource("146_j63l0")
+script = ExtResource("147_u8l4y")
 
-[node name="StonefishStoneSpot1" type="Node3D" parent="Dangers" unique_id=423041342 instance=ExtResource("147_e81cq")]
+[node name="StonefishStoneSpot1" type="Node3D" parent="Dangers" unique_id=1247108897 instance=ExtResource("148_4gq8i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.101, -4.848, 88.175)
-script = ExtResource("148_u8l4y")
+script = ExtResource("149_8qls1")
 
-[node name="StonefishStoneSpot2" type="Node3D" parent="Dangers" unique_id=1931328964 instance=ExtResource("147_e81cq")]
+[node name="StonefishStoneSpot2" type="Node3D" parent="Dangers" unique_id=848775259 instance=ExtResource("148_4gq8i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.484, -5.268, 82.669)
-script = ExtResource("148_u8l4y")
+script = ExtResource("149_8qls1")
 
-[node name="StonefishStoneSpot3" type="Node3D" parent="Dangers" unique_id=382870659 instance=ExtResource("147_e81cq")]
+[node name="StonefishStoneSpot3" type="Node3D" parent="Dangers" unique_id=1492029685 instance=ExtResource("148_4gq8i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.619, -5.122, 71.427)
-script = ExtResource("148_u8l4y")
+script = ExtResource("149_8qls1")
 
-[node name="StingraySandbar14" type="Node3D" parent="Dangers" unique_id=1354453948 instance=ExtResource("143_xvuym")]
+[node name="StingraySandbar14" type="Node3D" parent="Dangers" unique_id=615689744 instance=ExtResource("144_tmgyd")]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -118, -2, 86)
-script = ExtResource("144_t0s8i")
+script = ExtResource("145_j63l0")
 shallow = 1.0
 
-[node name="StingraySandbar15" type="Node3D" parent="Dangers" unique_id=2103047689 instance=ExtResource("143_xvuym")]
+[node name="StingraySandbar15" type="Node3D" parent="Dangers" unique_id=757602805 instance=ExtResource("144_tmgyd")]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -144, -2, 58)
-script = ExtResource("144_t0s8i")
+script = ExtResource("145_j63l0")
 shallow = 1.9
 
-[node name="StingraySandbar16" type="Node3D" parent="Dangers" unique_id=1961711015 instance=ExtResource("143_xvuym")]
+[node name="StingraySandbar16" type="Node3D" parent="Dangers" unique_id=135088452 instance=ExtResource("144_tmgyd")]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -127, -2, 50)
-script = ExtResource("144_t0s8i")
+script = ExtResource("145_j63l0")
 shallow = 2.6
 
-[node name="StonefishSandbar17" type="Node3D" parent="Dangers" unique_id=1104961826 instance=ExtResource("147_e81cq")]
+[node name="StonefishSandbar17" type="Node3D" parent="Dangers" unique_id=407442966 instance=ExtResource("148_4gq8i")]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -137, -2, 83)
-script = ExtResource("148_u8l4y")
+script = ExtResource("149_8qls1")
 shallow = 0.8

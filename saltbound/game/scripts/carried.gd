@@ -191,6 +191,18 @@ func tow(to: Vector3, pace: float) -> void:
 	sleeping = false
 
 
+## How far the hook on its rope is from something it can hold on to, in metres. See hookable.
+func hook_gap(at: Vector3) -> float:
+	var p := global_transform.affine_inverse() * at
+	p.z -= clampf(p.z, -size.z * 0.5, size.z * 0.5)
+	return p.length()
+
+
+## Where the prongs hold on while it is pulled this way: the near end.
+func hook_place(way: Vector3) -> Vector3:
+	return global_position + global_basis.z * (1.0 if global_basis.z.dot(way) >= 0.0 else -1.0) * size.z * 0.42 + Vector3.UP * size.y * 0.5
+
+
 ## The water pushes up on both ends and the middle by as much as is under it, and drags at whatever is wet.
 func _float() -> void:
 	var half := Vector3(0, 0, size.z * 0.5 * 0.8)
