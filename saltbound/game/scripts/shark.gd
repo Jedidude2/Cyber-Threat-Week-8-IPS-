@@ -596,7 +596,7 @@ func _strike(delta: float) -> void:
 		WorldSounds.play_at(&"splash_big", mouth, -8.0)
 		Bits.splash(self, Vector3(mouth.x, maxf(mouth.y, _surface_point().y), mouth.z), 1.6)
 		_prey.sounds.play("hurt", -8.0)
-		_prey.needs.harm(bite_harm)
+		_prey.needs.harm(bite_harm, &"bite")
 		_back_off(chest, randf_range(bite_rest.x, bite_rest.y))
 	elif (chest - _at).dot(_ahead()) < 0.0 and gap < 2.5: # went past
 		_back_off(chest, 4.0)
@@ -678,7 +678,8 @@ func _surface_point() -> Vector3:
 func _swim(goal: Vector3, fast: float, deep: float, delta: float, nimble := 1.0) -> void:
 	var ahead := _ahead()
 	if _ground > -DEEP_ENOUGH: # shallow water ahead, so slow down and turn back out to sea
-		goal = _at + Vector3(_at.x - Sea.shelter_centre.x, 0.0, _at.z - Sea.shelter_centre.y).normalized() * 10.0
+		var land: Vector2 = Places.ALL[Places.nearest(_at.x, _at.z)].at
+		goal = _at + Vector3(_at.x - land.x, 0.0, _at.z - land.y).normalized() * 10.0
 		nimble = maxf(nimble, 2.4)
 		fast = minf(fast, 3.0)
 	deep = clampf(deep, 0.2, maxf(-_ground - 0.8, 0.8))

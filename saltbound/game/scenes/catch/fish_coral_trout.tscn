@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/fish_coral_trout.tres" id="1_ibu3e"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish_coral_trout.obj" id="2_l4js4"]
+
+[node name="FishCoralTrout" type="Node3D" unique_id=1827742540]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1615836746]
+material_override = ExtResource("1_ibu3e")
+custom_aabb = AABB(-0.1945, -0.2342, -0.4416, 0.38889998, 0.46170002, 0.87409997)
+mesh = ExtResource("2_l4js4")

@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fish_held.gdshader" id="1_4oet7"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish_butterflyfish.webp" id="2_r1y5m"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4oet7")
+shader_parameter/picture = ExtResource("2_r1y5m")
+shader_parameter/metres = 0.21
+shader_parameter/sway = Vector4(0.01, -0.045, 0.115, 0.8)
+shader_parameter/flutter = 1.0
+shader_parameter/paddle = 0.65
+shader_parameter/shoulder = Vector3(0.00939, -0.01042, -0.05441)
+shader_parameter/hinge = Vector3(0, -0.00273, -0.09954)
+shader_parameter/opens = Vector2(0.34906584, 0.08726646)
+shader_parameter/wing = Vector2(0, 0)
+shader_parameter/shine = 0.25
+shader_parameter/silver = 0.0

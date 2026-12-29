@@ -36,5 +36,6 @@ func _process(delta: float) -> void:
 	_now = move_toward(_now, 1.0 if lit else 0.0, delta * 4.0)
 	var flicker := 1.0 + 0.05 * sin(_t * 9.0) + 0.035 * sin(_t * 23.0 + 1.0)
 	light.light_energy = brightness * _now * flicker
+	light.omni_range = lerpf(12.0, 7.5, Weather.daylight) # a little goes a long way in the dark
 	light.visible = _now > 0.01
 	(glass.material_override as ShaderMaterial).set_shader_parameter(&"burn", _now * flicker)

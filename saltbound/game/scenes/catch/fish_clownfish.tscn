@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/fish_clownfish.tres" id="1_16n86"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish_clownfish.obj" id="2_jmaww"]
+
+[node name="FishClownfish" type="Node3D" unique_id=316925002]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=424234906]
+material_override = ExtResource("1_16n86")
+custom_aabb = AABB(-0.0407, -0.0563, -0.0877, 0.0814, 0.1066, 0.1745)
+mesh = ExtResource("2_jmaww")

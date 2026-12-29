@@ -26,16 +26,29 @@ var _until_count := 0.0
 
 
 func _ready() -> void:
-	for kind in Catalogue.RECIPES:
-		var line: CraftLine = (load(LINE) as PackedScene).instantiate()
-		$List/Lines.add_child(line)
-		line.show_recipe(kind)
-		_lines.append(line)
+	_fill()
 	list.hide()
 	player.needs.gave_out.connect(close)
 	player.controls.device_changed.connect(_show_help)
 	resized.connect(_fit)
 	_fit()
+
+
+## One line for everything that can be made now. A blueprint adds more.
+func _fill() -> void:
+	var crew := Crew.of(player)
+	var want := Catalogue.RECIPES.keys().filter(func(k: StringName) -> bool: return Catalogue.is_open(k, crew))
+	if want.size() == _lines.size():
+		return
+	for line in _lines:
+		line.free()
+	_lines.clear()
+	for kind: StringName in want:
+		var line: CraftLine = (load(LINE) as PackedScene).instantiate()
+		$List/Lines.add_child(line)
+		line.show_recipe(kind)
+		_lines.append(line)
+	at = clampi(at, 0, _lines.size() - 1)
 
 
 func _notification(what: int) -> void:
@@ -78,6 +91,7 @@ func show_list() -> void:
 		player.say("Climb out of the water first", 2.5)
 		player.sounds.play("cant", -19.0)
 		return
+	_fill()
 	open = true
 	player.controls.in_list = true
 	player.sounds.play("page", -22.0)
@@ -119,7 +133,7 @@ func _pick() -> void:
 	elif not missing.is_empty() and not _can_mend_with(kind):
 		_lines[at].cost.flash()
 		_refuse(Builder.short_words(missing))
-	elif recipe.goes == &"hand":
+	elif recipe.goes in [&"hand", &"bag", &"arms"]:
 		close()
 		player.builder.make(kind)
 	elif player.ship == null:

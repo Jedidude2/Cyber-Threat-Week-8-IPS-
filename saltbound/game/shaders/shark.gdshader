@@ -84,6 +84,12 @@ void fragment() {
 	}
 	c = mix(c, vec3(1.0, 0.30, 0.18), sting * 0.75);
 	ALBEDO = paint_out(c);
+	if (night.y > 0.01) { // plankton lights up along its sides as it cuts through the water
+		float edge = 1.0 - abs(dot(normalize(NORMAL), VIEW));
+		float streak = 0.5 + 0.5 * sin(along * 46.0 - swim * 2.0 + sin(up * 14.0) * 1.3);
+		float glow = smoothstep(0.35, 0.95, edge + 0.25 * streak * worn) * (1.0 - smoothstep(-0.15, 0.05, high)) * min(effort, 1.4);
+		EMISSION = paint_out(vec3(0.010, 0.230, 0.240) * glow * night.y);
+	}
 	ROUGHNESS = 1.0;
 }
 

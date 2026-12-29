@@ -1,25 +1,25 @@
 shader_type spatial;
-render_mode cull_disabled, depth_draw_always, specular_disabled, shadows_disabled, ambient_light_disabled, skip_vertex_transform;
+render_mode cull_disabled, depth_draw_always, specular_disabled, shadows_disabled, ambient_light_disabled, fog_disabled, skip_vertex_transform;
 // The sea. Colour in flat steps, pen strokes on the waves, white water where it meets anything solid.
+// It works its own daylight and haze out, so that both are the same in every version. Only lamps come through light().
 
 #include "waves.gdshaderinc"
 #include "ink.gdshaderinc"
+#include "sky_paint.gdshaderinc"
+#include "wind.gdshaderinc"
 
 uniform sampler2D depth_picture : hint_depth_texture, repeat_disable, filter_nearest;
 uniform sampler2D strokes : filter_linear_mipmap_anisotropic, repeat_enable; // red: white strokes, green: ink, blue: height
-uniform sampler2D sky : source_color, filter_linear_mipmap, repeat_enable;
-uniform float sky_turn = 0.0;
-uniform float sky_brightness = 1.0;
 
 uniform vec3 deep : source_color = vec3(0.020, 0.165, 0.215);
 uniform vec3 middle : source_color = vec3(0.045, 0.310, 0.360);
 uniform vec3 light_water : source_color = vec3(0.130, 0.520, 0.535);
 uniform vec3 shallow : source_color = vec3(0.300, 0.780, 0.690);
 uniform float sky_strength : hint_range(0.0, 1.0) = 0.55; // how much sky shows in the water
-uniform float sky_teal : hint_range(0.0, 1.0) = 0.45; // how far that sky is pulled towards sea green
 uniform vec3 foam : source_color = vec3(0.90, 0.94, 0.90);
 uniform vec3 ink_colour : source_color = vec3(0.020, 0.055, 0.080);
-uniform vec3 sun_colour : source_color = vec3(1.0, 0.78, 0.45);
+uniform sampler2D stirred : filter_linear, repeat_enable, hint_default_black; // where something has stirred up the plankton. scripts/plankton.gd draws it
+const float STIRRED = 128.0; // metres across that picture
 
 // The ship's deck, so waves never poke up through the boards. scripts/deck.gd draws the picture: one pixel for each floor piece.
 uniform mat4 ship_inverse;
@@ -31,6 +31,8 @@ const float UNDER = 0.17; // how far below the deck to hold the water
 varying vec2 still; // where this bit of water sits when the sea is flat
 varying vec3 spot;
 varying float rise;
+varying vec3 painted; // the water's own colour, for a lamp to shine on
+varying vec3 ruffled; // which way it faces, small waves and all
 
 // How far outside the deck this spot is, in metres. Nothing at all anywhere on it.
 float off_deck(vec2 p) {
@@ -96,6 +98,54 @@ bool sound(float x) {
 	return x > -1.0e6 && x < 1.0e6 && !isnan(x);
 }
 
+// What you see through this much water when your eyes are in it. scripts/weather.gd gives everything else the same haze.
+vec3 under_haze(float eye) {
+	return light_under * ink_deep(eye) * vec3(0.026, 0.092, 0.130);
+}
+
+// Rings where the drops land, drawn as broken arcs. Only close by. px is the size of a pixel in metres.
+// x is the light side of a ring and y the dark side.
+vec2 rain_rings(vec2 p, float wet, float far, float px) {
+	vec2 both = vec2(0.0);
+	for (int i = 0; i < 2; i++) {
+		float per = i == 0 ? 2.9 : 4.7; // cells to a metre
+		vec2 at = p * per + vec2(float(i) * 17.3, float(i) * 5.1);
+		vec2 cell = floor(at);
+		float beat = TIME * 2.1 + sky_pick(vec3(cell, 1.0)).x * 9.0;
+		vec3 pick = sky_pick(vec3(cell, floor(beat)));
+		float age = fract(beat);
+		vec2 to = fract(at) - 0.5 - (pick.xy - 0.5) * 0.5;
+		float r = length(to);
+		float w = 0.022 + px * per * 0.7;
+		float size = age * (0.10 + 0.14 * pick.x);
+		float arc = smoothstep(-0.75, -0.25, sin(atan(to.y, to.x) + pick.y * 20.0));
+		float on = step(pick.z, wet * 0.75) * (1.0 - age) * arc;
+		both.x += on * (1.0 - smoothstep(0.0, w, abs(r - size)));
+		both.y += on * (1.0 - smoothstep(0.0, w, abs(r - size + w * 1.5)));
+	}
+	return min(both, vec2(1.0)) * (1.0 - smoothstep(7.0, 17.0, far));
+}
+
+// Where the stirred water shines, 0 to 1. It curls like ink in a basin, and thins to threads as it goes out.
+float curls(vec2 p, float s) {
+	float t = TIME * 0.6;
+	float a = p.x + 0.35 * sin(p.y * 2.3 + t) + 0.18 * sin(p.y * 5.1 + 1.3);
+	float b = p.y + 0.35 * cos(p.x * 2.1 - t) + 0.18 * cos(p.x * 4.7);
+	float f = 0.5 + 0.25 * sin(a * 4.2 + 1.1 * sin(b * 3.1)) + 0.25 * sin(b * 4.7 + 1.3 * sin(a * 2.5));
+	return 1.0 - smoothstep(0.25, 0.55, abs(fract(f * 2.2 + s * 1.4) - 0.5) * 2.0);
+}
+
+// Cold light, in three flat tones over a soft bloom.
+vec3 plankton(float e) {
+	return vec3(0.000, 0.022, 0.060) * smoothstep(0.0, 0.30, e) + vec3(0.000, 0.045, 0.090) * smoothstep(0.12, 0.17, e) + vec3(0.000, 0.190, 0.260) * smoothstep(0.36, 0.42, e) + vec3(0.200, 0.620, 0.500) * smoothstep(0.78, 0.86, e);
+}
+
+#ifdef SCREEN_COLOURS
+vec3 on_screen(vec3 x) {
+	return mix(1.055 * pow(max(x, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055, x * 12.92, step(x, vec3(0.0031308)));
+}
+#endif
+
 void fragment() {
 	// At the very edge of the sheet a pixel can be measured just past the end, where distance means nothing.
 	float far = length(VERTEX);
@@ -110,6 +160,7 @@ void fragment() {
 	vec3 marks = pen(p, far);
 	float facing = clamp(dot(n, to_eye), 0.0, 1.0);
 	float wob = marks.b - 0.5;
+	vec3 day = ink_day(vec3(0.0, 1.0, 0.0), 1.0, vec3(0.0), 0.62);
 	vec3 c;
 
 	if (!FRONT_FACING) {
@@ -118,8 +169,9 @@ void fragment() {
 		c = mix(paint_in(middle), paint_in(shallow), t);
 		c = mix(c, paint_in(foam), marks.r * 0.8);
 		c = mix(c, paint_in(ink_colour), marks.g * 0.35);
-		ALBEDO = vec3(0.0);
-		EMISSION = paint_out(c * 0.9);
+		c *= 0.9 * light_under / vec3(0.090, 0.430, 0.456);
+		c = mix(under_haze(CAMERA_POSITION_WORLD.y), c, exp(-far * 0.055));
+		painted = c * 0.2;
 		ALPHA = 0.93;
 	} else {
 		float water = max(-VERTEX.z, 0.01);
@@ -131,31 +183,52 @@ void fragment() {
 		down = lost || !sound(down) || behind < water * 0.985 ? 50.0 : down;
 
 		// body colour, in steps with painted edges
-		float tone = 0.40 + lift * 0.24 + wob * 0.75 - dot(n.xz, -sun_direction.xz) * 0.9;
+		// Gusts run over it as darker, ruffled patches, and rain takes the shine off it.
+		float puff = gust(p) * (1.0 - smoothstep(150.0, 700.0, far));
+		float wet = rain_at(p);
+		float tone = 0.40 + lift * 0.24 + wob * 0.75 - dot(n.xz, -sun_direction.xz) * 0.9 - 0.15 * puff;
 		tone = ink_steps(clamp(tone, 0.0, 0.999), 5.0);
-		vec3 pen_ink = paint_in(ink_colour);
+		vec3 pen_ink = paint_in(ink_colour) * day;
 		c = tone < 0.5 ? mix(paint_in(deep), paint_in(middle), tone * 2.0) : mix(paint_in(middle), paint_in(light_water), tone * 2.0 - 1.0);
+		c *= sea_tint;
 		float shoal = 1.0 - smoothstep(0.2, 5.5, max(down, through * 0.16) + wob * 1.5);
-		c = mix(c, paint_in(shallow) * (0.74 + 0.42 * tone), ink_steps(clamp(shoal, 0.0, 0.999), 5.0));
+		c = mix(c, paint_in(shallow) * sea_shoal * (0.74 + 0.42 * tone), ink_steps(clamp(shoal, 0.0, 0.999), 5.0));
+		painted = c;
+		c *= day;
 
 		// sky in the water, stronger towards the horizon
-		vec3 r = reflect(-to_eye, normalize(n + vec3(wob * 0.5, 0.0, wob * 0.3)));
+		vec3 r = reflect(-to_eye, normalize(n + vec3(wob * 0.5, 0.0, wob * 0.3) * (1.0 + 0.8 * puff)));
 		r.y = abs(r.y);
-		vec2 sky_uv = vec2(atan(r.x, -r.z) / TAU + sky_turn, clamp(1.0 - asin(clamp(r.y, 0.0, 1.0)) / (PI * 0.5), 0.02, 0.98));
-		vec3 above = paint_in(textureLod(sky, sky_uv, 5.5).rgb) * sky_brightness;
-		above = mix(above, dot(above, vec3(0.30, 0.55, 0.15)) * vec3(0.42, 0.98, 1.02), sky_teal);
+		vec3 above = vec3(0.0);
+		if (cloud_grow.w < 0.995) {
+			above = sky_now(r, 5.5, 1.0);
+		}
+		if (cloud_grow.w > 0.0) {
+			above = mix(above, sky_first(r, 5.5), cloud_grow.w);
+		}
+		vec3 mirror = mix(above, dot(above, vec3(0.30, 0.55, 0.15)) * vec3(0.42, 0.98, 1.02), sea_mirror.a) * sea_mirror.rgb;
 		float edge = pow(1.0 - facing, 4.0);
-		c = mix(c, above, ink_steps(clamp(edge * 0.95 + 0.04 + wob * 0.12, 0.0, 0.999), 6.0) * sky_strength);
+		c = mix(c, mirror, ink_steps(clamp(edge * 0.95 + 0.04 + wob * 0.12, 0.0, 0.999), 6.0) * sky_strength);
 
-		// the sun's path, broken into strokes
+		// the path of the sun or the moon, broken into strokes
 		float path = pow(max(dot(r, sun_direction), 0.0), 26.0);
-		float glint = smoothstep(0.52, 0.60, path * 0.85 + wob * 0.9 + marks.r * 0.25);
-		c = mix(c, paint_in(sun_colour) * 1.2, glint * 0.85);
+		float glint = smoothstep(0.52, 0.60, path * (0.85 - 0.34 * night.x) + wob * 0.9 + marks.r * 0.25) * sea_glint.a;
+		c = mix(c, sea_glint.rgb, glint * 0.85);
 
 		// pen strokes, then white water
 		float calm = sea_calm(p);
-		c = mix(c, pen_ink, marks.g * mix(0.45, 0.80, calm) * (1.0 - glint) * (1.0 - 0.6 * shoal));
+		c = mix(c, pen_ink, marks.g * min(mix(0.45, 0.80, calm) + 0.25 * puff, 1.0) * (1.0 - glint) * (1.0 - 0.6 * shoal));
 		float white = marks.r * mix(0.30, 1.0, smoothstep(-0.25, 0.45, lift)) * mix(0.45, 1.0, calm);
+		if (wet > 0.01) {
+			// the shine goes, and further off the rings run together into a hiss
+			c = mix(c, light_above * vec3(0.55, 0.66, 0.68), wet * (0.22 + 0.25 * smoothstep(10.0, 60.0, far)));
+			float px = max(length(dFdx(p)), length(dFdy(p)));
+			vec2 rings = rain_rings(p, wet, far, min(px, 0.2));
+			c = mix(c, pen_ink, rings.y * 0.35);
+			white = max(white * (1.0 - 0.5 * wet), rings.x * 0.62);
+			float hiss = textureLod(strokes, p * vec2(0.31, 0.37) + floor(TIME * 11.0) * vec2(0.37, 0.61), clamp(log2(px * 320.0), 0.0, 6.0)).r;
+			white = max(white, smoothstep(0.35, 0.8, hiss) * wet * 0.5 * smoothstep(5.0, 16.0, far) * (1.0 - smoothstep(70.0, 220.0, far)));
+		}
 
 		// White water where the sea meets something. Work out how far off the edge is along the surface,
 		// not just how deep it is, or a gentle beach would be white for metres.
@@ -165,7 +238,7 @@ void fragment() {
 		vec2 fall = abs(area) > 1e-9 ? vec2(dx * py.y - dy * px.y, dy * px.x - dx * py.x) / area : vec2(1.0);
 		float shore = down / clamp(length(fall), 0.10, 1.2);
 		shore = sound(shore) ? shore : 50.0;
-		float beach = 1.0 - smoothstep(sea_shelter.z + 8.0, sea_shelter.z + 18.0, distance(p, sea_shelter.xy)); // thinner lines out at sea
+		float beach = sea_beach(p); // thinner lines out at sea
 		float lap = mix(0.10, 0.30, beach) + mix(0.03, 0.14, beach) * sin(TIME * 1.1 + p.x * 0.6 + p.y * 0.4) + wob * mix(0.16, 0.55, beach);
 		float soft = clamp(fwidth(shore), 0.02, 0.25);
 		float rim = 1.0 - smoothstep(lap - soft, lap + soft, shore);
@@ -175,28 +248,53 @@ void fragment() {
 		float close = (1.0 - smoothstep(0.7, 1.4, down)); // only in the shallows
 		c = mix(c, pen_ink, outline * close);
 		white = max(white, max(rim, second * 0.85) * close);
-		c = mix(c, paint_in(foam), clamp(white, 0.0, 1.0));
+		c = mix(c, paint_in(foam) * day, clamp(white, 0.0, 1.0));
+		if (night.y > 0.01) {
+			// the shore break lights up each time it runs in, and so does the water round anything that drifts
+			float surf = max(rim, second * 0.8) * close * mix(0.75, 0.35 + 0.75 * smoothstep(-0.5, 0.9, sin(TIME * 1.1 + p.x * 0.6 + p.y * 0.4)), beach);
+			float s = textureLod(stirred, p / STIRRED, 0.0).r * (1.0 - smoothstep(55.0, 95.0, far));
+			float e = surf * (0.85 + 0.6 * wob);
+			float spark = 0.0;
+			if (s > 0.01) {
+				e += s * (0.45 + 0.95 * mix(curls(p, s), 0.45, smoothstep(12.0, 36.0, far)) + 0.5 * wob + 0.6 * marks.r);
+				vec3 pick = sky_pick(vec3(floor(p * 7.0), 5.0)); // sparks, plainest round the edge
+				spark = step(length(fract(p * 7.0) - 0.5 - (pick.xy - 0.5) * 0.6), 0.04 + 0.10 * pick.z * pick.z) * step(0.55, fract(pick.z * 5.7 + TIME * 0.35)) * smoothstep(0.02, 0.12, s) * (1.0 - smoothstep(7.0, 16.0, far));
+			}
+			c += (plankton(e) + vec3(0.10, 0.52, 0.46) * spark) * night.y;
+			white = max(white, clamp(e, 0.0, 1.0));
+		}
 
 		// a pen line along the top of a wave that hides the water behind it
 		float crest = (1.0 - smoothstep(0.03, 0.075, facing)) * (1.0 - smoothstep(60.0, 220.0, far)) * smoothstep(2.0, 5.0, far);
 		c = mix(c, pen_ink, crest * 0.8);
 
-		c = sound(c.r) && sound(c.g) && sound(c.b) ? c : paint_in(middle);
-		ALBEDO = paint_out(c);
+		// distance
+		float raining = rain_at(CAMERA_POSITION_WORLD.xz);
+		float air = 1.0 - exp(-far * (0.0009 + 0.0060 * raining));
+		above = mix(above, sky_haze, raining);
+#ifdef SCREEN_COLOURS
+		vec3 soft_haze = paint_in(on_screen(c * (1.0 - air)) + on_screen(sky_haze * air)); // the way evenings have always looked here
+		c = mix(mix(c, above, air), soft_haze, flat_light);
+#else
+		c = mix(c, mix(above, sky_haze, 0.15), air);
+#endif
 		float clear = 1.0 - smoothstep(0.0, 4.2, max(down, through * 0.22) + wob * 0.8);
 		float cover = max(1.0 - 0.70 * clear, max(white, outline * close));
 		ALPHA = sound(cover) ? clamp(cover, 0.0, 1.0) : 1.0;
 	}
+	c = sound(c.r) && sound(c.g) && sound(c.b) ? c : paint_in(middle) * day;
+	ALBEDO = vec3(1.0); // light() works in finished colours
+	EMISSION = paint_out(c);
 	n = sound(n.x + n.y + n.z) ? n : vec3(0.0, 1.0, 0.0);
+	ruffled = normalize(mat3(VIEW_MATRIX) * normalize(n + vec3(wob * 0.8, 0.0, wob * 0.55)));
 	NORMAL = normalize(mat3(VIEW_MATRIX) * mix(vec3(0.0, 1.0, 0.0), n, 0.5));
 	ROUGHNESS = 1.0;
 }
 
 void light() {
-	// Water keeps its painted colour. Light only tints it, so it never turns to plastic.
-	if (LIGHT_IS_DIRECTIONAL) {
-		DIFFUSE_LIGHT += ink_day(vec3(0.0, 1.0, 0.0), 1.0, LIGHT_COLOR, 0.62);
-	} else {
-		DIFFUSE_LIGHT += ink_lamp(LIGHT_COLOR, 0.5 * ATTENUATION);
+	if (!LIGHT_IS_DIRECTIONAL) {
+		// a pool of light, and the lamp itself in the water, broken into strokes like the sun
+		float glint = smoothstep(0.80, 0.90, dot(reflect(-VIEW, ruffled), LIGHT));
+		DIFFUSE_LIGHT += LIGHT_COLOR / PI * ATTENUATION * (painted * 0.5 + glint * 0.35 * night.x);
 	}
 }

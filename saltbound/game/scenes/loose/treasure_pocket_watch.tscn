@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/treasure_item.gd" id="1_7vvtc"]
+[ext_resource type="Material" path="res://materials/watch.tres" id="2_nehln"]
+[ext_resource type="ArrayMesh" path="res://assets/models/watch.obj" id="3_nlwcj"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="4_by1dy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/watch_hour.obj" id="5_t77xl"]
+[ext_resource type="ArrayMesh" path="res://assets/models/watch_minute.obj" id="6_7yxv3"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="7_ywlav"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k6xhn"]
+size = Vector3(0.083132, 0.035, 0.107998)
+
+[sub_resource type="QuadMesh" id="QuadMesh_j63yk"]
+size = Vector2(2, 2)
+
+[node name="PocketWatch" type="RigidBody3D" unique_id=165226706]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_7vvtc")
+what = &"pocket_watch"
+held = Vector3(0.15, -0.15, -0.38)
+face = Vector3(66, -8, 0)
+close = Vector3(0, -0.03, -0.22)
+under = 0.045
+kind = &"treasure_pocket_watch"
+size = Vector3(0.083132, 0.035, 0.107998)
+density = 4.0
+slows = 0.08
+swims = true
+precious = true
+
+[node name="Look" type="Node3D" parent="." unique_id=1511259819]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.00011799857, 0.0010825014, 0.012524001)
+
+[node name="Case" type="MeshInstance3D" parent="Look" unique_id=147012896]
+material_override = ExtResource("2_nehln")
+mesh = ExtResource("3_nlwcj")
+
+[node name="Hour" type="MeshInstance3D" parent="Look" unique_id=1046065418]
+material_override = ExtResource("4_by1dy")
+mesh = ExtResource("5_t77xl")
+
+[node name="Minute" type="MeshInstance3D" parent="Look" unique_id=263263450]
+material_override = ExtResource("4_by1dy")
+mesh = ExtResource("6_7yxv3")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1042209945]
+shape = SubResource("BoxShape3D_k6xhn")
+
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=1572116511]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0.0112, 0)
+material_override = ExtResource("7_ywlav")
+cast_shadow = 0
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+mesh = SubResource("QuadMesh_j63yk")

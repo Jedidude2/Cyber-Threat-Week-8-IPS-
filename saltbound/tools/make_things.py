@@ -128,74 +128,6 @@ def hammer_iron():
     return m, 30
 
 
-def glove(side=1):
-    """A work glove closed round a handle. The handle runs along z, forward is -z. side 1 is a right hand, -1 a left."""
-    m = Mesh()
-    # Dark enough to keep their shading in full sun. The canvas back is what stops them from looking like bare hands.
-    leather, worn, canvas, cuff = (0.37, 0.27, 0.14), (0.46, 0.35, 0.20), (0.33, 0.32, 0.27), (0.20, 0.11, 0.06)
-
-    def oval(at, along, wide, half_a, half_b, n=10):
-        """A squarish ring: half_a along "wide", half_b across it."""
-        along, wide = unit(along), np.asarray(wide, float)
-        wide = unit(wide - along * np.dot(wide, along))
-        other = np.cross(along, wide)
-        out = []
-        for k in range(n):
-            t = 2 * math.pi * k / n
-            c, s = math.cos(t), math.sin(t)
-            f = (abs(c) ** 3 + abs(s) ** 3) ** (-1 / 3)
-            out.append(np.asarray(at, float) + wide * half_a * c * f + other * half_b * s * f)
-        return out
-
-    # the back of the hand, from the knuckles to the wrist
-    spine = [((0.047, 0.016, -0.004), 0.053, 0.0150), ((0.056, 0.013, 0.026), 0.047, 0.0205), ((0.066, 0.000, 0.058), 0.038, 0.0250),
-             ((0.077, -0.018, 0.088), 0.031, 0.0270), ((0.087, -0.036, 0.114), 0.029, 0.0270)]
-    way = unit(np.subtract(spine[-1][0], spine[0][0]))
-    rings = [oval(at, way if i else (0.9, -0.1, 0.45), (-0.42, 0.10, 0.90) if i else (0, 0, 1), a, b) for i, (at, a, b) in enumerate(spine)]
-    m.loft(rings, [i * 0.03 for i in range(5)], [k * 0.02 for k in range(11)], canvas)
-    # four fingers curled round the handle
-    for i in range(4):
-        z = -0.0405 + 0.0268 * i
-        big = (1.0, 1.06, 1.0, 0.86)[i]
-        pts, rad = [], []
-        for t in np.linspace(0, 1, 9):
-            a = math.radians(24 - 236 * t)
-            r = 0.050 - 0.0145 * t
-            pts.append((r * math.cos(a), r * math.sin(a), z + 0.004 * math.sin(t * 3)))
-            rad.append((0.0150 - 0.0030 * t) * big * (0.80 if t == 1 else 1))
-        m.tube(pts, rad, 8, 1.0, (0.3, 0.5), worn if i % 2 else leather)
-    # the thumb, over the top
-    m.tube([(0.060, 0.022, 0.040), (0.040, 0.042, 0.018), (0.012, 0.046, -0.010), (-0.012, 0.036, -0.030), (-0.020, 0.026, -0.040)],
-           [0.0190, 0.0178, 0.0160, 0.0150, 0.0105], 8, 1.0, (0.55, 0.75), worn)
-    # the cuff
-    start, end = np.array([0.085, -0.032, 0.108]), np.array([0.116, -0.090, 0.200])
-    d = unit(end - start)
-    m.loft([oval(start + d * s, d, (-0.42, 0.10, 0.90), a, b, 12) for s, a, b in ((0, 0.032, 0.029), (0.004, 0.038, 0.035), (0.058, 0.044, 0.041), (0.064, 0.038, 0.035))],
-           [0, 0.02, 0.08, 0.10], [k * 0.02 for k in range(13)], cuff)
-    return mirror(m, side), 50
-
-
-def sleeve(side=1):
-    m = Mesh()
-    start, end = np.array([0.098, -0.057, 0.149]), np.array([0.235, -0.315, 0.560])   # starts inside the cuff
-    d = unit(end - start)
-    long = np.linalg.norm(end - start)
-    path, rad = [], []
-    for i, t in enumerate(np.linspace(0, 1, 9)):
-        path.append(start + d * long * t)
-        rad.append(0.041 + 0.020 * t + (0.0035 if i % 2 else -0.001) - 0.008 * (i == 0))   # creases in the cloth
-    m.tube(path, rad, 12, 1.6, (0, 0.5), (0.12, 0.19, 0.30))
-    return mirror(m, side), 40
-
-
-def mirror(m, side):
-    if side > 0:
-        return m
-    out = Mesh()
-    out.add([p * np.array([-1, 1, 1]) for p in m.v], [tuple(reversed(f)) for f in m.f], [tuple(reversed(t)) for t in m.t], m.c)
-    return out
-
-
 # ---------------------------------------------------------------- things adrift
 
 def adrift_plank():
@@ -669,8 +601,7 @@ def fabric(folder):
 
 THINGS = {
     "hook_iron": hook_iron, "hook_rope": hook_rope, "spear_wood": spear_wood, "spear_iron": spear_iron, "spear_rope": spear_rope,
-    "hammer_wood": hammer_wood, "hammer_iron": hammer_iron, "glove_right": lambda: glove(1), "glove_left": lambda: glove(-1),
-    "sleeve_right": lambda: sleeve(1), "sleeve_left": lambda: sleeve(-1),
+    "hammer_wood": hammer_wood, "hammer_iron": hammer_iron,
     "adrift_plank": adrift_plank, "adrift_pallet": adrift_pallet, "adrift_rope": adrift_rope, "bag_cloth": bag_cloth, "bag_strap": bag_strap,
     "deck_bitten_1": lambda: deck_bitten(1), "deck_bitten_2": lambda: deck_bitten(2),
     "still_wood": still_wood, "still_rope": still_rope, "still_basin": still_basin, "still_cover": still_cover, "still_ribs": still_ribs,

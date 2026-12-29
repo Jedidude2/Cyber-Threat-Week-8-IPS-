@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fish.gdshader" id="1_wteew"]
+[ext_resource type="Texture2D" path="res://assets/textures/net.webp" id="2_pch7e"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish_mahi_mahi.webp" id="3_htfvu"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wteew")
+shader_parameter/light_net = ExtResource("2_pch7e")
+shader_parameter/net_strength = 1.0
+shader_parameter/picture = ExtResource("3_htfvu")
+shader_parameter/metres = 1.2
+shader_parameter/sway = Vector4(0.01, -0.06, 0.125, 1.05)
+shader_parameter/flutter = 1.0
+shader_parameter/paddle = 0.08
+shader_parameter/shoulder = Vector3(0.05842, -0.02952, -0.3606)
+shader_parameter/hinge = Vector3(0, -0.0672, -0.5136)
+shader_parameter/opens = Vector2(0.62831855, 0.12217305)
+shader_parameter/wing = Vector2(0, 0)
+shader_parameter/shine = 0.55
+shader_parameter/silver = 0.55

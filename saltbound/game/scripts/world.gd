@@ -2,7 +2,7 @@ class_name World
 extends Node3D
 ## Puts everything together and looks after starting, pausing, resting, passing out and getting lost.
 
-const EDGE := 150.0 ## metres from the ship before the current turns you round
+const EDGE := 150.0 ## metres from the ship, and from every place, before the current turns you round
 const CALM_START := 60.0 ## seconds without a shark after you come back to a raft
 const CALM_REST := 100.0 ## and after a rest
 const CALM_WAKE := 45.0 ## and after passing out
@@ -19,6 +19,8 @@ const REST_THIRST := 10.0 ## how much water a rest uses up
 @export var above: Environment
 @export var below: Environment
 
+var players: Array[Player] = [] ## everyone who is playing just now, in order
+
 var _started := false
 var _was_captured := false
 var _free_for := 0.0
@@ -27,29 +29,22 @@ var _out_cold := false # someone is resting or has passed out, so the picture is
 
 
 func _ready() -> void:
-	RenderingServer.global_shader_parameter_set(&"sun_direction", sun.global_basis.z)
-	if RenderingServer.get_current_rendering_method() == "gl_compatibility":
-		# The browser version adds light and haze up differently. See shaders/colour.gdshaderinc.
-		sun.light_energy = pow(sun.light_energy, 1.0 / 2.2)
-		above.fog_aerial_perspective = 0.0
-		above.fog_light_color = Color(0.39, 0.46, 0.44)
-	else:
-		$InkLeaves.hide()
+	Weather.look_after(sun, above, below)
+	if RenderingServer.get_current_rendering_method() != "gl_compatibility":
+		$InkLeaves.hide() # only the browser version needs a pen of its own for leaves
 	add_child(WarmUp.new())
+	players = [player]
 	if saves.load_game():
 		_shoo_the_shark(CALM_START)
 	ship.deck.changed.connect(saves.soon)
 	player.go_home(home_spot()) # the raft is riding the waves by now, so stand on it where it really is
-	player.needs.gave_out.connect(_pass_out.bind(player))
-	player.rested.connect(_rest.bind(player))
+	welcome(player)
 	menu.opened.connect(saves.save_now)
-	menu.opened.connect(hud.hide)
-	menu.closed.connect(hud.show)
 	menu.closed.connect(_catch_mouse)
-	menu.closed.connect(player.controls.start_fresh)
 	menu.opened.connect(func() -> void: _was_captured = false) # or a browser would open it again as soon as it closed
 	menu.go_home_pressed.connect(func() -> void:
-		player.go_home(home_spot())
+		for who in players:
+			who.go_home(home_spot())
 		menu.close())
 	menu.start_again_pressed.connect(saves.start_again)
 	menu.quit_pressed.connect(func() -> void:
@@ -65,6 +60,15 @@ func _ready() -> void:
 		return
 	_catch_mouse() # in a browser this has to wait for a click
 	_begin()
+
+
+## Looks after someone who has started to play.
+func welcome(who: Player) -> void:
+	who.needs.gave_out.connect(_pass_out.bind(who))
+	who.rested.connect(_rest.bind(who))
+	menu.opened.connect(who.hud.hide)
+	menu.closed.connect(who.hud.show)
+	menu.closed.connect(who.controls.start_fresh)
 
 
 ## The web page shows its title until someone presses Play. Moving a stick or a mouse before then should do nothing.
@@ -108,7 +112,8 @@ func home_spot() -> Transform3D:
 func _pass_out(who: Player) -> void:
 	var parched := who.needs.water <= 0.0
 	var at := _within_reach(who.global_position + Vector3.UP * 0.3)
-	who.hands.hook.put_away()
+	who.hands.drop_everything()
+	who.put_down()
 	var holding := who.pockets.turn_out()
 	var tools := who.hands.turn_out()
 	if not tools.is_empty():
@@ -126,13 +131,16 @@ func _pass_out(who: Player) -> void:
 	await _wake(who, 0.9)
 
 
-## A few hours go by.
+## A few hours go by. From the evening on you sleep until the morning.
 func _rest(bunk: Bunk, who: Player) -> void:
 	if _out_cold:
 		return
 	who.needs.health = 100.0 # straight away, so nothing can go wrong while the picture is dark
 	who.needs.water = maxf(who.needs.water - REST_THIRST, 5.0)
+	who.needs.food = maxf(who.needs.food - REST_THIRST * 0.6, 5.0)
 	await _go_dark(who, 0.8)
+	var all_night := Weather.is_night() or Weather.hour > 18.0
+	Weather.skip_to(6.2 if all_night else Weather.hour + 3.0)
 	var filled := false
 	var caught := 0
 	for t in ship.deck.things():
@@ -156,7 +164,7 @@ func _rest(bunk: Bunk, who: Player) -> void:
 		news.append("the bottles on the still are full")
 	if caught > 0:
 		news.append("there is something in the net")
-	who.say("You slept for a few hours and feel better" + ("\nSince then " + " and ".join(news) if not news.is_empty() else ""), 7.0)
+	who.say(("You slept until the morning" if all_night else "You slept for a few hours and feel better") + ("\nSince then " + " and ".join(news) if not news.is_empty() else ""), 7.0)
 	await _wake(who, 0.8)
 
 
@@ -169,13 +177,13 @@ func _within_reach(at: Vector3) -> Vector3:
 func _go_dark(who: Player, seconds: float) -> void:
 	_out_cold = true
 	who.controls.asleep = true
-	await hud.fade(1.0, seconds)
+	await who.hud.fade(1.0, seconds)
 
 
 func _wake(who: Player, seconds: float) -> void:
 	who.controls.asleep = false
 	who.controls.start_fresh()
-	await hud.fade(0.0, seconds)
+	await who.hud.fade(0.0, seconds)
 	_out_cold = false
 
 
@@ -187,7 +195,8 @@ func _shoo_the_shark(seconds: float) -> void:
 # ---------------------------------------------------------------- all the time
 
 func _process(delta: float) -> void:
-	player.camera.environment = below if player.eyes_under else null
+	for who in players:
+		who.camera.environment = Weather.below_for(who.camera) if who.eyes_under else null
 	# A browser lets go of the mouse when Escape is pressed. Treat that as asking for the menu.
 	var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 	if OS.has_feature("web") and not menu.visible:
@@ -202,13 +211,20 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var out := Vector2(player.global_position.x - ship.global_position.x, player.global_position.z - ship.global_position.z)
-	if out.length() > EDGE and player.mode == Player.Mode.SWIM:
+	for who in players:
+		_keep_in_the_world(who, delta)
+
+
+## Far from the ship and from every place there is nothing, so the current brings swimmers back.
+func _keep_in_the_world(who: Player, delta: float) -> void:
+	var at := who.global_position
+	var out := Vector2(at.x - ship.global_position.x, at.z - ship.global_position.z)
+	if out.length() > EDGE and who.mode == Player.Mode.SWIM and not Places.close_to_any(at.x, at.z, EDGE - 60.0):
 		var back := -out.normalized() * minf((out.length() - EDGE) * 0.35, 6.0)
-		player.global_position += Vector3(back.x, 0.0, back.y) * delta
-		hud.say("The current is pulling you back")
-	if player.global_position.y < -60.0 or not player.global_position.is_finite():
-		player.go_home(home_spot())
+		who.global_position += Vector3(back.x, 0.0, back.y) * delta
+		who.say("The current is pulling you back")
+	if at.y < -60.0 or not at.is_finite():
+		who.go_home(home_spot())
 
 
 func _unhandled_input(event: InputEvent) -> void:

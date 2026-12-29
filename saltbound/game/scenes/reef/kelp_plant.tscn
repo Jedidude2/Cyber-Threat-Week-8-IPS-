@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/kelp.gd" id="1_61jyn"]
+[ext_resource type="Material" path="res://materials/weed.tres" id="2_mbysk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/kelp.obj" id="3_6i0qt"]
+[ext_resource type="ArrayMesh" path="res://assets/models/kelp_far.obj" id="4_naiv1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/kelp_cut.obj" id="5_wyf1b"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="6_hanpg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hsrxc"]
+size = Vector3(1.1, 8.6, 1.1)
+
+[node name="KelpPlant" type="Node3D" unique_id=794189751]
+script = ExtResource("1_61jyn")
+
+[node name="Grown" type="Node3D" parent="." unique_id=2095804866]
+
+[node name="Near" type="MeshInstance3D" parent="Grown" unique_id=231665785]
+material_override = ExtResource("2_mbysk")
+cast_shadow = 0
+custom_aabb = AABB(-1.6, -0.2, -1.6, 3.2, 10, 3.2)
+visibility_range_end = 9.5
+visibility_range_end_margin = 0.6
+mesh = ExtResource("3_6i0qt")
+
+[node name="Far" type="MeshInstance3D" parent="Grown" unique_id=1738180147]
+material_override = ExtResource("2_mbysk")
+cast_shadow = 0
+custom_aabb = AABB(-1.6, -0.2, -1.6, 3.2, 10, 3.2)
+visibility_range_begin = 9.5
+visibility_range_begin_margin = 0.6
+visibility_range_end = 46.0
+mesh = ExtResource("4_naiv1")
+
+[node name="Stump" type="MeshInstance3D" parent="." unique_id=1645534946]
+visible = false
+material_override = ExtResource("2_mbysk")
+cast_shadow = 0
+visibility_range_end = 46.0
+mesh = ExtResource("5_wyf1b")
+
+[node name="Use" type="Area3D" parent="." unique_id=1260995241 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_hanpg")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=583864856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0)
+shape = SubResource("BoxShape3D_hsrxc")

@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/reef_rock.tres" id="1_5kht2"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/stones_8_sea_stone_a_1.res" id="2_nj4vc"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/stones_8_sea_stone_a_1_far.res" id="3_nr46t"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/stones_8_sea_stone_b_1.res" id="4_surmn"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/stones_8_sea_stone_b_1_far.res" id="5_1njy3"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/stones_8_sea_stone_c_1.res" id="6_3jlta"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/stones_8_sea_stone_c_1_far.res" id="7_5gvxx"]
+[ext_resource type="Material" path="res://materials/weed.tres" id="8_w7wc2"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/stones_8_brown_weed_1.res" id="9_jr0ec"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/stones_8_brown_weed_1_far.res" id="10_ngiw2"]
+[ext_resource type="Material" path="res://materials/reef.tres" id="11_3m6k3"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/stones_8_bush_coral_1.res" id="12_dpgif"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/stones_8_bush_coral_1_far.res" id="13_vesib"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/stones_8_urchin_1.res" id="14_ej8hb"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/stones_8_urchin_1_far.res" id="15_sqs3h"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/stones_8_rubble_1.res" id="16_it1y3"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/stones_8_rubble_1_far.res" id="17_8xq52"]
+
+[node name="Stones8" type="Node3D" unique_id=2062132299]
+
+[node name="SeaStoneA1" type="MultiMeshInstance3D" parent="." unique_id=1354292717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.846, -0.18733335, -1.1233335)
+material_override = ExtResource("1_5kht2")
+custom_aabb = AABB(-2.205428, -1.0827186, -2.2850087, 5.33984, 2.4596329, 5.5133286)
+visibility_range_end = 9.5
+visibility_range_end_margin = 0.6
+multimesh = ExtResource("2_nj4vc")
+
+[node name="SeaStoneA1Far" type="MultiMeshInstance3D" parent="." unique_id=1364733102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.846, -0.18733335, -1.1233335)
+material_override = ExtResource("1_5kht2")
+cast_shadow = 0
+custom_aabb = AABB(-2.205428, -1.0827186, -2.2850087, 5.33984, 2.4596329, 5.5133286)
+visibility_range_begin = 9.5
+visibility_range_begin_margin = 0.6
+visibility_range_end = 46.0
+multimesh = ExtResource("3_nr46t")
+
+[node name="SeaStoneB1" type="MultiMeshInstance3D" parent="." unique_id=1554852620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5285, -0.1295, -1.5005001)
+material_override = ExtResource("1_5kht2")
+custom_aabb = AABB(-2.0076504, -1.6370584, -2.1304712, 4.1993976, 3.0236971, 4.736848)
+visibility_range_end = 9.5
+visibility_range_end_margin = 0.6
+multimesh = ExtResource("4_surmn")
+
+[node name="SeaStoneB1Far" type="MultiMeshInstance3D" parent="." unique_id=465620435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5285, -0.1295, -1.5005001)
+material_override = ExtResource("1_5kht2")
+cast_shadow = 0
+custom_aabb = AABB(-2.0076504, -1.6370584, -2.1304712, 4.1993976, 3.0236971, 4.736848)
+visibility_range_begin = 9.5
+visibility_range_begin_margin = 0.6
+visibility_range_end = 46.0
+multimesh = ExtResource("5_1njy3")
+
+[node name="SeaStoneC1" type="MultiMeshInstance3D" parent="." unique_id=1090206174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.66, -0.12900001, -0.6153333)
+material_override = ExtResource("1_5kht2")
+custom_aabb = AABB(-3.0456483, -0.78636503, -1.8492912, 5.621779, 1.6354895, 4.2985206)
+visibility_range_end = 9.5
+visibility_range_end_margin = 0.6
+multimesh = ExtResource("6_3jlta")
+
+[node name="SeaStoneC1Far" type="MultiMeshInstance3D" parent="." unique_id=1450671273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.66, -0.12900001, -0.6153333)
+material_override = ExtResource("1_5kht2")
+cast_shadow = 0
+custom_aabb = AABB(-3.0456483, -0.78636503, -1.8492912, 5.621779, 1.6354895, 4.2985206)
+visibility_range_begin = 9.5
+visibility_range_begin_margin = 0.6
+visibility_range_end = 46.0
+multimesh = ExtResource("7_5gvxx")
+
+[node name="BrownWeed1" type="MultiMeshInstance3D" parent="." unique_id=379970065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2242222, 0.3971111, -0.96188885)
+material_override = ExtResource("8_w7wc2")
+cast_shadow = 0
+custom_aabb = AABB(-2.794929, -1.0990702, -2.8201592, 6.5165434, 2.80126, 6.812217)
+visibility_range_end = 6.5
+visibility_range_end_margin = 0.6
+multimesh = ExtResource("9_jr0ec")
+
+[node name="BrownWeed1Far" type="MultiMeshInstance3D" parent="." unique_id=1152965347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2242222, 0.3971111, -0.96188885)
+material_override = ExtResource("8_w7wc2")
+cast_shadow = 0
+custom_aabb = AABB(-2.794929, -1.0990702, -2.8201592, 6.5165434, 2.80126, 6.812217)
+visibility_range_begin = 6.5
+visibility_range_begin_margin = 0.6
+visibility_range_end = 46.0
+multimesh = ExtResource("10_ngiw2")
+
+[node name="BushCoral1" type="MultiMeshInstance3D" parent="." unique_id=1083731800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8835832, 0.39141667, -0.6098333)
+material_override = ExtResource("11_3m6k3")
+cast_shadow = 0
+custom_aabb = AABB(-2.0641959, -0.8278446, -2.7923875, 4.7249084, 1.9321105, 5.3960314)
+visibility_range_end = 6.5
+visibility_range_end_margin = 0.6
+multimesh = ExtResource("12_dpgif")
+
+[node name="BushCoral1Far" type="MultiMeshInstance3D" parent="." unique_id=2019240512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8835832, 0.39141667, -0.6098333)
+material_override = ExtResource("11_3m6k3")
+cast_shadow = 0
+custom_aabb = AABB(-2.0641959, -0.8278446, -2.7923875, 4.7249084, 1.9321105, 5.3960314)
+visibility_range_begin = 6.5
+visibility_range_begin_margin = 0.6
+visibility_range_end = 46.0
+multimesh = ExtResource("13_vesib")
+
+[node name="Urchin1" type="MultiMeshInstance3D" parent="." unique_id=442273326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.516, 0.3, 1.431)
+material_override = ExtResource("11_3m6k3")
+cast_shadow = 0
+custom_aabb = AABB(-0.7130401, -0.6378224, -0.62191844, 1.4536104, 1.4376546, 1.4413242)
+visibility_range_end = 6.5
+visibility_range_end_margin = 0.6
+multimesh = ExtResource("14_ej8hb")
+
+[node name="Urchin1Far" type="MultiMeshInstance3D" parent="." unique_id=1854598544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.516, 0.3, 1.431)
+material_override = ExtResource("11_3m6k3")
+cast_shadow = 0
+custom_aabb = AABB(-0.7130401, -0.6378224, -0.62191844, 1.4536104, 1.4376546, 1.4413242)
+visibility_range_begin = 6.5
+visibility_range_begin_margin = 0.6
+visibility_range_end = 46.0
+multimesh = ExtResource("15_sqs3h")
+
+[node name="Rubble1" type="MultiMeshInstance3D" parent="." unique_id=1497090961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7102, 0, -1.5112)
+material_override = ExtResource("11_3m6k3")
+cast_shadow = 0
+custom_aabb = AABB(-2.1782906, -0.45568046, -1.9142562, 4.233345, 0.92970854, 5.9663396)
+visibility_range_end = 6.5
+visibility_range_end_margin = 0.6
+multimesh = ExtResource("16_it1y3")
+
+[node name="Rubble1Far" type="MultiMeshInstance3D" parent="." unique_id=1583073838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7102, 0, -1.5112)
+material_override = ExtResource("11_3m6k3")
+cast_shadow = 0
+custom_aabb = AABB(-2.1782906, -0.45568046, -1.9142562, 4.233345, 0.92970854, 5.9663396)
+visibility_range_begin = 6.5
+visibility_range_begin_margin = 0.6
+visibility_range_end = 46.0
+multimesh = ExtResource("17_8xq52")

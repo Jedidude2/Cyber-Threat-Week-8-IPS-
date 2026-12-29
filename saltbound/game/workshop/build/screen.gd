@@ -79,15 +79,15 @@ static func hud(b: SceneTree) -> void:
 	sight.set_anchors_preset(Control.PRESET_CENTER)
 	sight.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_child(sight)
-	place(h, words("Use", "", 34), Control.PRESET_CENTER, Rect2(-500, 46, 1000, 50), HORIZONTAL_ALIGNMENT_CENTER)
+	pin(h, words("Use", "", 34), Control.PRESET_CENTER, Rect2(-500, 46, 1000, 50), HORIZONTAL_ALIGNMENT_CENTER)
 	h.get_node("Use").hide()
-	place(h, words("Hints", "", 28), Control.PRESET_BOTTOM_LEFT, Rect2(44, -480, 560, 330))
+	pin(h, words("Hints", "", 28), Control.PRESET_BOTTOM_LEFT, Rect2(44, -534, 560, 330))
 	(h.get_node("Hints") as Label).vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	place(h, words("Message", "", 40), Control.PRESET_CENTER_TOP, Rect2(-700, 150, 1400, 60), HORIZONTAL_ALIGNMENT_CENTER)
+	pin(h, words("Message", "", 40), Control.PRESET_CENTER_TOP, Rect2(-700, 150, 1400, 60), HORIZONTAL_ALIGNMENT_CENTER)
 	(h.get_node("Message") as Label).modulate.a = 0.0
 
 	var goal := row("Goal", 14)
-	place(h, goal, Control.PRESET_TOP_LEFT, Rect2(44, 36, 900, 56))
+	pin(h, goal, Control.PRESET_TOP_LEFT, Rect2(44, 36, 900, 56))
 	var tick := Control.new()
 	tick.name = "Tick"
 	tick.set_script(load("res://scripts/tick_box.gd"))
@@ -103,8 +103,8 @@ static func hud(b: SceneTree) -> void:
 	var meters := VBoxContainer.new()
 	meters.name = "Meters"
 	meters.add_theme_constant_override("separation", 10)
-	place(h, meters, Control.PRESET_BOTTOM_LEFT, Rect2(44, -132, 320, 100))
-	for m: Array in [["Health", "health", Color(0.86, 0.30, 0.22)], ["Water", "water", Color(0.22, 0.68, 0.86)]]:
+	pin(h, meters, Control.PRESET_BOTTOM_LEFT, Rect2(44, -186, 320, 154))
+	for m: Array in [["Health", "health", Color(0.86, 0.30, 0.22)], ["Water", "water", Color(0.22, 0.68, 0.86)], ["Food", "food", Color(0.90, 0.60, 0.20)]]:
 		var bar := Control.new()
 		bar.name = m[0]
 		bar.set_script(load("res://scripts/meter.gd"))
@@ -115,8 +115,10 @@ static func hud(b: SceneTree) -> void:
 
 	var goods := row("Goods", 26)
 	goods.alignment = BoxContainer.ALIGNMENT_END
-	place(h, goods, Control.PRESET_TOP_RIGHT, Rect2(-804, 34, 760, 64)) # the right hand is at the bottom
+	pin(h, goods, Control.PRESET_TOP_RIGHT, Rect2(-804, 34, 760, 64)) # the right hand is at the bottom
 	for kind: StringName in Catalogue.GOODS:
+		if Catalogue.sort_of(kind) == &"wear":
+			continue
 		var one := row(String(kind).to_pascal_case(), 8)
 		one.add_child(picture("Picture", icon(kind), 54))
 		one.add_child(words("Mine", "0", 36))
@@ -126,8 +128,8 @@ static func hud(b: SceneTree) -> void:
 
 	var tools := row("Tools", 12)
 	tools.alignment = BoxContainer.ALIGNMENT_CENTER
-	place(h, tools, Control.PRESET_CENTER_BOTTOM, Rect2(-300, -116, 600, 80))
-	for tool: String in ["hook", "spear"]:
+	pin(h, tools, Control.PRESET_CENTER_BOTTOM, Rect2(-300, -116, 600, 80))
+	for tool: String in Hands.ORDER:
 		var slot := PanelContainer.new()
 		slot.name = tool.to_pascal_case()
 		var box := StyleBoxFlat.new()
@@ -143,7 +145,7 @@ static func hud(b: SceneTree) -> void:
 	pops.name = "Pops"
 	pops.add_theme_constant_override("separation", 4)
 	pops.alignment = BoxContainer.ALIGNMENT_END
-	place(h, pops, Control.PRESET_CENTER, Rect2(130, -330, 500, 300))
+	pin(h, pops, Control.PRESET_CENTER, Rect2(130, -330, 500, 300))
 	var marks := Control.new()
 	marks.name = "BagMarks"
 	marks.set_script(load("res://scripts/bag_marks.gd"))
@@ -152,6 +154,7 @@ static func hud(b: SceneTree) -> void:
 	h.add_child(marks)
 	h.move_child(marks, sight.get_index())
 	h.add_child((load("res://scenes/craft_list.tscn") as PackedScene).instantiate())
+	b.ask(&"on_screen", [b, h])
 	var fade := sheet("Fade", INK)
 	fade.modulate.a = 0.0
 	h.add_child(fade)
@@ -159,7 +162,7 @@ static func hud(b: SceneTree) -> void:
 
 
 static func icon(title: String) -> Texture2D:
-	return load("res://assets/icons/%s.png" % title)
+	return Catalogue.icon(title)
 
 
 static func sheet(title: String, colour: Color) -> ColorRect:
@@ -191,7 +194,7 @@ static func picture(title: String, what: Texture2D, size: float) -> TextureRect:
 
 
 ## Puts something at a place measured from a corner, an edge or the middle of the screen.
-static func place(home: Control, what: Control, from: Control.LayoutPreset, where: Rect2, line_up := HORIZONTAL_ALIGNMENT_LEFT) -> void:
+static func pin(home: Control, what: Control, from: Control.LayoutPreset, where: Rect2, line_up := HORIZONTAL_ALIGNMENT_LEFT) -> void:
 	home.add_child(what)
 	what.set_anchors_preset(from)
 	what.offset_left = where.position.x
@@ -248,6 +251,7 @@ static func menu(b: SceneTree) -> void:
 		row.add_child(slider)
 		list.add_child(row)
 	list.add_child(button("Invert", "Invert look:  Off"))
+	list.add_child(button("Rumble", "Rumble:  Full"))
 	list.add_child(button("Fullscreen", "Full screen:  Off"))
 	list.add_child(button("Graphics", "Graphics:  Automatic"))
 	list.add_child(button("Again", "Start again"))

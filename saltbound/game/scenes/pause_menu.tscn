@@ -4,20 +4,20 @@
 [ext_resource type="FontFile" path="res://assets/fonts/marker.woff2" id="2_5d2l8"]
 [ext_resource type="Script" path="res://scripts/menu_pad.gd" id="3_7l7mv"]
 
-[node name="PauseMenu" type="Control" unique_id=1575223481]
+[node name="PauseMenu" type="Control" unique_id=931729085]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_kukqi")
 
-[node name="Shade" type="ColorRect" parent="." unique_id=949052352]
+[node name="Shade" type="ColorRect" parent="." unique_id=1232244152]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.02, 0.06, 0.08, 0.62)
 
-[node name="List" type="VBoxContainer" parent="." unique_id=853545751]
+[node name="List" type="VBoxContainer" parent="." unique_id=1910060771]
 layout_mode = 0
 anchor_top = 0.5
 anchor_bottom = 0.5
@@ -28,7 +28,7 @@ offset_bottom = 500.0
 theme_override_constants/separation = 14
 alignment = 1
 
-[node name="Title" type="Label" parent="List" unique_id=360791881]
+[node name="Title" type="Label" parent="List" unique_id=320025955]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_5d2l8")
 theme_override_font_sizes/font_size = 104
@@ -36,23 +36,23 @@ theme_override_colors/font_color = Color(0.98, 0.72, 0.26, 1)
 theme_override_constants/outline_size = 22
 text = "Saltbound"
 
-[node name="Resume" type="Button" parent="List" unique_id=1940067979]
+[node name="Resume" type="Button" parent="List" unique_id=862890491]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Resume"
 alignment = 0
 
-[node name="MouseSpeedRow" type="HBoxContainer" parent="List" unique_id=419646082]
+[node name="MouseSpeedRow" type="HBoxContainer" parent="List" unique_id=422389671]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="MouseSpeedLabel" type="Label" parent="List/MouseSpeedRow" unique_id=471267719]
+[node name="MouseSpeedLabel" type="Label" parent="List/MouseSpeedRow" unique_id=884276886]
 custom_minimum_size = Vector2(190, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Mouse speed"
 
-[node name="MouseSpeed" type="HSlider" parent="List/MouseSpeedRow" unique_id=768076418]
+[node name="MouseSpeed" type="HSlider" parent="List/MouseSpeedRow" unique_id=2115122319]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
@@ -63,17 +63,17 @@ max_value = 3.0
 step = 0.05
 value = 0.2
 
-[node name="StickSpeedRow" type="HBoxContainer" parent="List" unique_id=203839754]
+[node name="StickSpeedRow" type="HBoxContainer" parent="List" unique_id=1577609866]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="StickSpeedLabel" type="Label" parent="List/StickSpeedRow" unique_id=887003193]
+[node name="StickSpeedLabel" type="Label" parent="List/StickSpeedRow" unique_id=1386302631]
 custom_minimum_size = Vector2(190, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Stick speed"
 
-[node name="StickSpeed" type="HSlider" parent="List/StickSpeedRow" unique_id=1028156945]
+[node name="StickSpeed" type="HSlider" parent="List/StickSpeedRow" unique_id=2084204685]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
@@ -84,17 +84,17 @@ max_value = 3.0
 step = 0.05
 value = 0.2
 
-[node name="VolumeRow" type="HBoxContainer" parent="List" unique_id=388401581]
+[node name="VolumeRow" type="HBoxContainer" parent="List" unique_id=1436066941]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="VolumeLabel" type="Label" parent="List/VolumeRow" unique_id=961972647]
+[node name="VolumeLabel" type="Label" parent="List/VolumeRow" unique_id=244405095]
 custom_minimum_size = Vector2(190, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Sound"
 
-[node name="Volume" type="HSlider" parent="List/VolumeRow" unique_id=1660561857]
+[node name="Volume" type="HSlider" parent="List/VolumeRow" unique_id=798741034]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
@@ -103,47 +103,53 @@ size_flags_vertical = 4
 max_value = 1.0
 step = 0.05
 
-[node name="Invert" type="Button" parent="List" unique_id=440196282]
+[node name="Invert" type="Button" parent="List" unique_id=227843255]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Invert look:  Off"
 alignment = 0
 
-[node name="Fullscreen" type="Button" parent="List" unique_id=1209337605]
+[node name="Rumble" type="Button" parent="List" unique_id=386987266]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Rumble:  Full"
+alignment = 0
+
+[node name="Fullscreen" type="Button" parent="List" unique_id=463122307]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Full screen:  Off"
 alignment = 0
 
-[node name="Graphics" type="Button" parent="List" unique_id=112676276]
+[node name="Graphics" type="Button" parent="List" unique_id=56612749]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Graphics:  Automatic"
 alignment = 0
 
-[node name="Again" type="Button" parent="List" unique_id=197110763]
+[node name="Again" type="Button" parent="List" unique_id=72955341]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Start again"
 alignment = 0
 
-[node name="Home" type="Button" parent="List" unique_id=554249610]
+[node name="Home" type="Button" parent="List" unique_id=1076881372]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Back to the raft"
 alignment = 0
 
-[node name="Quit" type="Button" parent="List" unique_id=224660826]
+[node name="Quit" type="Button" parent="List" unique_id=808060784]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Save and quit"
 alignment = 0
 
-[node name="Help" type="Label" parent="List" unique_id=164531617]
+[node name="Help" type="Label" parent="List" unique_id=2144561433]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 
-[node name="MenuPad" type="Node" parent="." unique_id=1253109043 node_paths=PackedStringArray("first")]
+[node name="MenuPad" type="Node" parent="." unique_id=744548004 node_paths=PackedStringArray("first")]
 script = ExtResource("3_7l7mv")
 first = NodePath("../List/Resume")

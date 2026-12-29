@@ -50,6 +50,10 @@ Powered by Poly Haven.
 
 Everything else you see is made from scratch by the scripts in `tools`: the raft, the island, palms, grass, fish, rope, the far-off town and the icon.
 
+| People | Made by |
+| --- | --- |
+| [Human Base Meshes 1.4.1](https://www.blender.org/download/demo-files/), under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Hands, arms and bodies are built on them by `tools/make_people.py` | Blender Studio and friends |
+
 ## Sounds
 
 These are real recordings, all from the [Internet Archive](https://archive.org). `tools/make_sounds.py` cut them to length, took out the hiss, evened out how loud they are and changed their tone.
@@ -62,6 +66,14 @@ The sea comes with a condition. Its [CC BY 3.0 licence](https://creativecommons.
 | Waves on the beach | [Tubkaek Beach - Close recording of small waves on the beach, in Thailand](https://archive.org/details/aporee_47915_54453) | Felix Blume | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
 | Under water | [Kissamos, Crete, underwater](https://archive.org/details/aporee_44450_50539) | alas23/sala | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
 | Water against the raft | [Šlavantai, Lithuania - A boat swaying in the water](https://archive.org/details/aporee_49679_56648) | Marius Paulikas | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| The generator | [Portable generator, Missouri](https://archive.org/details/aporee_55258_63151) | Pierrot Desperes | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| Terns | [Arctic terns on the shore, Svalbard](https://archive.org/details/aporee_64534_74477) | giuseppe gavazza | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| Nesting sea birds | [Nesting red billed gull colony](https://archive.org/details/aporee_59157_67885) | abyssence | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| Surf on rocks | [Rocky beach, Sao Vicente](https://archive.org/details/aporee_28059_32337) | maciej janasik | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| Fires | [A crackling fire, Devon](https://archive.org/details/aporee_27776_32009) | TonyW | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| Frying, pouring metal, cooling hot iron | [Frying Pan 01](https://archive.org/details/frying-pan-01) | Bret Bernhoft | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| A trader's boat | [Diesel boat, Poland](https://archive.org/details/aporee_58944_67644) | Maciej Janasik | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| A trader's radio | [Hawaiian waltz medley](https://archive.org/details/loc-jukebox-11821-hawaiian-waltz-medley) | David Kaili and Pale Lua, 1914 | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
 
 The rest come from the Red Library and the SSE Library, which hold film sound effects from the USC Cinema and Sunset Editorial collections. Both are shared under the [CC0 licence](https://creativecommons.org/publicdomain/zero/1.0/), which asks for no credit.
 
@@ -100,6 +112,110 @@ The rest come from the Red Library and the SSE Library, which hold film sound ef
 | A floor breaking off | R22-32 Chop and Smash Wood Objects, in [Foley Props 2](https://archive.org/details/Red_Library_Foley_Props_2) |
 | The shark biting, a floor breaking off, not having enough to craft | R28-55 Thumps on Large Hollow Wooden Surface, in [Impacts](https://archive.org/details/Red_Library_Impacts) |
 | Finishing a goal | Ship's time bells, in [SSE Bells](https://archive.org/details/SSE_Library_BELLS) |
+| Chopping | Two people chopping a tree with axes, in [SSE Wood](https://archive.org/details/SSE_Library_WOOD) |
+| Chopping, driving a stake | R15-11 Axe Thuds, in [Tools](https://archive.org/details/Red_Library_Tools) |
+| The ring of the axe, the hammer at the forge | Blacksmith hitting anvil with hammer, in [SSE Metal](https://archive.org/details/SSE_Library_METAL) |
+| Swinging the axe | R15-01 Golf Swings, in [Sports](https://archive.org/details/Red_Library_Sports) |
+| A tree creaking | R26-05 Very Large Door Creaks, in [Creaks](https://archive.org/details/Red_Library_Creaks) |
+| A tree creaking and cracking | R29-47 Giant Door Creaks and Rattles, in [Creaks](https://archive.org/details/Red_Library_Creaks) |
+| A tree cracking and falling | R22-33 Tree Falls and Hits Ground, in [Nature Rain](https://archive.org/details/Red_Library_Nature_Rain) |
+| A tree landing | R22-44 Tree Falls and Hits Ground, in [Nature Rain](https://archive.org/details/Red_Library_Nature_Rain) |
+| Leaves | R22-38 Crush Leaves and Twigs, in [Foley Props 3](https://archive.org/details/Red_Library_Foley_Props_3) |
+| Leaves, a tree falling, thatch | R10-44 Footsteps in Leaves, in [Footsteps 2](https://archive.org/details/Red_Library_Footsteps_2) |
+| A tree landing | Body falls in hard snow, in [SSE Snow](https://archive.org/details/SSE_Library_SNOW) |
+| The weight of a tree cracking and landing | Battering ram bangs against heavy door, in [SSE Wood](https://archive.org/details/SSE_Library_WOOD) |
+| Logs, the lid of a chest | R26-06 Large Wood Object Put onto Wood Floor, in [Foley Props 3](https://archive.org/details/Red_Library_Foley_Props_3) |
+| Logs, sawing | R30-08 Big Wooden Scrape and Quick Movement, in [Foley Props 5](https://archive.org/details/Red_Library_Foley_Props_5) |
+| Leaves, sawing, thatch | R18-06 Straw or Brush Rattles and Crackles, in [Foley Props 2](https://archive.org/details/Red_Library_Foley_Props_2) |
+| Sawing | R23-26 Sawing Sound, in [Foley Props 3](https://archive.org/details/Red_Library_Foley_Props_3) |
+| Casting, winding in, a fish running with the line | R18-01 Large Ratchet Turn and Spin, in [Tools](https://archive.org/details/Red_Library_Tools) |
+| Casting, winding in | R18-19 Fishing Reel Spins, in [Machines 2](https://archive.org/details/Red_Library_Machines_2) |
+| Striking, the line breaking | R27-15 String Twang - Wood Crash, in [Crashes](https://archive.org/details/Red_Library_Crashes) |
+| The line breaking | R24-10 Whip Cracks, in [Weapons Misc](https://archive.org/details/Red_Library_Weapons_Misc) |
+| A float landing, fish splashing, a bucket | R27-11 Water Splash Into and Out of Tub, in [Water 2](https://archive.org/details/Red_Library_Water_2) |
+| A fish flapping about | Seal call and flipper claps, in [SSE Animals](https://archive.org/details/SSE_Library_ANIMALS) |
+| A bucket | R11-47 Footsteps and Metal Bucket Drop, in [Footsteps 4](https://archive.org/details/Red_Library_Footsteps_4) |
+| The fish tank | R23-30 Water Bubbling, in [Water 2](https://archive.org/details/Red_Library_Water_2) |
+| The fish tank | R25-04 Blow Bubbles with Straw, in [Water 2](https://archive.org/details/Red_Library_Water_2) |
+| A gate | R09-15 Creaky Door, in [Creaks](https://archive.org/details/Red_Library_Creaks) |
+| Digging | R08-57 Digging with Shovel, in [Tools](https://archive.org/details/Red_Library_Tools) |
+| Digging | R17-56 Metal Shovel, in [Tools](https://archive.org/details/Red_Library_Tools) |
+| Driving a stake | R28-41 Hammer Metal Stakes or Nails, in [Tools](https://archive.org/details/Red_Library_Tools) |
+| Opening a chest | R18-26 Open and Close Latches on Wooden Case, in [Machines 2](https://archive.org/details/Red_Library_Machines_2) |
+| Steps on metal | R10-56 Footsteps on Metal Staircase, in [Footsteps 2](https://archive.org/details/Red_Library_Footsteps_2) |
+| Heavy metal doors | Jail door squeak, could be other large door, in [SSE Doors](https://archive.org/details/SSE_Library_DOORS) |
+| Heavy metal doors | R09-01 Metal Door Slam, in [Doors](https://archive.org/details/Red_Library_Doors) |
+| Heavy metal doors, steps on metal | R19-29 Banging, Open and Close Large Metal Door, in [Impacts](https://archive.org/details/Red_Library_Impacts) |
+| The wreck groaning | Steel girders wrench and tear, creaking metal, in [SSE Metal](https://archive.org/details/SSE_Library_METAL) |
+| The wreck groaning | Underwater metal clanking, in [SSE Ambience](https://archive.org/details/SSE_Library_AMBIENCE) |
+| Switches, the power coming on | Footsteps, turning off several light switches, in [SSE Mechanical](https://archive.org/details/SSE_Library_MECHANICAL) |
+| Switches, the power coming on, the generator starting | R19-49 Old Tape Recorder On and Off, in [Machines 2](https://archive.org/details/Red_Library_Machines_2) |
+| Sparks, a sting | Electrical arcing and sparking, in [SSE Electricity](https://archive.org/details/SSE_Library_ELECTRICITY) |
+| Sparks | Electrical arcs, arcing metal vibration squeals, in [SSE Electricity](https://archive.org/details/SSE_Library_ELECTRICITY) |
+| The power coming on | Tesla coil hum, in [SSE Electricity](https://archive.org/details/SSE_Library_ELECTRICITY) |
+| The radio | Shortwave radio with electrical noises &, in [SSE Communications](https://archive.org/details/SSE_Library_COMMUNICATIONS) |
+| The radio | R18-23 Shortwave Radio Tunes Randomly, in [Communications](https://archive.org/details/Red_Library_Communications) |
+| Valves | R16-29 Squeaky Wheel, in [Metal](https://archive.org/details/Red_Library_Metal) |
+| Valves, the air hose | R04-50 Metal Scraping, in [Metal](https://archive.org/details/Red_Library_Metal) |
+| Sails, a bag filling with air | R26-10 Shaking Heavy Cloth, in [Foley Props 3](https://archive.org/details/Red_Library_Foley_Props_3) |
+| Sails | R24-18 Tent or Tarp Whoosh, in [Foley Props 3](https://archive.org/details/Red_Library_Foley_Props_3) |
+| A full sail | R27-32 Heavy Cloth Fluttering or Torch, in [Foley Props 5](https://archive.org/details/Red_Library_Foley_Props_5) |
+| Water along the hull | Excursion boat with water surges on bow,, in [SSE Boats](https://archive.org/details/SSE_Library_BOATS) |
+| Running aground, grinding | R10-52 Large Object Dragged on Ground, in [Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1) |
+| Running aground | R26-07 Large Wooden Object Dragged on Wood Floor, in [Foley Props 3](https://archive.org/details/Red_Library_Foley_Props_3) |
+| The tiller | R22-45 Big Wood Creaks, in [Foley Props 3](https://archive.org/details/Red_Library_Foley_Props_3) |
+| Paddling | R23-38 Oar Splash, in [Water 2](https://archive.org/details/Red_Library_Water_2) |
+| Dropping the anchor | Anchor drops over side of boat, in [SSE Boats](https://archive.org/details/SSE_Library_BOATS) |
+| Raising the anchor | R16-33 Chains Dragging, in [Metal](https://archive.org/details/Red_Library_Metal) |
+| Breathing in, coming up for air | R15-52 Man Breathing In and Out, in [Voices Men 1](https://archive.org/details/Red_Library_Voices_Men_1) |
+| Coming up for air | R15-55 Woman Breathing, in [Voices Women](https://archive.org/details/Red_Library_Voices_Women) |
+| The torch, the air hose | Metal clicks, several takes, in [SSE Mechanical](https://archive.org/details/SSE_Library_MECHANICAL) |
+| The hand pump | R16-26 Water Pump, in [Machines 1](https://archive.org/details/Red_Library_Machines_1) |
+| The hand pump, the air hose | Steam or fire extinguisher blasts, in [SSE Air](https://archive.org/details/SSE_Library_AIR) |
+| A bag filling with air | Submarine ballast tubes blowing out quickly,, in [SSE Boats](https://archive.org/details/SSE_Library_BOATS) |
+| Gulls | R01-71 Close up Seagull, in [Animals Birds](https://archive.org/details/Red_Library_Animals_Birds) |
+| Gulls | R04-46 Seagulls at Beach, in [Animals Birds](https://archive.org/details/Red_Library_Animals_Birds) |
+| Crabs | R21-39 Nut Shells Breaking, in [Foley Props 4](https://archive.org/details/Red_Library_Foley_Props_4) |
+| Crickets at night | R01-42 Night Time Crickets, in [Animals Misc](https://archive.org/details/Red_Library_Animals_Misc) |
+| Crickets at night | R24-14 Cricket Chirps Outside, in [Animals Misc](https://archive.org/details/Red_Library_Animals_Misc) |
+| Rain | R30-24 Rain on Roof and Concrete, in [Nature Rain](https://archive.org/details/Red_Library_Nature_Rain) |
+| Rain on the sea | R30-25 Strange Rain into Water, in [Nature Rain](https://archive.org/details/Red_Library_Nature_Rain) |
+| Rain on the sea | R23-35 Rain with Wind, in [Nature Rain](https://archive.org/details/Red_Library_Nature_Rain) |
+| Thunder | Thunderclap, strong, distant, could be explo, in [SSE Weather](https://archive.org/details/SSE_Library_WEATHER) |
+| Thunder | Thunder claps with long ring out, variation, in [SSE Weather](https://archive.org/details/SSE_Library_WEATHER) |
+| Thunder | Thunder, long distant rolling sound, in [SSE Weather](https://archive.org/details/SSE_Library_WEATHER) |
+| Strong wind | R22-11 Blustery Wind Loop, in [Nature Wind](https://archive.org/details/Red_Library_Nature_Wind) |
+| Strong wind | R03-03 Cold Wind on Ship, in [Nature Wind](https://archive.org/details/Red_Library_Nature_Wind) |
+| Pulling the rubber of a spear tight | Stretching bow or balloon, in [SSE Cartoon](https://archive.org/details/SSE_Library_CARTOON) |
+| Pulling the rubber of a spear tight | R26-20 Foley Saddle Leather and Chains, in [Foley Props 4](https://archive.org/details/Red_Library_Foley_Props_4) |
+| Letting a spear go, a sting | R25-13 Pluck Rubber Band, in [Foley Props 3](https://archive.org/details/Red_Library_Foley_Props_3) |
+| Letting a spear go | R25-15 Pluck Giant Rubber Band, in [Foley Props 3](https://archive.org/details/Red_Library_Foley_Props_3) |
+| A spear on rock, picking up stones | R26-21 Metal Hand Tools on Stone, in [Tools](https://archive.org/details/Red_Library_Tools) |
+| A line running out | R23-47 Zipper being Zipped, in [Machines 2](https://archive.org/details/Red_Library_Machines_2) |
+| A heartbeat | R15-45 Heart Beat, in [Voices Mixed](https://archive.org/details/Red_Library_Voices_Mixed) |
+| The growl of a shark | Deep throated growls of a big cat slowed, in [SSE Creatures](https://archive.org/details/SSE_Library_CREATURES) |
+| Lighting a fire | R16-13 Match Being Struck and Lit, in [Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1) |
+| Lighting a fire | R09-72 Lighting of Torch, in [Fire](https://archive.org/details/Red_Library_Fire) |
+| Fires, the furnace | R30-09 Fires Burns Wood and Metal Crackling, in [Fire](https://archive.org/details/Red_Library_Fire) |
+| The furnace | R09-60 Furnace Flame, in [Fire](https://archive.org/details/Red_Library_Fire) |
+| The furnace | R22-40 Factory Ambience - Large Furnace, in [Ambience 3](https://archive.org/details/Red_Library_Ambience_3) |
+| Pouring metal | Scifi lava bubbling, in [SSE Geothermal](https://archive.org/details/SSE_Library_GEOTHERMAL) |
+| Pouring metal, cooling hot iron | R19-37 Steam Hiss, in [Air Industry](https://archive.org/details/Red_Library_Air_Industry) |
+| The loom, the spinning wheel | R18-52 Rhythmic Wooden Machine Clicks, in [Machines 2](https://archive.org/details/Red_Library_Machines_2) |
+| The loom | R18-21 Rhythmic Wooden Machine Clicks and Slides, in [Machines 2](https://archive.org/details/Red_Library_Machines_2) |
+| The spinning wheel | Merry go round carousel ? take 2 wooden machine, in [SSE Machines](https://archive.org/details/SSE_Library_MACHINES) |
+| The spinning wheel | 10 speed bicycle, very close, in [SSE Vehicles](https://archive.org/details/SSE_Library_VEHICLES) |
+| Grinding | R10-54 Sliding Footsteps, in [Footsteps 2](https://archive.org/details/Red_Library_Footsteps_2) |
+| Chopping on a board | R19-36 Chopping with Knife, in [Foley Props 2](https://archive.org/details/Red_Library_Foley_Props_2) |
+| Something is ready | Glass bell, medium size, in [SSE Bells](https://archive.org/details/SSE_Library_BELLS) |
+| Picking up and dropping stones | Heavy stone falling onto stone, in [SSE Rocks](https://archive.org/details/SSE_Library_ROCKS) |
+| Putting on clothes | R18-05 Put On and Take Off Coat, in [Foley Props 2](https://archive.org/details/Red_Library_Foley_Props_2) |
+| Putting on heavy clothes | R27-43 Metal Gear Rattles on Army, in [Foley Props 5](https://archive.org/details/Red_Library_Foley_Props_5) |
+| Eating | R15-28 Chewing Sounds, in [Voices Mixed](https://archive.org/details/Red_Library_Voices_Mixed) |
+| A trader's horn | R24-21 Haunting Boat Whistles, in [Bells Horns Whistles](https://archive.org/details/Red_Library_Bells_Horns_Whistles) |
+| A trader's boat | R05-51 Large Boat Motor Idling, in [Boats](https://archive.org/details/Red_Library_Boats) |
+| Coins | Coin return from pay telephone, in [SSE Communications](https://archive.org/details/SSE_Library_COMMUNICATIONS) |
+| Frogs | R01-47 Frog Ribbets, in [Animals Misc](https://archive.org/details/Red_Library_Animals_Misc) |
 
 Only the wind and the lantern are made from scratch.
 

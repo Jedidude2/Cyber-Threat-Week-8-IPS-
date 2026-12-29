@@ -1,6 +1,11 @@
 extends "res://workshop/build_scenes.gd"
 ## Draws the icons from the game's own models, with its own light and pen, into assets/icons.
 ## Run:  ./build.sh icons      (needs a picture, so no --headless)
+## or for a few of them:  godot --path game --script res://workshop/make_icons.gd -- rope axe
+##
+## Any script in workshop/build can add its own. Give it  static func icons() -> Dictionary  that looks like ICONS below.
+## The thing can be a name from things.gd, a list of parts like the ones there, or a scene such as "res://scenes/pieces/grill.tscn".
+## Parts that only an icon needs are models called icon_something in workshop/models.
 
 const Things := preload("res://workshop/things.gd")
 const FOLDER := "res://assets/icons/"
@@ -40,7 +45,9 @@ var _finish: ShaderMaterial
 func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute(FOLDER)
 	sky_turn = 0.0
+	find_parts()
 	make_paint()
+	ask(&"paint", [self])
 	# Dark things are lost at this size, so these are a shade brighter here.
 	for change: Array in [["iron", Color(0.92, 0.92, 0.92)], ["tyre", Color(3.2, 3.2, 3.3)], ["wood", Color(1.35, 1.3, 1.2)], ["rope", Color(1.2, 1.2, 1.15)]]:
 		(paint[change[0]] as ShaderMaterial).set_shader_parameter("tint", change[1])
@@ -49,9 +56,16 @@ func _initialize() -> void:
 
 func _run() -> void:
 	_set_up()
-	for title: String in ICONS:
-		var plan: Array = ICONS[title]
-		var thing := Things.make(self, plan[0])
+	var all := ICONS.duplicate()
+	for part in parts:
+		if part.get_script_method_list().any(func(m: Dictionary) -> bool: return m.name == &"icons"):
+			all.merge(part.call(&"icons"))
+	var only := OS.get_cmdline_user_args()
+	for title: String in all:
+		if not only.is_empty() and title not in only:
+			continue
+		var plan: Array = all[title]
+		var thing := _make(plan[0])
 		if plan.size() > 5:
 			thing.scale = plan[5]
 		_pen.set_shader_parameter("width", plan[4])
@@ -66,11 +80,21 @@ func _run() -> void:
 		picture.convert(Image.FORMAT_RGBA8)
 		picture.save_png(FOLDER + title + ".png")
 		thing.free()
-	print("icons drawn: ", ICONS.size())
+	print("icons drawn: ", all.size() if only.is_empty() else only.size())
 	quit()
 
 
+func _make(what: Variant) -> Node3D:
+	if what is String and (what as String).begins_with("res://"):
+		var scene: Node3D = (load(what) as PackedScene).instantiate()
+		for n: Node in scene.find_children("*", "", true, false) + [scene]:
+			n.set_script(null) # it only has to look like itself
+		return scene
+	return Things.make(self, what)
+
+
 func _set_up() -> void:
+	root.get_node(^"Weather").process_mode = Node.PROCESS_MODE_DISABLED # or it would put the sun back where it is at this hour
 	_room = SubViewport.new()
 	_room.size = Vector2i(BIG, BIG)
 	_room.own_world_3d = true
@@ -118,6 +142,8 @@ func _frame(thing: Node3D, turn: float, tilt: float, roll: float) -> void:
 	var b := Basis.from_euler(Vector3(deg_to_rad(-tilt), deg_to_rad(turn), 0)) * Basis(Vector3.BACK, deg_to_rad(roll))
 	var points := PackedVector3Array()
 	for m: MeshInstance3D in thing.find_children("*", "MeshInstance3D", true, false):
+		if not m.is_visible_in_tree():
+			continue
 		var to_room := m.global_transform
 		for p in m.mesh.get_faces():
 			points.append(b.inverse() * (to_room * p)) # as the camera sees it

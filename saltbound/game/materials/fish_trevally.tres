@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fish.gdshader" id="1_2duog"]
+[ext_resource type="Texture2D" path="res://assets/textures/net.webp" id="2_2dnxk"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish_trevally.webp" id="3_pf4s8"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2duog")
+shader_parameter/light_net = ExtResource("2_2dnxk")
+shader_parameter/net_strength = 1.0
+shader_parameter/picture = ExtResource("3_pf4s8")
+shader_parameter/metres = 1.05
+shader_parameter/sway = Vector4(0.004, -0.045, 0.11, 0.75)
+shader_parameter/flutter = 0.5
+shader_parameter/paddle = 0.1
+shader_parameter/shoulder = Vector3(0.07477, -0.0273, -0.23846)
+shader_parameter/hinge = Vector3(0, -0.0525, -0.4116)
+shader_parameter/opens = Vector2(0.6981317, 0.15707964)
+shader_parameter/wing = Vector2(0, 0)
+shader_parameter/shine = 0.6
+shader_parameter/silver = 0.85

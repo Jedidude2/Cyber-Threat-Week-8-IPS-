@@ -8,6 +8,7 @@ extends Control
 const POP_TIME := 2.4 ## seconds a "+2 Timber" stays up
 const GOLD := Color(0.98, 0.72, 0.26)
 const INK := Color(0.04, 0.05, 0.07)
+const ALWAYS: Array[StringName] = [&"timber", &"plastic", &"rope"] ## the goods at the top of the screen even when you have none
 
 @onready var sight: Sight = $Sight
 @onready var use_label: Label = $Use
@@ -17,6 +18,7 @@ const INK := Color(0.04, 0.05, 0.07)
 @onready var hurt: ColorRect = $Hurt
 @onready var health: Meter = $Meters/Health
 @onready var water: Meter = $Meters/Water
+@onready var food: Meter = $Meters/Food
 @onready var goods: Control = $Goods
 @onready var tools: Control = $Tools
 @onready var pops: Control = $Pops
@@ -33,7 +35,13 @@ var _until_goods := 0.0
 var _rows: Dictionary[StringName, Dictionary] = {} # the "+2 Timber" lines on show
 
 
+func _enter_tree() -> void:
+	if player: # it is set before this goes on screen
+		player.hud = self
+
+
 func _ready() -> void:
+	player.hud = self
 	player.looking_at.connect(_on_looking_at)
 	player.said.connect(say)
 	player.controls.device_changed.connect(_refresh)
@@ -59,6 +67,7 @@ func _process(delta: float) -> void:
 	under.visible = player.eyes_under
 	health.value = player.needs.health
 	water.value = player.needs.water
+	food.value = player.needs.food
 	sight.power = player.hands.hook.power
 	_hurt = move_toward(_hurt, 0.0, delta * 1.3)
 	var faint := 0.55 * (1.0 - smoothstep(10.0, 35.0, player.needs.health)) * (0.8 + 0.2 * sin(Time.get_ticks_msec() * 0.006))
@@ -83,7 +92,9 @@ func _process(delta: float) -> void:
 	if _thing and is_instance_valid(_thing) and not player.controls.in_list:
 		_show_use()
 	else:
-		use_label.visible = false
+		use_label.visible = player.carrying != null and not player.controls.in_list
+		if use_label.visible:
+			use_label.text = player.carrying.words(player)
 
 
 func say(text: String, seconds := 4.0) -> void:
@@ -115,10 +126,11 @@ func _show_use() -> void:
 
 
 func _show_goods() -> void:
-	for kind in Catalogue.GOODS:
-		var row := goods.get_node(String(kind).to_pascal_case())
+	for row: Control in goods.get_children():
+		var kind := StringName(row.name.to_snake_case())
 		var mine: int = player.pockets.goods.get(kind, 0)
 		var stored := player.pockets.have(kind) - mine
+		row.visible = mine + stored > 0 or kind in ALWAYS
 		(row.get_node("Mine") as Label).text = str(mine)
 		(row.get_node("Stored") as Label).text = "+%d" % stored if stored > 0 else ""
 
@@ -133,7 +145,7 @@ func _pop(key: StringName, kind: StringName, words: String, amount: int) -> void
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override("separation", 10)
 		var picture := TextureRect.new()
-		picture.texture = load("res://assets/icons/%s.png" % kind)
+		picture.texture = Catalogue.icon(kind)
 		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		picture.custom_minimum_size = Vector2(46, 46)
 		picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -151,7 +163,7 @@ func _pop(key: StringName, kind: StringName, words: String, amount: int) -> void
 
 func _show_tools() -> void:
 	for slot in tools.get_children():
-		var tool := StringName(slot.name.to_lower())
+		var tool := StringName(slot.name.to_snake_case())
 		(slot as Control).visible = player.hands.has(tool)
 		var box := (slot as PanelContainer).get_theme_stylebox("panel") as StyleBoxFlat
 		box.border_color = GOLD if player.hands.holding == tool else INK

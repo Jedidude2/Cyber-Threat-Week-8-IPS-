@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/clear.gdshader" id="1_u6eqm"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_u6eqm")
+shader_parameter/tint = Color(0.4, 0.66, 0.48, 1)
+shader_parameter/cover = 0.34
+shader_parameter/line = 1.0
+shader_parameter/drops = 0.1

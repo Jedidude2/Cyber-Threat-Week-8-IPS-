@@ -6,7 +6,7 @@ extends SceneTree
 func _init() -> void:
 	var s := {
 		"application/config/name": "Saltbound",
-		"application/config/version": "0.2.0",
+		"application/config/version": "0.3.0",
 		"application/config/description": "A game about living at sea.",
 		"application/run/main_scene": "res://scenes/world.tscn",
 		"application/config/icon": "res://assets/icon.png",
@@ -16,6 +16,7 @@ func _init() -> void:
 		"application/run/max_fps": 0,
 		"autoload/Sea": "*res://scripts/sea.gd",
 		"autoload/Settings": "*res://scripts/settings.gd",
+		"autoload/Weather": "*res://scripts/weather.gd",
 		"display/window/size/viewport_width": 1920,
 		"display/window/size/viewport_height": 1080,
 		"display/window/size/mode": 2,
@@ -41,12 +42,24 @@ func _init() -> void:
 		"layer_names/3d_physics/layer_3": "players",
 		"layer_names/3d_physics/layer_4": "things to use",
 		"layer_names/3d_physics/layer_5": "ground",
+		"layer_names/3d_physics/layer_6": "loose things",
+		"layer_names/3d_render/layer_1": "world",
+		"layer_names/3d_render/layer_11": "only player 1 sees",
+		"layer_names/3d_render/layer_12": "only player 2 sees",
+		"layer_names/3d_render/layer_13": "body of player 1",
+		"layer_names/3d_render/layer_14": "body of player 2",
 		"shader_globals/sea_waves_a": {"type": "mat4", "value": Projection.IDENTITY},
 		"shader_globals/sea_waves_b": {"type": "mat4", "value": Projection.IDENTITY},
-		"shader_globals/sea_shelter": {"type": "vec4", "value": Vector4(-24, -44, 30, 95)},
-		"shader_globals/sea_shelter_floor": {"type": "float", "value": 0.16},
-		"shader_globals/sun_direction": {"type": "vec3", "value": Vector3(0.5, 0.5, 0.5)},
+		"shader_globals/sea_shelters": {"type": "mat4", "value": Projection.IDENTITY},
+		"shader_globals/sea_shelter_least": {"type": "vec4", "value": Vector4(1, 1, 1, 1)},
 	}
+	# What scripts/weather.gd tells every kind of paint about the hour. These values only count until it starts.
+	for part: String in ["sun_direction", "light_above", "light_below", "light_under", "light_sun", "sun_at", "moon_at", "sky_top", "sky_middle", "sky_low", "sky_haze",
+			"cloud_lit", "cloud_dark", "sea_tint", "sea_shoal"]:
+		s["shader_globals/" + part] = {"type": "vec3", "value": Vector3(0.5, 0.5, 0.5)}
+	for part: String in ["night", "sky_glow", "cloud_glow", "cloud_grow", "cloud_turn", "storm_at", "bolt", "squall", "sea_mirror", "sea_glint", "wind"]:
+		s["shader_globals/" + part] = {"type": "vec4", "value": Vector4.ZERO}
+	s["shader_globals/flat_light"] = {"type": "float", "value": 0.0}
 	for key: String in s:
 		ProjectSettings.set_setting(key, s[key])
 
@@ -63,10 +76,13 @@ func _init() -> void:
 	action("aim", [mouse(MOUSE_BUTTON_RIGHT), key_event(KEY_R), trigger(JOY_AXIS_TRIGGER_LEFT)])
 	action("bag", [key_event(KEY_TAB), key_event(KEY_I), pad(JOY_BUTTON_Y)])
 	action("build", [key_event(KEY_B), pad(JOY_BUTTON_DPAD_UP)])
+	action("book", [key_event(KEY_J), pad(JOY_BUTTON_DPAD_LEFT)])
+	action("torch", [key_event(KEY_T), pad(JOY_BUTTON_DPAD_DOWN)])
+	action("heal", [key_event(KEY_H), pad(JOY_BUTTON_DPAD_RIGHT)])
 	action("next_tool", [mouse(MOUSE_BUTTON_WHEEL_DOWN), key_event(KEY_X), pad(JOY_BUTTON_RIGHT_SHOULDER)])
 	action("last_tool", [mouse(MOUSE_BUTTON_WHEEL_UP), key_event(KEY_Z), pad(JOY_BUTTON_LEFT_SHOULDER)])
-	action("tool_1", [key_event(KEY_1)])
-	action("tool_2", [key_event(KEY_2)])
+	for n in 9:
+		action("tool_%d" % (n + 1), [key_event((KEY_1 + n) as Key)])
 	action("pause", [key_event(KEY_ESCAPE), key_event(KEY_P), pad(JOY_BUTTON_START)])
 	# Menus. Godot has no controller button for these two until you choose one. MenuPad does the moving about.
 	action("ui_accept", [menu_key(KEY_ENTER), menu_key(KEY_KP_ENTER), menu_key(KEY_SPACE), pad(JOY_BUTTON_A)])

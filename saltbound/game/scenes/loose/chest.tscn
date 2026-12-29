@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chest.gd" id="1_wd686"]
+[ext_resource type="Material" path="res://materials/chest.tres" id="2_mptsi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/chest_box.obj" id="3_el673"]
+[ext_resource type="ArrayMesh" path="res://assets/models/chest_lid.obj" id="4_b3d41"]
+[ext_resource type="Material" path="res://materials/gold.tres" id="5_q4jap"]
+[ext_resource type="ArrayMesh" path="res://assets/models/coin_heap.obj" id="6_hlycx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wlgps"]
+size = Vector3(0.6, 0.385, 0.33)
+
+[node name="Chest" type="RigidBody3D" unique_id=767790472]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_wd686")
+kind = &"chest"
+title = "chest"
+size = Vector3(0.6, 0.385, 0.33)
+density = 1.35
+slows = 0.35
+precious = true
+
+[node name="Box" type="MeshInstance3D" parent="." unique_id=709847408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1925, 0)
+material_override = ExtResource("2_mptsi")
+mesh = ExtResource("3_el673")
+
+[node name="Lid" type="Node3D" parent="." unique_id=1953551719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0682, -0.1594)
+
+[node name="Top" type="MeshInstance3D" parent="Lid" unique_id=850090536]
+material_override = ExtResource("2_mptsi")
+mesh = ExtResource("4_b3d41")
+
+[node name="Coins" type="MeshInstance3D" parent="." unique_id=1220144591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0175, 0)
+material_override = ExtResource("5_q4jap")
+mesh = ExtResource("6_hlycx")
+
+[node name="Bed" type="Node3D" parent="." unique_id=1131688672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0775, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1569210232]
+shape = SubResource("BoxShape3D_wlgps")

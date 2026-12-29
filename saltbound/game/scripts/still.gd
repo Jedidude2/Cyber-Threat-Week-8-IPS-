@@ -18,7 +18,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if full < _water.size():
-		full = minf(full + delta / every, _water.size())
+		full = minf(full + delta / every * (1.0 + 6.0 * Weather.rain_at(global_position.x, global_position.z)), _water.size()) # rain fills it in no time
 		_show()
 		_until_drip -= delta
 		if _until_drip <= 0.0:

@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fish.gdshader" id="1_8dvg0"]
+[ext_resource type="Texture2D" path="res://assets/textures/net.webp" id="2_yxbc8"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish_lionfish.webp" id="3_y1w6e"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8dvg0")
+shader_parameter/light_net = ExtResource("2_yxbc8")
+shader_parameter/net_strength = 1.0
+shader_parameter/picture = ExtResource("3_y1w6e")
+shader_parameter/metres = 0.34
+shader_parameter/sway = Vector4(0.006, -0.02, 0.055, 0.7)
+shader_parameter/flutter = 1.5
+shader_parameter/paddle = 0.35
+shader_parameter/shoulder = Vector3(0.02468, -0.00952, -0.09894)
+shader_parameter/hinge = Vector3(0, -0.017, -0.14212)
+shader_parameter/opens = Vector2(0.80285144, 0.17453292)
+shader_parameter/wing = Vector2(0, 0)
+shader_parameter/shine = 0.15
+shader_parameter/silver = 0.0

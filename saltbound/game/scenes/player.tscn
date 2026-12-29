@@ -1,175 +1,674 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/player.gd" id="1_wnwbv"]
-[ext_resource type="Script" path="res://scripts/player_input.gd" id="2_gl8cc"]
-[ext_resource type="Script" path="res://scripts/player_sounds.gd" id="3_487ah"]
-[ext_resource type="Script" path="res://scripts/pockets.gd" id="4_md1ol"]
-[ext_resource type="Script" path="res://scripts/needs.gd" id="5_bj30b"]
-[ext_resource type="Script" path="res://scripts/builder.gd" id="6_jc3p3"]
-[ext_resource type="Script" path="res://scripts/goals.gd" id="7_hax0n"]
-[ext_resource type="Script" path="res://scripts/hands.gd" id="8_t4otl"]
-[ext_resource type="Material" path="res://materials/scuffed_held.tres" id="9_j2b1d"]
-[ext_resource type="ArrayMesh" path="res://assets/models/glove_right.obj" id="10_cs1tg"]
-[ext_resource type="Material" path="res://materials/fabric_held.tres" id="11_2dvfe"]
-[ext_resource type="ArrayMesh" path="res://assets/models/sleeve_right.obj" id="12_giy8y"]
-[ext_resource type="Material" path="res://materials/iron_held.tres" id="13_fdfoy"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hook_iron.obj" id="14_hhpqf"]
-[ext_resource type="Material" path="res://materials/rope_held.tres" id="15_g5jhy"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hook_rope.obj" id="16_holxr"]
-[ext_resource type="Material" path="res://materials/wood_held.tres" id="17_mx1m4"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_wood.obj" id="18_4gjji"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_iron.obj" id="19_u2ulf"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_rope.obj" id="20_6e8lb"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hammer_wood.obj" id="21_2gdjj"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hammer_iron.obj" id="22_sc3ue"]
-[ext_resource type="ArrayMesh" path="res://assets/models/glove_left.obj" id="23_lxlsd"]
-[ext_resource type="ArrayMesh" path="res://assets/models/sleeve_left.obj" id="24_ha2mi"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rope_coil.obj" id="25_apa73"]
-[ext_resource type="Script" path="res://scripts/hook_tool.gd" id="26_74r1k"]
-[ext_resource type="Material" path="res://materials/iron.tres" id="27_8svfe"]
-[ext_resource type="Material" path="res://materials/rope.tres" id="28_2a3c5"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="29_42b1b"]
-[ext_resource type="Script" path="res://scripts/rope_line.gd" id="30_h7ic4"]
-[ext_resource type="Script" path="res://scripts/spear_tool.gd" id="31_au7lq"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_j2b1d"]
+[ext_resource type="Script" path="res://scripts/player_input.gd" id="2_cs1tg"]
+[ext_resource type="Script" path="res://scripts/player_sounds.gd" id="3_2dvfe"]
+[ext_resource type="Script" path="res://scripts/pockets.gd" id="4_giy8y"]
+[ext_resource type="Script" path="res://scripts/needs.gd" id="5_fdfoy"]
+[ext_resource type="Script" path="res://scripts/builder.gd" id="6_hhpqf"]
+[ext_resource type="Script" path="res://scripts/goals.gd" id="7_g5jhy"]
+[ext_resource type="Script" path="res://scripts/outfit.gd" id="8_holxr"]
+[ext_resource type="Script" path="res://scripts/hands.gd" id="9_mx1m4"]
+[ext_resource type="Material" path="res://materials/iron_held.tres" id="10_4gjji"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hook_iron.obj" id="11_u2ulf"]
+[ext_resource type="Material" path="res://materials/rope_held.tres" id="12_6e8lb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hook_rope.obj" id="13_2gdjj"]
+[ext_resource type="Material" path="res://materials/wood_held.tres" id="14_sc3ue"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_wood.obj" id="15_lxlsd"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_iron.obj" id="16_ha2mi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_rope.obj" id="17_apa73"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hammer_wood.obj" id="18_74r1k"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hammer_iron.obj" id="19_8svfe"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rope_coil.obj" id="20_2a3c5"]
+[ext_resource type="Script" path="res://scripts/arm.gd" id="21_42b1b"]
+[ext_resource type="Material" path="res://materials/arm_skin_held.tres" id="22_h7ic4"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_tips.res" id="23_au7lq"]
+[ext_resource type="Skin" path="res://scenes/people/arm_bones.res" id="24_nubpm"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_palm.res" id="25_ua5cf"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_fore.res" id="26_51ujp"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_skin_elbow.res" id="27_tk41t"]
+[ext_resource type="Material" path="res://materials/arm_gear_held.tres" id="28_fuw3a"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_work_gloves.res" id="29_8txt3"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_work_shirt.res" id="30_2w11d"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_watch.res" id="31_770dr"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/arm_cord.res" id="32_8f1cb"]
+[ext_resource type="Script" path="res://scripts/hook_tool.gd" id="33_vdulj"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="34_vau08"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="35_qsb7e"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="36_qjsmb"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="37_mwp2n"]
+[ext_resource type="Script" path="res://scripts/spear_tool.gd" id="38_0yhus"]
+[ext_resource type="Script" path="res://scripts/feel.gd" id="39_jlll7"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nubpm"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qk6i7"]
 radius = 0.3
 height = 1.75
 
-[sub_resource type="MultiMesh" id="MultiMesh_ua5cf"]
-mesh = ExtResource("29_42b1b")
+[sub_resource type="MultiMesh" id="MultiMesh_6c3st"]
+mesh = ExtResource("36_qjsmb")
 
-[node name="Player" type="CharacterBody3D" unique_id=916926203 groups=["players"]]
+[sub_resource type="MultiMesh" id="MultiMesh_1da1t"]
+mesh = ExtResource("36_qjsmb")
+
+[sub_resource type="MultiMesh" id="MultiMesh_p21yu"]
+mesh = ExtResource("36_qjsmb")
+
+[node name="Player" type="CharacterBody3D" unique_id=1414290435 groups=["players"]]
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("1_wnwbv")
+script = ExtResource("1_j2b1d")
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=175779594]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1366993065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
-shape = SubResource("CapsuleShape3D_nubpm")
+shape = SubResource("CapsuleShape3D_qk6i7")
 
-[node name="Controls" type="Node" parent="." unique_id=360036408]
-script = ExtResource("2_gl8cc")
+[node name="Controls" type="Node" parent="." unique_id=1022153853]
+script = ExtResource("2_cs1tg")
 
-[node name="Sounds" type="Node" parent="." unique_id=2118458755]
-script = ExtResource("3_487ah")
+[node name="Sounds" type="Node" parent="." unique_id=1840517364]
+script = ExtResource("3_2dvfe")
 
-[node name="Pockets" type="Node" parent="." unique_id=1290798844]
-script = ExtResource("4_md1ol")
+[node name="Pockets" type="Node" parent="." unique_id=662286861]
+script = ExtResource("4_giy8y")
 
-[node name="Needs" type="Node" parent="." unique_id=516564338]
-script = ExtResource("5_bj30b")
+[node name="Needs" type="Node" parent="." unique_id=553075814]
+script = ExtResource("5_fdfoy")
 
-[node name="Builder" type="Node" parent="." unique_id=935700778]
-script = ExtResource("6_jc3p3")
+[node name="Builder" type="Node" parent="." unique_id=2106688079]
+script = ExtResource("6_hhpqf")
 
-[node name="Goals" type="Node" parent="." unique_id=1302008622]
-script = ExtResource("7_hax0n")
+[node name="Goals" type="Node" parent="." unique_id=1678245778]
+script = ExtResource("7_g5jhy")
 
-[node name="Camera" type="Camera3D" parent="." unique_id=1569607252]
+[node name="Outfit" type="Node" parent="." unique_id=1509767878]
+script = ExtResource("8_holxr")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1786414171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
 current = true
 fov = 68.0
 
-[node name="UseRay" type="RayCast3D" parent="Camera" unique_id=1323248509]
+[node name="UseRay" type="RayCast3D" parent="Camera" unique_id=1172447247]
 target_position = Vector3(0, 0, -2.6)
 collision_mask = 11
 collide_with_areas = true
 
-[node name="Hands" type="Node3D" parent="Camera" unique_id=761905620]
-script = ExtResource("8_t4otl")
+[node name="Hands" type="Node3D" parent="Camera" unique_id=1179295092]
+script = ExtResource("9_mx1m4")
 
-[node name="Right" type="Node3D" parent="Camera/Hands" unique_id=630254398]
+[node name="Right" type="Node3D" parent="Camera/Hands" unique_id=897907165]
 
-[node name="Glove" type="MeshInstance3D" parent="Camera/Hands/Right" unique_id=2059491005]
-material_override = ExtResource("9_j2b1d")
-cast_shadow = 0
-mesh = ExtResource("10_cs1tg")
-
-[node name="Sleeve" type="MeshInstance3D" parent="Camera/Hands/Right" unique_id=314474279]
-material_override = ExtResource("11_2dvfe")
-cast_shadow = 0
-mesh = ExtResource("12_giy8y")
-
-[node name="HookInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1028508585]
+[node name="HookInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=777648195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.085)
 
-[node name="HookIron" type="MeshInstance3D" parent="Camera/Hands/Right/HookInHand" unique_id=2011165260]
-material_override = ExtResource("13_fdfoy")
+[node name="HookIron" type="MeshInstance3D" parent="Camera/Hands/Right/HookInHand" unique_id=1843242844]
+material_override = ExtResource("10_4gjji")
 cast_shadow = 0
-mesh = ExtResource("14_hhpqf")
+mesh = ExtResource("11_u2ulf")
 
-[node name="HookRope" type="MeshInstance3D" parent="Camera/Hands/Right/HookInHand" unique_id=1376924113]
-material_override = ExtResource("15_g5jhy")
+[node name="HookRope" type="MeshInstance3D" parent="Camera/Hands/Right/HookInHand" unique_id=2021941370]
+material_override = ExtResource("12_6e8lb")
 cast_shadow = 0
-mesh = ExtResource("16_holxr")
+mesh = ExtResource("13_2gdjj")
 
-[node name="SpearInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1707300726]
+[node name="SpearInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=821213066]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
 
-[node name="SpearWood" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=1911602114]
-material_override = ExtResource("17_mx1m4")
+[node name="SpearWood" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=512511855]
+material_override = ExtResource("14_sc3ue")
 cast_shadow = 0
-mesh = ExtResource("18_4gjji")
+mesh = ExtResource("15_lxlsd")
 
-[node name="SpearIron" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=1323238287]
-material_override = ExtResource("13_fdfoy")
+[node name="SpearIron" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=336526675]
+material_override = ExtResource("10_4gjji")
 cast_shadow = 0
-mesh = ExtResource("19_u2ulf")
+mesh = ExtResource("16_ha2mi")
 
-[node name="SpearRope" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=872316226]
-material_override = ExtResource("15_g5jhy")
+[node name="SpearRope" type="MeshInstance3D" parent="Camera/Hands/Right/SpearInHand" unique_id=1013886056]
+material_override = ExtResource("12_6e8lb")
 cast_shadow = 0
-mesh = ExtResource("20_6e8lb")
+mesh = ExtResource("17_apa73")
 
-[node name="HammerInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1940847496]
+[node name="HammerInHand" type="Node3D" parent="Camera/Hands/Right" unique_id=1519097932]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, -0.03)
 
-[node name="HammerWood" type="MeshInstance3D" parent="Camera/Hands/Right/HammerInHand" unique_id=577330750]
-material_override = ExtResource("17_mx1m4")
+[node name="HammerWood" type="MeshInstance3D" parent="Camera/Hands/Right/HammerInHand" unique_id=1961868901]
+material_override = ExtResource("14_sc3ue")
 cast_shadow = 0
-mesh = ExtResource("21_2gdjj")
+mesh = ExtResource("18_74r1k")
 
-[node name="HammerIron" type="MeshInstance3D" parent="Camera/Hands/Right/HammerInHand" unique_id=1234846688]
-material_override = ExtResource("13_fdfoy")
+[node name="HammerIron" type="MeshInstance3D" parent="Camera/Hands/Right/HammerInHand" unique_id=496567509]
+material_override = ExtResource("10_4gjji")
 cast_shadow = 0
-mesh = ExtResource("22_sc3ue")
+mesh = ExtResource("19_8svfe")
 
-[node name="Left" type="Node3D" parent="Camera/Hands" unique_id=1559713090]
+[node name="Left" type="Node3D" parent="Camera/Hands" unique_id=2090852380]
 
-[node name="Glove" type="MeshInstance3D" parent="Camera/Hands/Left" unique_id=364916365]
-material_override = ExtResource("9_j2b1d")
-cast_shadow = 0
-mesh = ExtResource("23_lxlsd")
-
-[node name="Sleeve" type="MeshInstance3D" parent="Camera/Hands/Left" unique_id=495351424]
-material_override = ExtResource("11_2dvfe")
-cast_shadow = 0
-mesh = ExtResource("24_ha2mi")
-
-[node name="Coil" type="MeshInstance3D" parent="Camera/Hands/Left" unique_id=1098881236]
+[node name="HookInHand" type="Node3D" parent="Camera/Hands/Left" unique_id=1371908600]
 transform = Transform3D(-2.7101061e-08, 0.62, 0, -0.62, -2.7101061e-08, 0, 0, 0, 0.62, 0, -0.105, 0)
-material_override = ExtResource("15_g5jhy")
+
+[node name="Coil" type="MeshInstance3D" parent="Camera/Hands/Left/HookInHand" unique_id=1755798610]
+material_override = ExtResource("12_6e8lb")
 cast_shadow = 0
-mesh = ExtResource("25_apa73")
+mesh = ExtResource("20_2a3c5")
 
-[node name="Hook" type="Node3D" parent="Camera/Hands" unique_id=1949341729]
-script = ExtResource("26_74r1k")
+[node name="RightArm" type="Node3D" parent="Camera/Hands" unique_id=1755682855]
+script = ExtResource("21_42b1b")
+grips = {
+"cradle": [Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.002, -0.022, 0.066), Array[Quaternion]([Quaternion(-0.03270007, 0.06131013, 0.018460039, 0.99741215), Quaternion(-0.016120061, 0.06602025, 0.01575006, 0.99756384), Quaternion(-0.012089996, 0.04952998, 0.011809995, 0.9986296), Quaternion(-0.0016900072, 0.087140374, 0.0008400036, 0.9961943), Quaternion(-0.0013500055, 0.06974028, 0.0006700027, 0.9975641), Quaternion(-0.0010199997, 0.05231999, 0.0004999999, 0.99862975), Quaternion(0.021550018, 0.10468009, -0.0135000115, 0.99418086), Quaternion(-0.0032999904, 0.078029774, -0.0075299786, 0.9969171), Quaternion(-0.0021999988, 0.052049972, -0.0050199977, 0.9986295), Quaternion(0.12101978, 0.09294984, -0.048289914, 0.98710823), Quaternion(0.012690063, 0.075360365, -0.041900206, 0.9961949), Quaternion(0.007619998, 0.045249987, -0.025159994, 0.99862975), Quaternion(0.043610025, -0.043840025, -0.04059002, 0.9972606), Quaternion(-0.032550026, -0.002240002, 0.01239001, 0.99939084), Quaternion(-0.048809983, -0.0033599988, 0.018579993, 0.9986296)])],
+"fist": [Transform3D(0.9702975, 0.23472986, -0.058520608, -5.8338046e-06, 0.24192852, 0.97029406, 0.24191478, -0.94147354, 0.23474401, 0.02328, 0.0815, 0.02675), Array[Quaternion]([Quaternion(-0.097589985, 0.21578997, 0.053439993, 0.9700799), Quaternion(-0.15593009, 0.63860035, 0.15232009, 0.7380204), Quaternion(-0.0077399933, 0.031689975, 0.0075599933, 0.9994392), Quaternion(-0.016820002, 0.42639005, 0.0023000003, 0.90438014), Quaternion(-0.012420047, 0.63997245, 0.0061400235, 0.76827294), Quaternion(-0.008020013, 0.4132107, 0.0039600064, 0.9105915), Quaternion(0.026900042, 0.5371708, -0.03467005, 0.8423313), Quaternion(-0.026020046, 0.61621106, -0.05947011, 0.78490144), Quaternion(-0.006250003, 0.14796008, -0.014280006, 0.9888705), Quaternion(0.24720132, 0.59230316, -0.20185108, 0.739814), Quaternion(0.085550144, 0.50812083, -0.28249046, 0.8091314), Quaternion(0.014990045, 0.08905027, -0.049510147, 0.99468297), Quaternion(0.1053699, 0.027939973, 0.21809979, 0.96981907), Quaternion(-0.25257012, -0.017390007, 0.096170045, 0.96263045), Quaternion(-0.33263117, -0.02290008, 0.12665044, 0.93423325)])],
+"hold_0": [Transform3D(0.97029346, 0.24060562, -0.025289342, -1.8551946e-06, 0.10453862, 0.99452084, 0.241931, -0.96497697, 0.101433635, 0.03586, 0.07757, 0.01734), Array[Quaternion]([Quaternion(-0.14023022, 0.39447063, 0.08718014, 0.9039514), Quaternion(-0.09887, 0.40493, 0.09659, 0.90384), Quaternion(-0.038839865, 0.15904945, 0.03793987, 0.9857766), Quaternion(-0.017839937, 0.48604828, 0.002299992, 0.8737469), Quaternion(-0.0077699907, 0.40014952, 0.0038399952, 0.91640896), Quaternion(-0.007859983, 0.4046991, 0.0038799911, 0.9144079), Quaternion(0.025380077, 0.56113166, -0.035570104, 0.8265724), Quaternion(-0.014639993, 0.34657982, -0.033449985, 0.93730956), Quaternion(-0.011670036, 0.27636087, -0.026670082, 0.96061295), Quaternion(0.24684048, 0.543621, -0.18659036, 0.7802115), Quaternion(0.052610237, 0.3124714, -0.17372079, 0.93242425), Quaternion(0.0062000155, 0.036830094, -0.020480052, 0.9990925), Quaternion(0.16000034, 0.14039029, 0.26185057, 0.94134206), Quaternion(-0.26104897, -0.017969929, 0.09939961, 0.96002626), Quaternion(-0.39031893, -0.026879925, 0.14861959, 0.9082075)])],
+"hold_1": [Transform3D(0.9902679, 0.1290424, -0.0521311, -5.4836273e-06, 0.37460935, 0.92718273, 0.13917468, -0.91815895, 0.3709643, 0.03467, 0.07788, 0.03665), Array[Quaternion]([Quaternion(-0.09380004, 0.20028007, 0.050490018, 0.97393036), Quaternion(-0.111810334, 0.45794138, 0.109230325, 0.8751326), Quaternion(-0.04371999, 0.17904995, 0.042709988, 0.98193973), Quaternion(-0.015850013, 0.3715103, 0.0022900018, 0.9282908), Quaternion(-0.008459979, 0.4359989, 0.00417999, 0.89989775), Quaternion(-0.0080599785, 0.4154589, 0.00397999, 0.9095676), Quaternion(0.02833015, 0.5138027, -0.03379018, 0.85677445), Quaternion(-0.01475001, 0.34932023, -0.03371002, 0.93628067), Quaternion(-0.012379997, 0.29323995, -0.028299993, 0.95553976), Quaternion(0.24715912, 0.569478, -0.1946993, 0.7594073), Quaternion(0.03236011, 0.19220068, -0.10686037, 0.9749834), Quaternion(0.02898002, 0.17211013, -0.095690064, 0.9799907), Quaternion(0.15199974, 0.050369915, 0.3021395, 0.9397184), Quaternion(-0.23071912, -0.015889939, 0.08784966, 0.9689163), Quaternion(-0.21108015, -0.0145300105, 0.08037006, 0.9740507)])],
+"hold_2": [Transform3D(0.9993906, 0.027503315, -0.021493934, 4.3576583e-06, 0.6156697, 0.78800434, 0.034905896, -0.7875243, 0.61529434, 0.04233, 0.05201, 0.04214), Array[Quaternion]([Quaternion(-0.10435994, 0.24365985, 0.058729965, 0.9624394), Quaternion(-0.115980014, 0.47500005, 0.11330002, 0.86492014), Quaternion(-0.054450113, 0.22300045, 0.05319011, 0.971842), Quaternion(-0.01752002, 0.46698058, 0.0023000028, 0.8840911), Quaternion(-0.007599975, 0.3915287, 0.0037499873, 0.9201269), Quaternion(-0.0076299952, 0.39327976, 0.0037699977, 0.9193795), Quaternion(0.017219923, 0.677307, -0.039699826, 0.7344268), Quaternion(-0.0058699735, 0.13891937, -0.01340994, 0.9901955), Quaternion(-0.012329987, 0.29207966, -0.02818997, 0.955899), Quaternion(0.2450101, 0.6776502, -0.22843008, 0.6546602), Quaternion(0.023420036, 0.13907021, -0.07732012, 0.9869816), Quaternion(0.004410003, 0.026210016, -0.014570008, 0.99954057), Quaternion(0.13866949, 0.098599635, 0.2139292, 0.96191645), Quaternion(-0.25729045, -0.017720032, 0.09797018, 0.9611917), Quaternion(-0.28921062, -0.019910043, 0.11012024, 0.950702)])],
+"open": [Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0.002, 0.06), Array[Quaternion]([Quaternion(1.0000026e-05, -0.035530094, -0.005650015, 0.99935263), Quaternion(0.0201401, -0.08248041, -0.019670099, 0.996195), Quaternion(0.012089996, -0.04952998, -0.011809995, 0.9986296), Quaternion(0.00050999864, -0.026169932, -0.00024999934, 0.9996574), Quaternion(0.002030005, -0.10450025, -0.0010000024, 0.9945224), Quaternion(0.0013500055, -0.06974028, -0.0006700027, 0.9975641), Quaternion(0.017619919, -0.017059924, -0.0027199876, 0.9996955), Quaternion(0.0043900097, -0.10395024, 0.010030022, 0.9945223), Quaternion(0.0029300123, -0.06937029, 0.0067000277, 0.9975642), Quaternion(0.08585039, -0.015010068, -0.0010000046, 0.99619454), Quaternion(-0.007619998, -0.045249987, 0.025159994, 0.99862975), Quaternion(-0.006349988, -0.037719928, 0.02096996, 0.9990481), Quaternion(0.028890058, -0.028970059, -0.027580056, 0.99878204), Quaternion(0.032550026, 0.002240002, -0.01239001, 0.99939084), Quaternion(0.032550026, 0.002240002, -0.01239001, 0.99939084)])],
+"pinch": [Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06363, -0.01395, 0.09719), Array[Quaternion]([Quaternion(-0.1297408, 0.31227192, 0.07105044, 0.9384058), Quaternion(-0.086560436, 0.35452178, 0.084560424, 0.92718464), Quaternion(-0.032159943, 0.13170975, 0.031419944, 0.99026823), Quaternion(-0.025539905, 0.43790838, 0.0003999985, 0.89865667), Quaternion(-0.008510025, 0.4382713, 0.0042000124, 0.8987927), Quaternion(-0.004689975, 0.24186873, 0.0023199879, 0.97029495), Quaternion(0.011629979, 0.5142891, -0.03904993, 0.85664845), Quaternion(-0.019719938, 0.46688855, -0.045059863, 0.88294727), Quaternion(-0.011580019, 0.27412045, -0.026460044, 0.96126163), Quaternion(0.21626031, 0.49652073, -0.19030027, 0.8188312), Quaternion(0.06382018, 0.37906107, -0.2107406, 0.89879256), Quaternion(0.040130083, 0.23834048, -0.13251027, 0.961262), Quaternion(-0.023480032, 0.055580076, 0.25773033, 0.96433127), Quaternion(-0.19415013, -0.013370009, 0.073930055, 0.9780907), Quaternion(0.050310206, 0.003460014, -0.019150078, 0.99854404)])],
+"rest": [Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0.002, 0.06), Array[Quaternion]([Quaternion(-0.040850036, 0.09432009, 0.025720024, 0.99437094), Quaternion(-0.040129896, 0.16433957, 0.039199896, 0.98480743), Quaternion(-0.024150059, 0.09892024, 0.023600057, 0.9945224), Quaternion(-0.0031999857, 0.16500928, 0.001579993, 0.9862856), Quaternion(-0.0041999826, 0.21638912, 0.0020699915, 0.97629607), Quaternion(-0.0023599914, 0.12183955, 0.0011699956, 0.9925463), Quaternion(0.025780039, 0.21652034, -0.021470033, 0.9757015), Quaternion(-0.010159959, 0.24058904, -0.023219906, 0.9702961), Quaternion(-0.005839987, 0.13840969, -0.01335997, 0.99026775), Quaternion(0.15417029, 0.20118035, -0.09094016, 0.96306175), Quaternion(0.03521985, 0.2091891, -0.1162995, 0.97029585), Quaternion(0.020259961, 0.120339766, -0.06690987, 0.9902681), Quaternion(-0.036949992, 0.07091998, 0.06259999, 0.9948298), Quaternion(-0.06506024, -0.0044800173, 0.024770094, 0.99756384), Quaternion(-0.09749014, -0.0067100096, 0.03712005, 0.99452144)])],
+"thick": [Transform3D(0.9902682, 0.13378096, -0.03836177, 9.0152025e-07, 0.27563584, 0.9612621, 0.13917243, -0.9519073, 0.27295327, 0.05315, 0.08267, 0.03141), Array[Quaternion]([Quaternion(-0.08580999, 0.16768998, 0.044269998, 0.9810999), Quaternion(-0.053230163, 0.21802068, 0.05200016, 0.97310305), Quaternion(-0.023210036, 0.095070146, 0.022680035, 0.99494153), Quaternion(-0.014570028, 0.30229056, 0.0022600044, 0.9531018), Quaternion(-0.003319996, 0.17079979, 0.001639998, 0.9852988), Quaternion(-0.0039500003, 0.20362003, 0.0019500002, 0.97904015), Quaternion(0.03593, 0.37619, -0.0284, 0.92541), Quaternion(-0.003489999, 0.082539976, -0.007969998, 0.9965498), Quaternion(-0.0064299726, 0.15228935, -0.014699937, 0.9882058), Quaternion(0.23965065, 0.38652107, -0.13692038, 0.8800124), Quaternion(0.013840018, 0.0822001, -0.04570006, 0.9954713), Quaternion(0.0051500257, 0.030570153, -0.016990086, 0.999375), Quaternion(0.13216048, 0.22474083, 0.18247066, 0.94801354), Quaternion(-0.11998986, -0.008259989, 0.045689944, 0.9916888), Quaternion(-0.1357095, -0.009339966, 0.05166981, 0.98935634)])]
+}
+fore = Vector3(0.058034804, 0.09713518, 0.9935777)
+upper = Vector3(-0.15385033, 0.30863515, 0.9386556)
+fingers = PackedStringArray("Index1", "Index2", "Index3", "Middle1", "Middle2", "Middle3", "Ring1", "Ring2", "Ring3", "Little1", "Little2", "Little3", "Thumb1", "Thumb2", "Thumb3")
 
-[node name="Head" type="Node3D" parent="Camera/Hands/Hook" unique_id=878952359]
+[node name="Bones" type="Skeleton3D" parent="Camera/Hands/RightArm" unique_id=907873726]
+bones/0/name = "UpperArm"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028852383, 0.10770558, 0.49045548)
+bones/0/enabled = true
+bones/0/position = Vector3(-0.028852383, 0.10770558, 0.49045548)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/name = "Forearm"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042392623, -0.08504274, -0.25864145)
+bones/1/enabled = true
+bones/1/position = Vector3(0.042392623, -0.08504274, -0.25864145)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/1/scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/name = "Hand"
+bones/2/parent = 1
+bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013540241, -0.022662843, -0.23181403)
+bones/2/enabled = true
+bones/2/position = Vector3(-0.013540241, -0.022662843, -0.23181403)
+bones/2/rotation = Quaternion(0, 0, 0, 1)
+bones/2/scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/name = "Thumb1"
+bones/3/parent = 2
+bones/3/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01503522, 0.020330798, -0.023211326)
+bones/3/enabled = true
+bones/3/position = Vector3(-0.01503522, 0.020330798, -0.023211326)
+bones/3/rotation = Quaternion(0, 0, 0, 1)
+bones/3/scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/name = "Thumb2"
+bones/4/parent = 3
+bones/4/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020762902, 0.028075865, -0.032053754)
+bones/4/enabled = true
+bones/4/position = Vector3(-0.020762902, 0.028075865, -0.032053754)
+bones/4/rotation = Quaternion(0, 0, 0, 1)
+bones/4/scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/name = "Thumb3"
+bones/5/parent = 4
+bones/5/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010989435, 0.01257605, -0.02943548)
+bones/5/enabled = true
+bones/5/position = Vector3(-0.010989435, 0.01257605, -0.02943548)
+bones/5/rotation = Quaternion(0, 0, 0, 1)
+bones/5/scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/name = "Index1"
+bones/6/parent = 2
+bones/6/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0032172939, 0.030409304, -0.08810238)
+bones/6/enabled = true
+bones/6/position = Vector3(-0.0032172939, 0.030409304, -0.08810238)
+bones/6/rotation = Quaternion(0, 0, 0, 1)
+bones/6/scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/name = "Index2"
+bones/7/parent = 6
+bones/7/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008765809, 0.008809301, -0.04207231)
+bones/7/enabled = true
+bones/7/position = Vector3(-0.008765809, 0.008809301, -0.04207231)
+bones/7/rotation = Quaternion(0, 0, 0, 1)
+bones/7/scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/name = "Index3"
+bones/8/parent = 7
+bones/8/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010464354, 0.0023851034, -0.024544826)
+bones/8/enabled = true
+bones/8/position = Vector3(-0.010464354, 0.0023851034, -0.024544826)
+bones/8/rotation = Quaternion(0, 0, 0, 1)
+bones/8/scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/name = "Middle1"
+bones/9/parent = 2
+bones/9/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0045700762, 0.011214522, -0.089653105)
+bones/9/enabled = true
+bones/9/position = Vector3(0.0045700762, 0.011214522, -0.089653105)
+bones/9/rotation = Quaternion(0, 0, 0, 1)
+bones/9/scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/name = "Middle2"
+bones/10/parent = 9
+bones/10/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008058072, 0.00037261695, -0.048327528)
+bones/10/enabled = true
+bones/10/position = Vector3(-0.008058072, 0.00037261695, -0.048327528)
+bones/10/rotation = Quaternion(0, 0, 0, 1)
+bones/10/scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/name = "Middle3"
+bones/11/parent = 10
+bones/11/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010697177, 1.7031045e-05, -0.03027435)
+bones/11/enabled = true
+bones/11/position = Vector3(-0.010697177, 1.7031045e-05, -0.03027435)
+bones/11/rotation = Quaternion(0, 0, 0, 1)
+bones/11/scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
+bones/12/name = "Ring1"
+bones/12/parent = 2
+bones/12/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0018645113, -0.01100748, -0.0918208)
+bones/12/enabled = true
+bones/12/position = Vector3(0.0018645113, -0.01100748, -0.0918208)
+bones/12/rotation = Quaternion(0, 0, 0, 1)
+bones/12/scale = Vector3(1, 1, 1)
+bones/12/skin_scale = Vector3(1, 1, 1)
+bones/13/name = "Ring2"
+bones/13/parent = 12
+bones/13/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0034656872, -0.004233961, -0.045533378)
+bones/13/enabled = true
+bones/13/position = Vector3(-0.0034656872, -0.004233961, -0.045533378)
+bones/13/rotation = Quaternion(0, 0, 0, 1)
+bones/13/scale = Vector3(1, 1, 1)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/name = "Ring3"
+bones/14/parent = 13
+bones/14/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013172989, -0.0031614266, -0.023813456)
+bones/14/enabled = true
+bones/14/position = Vector3(-0.013172989, -0.0031614266, -0.023813456)
+bones/14/rotation = Quaternion(0, 0, 0, 1)
+bones/14/scale = Vector3(1, 1, 1)
+bones/14/skin_scale = Vector3(1, 1, 1)
+bones/15/name = "Little1"
+bones/15/parent = 2
+bones/15/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0032172939, -0.030616347, -0.091323264)
+bones/15/enabled = true
+bones/15/position = Vector3(-0.0032172939, -0.030616347, -0.091323264)
+bones/15/rotation = Quaternion(0, 0, 0, 1)
+bones/15/scale = Vector3(1, 1, 1)
+bones/15/skin_scale = Vector3(1, 1, 1)
+bones/16/name = "Little2"
+bones/16/parent = 15
+bones/16/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0005576144, -0.017730588, -0.03118474)
+bones/16/enabled = true
+bones/16/position = Vector3(-0.0005576144, -0.017730588, -0.03118474)
+bones/16/rotation = Quaternion(0, 0, 0, 1)
+bones/16/scale = Vector3(1, 1, 1)
+bones/16/skin_scale = Vector3(1, 1, 1)
+bones/17/name = "Little3"
+bones/17/parent = 16
+bones/17/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0044547953, -0.007784848, -0.016227523)
+bones/17/enabled = true
+bones/17/position = Vector3(-0.0044547953, -0.007784848, -0.016227523)
+bones/17/rotation = Quaternion(0, 0, 0, 1)
+bones/17/scale = Vector3(1, 1, 1)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/name = "Twist"
+bones/18/parent = 1
+bones/18/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0067701205, -0.011331421, -0.11590701)
+bones/18/enabled = true
+bones/18/position = Vector3(-0.0067701205, -0.011331421, -0.11590701)
+bones/18/rotation = Quaternion(0, 0, 0, 1)
+bones/18/scale = Vector3(1, 1, 1)
+bones/18/skin_scale = Vector3(1, 1, 1)
+bones/19/name = "Wrist"
+bones/19/parent = 1
+bones/19/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013540241, -0.022662843, -0.23181403)
+bones/19/enabled = true
+bones/19/position = Vector3(-0.013540241, -0.022662843, -0.23181403)
+bones/19/rotation = Quaternion(0, 0, 0, 1)
+bones/19/scale = Vector3(1, 1, 1)
+bones/19/skin_scale = Vector3(1, 1, 1)
 
-[node name="HookIron" type="MeshInstance3D" parent="Camera/Hands/Hook/Head" unique_id=805368653]
-material_override = ExtResource("27_8svfe")
-mesh = ExtResource("14_hhpqf")
+[node name="SkinTips" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=936798366]
+material_override = ExtResource("22_h7ic4")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("23_au7lq")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
 
-[node name="HookRope" type="MeshInstance3D" parent="Camera/Hands/Hook/Head" unique_id=867718777]
-material_override = ExtResource("28_2a3c5")
-mesh = ExtResource("16_holxr")
+[node name="SkinPalm" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1557067420]
+material_override = ExtResource("22_h7ic4")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("25_ua5cf")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
 
-[node name="Line" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=641257106]
-material_override = ExtResource("28_2a3c5")
-multimesh = SubResource("MultiMesh_ua5cf")
-script = ExtResource("30_h7ic4")
+[node name="SkinFore" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1158437095]
+material_override = ExtResource("22_h7ic4")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("26_51ujp")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
 
-[node name="Spear" type="Node3D" parent="Camera/Hands" unique_id=1514520341]
-script = ExtResource("31_au7lq")
+[node name="SkinElbow" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=426706562]
+material_override = ExtResource("22_h7ic4")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("27_tk41t")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
+
+[node name="work_gloves" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1928954477]
+material_override = ExtResource("28_fuw3a")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("29_8txt3")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
+
+[node name="work_shirt" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1841972820]
+material_override = ExtResource("28_fuw3a")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("30_2w11d")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
+
+[node name="Watch" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=1661788620]
+material_override = ExtResource("28_fuw3a")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("31_770dr")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
+
+[node name="Cord" type="MeshInstance3D" parent="Camera/Hands/RightArm/Bones" unique_id=750714581]
+material_override = ExtResource("28_fuw3a")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("32_8f1cb")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
+
+[node name="LeftArm" type="Node3D" parent="Camera/Hands" unique_id=2034699556]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("21_42b1b")
+grips = {
+"cradle": [Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.002, -0.022, 0.066), Array[Quaternion]([Quaternion(-0.03270007, 0.06131013, 0.018460039, 0.99741215), Quaternion(-0.016120061, 0.06602025, 0.01575006, 0.99756384), Quaternion(-0.012089996, 0.04952998, 0.011809995, 0.9986296), Quaternion(-0.0016900072, 0.087140374, 0.0008400036, 0.9961943), Quaternion(-0.0013500055, 0.06974028, 0.0006700027, 0.9975641), Quaternion(-0.0010199997, 0.05231999, 0.0004999999, 0.99862975), Quaternion(0.021550018, 0.10468009, -0.0135000115, 0.99418086), Quaternion(-0.0032999904, 0.078029774, -0.0075299786, 0.9969171), Quaternion(-0.0021999988, 0.052049972, -0.0050199977, 0.9986295), Quaternion(0.12101978, 0.09294984, -0.048289914, 0.98710823), Quaternion(0.012690063, 0.075360365, -0.041900206, 0.9961949), Quaternion(0.007619998, 0.045249987, -0.025159994, 0.99862975), Quaternion(0.043610025, -0.043840025, -0.04059002, 0.9972606), Quaternion(-0.032550026, -0.002240002, 0.01239001, 0.99939084), Quaternion(-0.048809983, -0.0033599988, 0.018579993, 0.9986296)])],
+"fist": [Transform3D(0.9702975, 0.23472986, -0.058520608, -5.8338046e-06, 0.24192852, 0.97029406, 0.24191478, -0.94147354, 0.23474401, 0.02328, 0.0815, 0.02675), Array[Quaternion]([Quaternion(-0.097589985, 0.21578997, 0.053439993, 0.9700799), Quaternion(-0.15593009, 0.63860035, 0.15232009, 0.7380204), Quaternion(-0.0077399933, 0.031689975, 0.0075599933, 0.9994392), Quaternion(-0.016820002, 0.42639005, 0.0023000003, 0.90438014), Quaternion(-0.012420047, 0.63997245, 0.0061400235, 0.76827294), Quaternion(-0.008020013, 0.4132107, 0.0039600064, 0.9105915), Quaternion(0.026900042, 0.5371708, -0.03467005, 0.8423313), Quaternion(-0.026020046, 0.61621106, -0.05947011, 0.78490144), Quaternion(-0.006250003, 0.14796008, -0.014280006, 0.9888705), Quaternion(0.24720132, 0.59230316, -0.20185108, 0.739814), Quaternion(0.085550144, 0.50812083, -0.28249046, 0.8091314), Quaternion(0.014990045, 0.08905027, -0.049510147, 0.99468297), Quaternion(0.1053699, 0.027939973, 0.21809979, 0.96981907), Quaternion(-0.25257012, -0.017390007, 0.096170045, 0.96263045), Quaternion(-0.33263117, -0.02290008, 0.12665044, 0.93423325)])],
+"hold_0": [Transform3D(0.97029346, 0.24060562, -0.025289342, -1.8551946e-06, 0.10453862, 0.99452084, 0.241931, -0.96497697, 0.101433635, 0.03586, 0.07757, 0.01734), Array[Quaternion]([Quaternion(-0.14023022, 0.39447063, 0.08718014, 0.9039514), Quaternion(-0.09887, 0.40493, 0.09659, 0.90384), Quaternion(-0.038839865, 0.15904945, 0.03793987, 0.9857766), Quaternion(-0.017839937, 0.48604828, 0.002299992, 0.8737469), Quaternion(-0.0077699907, 0.40014952, 0.0038399952, 0.91640896), Quaternion(-0.007859983, 0.4046991, 0.0038799911, 0.9144079), Quaternion(0.025380077, 0.56113166, -0.035570104, 0.8265724), Quaternion(-0.014639993, 0.34657982, -0.033449985, 0.93730956), Quaternion(-0.011670036, 0.27636087, -0.026670082, 0.96061295), Quaternion(0.24684048, 0.543621, -0.18659036, 0.7802115), Quaternion(0.052610237, 0.3124714, -0.17372079, 0.93242425), Quaternion(0.0062000155, 0.036830094, -0.020480052, 0.9990925), Quaternion(0.16000034, 0.14039029, 0.26185057, 0.94134206), Quaternion(-0.26104897, -0.017969929, 0.09939961, 0.96002626), Quaternion(-0.39031893, -0.026879925, 0.14861959, 0.9082075)])],
+"hold_1": [Transform3D(0.9902679, 0.1290424, -0.0521311, -5.4836273e-06, 0.37460935, 0.92718273, 0.13917468, -0.91815895, 0.3709643, 0.03467, 0.07788, 0.03665), Array[Quaternion]([Quaternion(-0.09380004, 0.20028007, 0.050490018, 0.97393036), Quaternion(-0.111810334, 0.45794138, 0.109230325, 0.8751326), Quaternion(-0.04371999, 0.17904995, 0.042709988, 0.98193973), Quaternion(-0.015850013, 0.3715103, 0.0022900018, 0.9282908), Quaternion(-0.008459979, 0.4359989, 0.00417999, 0.89989775), Quaternion(-0.0080599785, 0.4154589, 0.00397999, 0.9095676), Quaternion(0.02833015, 0.5138027, -0.03379018, 0.85677445), Quaternion(-0.01475001, 0.34932023, -0.03371002, 0.93628067), Quaternion(-0.012379997, 0.29323995, -0.028299993, 0.95553976), Quaternion(0.24715912, 0.569478, -0.1946993, 0.7594073), Quaternion(0.03236011, 0.19220068, -0.10686037, 0.9749834), Quaternion(0.02898002, 0.17211013, -0.095690064, 0.9799907), Quaternion(0.15199974, 0.050369915, 0.3021395, 0.9397184), Quaternion(-0.23071912, -0.015889939, 0.08784966, 0.9689163), Quaternion(-0.21108015, -0.0145300105, 0.08037006, 0.9740507)])],
+"hold_2": [Transform3D(0.9993906, 0.027503315, -0.021493934, 4.3576583e-06, 0.6156697, 0.78800434, 0.034905896, -0.7875243, 0.61529434, 0.04233, 0.05201, 0.04214), Array[Quaternion]([Quaternion(-0.10435994, 0.24365985, 0.058729965, 0.9624394), Quaternion(-0.115980014, 0.47500005, 0.11330002, 0.86492014), Quaternion(-0.054450113, 0.22300045, 0.05319011, 0.971842), Quaternion(-0.01752002, 0.46698058, 0.0023000028, 0.8840911), Quaternion(-0.007599975, 0.3915287, 0.0037499873, 0.9201269), Quaternion(-0.0076299952, 0.39327976, 0.0037699977, 0.9193795), Quaternion(0.017219923, 0.677307, -0.039699826, 0.7344268), Quaternion(-0.0058699735, 0.13891937, -0.01340994, 0.9901955), Quaternion(-0.012329987, 0.29207966, -0.02818997, 0.955899), Quaternion(0.2450101, 0.6776502, -0.22843008, 0.6546602), Quaternion(0.023420036, 0.13907021, -0.07732012, 0.9869816), Quaternion(0.004410003, 0.026210016, -0.014570008, 0.99954057), Quaternion(0.13866949, 0.098599635, 0.2139292, 0.96191645), Quaternion(-0.25729045, -0.017720032, 0.09797018, 0.9611917), Quaternion(-0.28921062, -0.019910043, 0.11012024, 0.950702)])],
+"open": [Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0.002, 0.06), Array[Quaternion]([Quaternion(1.0000026e-05, -0.035530094, -0.005650015, 0.99935263), Quaternion(0.0201401, -0.08248041, -0.019670099, 0.996195), Quaternion(0.012089996, -0.04952998, -0.011809995, 0.9986296), Quaternion(0.00050999864, -0.026169932, -0.00024999934, 0.9996574), Quaternion(0.002030005, -0.10450025, -0.0010000024, 0.9945224), Quaternion(0.0013500055, -0.06974028, -0.0006700027, 0.9975641), Quaternion(0.017619919, -0.017059924, -0.0027199876, 0.9996955), Quaternion(0.0043900097, -0.10395024, 0.010030022, 0.9945223), Quaternion(0.0029300123, -0.06937029, 0.0067000277, 0.9975642), Quaternion(0.08585039, -0.015010068, -0.0010000046, 0.99619454), Quaternion(-0.007619998, -0.045249987, 0.025159994, 0.99862975), Quaternion(-0.006349988, -0.037719928, 0.02096996, 0.9990481), Quaternion(0.028890058, -0.028970059, -0.027580056, 0.99878204), Quaternion(0.032550026, 0.002240002, -0.01239001, 0.99939084), Quaternion(0.032550026, 0.002240002, -0.01239001, 0.99939084)])],
+"pinch": [Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06363, -0.01395, 0.09719), Array[Quaternion]([Quaternion(-0.1297408, 0.31227192, 0.07105044, 0.9384058), Quaternion(-0.086560436, 0.35452178, 0.084560424, 0.92718464), Quaternion(-0.032159943, 0.13170975, 0.031419944, 0.99026823), Quaternion(-0.025539905, 0.43790838, 0.0003999985, 0.89865667), Quaternion(-0.008510025, 0.4382713, 0.0042000124, 0.8987927), Quaternion(-0.004689975, 0.24186873, 0.0023199879, 0.97029495), Quaternion(0.011629979, 0.5142891, -0.03904993, 0.85664845), Quaternion(-0.019719938, 0.46688855, -0.045059863, 0.88294727), Quaternion(-0.011580019, 0.27412045, -0.026460044, 0.96126163), Quaternion(0.21626031, 0.49652073, -0.19030027, 0.8188312), Quaternion(0.06382018, 0.37906107, -0.2107406, 0.89879256), Quaternion(0.040130083, 0.23834048, -0.13251027, 0.961262), Quaternion(-0.023480032, 0.055580076, 0.25773033, 0.96433127), Quaternion(-0.19415013, -0.013370009, 0.073930055, 0.9780907), Quaternion(0.050310206, 0.003460014, -0.019150078, 0.99854404)])],
+"rest": [Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0.002, 0.06), Array[Quaternion]([Quaternion(-0.040850036, 0.09432009, 0.025720024, 0.99437094), Quaternion(-0.040129896, 0.16433957, 0.039199896, 0.98480743), Quaternion(-0.024150059, 0.09892024, 0.023600057, 0.9945224), Quaternion(-0.0031999857, 0.16500928, 0.001579993, 0.9862856), Quaternion(-0.0041999826, 0.21638912, 0.0020699915, 0.97629607), Quaternion(-0.0023599914, 0.12183955, 0.0011699956, 0.9925463), Quaternion(0.025780039, 0.21652034, -0.021470033, 0.9757015), Quaternion(-0.010159959, 0.24058904, -0.023219906, 0.9702961), Quaternion(-0.005839987, 0.13840969, -0.01335997, 0.99026775), Quaternion(0.15417029, 0.20118035, -0.09094016, 0.96306175), Quaternion(0.03521985, 0.2091891, -0.1162995, 0.97029585), Quaternion(0.020259961, 0.120339766, -0.06690987, 0.9902681), Quaternion(-0.036949992, 0.07091998, 0.06259999, 0.9948298), Quaternion(-0.06506024, -0.0044800173, 0.024770094, 0.99756384), Quaternion(-0.09749014, -0.0067100096, 0.03712005, 0.99452144)])],
+"thick": [Transform3D(0.9902682, 0.13378096, -0.03836177, 9.0152025e-07, 0.27563584, 0.9612621, 0.13917243, -0.9519073, 0.27295327, 0.05315, 0.08267, 0.03141), Array[Quaternion]([Quaternion(-0.08580999, 0.16768998, 0.044269998, 0.9810999), Quaternion(-0.053230163, 0.21802068, 0.05200016, 0.97310305), Quaternion(-0.023210036, 0.095070146, 0.022680035, 0.99494153), Quaternion(-0.014570028, 0.30229056, 0.0022600044, 0.9531018), Quaternion(-0.003319996, 0.17079979, 0.001639998, 0.9852988), Quaternion(-0.0039500003, 0.20362003, 0.0019500002, 0.97904015), Quaternion(0.03593, 0.37619, -0.0284, 0.92541), Quaternion(-0.003489999, 0.082539976, -0.007969998, 0.9965498), Quaternion(-0.0064299726, 0.15228935, -0.014699937, 0.9882058), Quaternion(0.23965065, 0.38652107, -0.13692038, 0.8800124), Quaternion(0.013840018, 0.0822001, -0.04570006, 0.9954713), Quaternion(0.0051500257, 0.030570153, -0.016990086, 0.999375), Quaternion(0.13216048, 0.22474083, 0.18247066, 0.94801354), Quaternion(-0.11998986, -0.008259989, 0.045689944, 0.9916888), Quaternion(-0.1357095, -0.009339966, 0.05166981, 0.98935634)])]
+}
+fore = Vector3(0.058034804, 0.09713518, 0.9935777)
+upper = Vector3(-0.15385033, 0.30863515, 0.9386556)
+fingers = PackedStringArray("Index1", "Index2", "Index3", "Middle1", "Middle2", "Middle3", "Ring1", "Ring2", "Ring3", "Little1", "Little2", "Little3", "Thumb1", "Thumb2", "Thumb3")
+
+[node name="Bones" type="Skeleton3D" parent="Camera/Hands/LeftArm" unique_id=1855227926]
+bones/0/name = "UpperArm"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028852383, 0.10770558, 0.49045548)
+bones/0/enabled = true
+bones/0/position = Vector3(-0.028852383, 0.10770558, 0.49045548)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/name = "Forearm"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042392623, -0.08504274, -0.25864145)
+bones/1/enabled = true
+bones/1/position = Vector3(0.042392623, -0.08504274, -0.25864145)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/1/scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/name = "Hand"
+bones/2/parent = 1
+bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013540241, -0.022662843, -0.23181403)
+bones/2/enabled = true
+bones/2/position = Vector3(-0.013540241, -0.022662843, -0.23181403)
+bones/2/rotation = Quaternion(0, 0, 0, 1)
+bones/2/scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/name = "Thumb1"
+bones/3/parent = 2
+bones/3/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01503522, 0.020330798, -0.023211326)
+bones/3/enabled = true
+bones/3/position = Vector3(-0.01503522, 0.020330798, -0.023211326)
+bones/3/rotation = Quaternion(0, 0, 0, 1)
+bones/3/scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/name = "Thumb2"
+bones/4/parent = 3
+bones/4/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020762902, 0.028075865, -0.032053754)
+bones/4/enabled = true
+bones/4/position = Vector3(-0.020762902, 0.028075865, -0.032053754)
+bones/4/rotation = Quaternion(0, 0, 0, 1)
+bones/4/scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/name = "Thumb3"
+bones/5/parent = 4
+bones/5/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010989435, 0.01257605, -0.02943548)
+bones/5/enabled = true
+bones/5/position = Vector3(-0.010989435, 0.01257605, -0.02943548)
+bones/5/rotation = Quaternion(0, 0, 0, 1)
+bones/5/scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/name = "Index1"
+bones/6/parent = 2
+bones/6/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0032172939, 0.030409304, -0.08810238)
+bones/6/enabled = true
+bones/6/position = Vector3(-0.0032172939, 0.030409304, -0.08810238)
+bones/6/rotation = Quaternion(0, 0, 0, 1)
+bones/6/scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/name = "Index2"
+bones/7/parent = 6
+bones/7/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008765809, 0.008809301, -0.04207231)
+bones/7/enabled = true
+bones/7/position = Vector3(-0.008765809, 0.008809301, -0.04207231)
+bones/7/rotation = Quaternion(0, 0, 0, 1)
+bones/7/scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/name = "Index3"
+bones/8/parent = 7
+bones/8/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010464354, 0.0023851034, -0.024544826)
+bones/8/enabled = true
+bones/8/position = Vector3(-0.010464354, 0.0023851034, -0.024544826)
+bones/8/rotation = Quaternion(0, 0, 0, 1)
+bones/8/scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/name = "Middle1"
+bones/9/parent = 2
+bones/9/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0045700762, 0.011214522, -0.089653105)
+bones/9/enabled = true
+bones/9/position = Vector3(0.0045700762, 0.011214522, -0.089653105)
+bones/9/rotation = Quaternion(0, 0, 0, 1)
+bones/9/scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/name = "Middle2"
+bones/10/parent = 9
+bones/10/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008058072, 0.00037261695, -0.048327528)
+bones/10/enabled = true
+bones/10/position = Vector3(-0.008058072, 0.00037261695, -0.048327528)
+bones/10/rotation = Quaternion(0, 0, 0, 1)
+bones/10/scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/name = "Middle3"
+bones/11/parent = 10
+bones/11/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010697177, 1.7031045e-05, -0.03027435)
+bones/11/enabled = true
+bones/11/position = Vector3(-0.010697177, 1.7031045e-05, -0.03027435)
+bones/11/rotation = Quaternion(0, 0, 0, 1)
+bones/11/scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
+bones/12/name = "Ring1"
+bones/12/parent = 2
+bones/12/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0018645113, -0.01100748, -0.0918208)
+bones/12/enabled = true
+bones/12/position = Vector3(0.0018645113, -0.01100748, -0.0918208)
+bones/12/rotation = Quaternion(0, 0, 0, 1)
+bones/12/scale = Vector3(1, 1, 1)
+bones/12/skin_scale = Vector3(1, 1, 1)
+bones/13/name = "Ring2"
+bones/13/parent = 12
+bones/13/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0034656872, -0.004233961, -0.045533378)
+bones/13/enabled = true
+bones/13/position = Vector3(-0.0034656872, -0.004233961, -0.045533378)
+bones/13/rotation = Quaternion(0, 0, 0, 1)
+bones/13/scale = Vector3(1, 1, 1)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/name = "Ring3"
+bones/14/parent = 13
+bones/14/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013172989, -0.0031614266, -0.023813456)
+bones/14/enabled = true
+bones/14/position = Vector3(-0.013172989, -0.0031614266, -0.023813456)
+bones/14/rotation = Quaternion(0, 0, 0, 1)
+bones/14/scale = Vector3(1, 1, 1)
+bones/14/skin_scale = Vector3(1, 1, 1)
+bones/15/name = "Little1"
+bones/15/parent = 2
+bones/15/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0032172939, -0.030616347, -0.091323264)
+bones/15/enabled = true
+bones/15/position = Vector3(-0.0032172939, -0.030616347, -0.091323264)
+bones/15/rotation = Quaternion(0, 0, 0, 1)
+bones/15/scale = Vector3(1, 1, 1)
+bones/15/skin_scale = Vector3(1, 1, 1)
+bones/16/name = "Little2"
+bones/16/parent = 15
+bones/16/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0005576144, -0.017730588, -0.03118474)
+bones/16/enabled = true
+bones/16/position = Vector3(-0.0005576144, -0.017730588, -0.03118474)
+bones/16/rotation = Quaternion(0, 0, 0, 1)
+bones/16/scale = Vector3(1, 1, 1)
+bones/16/skin_scale = Vector3(1, 1, 1)
+bones/17/name = "Little3"
+bones/17/parent = 16
+bones/17/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0044547953, -0.007784848, -0.016227523)
+bones/17/enabled = true
+bones/17/position = Vector3(-0.0044547953, -0.007784848, -0.016227523)
+bones/17/rotation = Quaternion(0, 0, 0, 1)
+bones/17/scale = Vector3(1, 1, 1)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/name = "Twist"
+bones/18/parent = 1
+bones/18/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0067701205, -0.011331421, -0.11590701)
+bones/18/enabled = true
+bones/18/position = Vector3(-0.0067701205, -0.011331421, -0.11590701)
+bones/18/rotation = Quaternion(0, 0, 0, 1)
+bones/18/scale = Vector3(1, 1, 1)
+bones/18/skin_scale = Vector3(1, 1, 1)
+bones/19/name = "Wrist"
+bones/19/parent = 1
+bones/19/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013540241, -0.022662843, -0.23181403)
+bones/19/enabled = true
+bones/19/position = Vector3(-0.013540241, -0.022662843, -0.23181403)
+bones/19/rotation = Quaternion(0, 0, 0, 1)
+bones/19/scale = Vector3(1, 1, 1)
+bones/19/skin_scale = Vector3(1, 1, 1)
+
+[node name="SkinTips" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1814373221]
+material_override = ExtResource("22_h7ic4")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("23_au7lq")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
+
+[node name="SkinPalm" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1911316149]
+material_override = ExtResource("22_h7ic4")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("25_ua5cf")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
+
+[node name="SkinFore" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1246781130]
+material_override = ExtResource("22_h7ic4")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("26_51ujp")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
+
+[node name="SkinElbow" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=376060400]
+material_override = ExtResource("22_h7ic4")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("27_tk41t")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
+
+[node name="work_gloves" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=325705483]
+material_override = ExtResource("28_fuw3a")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("29_8txt3")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
+
+[node name="work_shirt" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=430963118]
+material_override = ExtResource("28_fuw3a")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("30_2w11d")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
+
+[node name="Watch" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=1206462151]
+material_override = ExtResource("28_fuw3a")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("31_770dr")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
+
+[node name="Cord" type="MeshInstance3D" parent="Camera/Hands/LeftArm/Bones" unique_id=77372485]
+material_override = ExtResource("28_fuw3a")
+cast_shadow = 0
+custom_aabb = AABB(-2, -2, -2, 4, 4, 4)
+mesh = ExtResource("32_8f1cb")
+skin = ExtResource("24_nubpm")
+skeleton = NodePath("..")
+
+[node name="Hook" type="Node3D" parent="Camera/Hands" unique_id=2055800851]
+script = ExtResource("33_vdulj")
+
+[node name="Head" type="Node3D" parent="Camera/Hands/Hook" unique_id=1601514783]
+
+[node name="HookIron" type="MeshInstance3D" parent="Camera/Hands/Hook/Head" unique_id=1186649549]
+material_override = ExtResource("34_vau08")
+mesh = ExtResource("11_u2ulf")
+
+[node name="HookRope" type="MeshInstance3D" parent="Camera/Hands/Hook/Head" unique_id=707896261]
+material_override = ExtResource("35_qsb7e")
+mesh = ExtResource("13_2gdjj")
+
+[node name="Line" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=1563218532]
+material_override = ExtResource("35_qsb7e")
+multimesh = SubResource("MultiMesh_6c3st")
+script = ExtResource("37_mwp2n")
+
+[node name="Slack" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=1212725855]
+material_override = ExtResource("12_6e8lb")
+multimesh = SubResource("MultiMesh_1da1t")
+script = ExtResource("37_mwp2n")
+
+[node name="Tail" type="MultiMeshInstance3D" parent="Camera/Hands/Hook" unique_id=1424572579]
+material_override = ExtResource("12_6e8lb")
+multimesh = SubResource("MultiMesh_p21yu")
+script = ExtResource("37_mwp2n")
+
+[node name="Spear" type="Node3D" parent="Camera/Hands" unique_id=730142930]
+script = ExtResource("38_0yhus")
+
+[node name="Feel" type="Node" parent="." unique_id=1723165531]
+script = ExtResource("39_jlll7")

@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fish.gdshader" id="1_fbb62"]
+[ext_resource type="Texture2D" path="res://assets/textures/net.webp" id="2_2xv6a"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish_coral_trout.webp" id="3_tddr3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_fbb62")
+shader_parameter/light_net = ExtResource("2_2xv6a")
+shader_parameter/net_strength = 1.0
+shader_parameter/picture = ExtResource("3_tddr3")
+shader_parameter/metres = 0.7
+shader_parameter/sway = Vector4(0.01, -0.055, 0.125, 0.9)
+shader_parameter/flutter = 0.9
+shader_parameter/paddle = 0.45
+shader_parameter/shoulder = Vector3(0.04929, -0.01421, -0.15946)
+shader_parameter/hinge = Vector3(0, -0.0238, -0.2674)
+shader_parameter/opens = Vector2(0.6632251, 0.17453292)
+shader_parameter/wing = Vector2(0, 0)
+shader_parameter/shine = 0.35
+shader_parameter/silver = 0.0

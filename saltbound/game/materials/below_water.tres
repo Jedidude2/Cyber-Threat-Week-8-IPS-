@@ -4,8 +4,7 @@
 
 [sub_resource type="Sky" id="Sky_w36c6"]
 sky_material = ExtResource("1_3ft8e")
-process_mode = 1
-radiance_size = 2
+process_mode = 3
 
 [resource]
 background_mode = 1
@@ -13,7 +12,6 @@ background_color = Color(0.03, 0.22, 0.27, 1)
 sky = SubResource("Sky_w36c6")
 ambient_light_source = 2
 ambient_light_color = Color(0.35, 0.72, 0.74, 1)
-ambient_light_sky_contribution = 0.55
 ambient_light_energy = 0.9
 reflected_light_source = 1
 glow_enabled = true

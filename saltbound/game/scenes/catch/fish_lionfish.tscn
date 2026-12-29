@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/fish_lionfish.tres" id="1_5r4it"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish_lionfish.obj" id="2_2qtik"]
+
+[node name="FishLionfish" type="Node3D" unique_id=1215156577]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=376471218]
+material_override = ExtResource("1_5r4it")
+custom_aabb = AABB(-0.23210001, -0.1635, -0.21350001, 0.4641, 0.35390002, 0.42430001)
+mesh = ExtResource("2_2qtik")

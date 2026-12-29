@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/treasure.gdshader" id="1_lc7ga"]
+[ext_resource type="Texture2D" path="res://assets/textures/bell.webp" id="2_e3ieo"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_lc7ga")
+shader_parameter/picture = ExtResource("2_e3ieo")
+shader_parameter/tint = Color(1.1, 1.02, 0.9, 1)
+shader_parameter/texture_scale = 1.0
+shader_parameter/hatching = 0.35
+shader_parameter/hatch_gap = 0.012
+shader_parameter/gleam = 0.6

@@ -11,6 +11,7 @@ var invert_look := false
 var volume := 0.7
 var graphics := 0 ## 0 automatic, 1 low, 2 medium, 3 high
 var fullscreen := false
+var rumble := 2 ## how hard controllers shake: 0 off, 1 soft, 2 full. See feel.gd
 
 var _slow_for := 0.0
 var _auto_scale := 1.0
@@ -35,6 +36,7 @@ func load_all() -> void:
 	volume = clampf(f.get_value("sound", "level", volume), 0.0, 1.0) # was "volume" before the sounds were made quieter
 	graphics = clampi(f.get_value("picture", "graphics", graphics), 0, 3)
 	fullscreen = f.get_value("picture", "fullscreen", fullscreen)
+	rumble = clampi(f.get_value("controller", "rumble", rumble), 0, 2)
 
 
 ## Saves in a moment, so that dragging a slider doesn't write the file a hundred times.
@@ -56,6 +58,7 @@ func save_all() -> void:
 	f.set_value("sound", "level", volume)
 	f.set_value("picture", "graphics", graphics)
 	f.set_value("picture", "fullscreen", fullscreen)
+	f.set_value("controller", "rumble", rumble)
 	f.save(FILE)
 
 

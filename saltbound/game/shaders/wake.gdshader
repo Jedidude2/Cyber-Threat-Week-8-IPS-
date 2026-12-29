@@ -7,6 +7,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, skip_ve
 
 #include "waves.gdshaderinc"
 #include "colour.gdshaderinc"
+#include "hour.gdshaderinc"
 
 uniform float amount : hint_range(0.0, 1.0) = 1.0; // the strokes
 uniform float churn : hint_range(0.0, 1.0) = 0.0; // the patch
@@ -22,7 +23,7 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = paint_out(paint_in(foam));
+	ALBEDO = paint_out(hour_foam(paint_in(foam)));
 	float t = TIME;
 	if (UV2.x > 0.5) {
 		// Blobs that break up and join again, fewer towards the rim.

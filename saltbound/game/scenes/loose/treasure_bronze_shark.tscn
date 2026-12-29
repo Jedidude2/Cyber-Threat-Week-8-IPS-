@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/treasure_item.gd" id="1_figa4"]
+[ext_resource type="Material" path="res://materials/bronze_shark.tres" id="2_naltw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bronze_shark.obj" id="3_vq6xq"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="4_4hfe0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5qopm"]
+size = Vector3(0.183216, 0.224376, 0.39509)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ouprn"]
+size = Vector2(2, 2)
+
+[node name="BronzeShark" type="RigidBody3D" unique_id=2124160114]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_figa4")
+what = &"bronze_shark"
+both = true
+held = Vector3(0.05, -0.235, -0.52)
+face = Vector3(8, 62, 0)
+close = Vector3(0, -0.045, -0.46)
+under = 0.115
+kind = &"treasure_bronze_shark"
+size = Vector3(0.183216, 0.224376, 0.39509)
+density = 4.4
+slows = 0.2
+swims = true
+precious = true
+
+[node name="Look" type="Node3D" parent="." unique_id=134824994]
+
+[node name="Statue" type="MeshInstance3D" parent="Look" unique_id=59937607]
+material_override = ExtResource("2_naltw")
+mesh = ExtResource("3_vq6xq")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=500551986]
+shape = SubResource("BoxShape3D_5qopm")
+
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=1535946380]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.07180032, 0)
+material_override = ExtResource("4_4hfe0")
+cast_shadow = 0
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+mesh = SubResource("QuadMesh_ouprn")

@@ -128,8 +128,8 @@ func under_the_raft() -> void:
 
 
 func strong_current() -> void:
-	await swim_at(Vector3(40, 0.0, 165))
-	face(Vector3(80, 0, 400))
+	await swim_at(Vector3(-25, 0.0, 165)) # not near any of the places, or you may go further
+	face(Vector3(-30, 0, 400))
 	key(KEY_W, true)
 	key(KEY_SHIFT, true)
 	await seconds(70.0)

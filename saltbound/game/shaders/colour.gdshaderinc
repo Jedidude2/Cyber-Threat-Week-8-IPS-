@@ -1,6 +1,9 @@
 // The full version adds light up the way real light adds up. The browser version works in screen colours instead,
 // where the same sums come out differently. Every colour passes through these two, so both versions look the same.
 
+#ifndef COLOUR
+#define COLOUR
+
 #if CURRENT_RENDERER == RENDERER_COMPATIBILITY
 #define SCREEN_COLOURS
 #endif
@@ -20,3 +23,5 @@ vec3 paint_out(vec3 c) { // a finished colour, or an amount of light, on its way
 	return c;
 #endif
 }
+
+#endif

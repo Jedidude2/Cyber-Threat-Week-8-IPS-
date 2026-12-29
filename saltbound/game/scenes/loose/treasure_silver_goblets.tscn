@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/treasure_item.gd" id="1_kqrrj"]
+[ext_resource type="Material" path="res://materials/goblet.tres" id="2_we4t2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/goblet.obj" id="3_blm78"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="4_f1h4k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qm6hm"]
+size = Vector3(0.2555052, 0.179513, 0.13990892)
+
+[sub_resource type="QuadMesh" id="QuadMesh_abvru"]
+size = Vector2(2, 2)
+
+[node name="SilverGoblets" type="RigidBody3D" unique_id=755163177]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_kqrrj")
+what = &"silver_goblets"
+both = true
+held = Vector3(0, -0.215, -0.47)
+face = Vector3(10, 0, 0)
+close = Vector3(0, -0.03, -0.4)
+under = 0.075
+kind = &"treasure_silver_goblets"
+size = Vector3(0.2555052, 0.179513, 0.13990892)
+density = 3.0
+slows = 0.2
+swims = true
+precious = true
+
+[node name="Look" type="Node3D" parent="." unique_id=1135600839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010198593, -0.0897565, -0.012000002)
+
+[node name="Left" type="MeshInstance3D" parent="Look" unique_id=1933186222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.068, 0, 0)
+material_override = ExtResource("2_we4t2")
+mesh = ExtResource("3_blm78")
+
+[node name="Right" type="MeshInstance3D" parent="Look" unique_id=1572272817]
+transform = Transform3D(-0.6691307, 0, 0.7431448, 0, 1, 0, -0.7431448, 0, -0.6691307, 0.068, 0, 0.012)
+material_override = ExtResource("2_we4t2")
+mesh = ExtResource("3_blm78")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1785301663]
+shape = SubResource("BoxShape3D_qm6hm")
+
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=50765194]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.057444163, 0)
+material_override = ExtResource("4_f1h4k")
+cast_shadow = 0
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+mesh = SubResource("QuadMesh_abvru")

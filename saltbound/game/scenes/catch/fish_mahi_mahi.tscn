@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/fish_mahi_mahi.tres" id="1_sdf0l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish_mahi_mahi.obj" id="2_q1erb"]
+
+[node name="FishMahiMahi" type="Node3D" unique_id=724012306]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=158533776]
+material_override = ExtResource("1_sdf0l")
+custom_aabb = AABB(-0.2692, -0.3528, -0.75159997, 0.5383, 0.75090003, 1.4956)
+mesh = ExtResource("2_q1erb")

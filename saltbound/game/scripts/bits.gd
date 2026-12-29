@@ -7,6 +7,7 @@ static var _kept: Dictionary[StringName, Mesh] = {} # or the graphics card would
 
 
 static func splash(near: Node, where: Vector3, size: float) -> void:
+	Plankton.stir(where, 0.5 + size, 1.0)
 	_burst(near, where, &"drops", int(6 + 14 * size), 1.4 + 2.4 * size, 0.035 + 0.05 * size, 0.55 + 0.25 * size)
 
 

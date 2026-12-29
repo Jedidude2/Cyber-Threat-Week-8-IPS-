@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/carried.gd" id="1_7fv8y"]
+[ext_resource type="Material" path="res://materials/crate_yellow.tres" id="2_3osla"]
+[ext_resource type="ArrayMesh" path="res://assets/models/crate_yellow.obj" id="3_05yvm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sxkw0"]
+size = Vector3(0.51, 0.25, 0.41)
+
+[node name="Crate" type="RigidBody3D" unique_id=416090818]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_7fv8y")
+kind = &"crate"
+size = Vector3(0.51, 0.25, 0.41)
+density = 0.35
+slows = 0.15
+
+[node name="Box" type="MeshInstance3D" parent="." unique_id=1878928005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+material_override = ExtResource("2_3osla")
+mesh = ExtResource("3_05yvm")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1324315213]
+shape = SubResource("BoxShape3D_sxkw0")

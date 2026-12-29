@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/fish_barracuda.tres" id="1_ckb3y"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish_barracuda.obj" id="2_deatw"]
+
+[node name="FishBarracuda" type="Node3D" unique_id=886726590]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1421566135]
+material_override = ExtResource("1_ckb3y")
+custom_aabb = AABB(-0.2294, -0.2712, -0.7536, 0.4588, 0.5628, 1.4976)
+mesh = ExtResource("2_deatw")

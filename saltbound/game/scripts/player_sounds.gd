@@ -2,31 +2,21 @@ class_name PlayerSounds
 extends Node
 ## What one player hears of themselves: footsteps, landings, splashes, swimming.
 ## Every file is equally loud to the ear (tools/make_sounds.py sees to that), so the numbers here set the balance.
+## Any short sound in assets/audio can be played by its name, and a name with no file is simply silent.
 
-const KINDS := {
-	"step_wood": 7, "step_sand": 8, "step_grass": 8, "step_water": 6, "land_wood": 3, "land_sand": 3,
-	"splash_big": 3, "splash_small": 4, "swim": 5, "climb": 2,
-	"throw": 3, "tug": 4, "pop": 4, "stow": 2, "build": 3, "undo": 2, "craft": 2, "drink": 2, "stab": 3, "hurt": 3,
-	"done": 1, "page": 2, "tick": 2, "cant": 2,
-} ## name: how many versions there are
 const STEP := {&"wood": -14.0, &"sand": -14.0, &"grass": -15.0, &"water": -15.0} ## decibels, at a walk
 
 @onready var player: Player = get_parent()
 
 var _voices: Array[AudioStreamPlayer] = []
 var _next := 0
-var _streams := {}
 var _last := {}
 var _stroke := 0.0
 var _left_foot := false
 
 
 func _ready() -> void:
-	for kind: String in KINDS:
-		_streams[kind] = []
-		for i: int in KINDS[kind]:
-			_streams[kind].append(WorldSounds.sound("%s_%d" % [kind, i + 1]))
-	for i in 8:
+	for i in 10:
 		var v := AudioStreamPlayer.new()
 		add_child(v)
 		_voices.append(v)
@@ -52,14 +42,16 @@ func _process(delta: float) -> void:
 
 ## Plays one version of a sound, never the same one twice in a row.
 func play(kind: String, loud := 0.0, spread := 0.07, pitch := 1.0) -> void:
-	var list: Array = _streams[kind]
-	var n := randi() % list.size()
-	if list.size() > 1 and n == _last.get(kind, -1):
-		n = (n + 1) % list.size()
+	var many := WorldSounds.versions(kind)
+	if many == 0:
+		return
+	var n := randi() % many
+	if many > 1 and n == _last.get(kind, -1):
+		n = (n + 1) % many
 	_last[kind] = n
 	var v := _voices[_next]
 	_next = (_next + 1) % _voices.size()
-	v.stream = list[n]
+	v.stream = WorldSounds.sound("%s_%d" % [kind, n + 1])
 	v.volume_db = loud
 	v.pitch_scale = pitch * randf_range(1.0 - spread, 1.0 + spread)
 	v.play()

@@ -194,11 +194,11 @@ func three_copies() -> void:
 	# The computer went off after the old files moved down and before the new one took its place.
 	DirAccess.rename_absolute(F + "raft_1.json", F + "raft_new.json")
 	await reopen()
-	check("finishes a save that was cut short", world.saves.number == n + 5 and files().size() == 3 and number_in("raft_1.json") == n + 5, "number %d, %s" % [world.saves.number, files()])
+	check("finishes a save that was cut short", world.saves.times == n + 5 and files().size() == 3 and number_in("raft_1.json") == n + 5, "number %d, %s" % [world.saves.times, files()])
 	# Someone wants an older raft back, and puts its file first by hand.
 	DirAccess.copy_absolute(F + "raft_3.json", F + "raft_1.json")
 	await reopen()
-	check("a file put back by hand is the one that counts", world.saves.number == n + 3, "number %d" % world.saves.number)
+	check("a file put back by hand is the one that counts", world.saves.times == n + 3, "number %d" % world.saves.times)
 
 
 func damaged() -> void:
@@ -219,7 +219,7 @@ func damaged() -> void:
 		await reopen()
 		await frames(5)
 		var told := world.hud.message.text
-		check("newest file %s: the one before it is used" % how, player.pockets.goods.get(&"timber", 0) == 2 and world.saves.number == 2, "timber %d, number %d" % [player.pockets.goods.get(&"timber", 0), world.saves.number])
+		check("newest file %s: the one before it is used" % how, player.pockets.goods.get(&"timber", 0) == 2 and world.saves.times == 2, "timber %d, number %d" % [player.pockets.goods.get(&"timber", 0), world.saves.times])
 		check("newest file %s: and you are told" % how, told.contains("damaged"), told)
 		player.pockets.add(&"timber", 5)
 		world.saves.save_now()
@@ -421,7 +421,7 @@ func start_again(who: String) -> void:
 	await seconds(1.0)
 	world.saves.save_now()
 	await reopen()
-	check("%s: the new raft saves as usual" % who, ship.deck.floors.size() == 4 and world.saves.number >= 1, "number %d" % world.saves.number)
+	check("%s: the new raft saves as usual" % who, ship.deck.floors.size() == 4 and world.saves.times >= 1, "number %d" % world.saves.times)
 
 
 ## Starts a second copy of the game that builds something and quits with the menu, then opens what it left behind.

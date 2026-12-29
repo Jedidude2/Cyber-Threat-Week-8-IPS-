@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fish.gdshader" id="1_j7qlq"]
+[ext_resource type="Texture2D" path="res://assets/textures/net.webp" id="2_tnh17"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish_red_emperor.webp" id="3_5w13d"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_j7qlq")
+shader_parameter/light_net = ExtResource("2_tnh17")
+shader_parameter/net_strength = 1.0
+shader_parameter/picture = ExtResource("3_5w13d")
+shader_parameter/metres = 0.7
+shader_parameter/sway = Vector4(0.01, -0.05, 0.115, 0.85)
+shader_parameter/flutter = 1.0
+shader_parameter/paddle = 0.45
+shader_parameter/shoulder = Vector3(0.04232, -0.05712, -0.13566)
+shader_parameter/hinge = Vector3(0, -0.0644, -0.2884)
+shader_parameter/opens = Vector2(0.55850536, 0.13962634)
+shader_parameter/wing = Vector2(0, 0)
+shader_parameter/shine = 0.4
+shader_parameter/silver = 0.1

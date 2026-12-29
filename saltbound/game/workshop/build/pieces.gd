@@ -139,7 +139,7 @@ static func raft(b: SceneTree) -> void:
 	var rig := start("Mast")
 	rig.add_child(b.shown("mast", "wood", "Pole"))
 	rig.add_child(b.shown("mast_rope", "rope", "Ropes"))
-	var flag: MeshInstance3D = b.shown("flag", "cloth", "Flag")
+	var flag: MeshInstance3D = b.shown("flag", "flag", "Flag")
 	flag.position = Vector3(0.03, 3.05, 0)
 	flag.rotation_degrees.y = -24
 	flag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED

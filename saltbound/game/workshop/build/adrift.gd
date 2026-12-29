@@ -38,7 +38,7 @@ static func thing(b: SceneTree, kind: StringName, title: String, parts: Array, s
 		m.rotation_degrees = p[3]
 		a.add_child(m)
 	if kind == &"bag": # a little flag, so you can find it again
-		var flag: MeshInstance3D = b.shown("flag", "cloth", "Flag")
+		var flag: MeshInstance3D = b.shown("flag", "flag", "Flag")
 		flag.position = Vector3(0.055, 1.08, -0.06)
 		flag.rotation_degrees.y = -24
 		flag.scale = Vector3.ONE * 0.42
@@ -58,10 +58,8 @@ static func bits(b: SceneTree) -> void:
 	drop.height = 1.0
 	drop.radial_segments = 6
 	drop.rings = 3
-	var foam := StandardMaterial3D.new()
-	foam.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	foam.albedo_color = Color(0.90, 0.94, 0.90)
-	drop.material = foam
+	b.special("spray", "spray", {})
+	drop.material = b.paint["spray"]
 	b.keep(drop, "res://scenes/bits/drops.res")
 	var chip := BoxMesh.new()
 	chip.size = Vector3(1.0, 0.16, 0.30)

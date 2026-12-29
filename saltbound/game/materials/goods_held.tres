@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/bench_held.gdshader" id="1_2o3h2"]
+[ext_resource type="Texture2D" path="res://assets/textures/goods.webp" id="2_gugup"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2o3h2")
+shader_parameter/picture = ExtResource("2_gugup")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/hatching = 0.35
+shader_parameter/shine = 0.12
+shader_parameter/done = 0.0
+shader_parameter/ready = Color(0.93, 0.55, 0.22, 1)
+shader_parameter/bars = 0.0
+shader_parameter/heat = 0.0
+shader_parameter/cracks = 0.0

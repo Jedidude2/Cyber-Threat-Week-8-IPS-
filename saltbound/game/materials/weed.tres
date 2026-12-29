@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/weed.gdshader" id="1_eutop"]
+[ext_resource type="Texture2D" path="res://assets/textures/net.webp" id="2_p5i75"]
+[ext_resource type="Texture2D" path="res://assets/textures/reef.webp" id="3_f1hkm"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_eutop")
+shader_parameter/light_net = ExtResource("2_p5i75")
+shader_parameter/net_strength = 1.0
+shader_parameter/picture = ExtResource("3_f1hkm")
+shader_parameter/sway = 1.7
+shader_parameter/flutter = 0.07
+shader_parameter/see_through = 0.65
+shader_parameter/pale = 0.25
+shader_parameter/bright = 1.35

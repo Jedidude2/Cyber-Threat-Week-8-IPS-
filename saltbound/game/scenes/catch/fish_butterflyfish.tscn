@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/fish_butterflyfish.tres" id="1_dks3a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish_butterflyfish.obj" id="2_uey7b"]
+
+[node name="FishButterflyfish" type="Node3D" unique_id=1520351378]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=2051799685]
+material_override = ExtResource("1_dks3a")
+custom_aabb = AABB(-0.049900003, -0.0814, -0.1311, 0.099700004, 0.1835, 0.27809998)
+mesh = ExtResource("2_uey7b")

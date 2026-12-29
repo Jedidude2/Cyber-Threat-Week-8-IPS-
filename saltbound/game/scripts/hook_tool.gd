@@ -1,5 +1,5 @@
 class_name HookTool
-extends Node3D
+extends HandTool
 ## A grapple on a rope. Hold to wind up, let go to throw, then hold again to pull it in with whatever it caught.
 
 enum State { IN_HAND, WINDING, FLYING, OUT, BACK }
@@ -17,9 +17,10 @@ var power := 0.0
 var pulling := false
 var caught: Array[Flotsam] = []
 
-@onready var player: Player = owner
 @onready var head: Node3D = $Head
 @onready var line: RopeLine = $Line
+@onready var slack: RopeLine = $Slack ## between your hands
+@onready var tail: RopeLine = $Tail ## and on down from the last one
 @onready var in_hand: Node3D = $"../Right/HookInHand"
 
 var _speed := Vector3.ZERO
@@ -27,12 +28,15 @@ var _aboard: Ship = null
 var _back := 0.0
 var _from := Vector3.ZERO
 var _until_tug := 0.0
+var _pulls := 0.0 # hand over hand
 
 
 func _ready() -> void:
 	process_priority = 11 # after the hands have moved
 	head.top_level = true
 	line.top_level = true
+	slack.top_level = true
+	tail.top_level = true
 	head.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	(player.get_node("Controls") as PlayerInput).interrupted.connect(func() -> void: # opening a menu is not a throw
 		if state == State.WINDING:
@@ -138,6 +142,7 @@ func _lie(delta: float) -> void:
 			return
 		var heavy := maxf(1.0 - 0.06 * caught.size(), 0.62)
 		at += way.normalized() * PULL * heavy * player.needs.pace() * delta
+		_pulls += delta / 0.92 * heavy
 		_turn_head(-way)
 		_until_tug -= delta
 		if _until_tug <= 0.0:
@@ -247,10 +252,34 @@ func _hand() -> Vector3:
 
 func _process(_delta: float) -> void:
 	if line.visible:
-		var fist := player.hands.right.global_position
+		var hands := player.hands
+		var from := hands.right.global_position
+		if state == State.FLYING: # it runs out of the coil
+			from = hands.left.global_transform * Vector3(0.0, 0.02, -0.04)
+		elif hands.left.global_position.distance_squared_to(head.global_position) < from.distance_squared_to(head.global_position):
+			from = hands.left.global_position # out of whichever hand is further along it
 		var there := head.get_global_transform_interpolated() * Vector3(0, 0, 0.25)
-		var long := fist.distance_to(there)
-		line.draw(fist, there, long * (0.012 if pulling else (0.05 if state == State.OUT else 0.02)))
+		var long := from.distance_to(there)
+		line.draw(from, there, long * (0.012 if pulling else (0.05 if state == State.OUT else 0.02)))
+		slack.visible = state == State.OUT
+		if slack.visible: # from hand to hand, and down past your feet
+			var first := hands.right.global_position if from != hands.right.global_position else hands.left.global_position
+			var down := player.camera.global_transform * Vector3(0.02, -0.75, -0.34)
+			slack.draw(from, first, 0.02)
+			tail.draw(first, down, 0.03)
+		tail.visible = slack.visible
+	else:
+		slack.hide()
+		tail.hide()
+
+
+## Hand over hand along the rope. "t" counts pulls. Each hand hauls for a bit more than half of the time, then lets go and reaches out.
+func _haul(t: float) -> Array:
+	var p := fposmod(t, 1.0)
+	if p < 0.58:
+		return [lerpf(0.17, -0.10, smoothstep(0.0, 1.0, p / 0.58)), 0.0]
+	var q := (p - 0.58) / 0.42
+	return [lerpf(-0.10, 0.17, smoothstep(0.0, 1.0, q)), sin(q * PI)]
 
 
 func pose() -> Array[Transform3D]:
@@ -259,13 +288,30 @@ func pose() -> Array[Transform3D]:
 		State.WINDING:
 			var shiver := sin(t * 40.0) * 0.0025 * float(power >= 1.0)
 			var k := smoothstep(0.0, 1.0, power)
-			return [Hands.at(Vector3(0.25 + 0.08 * k + shiver, -0.215 + 0.115 * k, -0.46 + 0.04 * k), Vector3(40 + 58 * k, 12 - 4 * k, -6 - 10 * k)),
-				Hands.at(Vector3(-0.235, -0.243 + 0.013 * k, -0.49 - 0.06 * k), Vector3(18 + 6 * k, -26, 8))]
+			return [Hands.at(Vector3(0.25 + 0.09 * k + shiver, -0.205 + 0.155 * k, -0.42 + 0.06 * k), Vector3(50 + 62 * k, 14 - 8 * k, -6 - 12 * k)),
+				Hands.at(Vector3(-0.21, -0.185 + 0.02 * k, -0.45 - 0.06 * k), Vector3(6 + 6 * k, -66, 0))]
 		State.FLYING, State.BACK:
-			return [Hands.at(Vector3(0.13, -0.17, -0.60), Vector3(-6, 16, 0)), Hands.at(Vector3(-0.17, -0.255, -0.50), Vector3(12, -26, 8))]
+			return [Hands.at(Vector3(0.15, -0.13, -0.60), Vector3(-8, 6, -60)), Hands.at(Vector3(-0.19, -0.165, -0.50), Vector3(10, -60, 0))]
 		State.OUT:
-			var a := t * TAU / 0.92
-			var go := 0.10 if pulling else 0.0
-			return [Hands.at(Vector3(0.13, -0.225 + 0.02 * sin(a) * float(pulling), -0.50 + go * cos(a)), Vector3(4, 20, 0)),
-				Hands.at(Vector3(-0.03, -0.265 - 0.02 * sin(a) * float(pulling), -0.54 - go * cos(a)), Vector3(4, -16, 0))]
-	return [Hands.at(Vector3(0.25, -0.215, -0.46), Vector3(40, 12, -6)), Hands.at(Vector3(-0.25, -0.255, -0.48), Vector3(18, -26, 8))]
+			# both fists lie along the rope, wherever it goes, as far as arms can
+			var eyes := player.camera.global_transform.affine_inverse()
+			var there := eyes * head.global_position
+			var middle := Vector3(0.05, -0.235, -0.43)
+			var way := (there - middle).normalized()
+			var off := way.angle_to(Vector3.FORWARD)
+			if off > 0.6:
+				way = Vector3.FORWARD.slerp(way, 0.6 / off) if off < 3.0 else Vector3.FORWARD
+			var along := Basis.looking_at(way)
+			var a := _haul(_pulls)
+			var b := _haul(_pulls + 0.5)
+			return [Transform3D(along, middle + way * a[0] + Vector3(0.035, 0.035, 0.0) * a[1]), Transform3D(along, middle + way * b[0] + Vector3(-0.045, 0.030, 0.0) * b[1])]
+	return [Hands.at(Vector3(0.25, -0.205, -0.42), Vector3(50, 14, -6)), Hands.at(Vector3(-0.215, -0.190, -0.44), Vector3(6, -66, 0))]
+
+
+func grips() -> Array[StringName]:
+	match state:
+		State.FLYING, State.BACK:
+			return [&"rest", &"thick"]
+		State.OUT: # a hand that reaches out has let go
+			return [&"rest" if _haul(_pulls)[1] > 0.25 else &"fist", &"rest" if _haul(_pulls + 0.5)[1] > 0.25 else &"fist"]
+	return [&"hold", &"thick"]

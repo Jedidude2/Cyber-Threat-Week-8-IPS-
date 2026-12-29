@@ -4,6 +4,15 @@ extends SceneTree
 ## Do not add --headless: with no picture being drawn, the lists of grass and plants come out empty.
 ##
 ## Only needed if the art changes. Once you start editing scenes by hand, stop running this: it writes over them.
+##
+## Every script in workshop/build is a part of this and is found by itself. A part may have any of these:
+##   static func paint(b)                 makes paints that other parts may want, before anything else is built
+##   static func make(b)                  builds and saves its own scenes
+##   static func in_hands(b, hands)       adds a tool to a player's hands: its node, and "<Tool>InHand" under Right or Left
+##   static func on_player(b, player)     adds a part to a player
+##   static func on_screen(b, hud)        adds something to a player's screen
+##   static func on_island(b, island)     adds something to the home island. Its middle is at the origin here
+##   static func place(b, world)          puts things into the world
 
 const SUN_TURN := 62.0 ## degrees to the right of where you first look
 const SUN_HEIGHT := 23.0
@@ -71,27 +80,52 @@ const SOLID := {
 	"tyre": ["box", Vector3(0.58, 0.58, 0.17), Vector3.ZERO],
 }
 
+const FIRST: Array[String] = ["pieces", "adrift"] ## parts that others build on
+const LAST: Array[String] = ["treasure", "danger", "people", "shark", "craft", "screen"] ## and parts that look at what the others made, or ask them to add to it
+
 var paint: Dictionary[String, Material] = {}
+var parts: Array[GDScript] = []
 var sun_dir: Vector3
 var sky_turn: float
 
 
 func _initialize() -> void:
-	for d: String in ["materials", "scenes/props", "scenes/plants", "scenes/pieces", "scenes/adrift", "scenes/bits"]:
+	for d: String in ["materials", "scenes/props", "scenes/plants", "scenes/pieces", "scenes/adrift", "scenes/bits", "scenes/house", "scenes/catch", "scenes/loose", "scenes/treasure"]:
 		DirAccess.make_dir_recursive_absolute("res://" + d)
 	var a := deg_to_rad(SUN_TURN)
 	var h := deg_to_rad(SUN_HEIGHT)
 	sun_dir = Vector3(sin(a) * cos(h), sin(h), -cos(a) * cos(h))
 	sky_turn = fposmod(SKY_SUN - SUN_TURN / 360.0, 1.0)
+	find_parts()
 	make_paint()
+	ask(&"paint", [self])
 	make_props()
-	for part: String in ["pieces", "adrift", "people", "shark", "craft", "screen"]:
-		(load("res://workshop/build/%s.gd" % part) as GDScript).call("make", self)
+	ask(&"make", [self])
 	make_island()
 	make_world()
 	var check: MultiMesh = load("res://scenes/plants/grass_a_1.res")
 	print("all scenes built, first grass patch holds ", check.buffer.size() / 12, " of ", check.instance_count)
 	quit()
+
+
+# ---------------------------------------------------------------- the parts
+
+func find_parts() -> void:
+	var names: Array[String] = FIRST.duplicate()
+	for file in DirAccess.get_files_at("res://workshop/build"):
+		var title := file.get_basename()
+		if file.ends_with(".gd") and title not in FIRST and title not in LAST:
+			names.append(title)
+	for title in names + LAST:
+		if FileAccess.file_exists("res://workshop/build/%s.gd" % title):
+			parts.append(load("res://workshop/build/%s.gd" % title))
+
+
+## Calls this function in every part that has it.
+func ask(what: StringName, with: Array) -> void:
+	for part in parts:
+		if part.get_script_method_list().any(func(m: Dictionary) -> bool: return m.name == what):
+			part.callv(what, with)
 
 
 # ---------------------------------------------------------------- helpers
@@ -203,6 +237,7 @@ func make_paint() -> void:
 	cloth.shader = load("res://shaders/cloth.gdshader")
 	cloth.set_shader_parameter("picture", tex("cloth"))
 	paint["cloth"] = keep(cloth, "res://materials/cloth.tres")
+	special("flag", "cloth", {"picture": tex("cloth"), "flies": true})
 
 	var ground := ShaderMaterial.new()
 	ground.shader = load("res://shaders/terrain.gdshader")
@@ -218,8 +253,7 @@ func make_paint() -> void:
 	var sea := ShaderMaterial.new()
 	sea.shader = load("res://shaders/ocean.gdshader")
 	sea.set_shader_parameter("strokes", tex("sea.png"))
-	sea.set_shader_parameter("sky", tex("sky.jpg"))
-	sea.set_shader_parameter("sky_turn", sky_turn)
+	sky_pictures(sea)
 	sea.render_priority = -50
 	paint["sea"] = keep(sea, "res://materials/sea.tres")
 
@@ -227,10 +261,6 @@ func make_paint() -> void:
 	ink.shader = load("res://shaders/outline.gdshader")
 	ink.render_priority = -100 # before the water, so water covers lines that are below it
 	paint["ink"] = keep(ink, "res://materials/ink_outline.tres")
-
-	var fish := ShaderMaterial.new()
-	fish.shader = load("res://shaders/fish.gdshader")
-	paint["fish"] = keep(fish, "res://materials/fish.tres")
 
 	var ink_leaves := ink.duplicate() as ShaderMaterial
 	ink_leaves.shader = load("res://shaders/outline_leaves.gdshader")
@@ -245,6 +275,13 @@ func make_paint() -> void:
 		town.shader = load("res://shaders/town.gdshader")
 		town.set_shader_parameter("glow", 2.2 if t == "town_lights" else 0.0)
 		paint[t] = keep(town, "res://materials/%s.tres" % t)
+
+
+## The clouds, for the sky and for the sea that mirrors it. See shaders/sky_paint.gdshaderinc.
+func sky_pictures(m: ShaderMaterial) -> void:
+	m.set_shader_parameter("picture", tex("sky.jpg"))
+	for kind: String in ["evening", "fair", "storm"]:
+		m.set_shader_parameter("clouds_" + kind, tex("clouds_" + kind))
 
 
 func special(title: String, shader: String, options: Dictionary) -> void:
@@ -407,16 +444,7 @@ func make_island() -> void:
 				n.name = "%s%d" % [title.to_pascal_case(), home.get_child_count() + 1]
 				n.transform = place(p)
 				home.add_child(n)
-	var fish := MultiMeshInstance3D.new()
-	fish.name = "LagoonFish"
-	fish.position = Vector3(14.0, 0.0, 17.0) # the middle of the lagoon, see tools/island.py
-	fish.set_script(load("res://scripts/fish_school.gd"))
-	var one := MultiMesh.new()
-	one.mesh = model("fish")
-	fish.multimesh = one
-	fish.material_override = paint["fish"]
-	fish.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	island.add_child(fish)
+	ask(&"on_island", [self, island])
 	pack(island, "res://scenes/home_island.tscn")
 
 
@@ -458,19 +486,17 @@ func crowd(home: Node3D, title: String, mesh: Mesh, material: String, spots: Arr
 func make_world() -> void:
 	var sky_paint := ShaderMaterial.new()
 	sky_paint.shader = load("res://shaders/sky.gdshader")
-	sky_paint.set_shader_parameter("picture", tex("sky.jpg"))
-	sky_paint.set_shader_parameter("turn", sky_turn)
+	sky_pictures(sky_paint)
 	keep(sky_paint, "res://materials/sky.tres")
 	var sky := Sky.new()
 	sky.sky_material = sky_paint
-	sky.radiance_size = Sky.RADIANCE_SIZE_128
-	sky.process_mode = Sky.PROCESS_MODE_QUALITY
+	sky.radiance_size = Sky.RADIANCE_SIZE_256
+	sky.process_mode = Sky.PROCESS_MODE_REALTIME # it is looked at again every few seconds, so it has to be quick
 
 	var above := Environment.new()
 	above.background_mode = Environment.BG_SKY
 	above.sky = sky
-	above.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	above.ambient_light_sky_contribution = 0.55
+	above.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	above.ambient_light_color = Color(0.62, 0.74, 0.80)
 	above.ambient_light_energy = 0.75
 	above.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
@@ -611,13 +637,21 @@ func make_world() -> void:
 		n.set_script(load("res://scripts/%s.gd" % title.to_snake_case()))
 		w.add_child(n)
 	w.get_node("Saves").set("world", w)
+	var crew := Node.new()
+	crew.name = "Crew"
+	crew.set_script(load("res://scripts/crew.gd"))
+	w.add_child(crew)
+	var loose := Node3D.new()
+	loose.name = "Loose"
+	loose.set_script(load("res://scripts/loose.gd"))
+	w.add_child(loose)
 
 	var layer := CanvasLayer.new()
 	layer.name = "Screen"
 	w.add_child(layer)
 	var hud: Control = (load("res://scenes/hud.tscn") as PackedScene).instantiate()
-	layer.add_child(hud)
 	hud.set("player", player)
+	layer.add_child(hud)
 	var menu: Control = (load("res://scenes/pause_menu.tscn") as PackedScene).instantiate()
 	layer.add_child(menu)
 
@@ -631,4 +665,5 @@ func make_world() -> void:
 	w.set("sun", sun)
 	w.set("above", above)
 	w.set("below", below)
+	ask(&"place", [self, w])
 	pack(w, "res://scenes/world.tscn")

@@ -28,7 +28,7 @@ func _ready() -> void:
 func show_recipe(what: StringName) -> void:
 	kind = what
 	var recipe := Catalogue.RECIPES[what]
-	(%Picture as TextureRect).texture = load("res://assets/icons/%s.png" % what)
+	(%Picture as TextureRect).texture = Catalogue.icon(what)
 	(%Title as Label).text = recipe.name
 	(%Says as Label).text = recipe.says
 	cost.show_cost(recipe.cost)

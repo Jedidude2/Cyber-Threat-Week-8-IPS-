@@ -3,11 +3,26 @@
 
 global uniform mat4 sea_waves_a; // one wave per column: direction x wave number (xy), height (z), phase (w)
 global uniform mat4 sea_waves_b;
-global uniform vec4 sea_shelter; // calm water round the island: x, z, inner radius, outer radius
-global uniform float sea_shelter_floor; // how much of the wave is left right at the island
+global uniform mat4 sea_shelters; // calm water round four places, one in each column: x, z, inner radius, outer radius
+global uniform vec4 sea_shelter_least; // how much of the wave is left right at each of them
 
 float sea_calm(vec2 p) {
-	return mix(sea_shelter_floor, 1.0, smoothstep(sea_shelter.z, sea_shelter.w, distance(p, sea_shelter.xy)));
+	float least = 1.0;
+	for (int i = 0; i < 4; i++) {
+		vec4 s = sea_shelters[i];
+		least = min(least, mix(sea_shelter_least[i], 1.0, smoothstep(s.z, s.w, distance(p, s.xy))));
+	}
+	return least;
+}
+
+// 1 close to land, 0 out at sea.
+float sea_beach(vec2 p) {
+	float most = 0.0;
+	for (int i = 0; i < 4; i++) {
+		vec4 s = sea_shelters[i];
+		most = max(most, 1.0 - smoothstep(s.z + 8.0, s.z + 18.0, distance(p, s.xy)));
+	}
+	return most;
 }
 
 // Adds one wave. Short waves fade out in the distance so the horizon does not shimmer.

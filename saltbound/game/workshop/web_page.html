@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Saltbound</title>
-<meta name="claude:search" content="Saltbound, Stage 1: a first person survival game that plays in the browser. You start on a tiny raft in a comic book style sea. Throw a hook at what drifts past, build the raft bigger piece by piece, make drinking water, fight off a shark, and swim to a tropical island with a lagoon. It saves by itself. Bold ink outlines, painted clouds, teal water. An early build of an ocean survival and crafting game, in the vein of Raft and Stranded Deep.">
+<meta name="claude:search" content="Saltbound: a first person survival game that plays in the browser. You start on a tiny raft in a comic book style sea with day, night and weather. Throw a hook at what drifts past, build the raft bigger piece by piece, dive a coral reef full of living fish on one breath, fight thirst and keep the shark off your raft. Keyboard and mouse or controller. Early build of a co-op ocean survival game made with Godot.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="index.icon.png">
 <style>
@@ -47,7 +47,7 @@ tbody th { color: #b9d3d1 }
 <div id="cover">
 <main>
 <h1>Saltbound</h1>
-<p>Stage 1. Four floor pieces, a hook, and a sea full of things worth having. Pull them in, build something bigger, and keep the shark off it. The game saves by itself.</p>
+<p>Four floor pieces, a hook, and a sea full of things worth having. Pull them in, build something bigger, dive the reef on one breath, and keep the shark off your raft. The game saves by itself.</p>
 <div id="go">
 <div id="load"><div role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div><span>Loading</span></div>
 <button id="play" hidden>Play <small>or press A</small></button>
@@ -110,26 +110,35 @@ function takeTurn() {
 }
 if (others) others.onmessage = () => { if (document.body.className !== 'playing') busy(); };
 
-// The game's own data. It travels as text in rows, because some hosts only pass on kinds of file they know.
-// export.sh makes game.json out of the .pck file that Godot writes.
-async function fetchData(progress, tries = 4) {
+// The game's own data. It travels squeezed and as text, in parts, because some hosts only pass on kinds of file they know,
+// and no big ones. export.sh makes game.json and the parts out of the .pck file that Godot writes.
+async function get(name, got = () => {}, tries = 4) {
+	let had = 0;
 	try {
-		const answer = await fetch('game.json');
+		const answer = await fetch(name);
 		if (!answer.ok) throw new Error(`The game data did not load (${answer.status}).`);
 		const reader = answer.body.getReader(), parts = [];
-		for (let got = 0; ;) {
+		for (;;) {
 			const { done, value } = await reader.read();
-			if (done) break;
+			if (done) return JSON.parse(await new Blob(parts).text());
 			parts.push(value);
-			progress((got += value.length) * 0.75); // four letters carry three bytes
+			had += value.length;
+			got(value.length);
 		}
-		const rows = JSON.parse(await new Blob(parts).text());
-		return await new Blob(rows.map(row => Uint8Array.from(atob(row), c => c.charCodeAt(0)))).arrayBuffer();
 	} catch (problem) {
+		got(-had);
 		if (tries <= 1) throw problem;
 		await new Promise(done => setTimeout(done, 1000));
-		return fetchData(progress, tries - 1);
+		return get(name, got, tries - 1);
 	}
+}
+
+async function fetchData(progress) {
+	const list = await get('game.json');
+	let got = 0;
+	const parts = await Promise.all(list.parts.map(name => get(name, more => progress((got += more) / list.letters))));
+	const rows = parts.flat().map(row => Uint8Array.from(atob(row), c => c.charCodeAt(0)));
+	return await new Response(new Blob(rows).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
 
 async function start() {
@@ -150,7 +159,7 @@ async function start() {
 	const engine = new Engine({ ...config, canvas, args: ['--main-pack', pack], onProgress(now) { code = now; show(); } });
 	Promise.all([
 		engine.init(config.executable),
-		fetchData(now => { data = now; show(); }).then(bytes => engine.preloadFile(bytes, pack)),
+		fetchData(part => { data = part * config.fileSizes[pack]; show(); }).then(bytes => engine.preloadFile(bytes, pack)),
 	]).then(() => engine.start()).then(async () => {
 		load.hidden = true;
 		if (await taken()) return busy(); // somebody started playing in another tab while this one was loading
@@ -201,7 +210,7 @@ el('full').onclick = () => {
 };
 el('anyway').onclick = start;
 
-// A phone has no keyboard, so do not spend 50 MB of someone's data without asking.
+// A phone has no keyboard, so do not spend 80 MB of someone's data without asking.
 if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
 	load.hidden = true;
 	el('anyway').hidden = false;

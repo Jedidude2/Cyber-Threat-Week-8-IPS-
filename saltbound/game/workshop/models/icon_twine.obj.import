@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://m11641fsjbyt"
+path="res://.godot/imported/icon_twine.obj-7960fc1e3b3dbbea23569fb2b447130f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/icon_twine.obj-7960fc1e3b3dbbea23569fb2b447130f.mesh"]
+
+source_file="res://workshop/models/icon_twine.obj"
+dest_files=["res://.godot/imported/icon_twine.obj-7960fc1e3b3dbbea23569fb2b447130f.mesh", "res://.godot/imported/icon_twine.obj-7960fc1e3b3dbbea23569fb2b447130f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

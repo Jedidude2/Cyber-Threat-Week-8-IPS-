@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fish.gdshader" id="1_xtqtv"]
+[ext_resource type="Texture2D" path="res://assets/textures/net.webp" id="2_2ysqo"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish_clownfish.webp" id="3_nngoa"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xtqtv")
+shader_parameter/light_net = ExtResource("2_2ysqo")
+shader_parameter/net_strength = 1.0
+shader_parameter/picture = ExtResource("3_nngoa")
+shader_parameter/metres = 0.14
+shader_parameter/sway = Vector4(0.02, -0.06, 0.15, 0.85)
+shader_parameter/flutter = 1.2
+shader_parameter/paddle = 1.0
+shader_parameter/shoulder = Vector3(0.0103, -0.00141, -0.03283)
+shader_parameter/hinge = Vector3(0, -0.00364, -0.06272)
+shader_parameter/opens = Vector2(0.41887903, 0.10471976)
+shader_parameter/wing = Vector2(0, 0)
+shader_parameter/shine = 0.25
+shader_parameter/silver = 0.0

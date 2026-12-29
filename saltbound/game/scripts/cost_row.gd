@@ -25,7 +25,7 @@ func show_cost(cost: Dictionary) -> void:
 			var one := HBoxContainer.new()
 			one.add_theme_constant_override("separation", 5)
 			var picture := TextureRect.new()
-			picture.texture = load("res://assets/icons/%s.png" % good)
+			picture.texture = Catalogue.icon(good)
 			picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			picture.custom_minimum_size = Vector2(picture_size, picture_size)

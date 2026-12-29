@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://kv4ns6sofb45"
+path="res://.godot/imported/grit_patch.obj-1b13b16492ca430caa673650969385fc.mesh"
+
+[deps]
+
+files=["res://.godot/imported/grit_patch.obj-1b13b16492ca430caa673650969385fc.mesh"]
+
+source_file="res://assets/models/grit_patch.obj"
+dest_files=["res://.godot/imported/grit_patch.obj-1b13b16492ca430caa673650969385fc.mesh", "res://.godot/imported/grit_patch.obj-1b13b16492ca430caa673650969385fc.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

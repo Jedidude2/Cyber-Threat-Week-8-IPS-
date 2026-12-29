@@ -7,8 +7,6 @@ const PARTS := {
 	"hook": [["hook_iron", "iron"], ["hook_rope", "rope"]],
 	"spear": [["spear_wood", "wood"], ["spear_iron", "iron"], ["spear_rope", "rope"]],
 	"hammer": [["hammer_wood", "wood"], ["hammer_iron", "iron"]],
-	"glove_right": [["glove_right", "scuffed"], ["sleeve_right", "fabric"]],
-	"glove_left": [["glove_left", "scuffed"], ["sleeve_left", "fabric"]],
 	"plank": [["adrift_plank", "wood"]],
 	"pallet": [["adrift_pallet", "wood"]],
 	"rope": [["adrift_rope", "rope"]],
@@ -36,21 +34,12 @@ const PARTS := {
 	"icon_heart": [["icon_heart", "scuffed"], ["icon_heart_shine", "scuffed"]],
 }
 
-## Where a tool sits in the glove, so the hand closes on its grip. workshop/build/people.gd has the same numbers.
-const IN_HAND := {
-	"hook": Transform3D(Basis.IDENTITY, Vector3(0, 0, -0.085)),
-	"spear": Transform3D(Basis.IDENTITY, Vector3(0, 0, -0.10)),
-	"hammer": Transform3D(Vector3(-1, 0, 0), Vector3(0, -1, 0), Vector3(0, 0, 1), Vector3(0, 0, -0.03)), # face down
-}
-## The spare rope, looped over the left hand.
-const COIL := Transform3D(Vector3(0, -0.62, 0), Vector3(0.62, 0, 0), Vector3(0, 0, 0.62), Vector3(0.0, -0.105, 0.0))
 
-
-## held: use the paint made for things in your hands.
-static func make(b: SceneTree, title: String, held := false) -> Node3D:
+## what: a name from PARTS, or a list of parts like the ones there. held: use the paint made for things in your hands.
+static func make(b: SceneTree, what: Variant, held := false) -> Node3D:
 	var whole := Node3D.new()
-	whole.name = title.to_pascal_case()
-	for p: Array in PARTS[title]:
+	whole.name = (what as String).to_pascal_case() if what is String else "Thing"
+	for p: Array in (PARTS[what] if what is String else what):
 		var m := MeshInstance3D.new()
 		m.name = (p[0] as String).to_pascal_case()
 		m.mesh = load(("res://workshop/models/%s.obj" if (p[0] as String).begins_with("icon_") else "res://assets/models/%s.obj") % p[0])

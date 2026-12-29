@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fish_held.gdshader" id="1_rbd5l"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish_barracuda.webp" id="2_d8hum"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_rbd5l")
+shader_parameter/picture = ExtResource("2_d8hum")
+shader_parameter/metres = 1.2
+shader_parameter/sway = Vector4(0.006, -0.04, 0.1, 0.95)
+shader_parameter/flutter = 0.6
+shader_parameter/paddle = 0.12
+shader_parameter/shoulder = Vector3(0.04869, -0.01362, -0.2667)
+shader_parameter/hinge = Vector3(0, -0.0192, -0.4536)
+shader_parameter/opens = Vector2(0.6981317, 0.2268928)
+shader_parameter/wing = Vector2(0, 0)
+shader_parameter/shine = 0.55
+shader_parameter/silver = 0.7

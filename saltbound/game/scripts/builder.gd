@@ -54,15 +54,21 @@ func _notification(what: int) -> void:
 static func pieces() -> Array[StringName]:
 	var out: Array[StringName] = []
 	for k in Catalogue.RECIPES:
-		if Catalogue.RECIPES[k].goes != &"hand":
+		if Catalogue.RECIPES[k].goes not in [&"hand", &"bag", &"arms"]:
 			out.append(k)
 	return out
 
 
+## The ones that can be built now. Some wait for a blueprint.
+func open_pieces() -> Array[StringName]:
+	var crew := Crew.of(player)
+	return pieces().filter(func(k: StringName) -> bool: return Catalogue.is_open(k, crew))
+
+
 ## Starts build mode with this piece, or with the last one if you don't say. False if it can't be done here.
 func start(what := kind) -> bool:
-	if player.ship == null or player.mode != Player.Mode.WALK:
-		player.say("Stand on your raft to build", 2.5)
+	if player.ship == null or player.mode != Player.Mode.WALK or player.carrying:
+		player.say("Put that down first" if player.carrying else "Stand on your raft to build", 2.5)
 		player.sounds.play("cant", -19.0)
 		return false
 	active = true
@@ -85,11 +91,18 @@ func leave() -> void:
 	player.controls.start_fresh()
 
 
-## Makes a tool on the spot. False if you can't pay for it.
+## Makes something on the spot: a tool for your hands, or something for your bag. False if you can't pay for it.
 func make(tool: StringName) -> bool:
 	if not player.pockets.pay(Catalogue.RECIPES[tool].cost):
 		return false
-	player.hands.give(tool)
+	match Catalogue.RECIPES[tool].goes:
+		&"bag":
+			player.pockets.add(tool, Catalogue.RECIPES[tool].get("gives", 1))
+		&"arms":
+			player.put_down()
+			player.take_up(Loose.of(player).drop(tool, player.global_transform.translated_local(Vector3(0, 1.0, -0.6))))
+		_:
+			player.hands.give(tool)
 	player.sounds.play("craft", -15.0)
 	player.controls.rumble(0.2, 0.3, 0.12)
 	player.made.emit(tool)
@@ -129,14 +142,14 @@ func _physics_process(delta: float) -> void:
 	if c.take(&"crouch") or c.take(&"bag") or c.take(&"build") or not _still_aboard():
 		leave()
 		return
-	for tool: Array in [[&"tool_1", &"hook"], [&"tool_2", &"spear"]]: # asking for a tool puts the hammer away
-		if c.take(tool[0]) and player.hands.has(tool[1]):
+	for i in player.hands.tools.size(): # asking for a tool puts the hammer away
+		if i < 9 and c.take(StringName("tool_%d" % (i + 1))):
 			leave()
-			player.hands.hold(tool[1])
+			player.hands.hold(player.hands.tools[i])
 			return
 	var way := int(c.take(&"next_tool")) - int(c.take(&"last_tool"))
 	if way != 0:
-		var all := pieces()
+		var all := open_pieces()
 		_choose(all[posmod(all.find(kind) + way, all.size())])
 		player.sounds.play("tick", -26.0)
 	if player.ship == null: # jumping over a gap

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/fish_trevally.tres" id="1_lxory"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish_trevally.obj" id="2_0gj81"]
+
+[node name="FishTrevally" type="Node3D" unique_id=785470776]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=205279842]
+material_override = ExtResource("1_lxory")
+custom_aabb = AABB(-0.2522, -0.3843, -0.6612, 0.5044, 0.78540003, 1.3122)
+mesh = ExtResource("2_0gj81")

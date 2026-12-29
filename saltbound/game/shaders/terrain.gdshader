@@ -1,8 +1,10 @@
 shader_type spatial;
 render_mode specular_disabled, ambient_light_disabled;
-// The island: sand, soil and grass, wet sand at the waterline, dancing light on the sea bed.
+// The island: sand, soil and grass, wet sand at the waterline, and below that the same sand as the open sea bed.
 
 #include "ink.gdshaderinc"
+#include "caustics.gdshaderinc"
+#include "sea_sand.gdshaderinc"
 
 uniform sampler2D sand : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D soil : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -14,9 +16,13 @@ uniform float tile = 3.2;
 uniform float soil_amount : hint_range(0.0, 1.0) = 1.0;
 
 varying vec3 spot;
+varying vec3 facing;
+varying vec3 lean;
+varying float net;
 
 void vertex() {
 	spot = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	facing = mat3(MODEL_MATRIX) * NORMAL;
 }
 
 void fragment() {
@@ -38,22 +44,33 @@ void fragment() {
 
 	float swash = 0.16 + 0.10 * sin(TIME * 0.8 + p.x * 0.25 + p.y * 0.2) + (blot - 0.5) * 0.25;
 	c = mix(c, c * vec3(0.58, 0.60, 0.62), (1.0 - smoothstep(swash - 0.05, swash + 0.05, spot.y)));
+	lean = normalize(facing);
+	net = 0.0;
 	if (spot.y < 0.1) {
-		vec2 drift = vec2(TIME * 0.05, TIME * 0.035);
-		float web = max(texture(strokes, p / 7.0 + drift).r, texture(strokes, p.yx / 9.0 - drift).r);
-		c += c * web * 1.1 * (1.0 - smoothstep(-0.4, 0.05, spot.y)) * smoothstep(-9.0, -2.0, spot.y);
+		vec2 tilt;
+		vec3 under = sea_sand(p, sand, strokes, smoothstep(0.88, 0.97, lean.y), tilt);
+		float wet = 1.0 - smoothstep(-1.8, -0.3, spot.y);
+		c = mix(c, under, wet);
+		lean = normalize(lean + vec3(-tilt.x, 0.0, -tilt.y) * wet);
+		net = sea_net(spot, lean);
 	}
-	c *= mix(vec3(1.0), vec3(0.62, 0.92, 0.92), (1.0 - smoothstep(-3.0, 0.0, spot.y)));
-	ALBEDO = paint_out(c);
+	c *= water_tint(spot.y);
+	ALBEDO = paint_out(ink_wet(c, vec3(0.0, smoothstep(-0.2, 0.3, spot.y), 0.0)));
 	ROUGHNESS = 1.0;
 }
 
 void light() {
 	float d = dot(NORMAL, LIGHT);
 	float lit = 0.72 * smoothstep(-0.02, 0.16, d) + 0.28 * smoothstep(0.42, 0.62, d);
-	lit *= mix(0.35, 1.0, smoothstep(-5.0, 0.0, spot.y)); // sunlight fades as you go down
 	if (LIGHT_IS_DIRECTIONAL) {
-		DIFFUSE_LIGHT += ink_day(mat3(INV_VIEW_MATRIX) * NORMAL, spot.y, LIGHT_COLOR, lit * smoothstep(0.25, 0.6, ATTENUATION));
+		float shadow = smoothstep(0.25, 0.6, ATTENUATION);
+		if (spot.y < 0.1) {
+			float e = dot(lean, sea_bend(mat3(INV_VIEW_MATRIX) * LIGHT));
+			lit = mix(0.72 * smoothstep(-0.02, 0.30, e) + 0.40 * smoothstep(0.55, 0.95, e), lit, smoothstep(-1.2, 0.1, spot.y));
+			DIFFUSE_LIGHT += sea_day(lean, spot.y, LIGHT_COLOR, lit * shadow, net);
+		} else {
+			DIFFUSE_LIGHT += ink_day(lean, spot.y, LIGHT_COLOR, lit * shadow);
+		}
 	} else {
 		DIFFUSE_LIGHT += ink_lamp(LIGHT_COLOR, lit * ATTENUATION);
 	}

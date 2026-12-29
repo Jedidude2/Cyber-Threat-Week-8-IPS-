@@ -2,6 +2,11 @@ class_name Saves
 extends Node
 ## Keeps the game by itself. There is nothing to press.
 ##
+## Any node in the group "kept" is saved with the rest. It needs  const KEPT_AS := "a name",  pack() -> Dictionary  and
+## unpack(d: Dictionary). The same goes for a part of a player, such as the Outfit: a child with a KEPT_AS is saved with
+## that person. A file can be damaged or old, so unpack() must cope with anything: read it with number(), word(), yes(),
+## part() and list() below, which never fail.
+##
 ## Everything worth keeping goes into one small text file. A new file is written beside the old ones and read back
 ## before it takes their place, so there are up to three good copies at any time. If the newest one is damaged,
 ## the next one is used. The files are in the "saves" folder: in the editor, Project, Open User Data Folder.
@@ -13,13 +18,12 @@ const COPIES: Array[String] = ["raft_1.json", "raft_2.json", "raft_3.json"] ## n
 const FRESH := "raft_new.json" ## being written, not checked yet
 const BEFORE := "before.json" ## the raft you had before you last started again
 const DAMAGED := "damaged.json" ## the last file that could not be read, kept in case someone wants to look at it
-const VERSION := 1
+const VERSION := 2
 const EVERY := 60.0 ## seconds between saves
 const EVERY_IN_A_BROWSER := 15.0 ## a tab closes without a word, so there is no last chance to save
 const AFTER_BUILDING := 2.0 ## seconds after the raft changes
 const NOT_KEPT := "This browser won't keep your raft once the page is closed"
 
-const TOOLS: Array[String] = ["hook", "spear"]
 const LEAST_HEALTH := 20.0 ## nobody comes back to a raft they are about to pass out on
 const LEAST_WATER := 10.0
 const MOST_BAGS := 40
@@ -30,7 +34,7 @@ static var in_tests_too := false
 @export var world: World
 
 var played := 0.0 ## seconds spent on this raft, all told
-var number := 0 ## how many times this raft has been saved
+var times := 0 ## how many times this raft has been saved
 var news := "" ## something the player has to be told about their saves, once
 var problem := "" ## why the last save did not work, if it didn't
 
@@ -38,6 +42,7 @@ var _until := _every()
 var _last := ""
 var _over := false # this raft has been given up, so nothing more may be written
 var _said_problem := false
+var _away: Array[Dictionary] = [] # people who are not playing just now, as they were when they left
 
 
 func working() -> bool:
@@ -89,7 +94,7 @@ func save_now() -> bool:
 	var body := JSON.stringify(_gather(), "\t")
 	if body == _last:
 		return true
-	var text := "{\n\t\"number\": %d,\n\t\"played\": %d,%s" % [number + 1, roundi(played), body.substr(1)]
+	var text := "{\n\t\"number\": %d,\n\t\"played\": %d,%s" % [times + 1, roundi(played), body.substr(1)]
 	DirAccess.make_dir_recursive_absolute(FOLDER)
 	var f := FileAccess.open(FOLDER + FRESH, FileAccess.WRITE)
 	var fine := f != null
@@ -101,7 +106,7 @@ func save_now() -> bool:
 	fine = fine and FileAccess.get_file_as_string(FOLDER + FRESH) == text # never trust a file that has not been read back
 	if fine:
 		_make_newest() # if something else has the file open this waits for the next save. Loading looks at the fresh one first
-		number += 1
+		times += 1
 		_last = body
 		problem = ""
 	else:
@@ -126,17 +131,52 @@ func _make_newest() -> void:
 
 
 func _gather() -> Dictionary:
-	return {"version": VERSION, "deck": world.ship.deck.pack(), "bags": world.drift.pack(), "people": [_pack_person(world.player)], "shark": world.shark.pack()}
+	var people: Array[Dictionary] = []
+	for who in world.players:
+		people.append(pack_person(who))
+	for i in range(people.size(), _away.size()):
+		people.append(_away[i])
+	var kept := {}
+	for n in get_tree().get_nodes_in_group(&"kept"):
+		if _kept_as(n) != "" and not n.is_queued_for_deletion():
+			kept[_kept_as(n)] = n.call(&"pack")
+	return {"version": VERSION, "deck": world.ship.deck.pack(), "bags": world.drift.pack(), "people": people, "shark": world.shark.pack(), "kept": kept}
 
 
-func _pack_person(who: Player) -> Dictionary:
+## The name something is saved under, or nothing if it isn't.
+static func _kept_as(n: Node) -> String:
+	var script := n.get_script() as Script
+	return str(script.get_script_constant_map().get("KEPT_AS", "")) if script else ""
+
+
+static func parts_of(who: Player) -> Array[Node]:
+	return who.find_children("*", "Node", true, false).filter(func(n: Node) -> bool: return _kept_as(n) != "")
+
+
+## Remembers someone who stops playing, so that they come back as they were.
+func remember(which: int, person: Dictionary) -> void:
+	while _away.size() <= which:
+		_away.append({})
+	_away[which] = person
+
+
+## The last that is known about person number "which". Nothing if they have never played.
+func person(which: int) -> Dictionary:
+	return _away[which] if which < _away.size() else {}
+
+
+func pack_person(who: Player) -> Dictionary:
 	var goods := {}
 	for kind in who.pockets.goods:
 		if who.pockets.goods[kind] > 0:
 			goods[kind] = who.pockets.goods[kind]
+	var parts := {}
+	for n in parts_of(who):
+		parts[_kept_as(n)] = n.call(&"pack")
 	return {
-		"goods": goods, "tools": who.hands.tools.duplicate(), "holding": who.hands.holding,
-		"health": snappedf(who.needs.health, 0.1), "water": snappedf(who.needs.water, 0.1), "tired": snappedf(who.needs.until_tired, 0.1), "goals": who.goals.pack(),
+		"goods": goods, "fish": who.pockets.fish.duplicate(true), "tools": who.hands.tools.duplicate(), "holding": who.hands.holding,
+		"health": snappedf(who.needs.health, 0.1), "water": snappedf(who.needs.water, 0.1), "food": snappedf(who.needs.food, 0.1), "tired": snappedf(who.needs.until_tired, 0.1),
+		"goals": who.goals.pack(), "parts": parts,
 	}
 
 
@@ -176,24 +216,36 @@ func load_game() -> bool:
 
 
 func _put_back(game: Dictionary) -> void:
-	number = game.number
+	times = game.number
 	played = game.played
 	world.ship.deck.unpack(game.deck)
 	for bag: Dictionary in game.bags:
 		world.drift.make_from(bag)
-	_unpack_person(world.player, game.people[0])
+	_away.assign(game.people)
+	for who in world.players:
+		unpack_person(who, person(who.number))
 	world.shark.unpack(game.shark)
+	for n in get_tree().get_nodes_in_group(&"kept"):
+		if _kept_as(n) != "":
+			n.call(&"unpack", part(game.kept, _kept_as(n)))
 
 
-func _unpack_person(who: Player, d: Dictionary) -> void:
+## Gives a player everything that was saved about them.
+func unpack_person(who: Player, d: Dictionary) -> void:
+	if d.is_empty():
+		return
 	who.pockets.goods.assign(d.goods)
+	who.pockets.fish.assign(d.fish)
 	who.pockets.changed.emit()
 	who.hands.tools.assign(d.tools)
 	who.hands.hold(StringName(d.holding))
 	who.needs.health = d.health
 	who.needs.water = d.water
+	who.needs.food = d.food
 	who.needs.until_tired = d.tired
 	who.goals.unpack(d.goals)
+	for n in parts_of(who):
+		n.call(&"unpack", part(d.parts, _kept_as(n)))
 
 
 ## Gives up this raft and starts with a new one. The old one is kept as before.json, in case it was a mistake.
@@ -227,9 +279,10 @@ static func read(path: String) -> Dictionary:
 	if not d.get("deck") is Array or not d.get("people") is Array:
 		return {}
 	return {
-		"version": int(_number(d, "version", 1, 1, 1e6)), "number": int(_number(d, "number", 0, 0, 1e12)), "played": _number(d, "played", 0, 0, 1e9),
-		"deck": _clean_deck(d.deck), "bags": _clean_bags(_list(d, "bags")), "people": _clean_people(d.people),
-		"shark": {"clock": _number(_part(d, "shark"), "clock", 0, 0, 1e9), "said": int(_number(_part(d, "shark"), "said", 0, 0, 99))},
+		"version": int(number(d, "version", 1, 1, 1e6)), "number": int(number(d, "number", 0, 0, 1e12)), "played": number(d, "played", 0, 0, 1e9),
+		"deck": _clean_deck(d.deck), "bags": _clean_bags(list(d, "bags")), "people": _clean_people(d.people),
+		"shark": {"clock": number(part(d, "shark"), "clock", 0, 0, 1e9), "said": int(number(part(d, "shark"), "said", 0, 0, 99))},
+		"kept": part(d, "kept"),
 	}
 
 
@@ -239,21 +292,21 @@ static func _clean_deck(from: Array) -> Array:
 		if not one is Dictionary:
 			continue
 		var d: Dictionary = one
-		var kind := _word(d, "kind")
-		var cell := Vector2i(roundi(_number(d, "x", 999, -999, 999)), roundi(_number(d, "y", 999, -999, 999)))
+		var kind := word(d, "kind")
+		var cell := Vector2i(roundi(number(d, "x", 999, -999, 999)), roundi(number(d, "y", 999, -999, 999)))
 		if kind not in ["floor", "net"] or found.has(cell) or not Deck.in_reach(cell):
 			continue
 		var first := Deck.FIRST.has(cell)
-		var piece := {"x": cell.x, "y": cell.y, "kind": "floor" if first else kind, "guard": _yes(d, "guard"),
-			"bites": 0 if first else int(_number(d, "bites", 0, 0, FloorPiece.BITES - 1)), "holds": {}}
+		var piece := {"x": cell.x, "y": cell.y, "kind": "floor" if first else kind, "guard": yes(d, "guard"),
+			"bites": 0 if first else int(number(d, "bites", 0, 0, FloorPiece.BITES - 1)), "holds": {}}
 		if piece.kind == "net":
 			var caught := []
-			for f: Variant in _list(_part(d, "holds"), "held").slice(0, CatchNet.ROOM):
-				if f is Dictionary and Drift.LUCK.has(StringName(_word(f, "kind"))):
-					caught.append({"kind": _word(f, "kind"), "loot": _clean_goods(_part(f, "loot"), 99), "x": _number(f, "x", 0, -0.4, 0.4), "z": _number(f, "z", 0, -0.4, 0.4)})
+			for f: Variant in list(part(d, "holds"), "held").slice(0, CatchNet.ROOM):
+				if f is Dictionary and Drift.LUCK.has(StringName(word(f, "kind"))):
+					caught.append({"kind": word(f, "kind"), "loot": clean_goods(part(f, "loot"), 99), "x": number(f, "x", 0, -0.4, 0.4), "z": number(f, "z", 0, -0.4, 0.4)})
 			piece.holds = {"held": caught}
-		elif _part(d, "thing").has("kind"):
-			var thing := _clean_thing(_part(d, "thing"))
+		elif part(d, "thing").has("kind"):
+			var thing := _clean_thing(part(d, "thing"))
 			if not thing.is_empty():
 				piece["thing"] = thing
 		found[cell] = piece
@@ -272,15 +325,18 @@ static func _clean_deck(from: Array) -> Array:
 
 
 static func _clean_thing(d: Dictionary) -> Dictionary:
-	var kind := _word(d, "kind")
-	var holds := _part(d, "holds")
+	var kind := word(d, "kind")
+	var holds := part(d, "holds")
 	var clean := {}
 	match kind:
-		"still": clean = {"full": _number(holds, "full", 0, 0, 3)}
-		"locker": clean = {"goods": _clean_goods(_part(holds, "goods"), Catalogue.LOCKER)}
+		"still": clean = {"full": number(holds, "full", 0, 0, 3)}
+		"locker": clean = {"goods": clean_goods(part(holds, "goods"), Catalogue.LOCKER)}
 		"bunk": pass
-		_: return {}
-	return {"kind": kind, "turn": posmod(roundi(_number(d, "turn", 0, -99, 99)), 4), "holds": clean}
+		_:
+			if Catalogue.RECIPES.get(StringName(kind), {}).get("goes", &"") != &"on" or not ResourceLoader.exists("res://scenes/pieces/%s.tscn" % kind):
+				return {}
+			clean = holds # its own script reads this, and has to cope with anything in it
+	return {"kind": kind, "turn": posmod(roundi(number(d, "turn", 0, -99, 99)), 4), "holds": clean}
 
 
 static func _clean_bags(from: Array) -> Array:
@@ -288,13 +344,13 @@ static func _clean_bags(from: Array) -> Array:
 	for one: Variant in from.slice(0, MOST_BAGS):
 		if not one is Dictionary:
 			continue
-		var loot := _clean_goods(_part(one, "loot"), 99)
-		var tools := _clean_tools(_list(_part(one, "loot"), "tools"))
+		var loot := clean_goods(part(one, "loot"), 99)
+		var tools := _clean_tools(list(part(one, "loot"), "tools"))
 		tools.erase("hook")
 		if not tools.is_empty():
 			loot["tools"] = tools
 		if not loot.is_empty():
-			out.append({"kind": "bag", "loot": loot, "x": _number(one, "x", 0, -500, 500), "y": _number(one, "y", 0, -20, 100), "z": _number(one, "z", 0, -500, 500)})
+			out.append({"kind": "bag", "loot": loot, "x": number(one, "x", 0, -500, 500), "y": number(one, "y", 0, -20, 100), "z": number(one, "z", 0, -500, 500)})
 	return out
 
 
@@ -303,21 +359,32 @@ static func _clean_people(from: Array) -> Array:
 	var out := []
 	for one: Variant in from.slice(0, 4):
 		var d: Dictionary = one if one is Dictionary else {}
-		var tools := _clean_tools(_list(d, "tools"))
+		var tools := _clean_tools(list(d, "tools"))
 		if not tools.has("hook"):
 			tools.push_front("hook")
 		out.append({
-			"goods": _clean_goods(_part(d, "goods"), Catalogue.CARRY), "tools": tools,
-			"holding": _word(d, "holding") if tools.has(_word(d, "holding")) else "hook",
-			"health": _number(d, "health", 100, LEAST_HEALTH, 100), "water": _number(d, "water", 75, LEAST_WATER, 100), "tired": _number(d, "tired", 0, 0, Needs.AWAKE_FOR), "goals": _part(d, "goals"),
+			"goods": clean_goods(part(d, "goods"), Catalogue.CARRY), "fish": _clean_fish(list(d, "fish")), "tools": tools,
+			"holding": word(d, "holding") if tools.has(word(d, "holding")) else "hook",
+			"health": number(d, "health", 100, LEAST_HEALTH, 100), "water": number(d, "water", 75, LEAST_WATER, 100), "food": number(d, "food", 85, LEAST_WATER, 100), "tired": number(d, "tired", 0, 0, Needs.AWAKE_FOR),
+			"goals": part(d, "goals"), "parts": part(d, "parts"),
 		})
 	return out if not out.is_empty() else _clean_people([{}])
 
 
-static func _clean_goods(from: Dictionary, most: int) -> Dictionary:
+static func _clean_fish(from: Array) -> Array:
+	var out := []
+	for one: Variant in from.slice(0, Pockets.STRING):
+		if one is Dictionary and Species.ALL.has(StringName(word(one, "kind"))):
+			var k: Vector3 = Species.ALL[StringName(word(one, "kind"))].kilos
+			out.append({"kind": StringName(word(one, "kind")), "kilos": number(one, "kilos", k.y, k.x * 0.5, k.z * 1.5)})
+	return out
+
+
+## Only goods there are, and no more than "most" of each.
+static func clean_goods(from: Dictionary, most: int) -> Dictionary:
 	var out := {}
 	for kind: StringName in Catalogue.GOODS:
-		var n := roundi(_number(from, kind, 0, 0, most))
+		var n := roundi(number(from, kind, 0, 0, most))
 		if n > 0:
 			out[kind] = n
 	return out
@@ -326,27 +393,28 @@ static func _clean_goods(from: Dictionary, most: int) -> Dictionary:
 static func _clean_tools(from: Array) -> Array:
 	var out := []
 	for t: Variant in from:
-		if t is String and TOOLS.has(t) and not out.has(t):
+		if t is String and Hands.ORDER.has(StringName(t)) and not out.has(t):
 			out.append(t)
 	return out
 
 
-static func _number(d: Dictionary, key: String, usual: float, low: float, high: float) -> float:
+## The number under this key, kept between low and high. "usual" if there isn't one.
+static func number(d: Dictionary, key: String, usual: float, low: float, high: float) -> float:
 	var v: Variant = d.get(key)
 	return clampf(float(v), low, high) if (v is float or v is int) and is_finite(v) else usual
 
 
-static func _yes(d: Dictionary, key: String) -> bool:
+static func yes(d: Dictionary, key: String) -> bool:
 	return d.get(key) is bool and d[key]
 
 
-static func _word(d: Dictionary, key: String) -> String:
+static func word(d: Dictionary, key: String) -> String:
 	return d[key] if d.get(key) is String else ""
 
 
-static func _part(d: Dictionary, key: String) -> Dictionary:
+static func part(d: Dictionary, key: String) -> Dictionary:
 	return d[key] if d.get(key) is Dictionary else {}
 
 
-static func _list(d: Dictionary, key: String) -> Array:
+static func list(d: Dictionary, key: String) -> Array:
 	return d[key] if d.get(key) is Array else []

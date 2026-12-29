@@ -5,6 +5,7 @@ extends Node
 ## Turn the weather up or down with:  Sea.roughness = 1.6
 
 const GRAVITY := 9.81
+const Where := preload("res://scripts/places.gd") # by its file, because this is loaded before the names of the other scripts are known
 
 ## Each wave: length in metres, height in metres, direction in degrees, starting point.
 const WAVES := [
@@ -21,12 +22,6 @@ const WAVES := [
 ## 0 is flat calm, 1 is a fair breeze, 2 is rough.
 var roughness := 1.0
 
-## Calm water round the island: centre, then the radius where it is calmest, then where open sea starts.
-var shelter_centre := Vector2(-24.0, -44.0)
-var shelter_inner := 30.0
-var shelter_outer := 95.0
-var shelter_floor := 0.16
-
 var time := 0.0
 
 var _kx := PackedFloat64Array()
@@ -37,6 +32,12 @@ var _dir_x := PackedFloat64Array()
 var _dir_z := PackedFloat64Array()
 var _height := PackedFloat64Array()
 var _phase := PackedFloat64Array()
+# Calm water round four of the places in places.gd: the middle, where it is calmest, where open sea starts, and what is left of the waves.
+var _calm_x := PackedFloat64Array()
+var _calm_z := PackedFloat64Array()
+var _calm_from := PackedFloat64Array()
+var _calm_to := PackedFloat64Array()
+var _calm_least := PackedFloat64Array()
 
 
 func _init() -> void:
@@ -54,6 +55,13 @@ func _init() -> void:
 		_height.append(w[1])
 		_start.append(w[3])
 		_phase.append(w[3])
+	for id: StringName in Where.SHELTERS:
+		var place: Dictionary = Where.ALL[id]
+		_calm_x.append((place.at as Vector2).x)
+		_calm_z.append((place.at as Vector2).y)
+		_calm_from.append(place.calm)
+		_calm_to.append(place.open)
+		_calm_least.append(place.waves)
 
 
 func _ready() -> void:
@@ -74,8 +82,15 @@ func _process(_delta: float) -> void:
 
 ## How much of the full wave height reaches this spot.
 func calm_at(x: float, z: float) -> float:
-	var d := Vector2(x, z).distance_to(shelter_centre)
-	return roughness * lerpf(shelter_floor, 1.0, smoothstep(shelter_inner, shelter_outer, d))
+	var least := 1.0
+	for i in _calm_x.size():
+		var dx := x - _calm_x[i]
+		var dz := z - _calm_z[i]
+		var to := _calm_to[i]
+		var far := dx * dx + dz * dz
+		if far < to * to: # the places are far enough apart that it is hardly ever more than one
+			least = minf(least, lerpf(_calm_least[i], 1.0, smoothstep(_calm_from[i], to, sqrt(far))))
+	return roughness * least
 
 
 ## Height of the water above still sea level, in metres.
@@ -83,8 +98,8 @@ func height_at(x: float, z: float) -> float:
 	# Waves also push water sideways, so first find which bit of still water ended up here.
 	var px := x
 	var pz := z
+	var calm := calm_at(x, z) # it hardly changes in the half metre that the water is pushed
 	for pass_number in 3:
-		var calm := calm_at(px, pz)
 		var mx := 0.0
 		var mz := 0.0
 		for i in _kx.size():
@@ -112,5 +127,8 @@ func _send_to_shaders(at_time: float) -> void:
 		a.append(Vector4(_kx[i], _kz[i], _height[i] * roughness, fposmod(_start[i] - _speed[i] * at_time, TAU)))
 	RenderingServer.global_shader_parameter_set(&"sea_waves_a", Projection(a[0], a[1], a[2], a[3]))
 	RenderingServer.global_shader_parameter_set(&"sea_waves_b", Projection(a[4], a[5], a[6], a[7]))
-	RenderingServer.global_shader_parameter_set(&"sea_shelter", Vector4(shelter_centre.x, shelter_centre.y, shelter_inner, shelter_outer))
-	RenderingServer.global_shader_parameter_set(&"sea_shelter_floor", shelter_floor)
+	var calm: Array[Vector4] = []
+	for i in 4:
+		calm.append(Vector4(_calm_x[i], _calm_z[i], _calm_from[i], _calm_to[i]))
+	RenderingServer.global_shader_parameter_set(&"sea_shelters", Projection(calm[0], calm[1], calm[2], calm[3]))
+	RenderingServer.global_shader_parameter_set(&"sea_shelter_least", Vector4(_calm_least[0], _calm_least[1], _calm_least[2], _calm_least[3]))

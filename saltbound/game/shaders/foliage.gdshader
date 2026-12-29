@@ -4,6 +4,7 @@ stencil_mode write, 1; // tells the browser version's pen this is a leaf
 // Leaves, grass and cloth. Vertex colour: red is brightness, green is how dry it is, blue is how much it moves.
 
 #include "ink.gdshaderinc"
+#include "wind.gdshaderinc"
 
 uniform sampler2D picture : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool drawn_leaf = true; // true: the texture holds tone and ink, and the colours below fill it in
@@ -19,7 +20,12 @@ void vertex() {
 	vec3 home = MODEL_MATRIX[3].xyz;
 	float loose = sway_from_height ? clamp(VERTEX.y * 0.9, 0.0, 1.0) : COLOR.b;
 	float t = TIME * sway_speed + home.x * 0.35 + home.z * 0.27;
-	vec3 push = vec3(sin(t) + 0.4 * sin(t * 2.7 + VERTEX.z * 2.0), 0.35 * sin(t * 1.6 + VERTEX.x * 2.0), 0.6 * cos(t * 0.8) + 0.3 * sin(t * 3.1 + VERTEX.x * 3.0));
+	vec2 blow = wind.xy * (0.5 + 0.9 * gust(home.xz)) / 5.5; // about 1 long in a fair breeze
+	vec2 across = vec2(-blow.y, blow.x);
+	float swell = 0.75 + 0.7 * sin(t) + 0.35 * sin(t * 2.7 + VERTEX.z * 2.0); // leans with the wind, further in each puff
+	float shiver = 0.40 * cos(t * 0.8) + 0.30 * sin(t * 3.1 + VERTEX.x * 3.0) + 0.12 * length(blow) * sin(t * 9.0 + VERTEX.x * 5.0 + VERTEX.y * 4.0);
+	vec2 flat_push = blow * swell + across * shiver;
+	vec3 push = vec3(flat_push.x, 0.35 * sin(t * 1.6 + VERTEX.x * 2.0) - 0.22 * dot(blow, blow), flat_push.y);
 	VERTEX += (inverse(mat3(MODEL_MATRIX)) * push) * sway * loose * loose;
 }
 

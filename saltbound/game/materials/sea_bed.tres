@@ -2,12 +2,15 @@
 
 [ext_resource type="Shader" path="res://shaders/terrain.gdshader" id="1_k2j8r"]
 [ext_resource type="Texture2D" path="res://assets/textures/sand.webp" id="2_cuq78"]
+[ext_resource type="Texture2D" path="res://assets/textures/net.webp" id="2_euihr"]
 [ext_resource type="Texture2D" path="res://assets/textures/soil.webp" id="3_euihr"]
 [ext_resource type="Texture2D" path="res://assets/textures/sea.png" id="4_h22wi"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_k2j8r")
+shader_parameter/light_net = ExtResource("2_euihr")
+shader_parameter/net_strength = 1.0
 shader_parameter/sand = ExtResource("2_cuq78")
 shader_parameter/soil = ExtResource("3_euihr")
 shader_parameter/strokes = ExtResource("4_h22wi")

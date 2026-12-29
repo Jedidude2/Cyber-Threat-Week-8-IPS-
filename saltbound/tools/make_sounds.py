@@ -1,12 +1,13 @@
 """Cut the game's sounds out of real recordings, clean them up and set how loud they are.
 
-Usage:  python make_sounds.py <folder for the recordings> <output folder>       (needs ffmpeg and curl)
+Usage:  python make_sounds.py <folder for the recordings> <output folder> [family ...]       (needs ffmpeg and curl)
+        The families are at the bottom. Name some and only those are made again, name none and everything is.
 
 The recordings are fetched from the Internet Archive if they are not in the first folder yet. All of them are free
 to use. CREDITS.md says who made them. Only the wind and the lantern are made from scratch.
 
 Every short sound comes out equally loud to the ear, and so does every loop. How loud each one plays is then up to
-the game: scripts/player_sounds.gd and scripts/ambience.gd. Loudness here is measured the way broadcasters do it.
+the game: scripts/player_sounds.gd, scripts/world_sounds.gd and scripts/ambience.gd. Loudness here is measured the way broadcasters do it.
 """
 import os
 import re
@@ -390,20 +391,28 @@ def save(folder, title, x, is_loop, quality):
                                                                      20 * np.log10(np.abs(x).max()), os.path.getsize(path) // 1024)
 
 
+def lanterns(_folder):
+    return {"lantern": {"on": lantern(True), "off": lantern(False)}}
+
+
+FAMILIES = {"places": loops, "steps": short_sounds, "raft": raft_sounds, "lantern": lanterns}
+
+
 def main():
-    recordings, folder = sys.argv[1:3]
+    """A family gives back {name: versions}: a list is numbered from 1, a dictionary has names, anything else is a loop."""
+    recordings, folder, wanted = sys.argv[1], sys.argv[2], sys.argv[3:]
+    import more_sounds # the sounds of the later stages, which are cut with the tools in this file
+    families = {**FAMILIES, **more_sounds.FAMILIES}
     for f in (recordings, folder):
         os.makedirs(f, exist_ok=True)
-    for old in os.listdir(folder):
-        if old.endswith(".ogg"):
-            os.remove(os.path.join(folder, old))
-    for title, x in loops(recordings).items():
-        print(save(folder, title, x, True, 4))
-    for kind, sounds in {**short_sounds(recordings), **raft_sounds(recordings)}.items():
-        for i, x in enumerate(sounds, 1):
-            print(save(folder, "%s_%d" % (kind, i), x, False, 5))
-    for on in (True, False):
-        print(save(folder, "lantern_" + ("on" if on else "off"), lantern(on), False, 4))
+    for family in wanted or families:
+        for kind, sounds in families[family](recordings).items():
+            named = {"": sounds} if not isinstance(sounds, (list, dict)) else {"_%s" % n: x for n, x in (sounds.items() if isinstance(sounds, dict) else enumerate(sounds, 1))}
+            for old in os.listdir(folder):
+                if re.fullmatch(re.escape(kind) + r"(_\d+)?\.ogg", old):
+                    os.remove(os.path.join(folder, old))
+            for end, x in named.items():
+                print(save(folder, kind + end, x, end == "", more_sounds.QUALITY.get(kind, 4 if end == "" or family == "lantern" else 5)))
 
 
 if __name__ == "__main__":

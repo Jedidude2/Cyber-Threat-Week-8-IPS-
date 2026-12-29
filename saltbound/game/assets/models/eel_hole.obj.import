@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cllmi7xt82ito"
+path="res://.godot/imported/eel_hole.obj-b6654228a5c1531c089a52432013630d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/eel_hole.obj-b6654228a5c1531c089a52432013630d.mesh"]
+
+source_file="res://assets/models/eel_hole.obj"
+dest_files=["res://.godot/imported/eel_hole.obj-b6654228a5c1531c089a52432013630d.mesh", "res://.godot/imported/eel_hole.obj-b6654228a5c1531c089a52432013630d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

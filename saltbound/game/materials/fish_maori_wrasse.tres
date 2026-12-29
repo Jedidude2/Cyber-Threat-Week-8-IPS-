@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fish.gdshader" id="1_yhmbl"]
+[ext_resource type="Texture2D" path="res://assets/textures/net.webp" id="2_lxp66"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish_maori_wrasse.webp" id="3_nggka"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_yhmbl")
+shader_parameter/light_net = ExtResource("2_lxp66")
+shader_parameter/net_strength = 1.0
+shader_parameter/picture = ExtResource("3_nggka")
+shader_parameter/metres = 1.6
+shader_parameter/sway = Vector4(0.006, -0.035, 0.095, 0.8)
+shader_parameter/flutter = 1.0
+shader_parameter/paddle = 0.8
+shader_parameter/shoulder = Vector3(0.12254, -0.05072, -0.28448)
+shader_parameter/hinge = Vector3(0, -0.1152, -0.6432)
+shader_parameter/opens = Vector2(0.5235988, 0.12217305)
+shader_parameter/wing = Vector2(0, 0)
+shader_parameter/shine = 0.35
+shader_parameter/silver = 0.0

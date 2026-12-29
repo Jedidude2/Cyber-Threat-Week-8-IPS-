@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/last_breath.gdshader" id="1_r8dgx"]
+
+[resource]
+shader = ExtResource("1_r8dgx")
+shader_parameter/amount = 0.0
+shader_parameter/beat = 0.0
+shader_parameter/wide = 1.78
+shader_parameter/colour = Color(0.008, 0.03, 0.05, 1)

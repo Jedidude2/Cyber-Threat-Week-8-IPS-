@@ -36,7 +36,7 @@ func _process(delta: float) -> void:
 	hud.hints.hide() # the panel has its own
 	var pockets := hud.player.pockets
 	var recipe := Catalogue.RECIPES[builder.shown()]
-	picture.texture = load("res://assets/icons/%s.png" % builder.shown())
+	picture.texture = Catalogue.icon(builder.shown())
 	title.text = "Mend the %s" % (recipe.name as String).to_lower() if builder.mending else recipe.name as String
 	cost.show_cost(builder.price())
 	var have := {}

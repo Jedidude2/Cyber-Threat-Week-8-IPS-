@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/fish_maori_wrasse.tres" id="1_onmbe"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish_maori_wrasse.obj" id="2_gr5w4"]
+
+[node name="FishMaoriWrasse" type="Node3D" unique_id=228477151]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=740730619]
+material_override = ExtResource("1_onmbe")
+custom_aabb = AABB(-0.4684, -0.56229997, -1.0279, 0.9367, 1.1159, 2.0199)
+mesh = ExtResource("2_gr5w4")

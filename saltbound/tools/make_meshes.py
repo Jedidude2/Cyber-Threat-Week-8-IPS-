@@ -133,31 +133,6 @@ def flag():
     return m, 80
 
 
-def fish():
-    """A little reef fish, 1 m long and nose first, to be scaled down. Texture u runs from nose to tail. Texture v goes belly, back, belly, and 5 marks a fin."""
-    m = Mesh()
-    s = [0, .05, .13, .25, .40, .55, .70, .84, 1.0]
-    tall = [.012, .070, .125, .172, .182, .155, .108, .062, .040]
-    wide = [.010, .040, .062, .076, .072, .058, .038, .020, .012]
-    sides = 12
-    rings = []
-    for a, h, w in zip(s, tall, wide):
-        z = -0.5 + a * 0.78
-        rings.append([(w * math.sin(t), -h * math.cos(t) - 0.012 * math.sin(a * math.pi), z) for t in (2 * math.pi * k / sides for k in range(sides))])
-    vs = [k / sides * 2 for k in range(sides + 1)]              # 0 is the belly, 1 the back, 2 the belly again
-    m.loft(rings, [a * 0.78 for a in s], vs)
-    def fin(points):
-        m.add(points, [tuple(range(len(points)))], [[(p[2] + 0.5, 5.0) for p in points]])
-    fin([(0, -.036, .27), (0, -.165, .50), (0, -.02, .42), (0, .036, .27)])
-    fin([(0, .036, .27), (0, -.02, .42), (0, .165, .50)])
-    fin([(0, .160, -.24), (0, .165, .02), (0, .225, .02), (0, .235, -.10)])
-    fin([(0, .165, .02), (0, .095, .16), (0, .165, .15), (0, .225, .02)])
-    fin([(0, -.150, .04), (0, -.215, .14), (0, -.150, .17), (0, -.085, .16)])
-    for side in (-1, 1):
-        fin([(side * .070, -.02, -.24), (side * .135, -.07, -.13), (side * .125, -.02, -.11), (side * .074, .03, -.20)])
-    return m, 60
-
-
 def container():
     """A 20 foot shipping container, corrugated for real so the ink finds the ridges."""
     L, W, H = 6.06, 2.44, 2.59
@@ -471,7 +446,7 @@ def build(job):
     soften = None
     if name in ("deck_a", "deck_b", "deck_c"):
         m, sm = deck("abc".index(name[-1]) + 1)
-    elif name in ("deck_rope", "mast", "rope_coil", "flag", "container", "fish"):
+    elif name in ("deck_rope", "mast", "rope_coil", "flag", "container"):
         m, sm = globals()[name]()
     elif name in ("palm_a", "palm_b", "palm_c"):
         k = "abc".index(name[-1])
@@ -493,7 +468,7 @@ def build(job):
 
 
 ALL = ["deck_a", "deck_b", "deck_c", "deck_rope", "mast", "rope_coil", "flag", "container", "palm_a", "palm_b", "palm_c",
-       "crown_a", "crown_b", "palm_young", "grass_a", "grass_b", "island", "town", "town_lights", "fish"]
+       "crown_a", "crown_b", "palm_young", "grass_a", "grass_b", "island", "town", "town_lights"]
 
 if __name__ == "__main__":
     out, *names = sys.argv[1:]

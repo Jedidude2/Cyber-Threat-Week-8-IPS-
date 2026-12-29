@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/old_dagger.gd" id="1_sbtqb"]
+[ext_resource type="Material" path="res://materials/dagger.tres" id="2_b3xi7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dagger.obj" id="3_1cl2y"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scabbard.obj" id="4_tlv1r"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="5_4ej5r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrjid"]
+size = Vector3(0.131054, 0.035, 0.397799)
+
+[sub_resource type="QuadMesh" id="QuadMesh_oa7tn"]
+size = Vector2(2, 2)
+
+[node name="OldDagger" type="RigidBody3D" unique_id=116698501]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_sbtqb")
+what = &"old_dagger"
+held = Vector3(0.19, -0.155, -0.5)
+face = Vector3(52, 14, -10)
+close = Vector3(0, -0.045, -0.4)
+under = 0.0
+kind = &"treasure_old_dagger"
+size = Vector3(0.131054, 0.035, 0.397799)
+density = 4.0
+slows = 0.08
+swims = true
+precious = true
+
+[node name="Look" type="Node3D" parent="." unique_id=86644594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019373, -6.5006316e-06, 0.1083615)
+
+[node name="Blade" type="MeshInstance3D" parent="Look" unique_id=1286817250]
+material_override = ExtResource("2_b3xi7")
+mesh = ExtResource("3_1cl2y")
+
+[node name="Scabbard" type="MeshInstance3D" parent="Look" unique_id=388552526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.062, 0, -0.095)
+material_override = ExtResource("2_b3xi7")
+mesh = ExtResource("4_tlv1r")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1068043272]
+shape = SubResource("BoxShape3D_xrjid")
+
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=854030455]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.0112, 0)
+material_override = ExtResource("5_4ej5r")
+cast_shadow = 0
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+mesh = SubResource("QuadMesh_oa7tn")

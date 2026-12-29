@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/treasure_item.gd" id="1_5321q"]
+[ext_resource type="Material" path="res://materials/marble_head.tres" id="2_l4j3i"]
+[ext_resource type="ArrayMesh" path="res://assets/models/marble_head.obj" id="3_4p6rx"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="4_nqvgi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wa8lt"]
+size = Vector3(0.244472, 0.463812, 0.269846)
+
+[sub_resource type="QuadMesh" id="QuadMesh_5djah"]
+size = Vector2(2, 2)
+
+[node name="MarbleHead" type="RigidBody3D" unique_id=192268540]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_5321q")
+what = &"marble_head"
+both = true
+held = Vector3(0, -0.335, -0.56)
+face = Vector3(6, 0, 0)
+close = Vector3(0, -0.02, -0.62)
+under = 0.16
+kind = &"treasure_marble_head"
+size = Vector3(0.244472, 0.463812, 0.269846)
+density = 2.6
+slows = 0.45
+swims = true
+precious = true
+
+[node name="Look" type="Node3D" parent="." unique_id=1786366710]
+
+[node name="Head" type="MeshInstance3D" parent="Look" unique_id=1113242361]
+material_override = ExtResource("2_l4j3i")
+mesh = ExtResource("3_4p6rx")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=755805619]
+shape = SubResource("BoxShape3D_wa8lt")
+
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=1977298472]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.14841984, 0)
+material_override = ExtResource("4_nqvgi")
+cast_shadow = 0
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+mesh = SubResource("QuadMesh_5djah")

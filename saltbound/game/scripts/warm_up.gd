@@ -7,6 +7,7 @@ extends Node3D
 ## Each kind of paint has to be made ready four times: with the lantern's light on it and without, above water and below.
 ## ./test.sh hitch  shows whether anything was forgotten.
 
+const FOLDERS: Array[String] = ["pieces", "adrift", "house", "catch", "loose", "treasure"] ## everything in these is drawn once
 const PICTURES := 2 ## how many pictures to draw it in, each way
 const ANYWHERE := 9999.0 ## makes it count as in view, and in the light, wherever it is
 const AHEAD := 25.0 ## metres in front of the camera, well out of the lantern's light
@@ -33,9 +34,10 @@ func _ready() -> void:
 	for home: Node3D in [_lit, _unlit]:
 		home.scale = Vector3.ONE * 0.001
 	_copy(world) # the island, the hands, the mast. Any of it may first be seen from somewhere darker, or brighter
-	for folder: String in ["pieces", "adrift"]:
+	for folder in FOLDERS:
 		for file in ResourceLoader.list_directory("res://scenes/%s" % folder):
-			_copy_scene("res://scenes/%s/%s" % [folder, file])
+			if file.ends_with(".tscn"):
+				_copy_scene("res://scenes/%s/%s" % [folder, file])
 	var boards := _keep("res://assets/models/deck_a.obj") as Mesh
 	for paint: String in ["ghost", "ghost_no"]:
 		_show(boards, _keep("res://materials/%s.tres" % paint))
@@ -76,6 +78,22 @@ func _copy(from: Node) -> void:
 		var many := n.multimesh
 		if many and many.mesh and not _had(many.mesh, n, "many %s %s" % [many.use_colors, many.use_custom_data]):
 			_show_many(many.mesh, n.material_override, many.use_colors, many.use_custom_data, n.cast_shadow)
+	for n: GeometryInstance3D in from.find_children("*", "GeometryInstance3D", true, false): # words, pictures and bursts
+		if not (n is MeshInstance3D or n is MultiMeshInstance3D) and not _had_other(n):
+			for home: Node3D in [_lit, _unlit]:
+				var other := n.duplicate(0) as GeometryInstance3D # without its script
+				other.visible = true
+				if other is CPUParticles3D or other is GPUParticles3D:
+					other.set(&"emitting", true)
+				_put(other, home)
+
+
+func _had_other(n: GeometryInstance3D) -> bool:
+	var kind := [n.get_class(), n.material_override, n.get(&"mesh"), n.get(&"draw_pass_1"), n.get(&"texture"), n.get(&"billboard"), n.get(&"shaded"), n.get(&"alpha_cut"), n.get(&"no_depth_test")]
+	if _seen.has(kind):
+		return true
+	_seen[kind] = true
+	return false
 
 
 ## One of each kind is enough: the same paint on the same sort of mesh.

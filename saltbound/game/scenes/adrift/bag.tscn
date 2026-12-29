@@ -5,13 +5,13 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/bag_cloth.obj" id="3_kjer4"]
 [ext_resource type="Material" path="res://materials/scuffed.tres" id="4_4x88h"]
 [ext_resource type="ArrayMesh" path="res://assets/models/bag_strap.obj" id="5_4kx4e"]
-[ext_resource type="Material" path="res://materials/cloth.tres" id="6_notej"]
+[ext_resource type="Material" path="res://materials/flag.tres" id="6_notej"]
 [ext_resource type="ArrayMesh" path="res://assets/models/flag.obj" id="7_2l77s"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qe1w8"]
 radius = 0.44
 
-[node name="Bag" type="Area3D" unique_id=886721433]
+[node name="Bag" type="Area3D" unique_id=726346922]
 collision_layer = 8
 collision_mask = 0
 monitoring = false
@@ -20,18 +20,18 @@ kind = &"bag"
 title = "bag you dropped"
 sits_at = 0.03
 
-[node name="BagCloth" type="MeshInstance3D" parent="." unique_id=1730552266]
+[node name="BagCloth" type="MeshInstance3D" parent="." unique_id=1732171260]
 material_override = ExtResource("2_w2ohb")
 mesh = ExtResource("3_kjer4")
 
-[node name="BagStrap" type="MeshInstance3D" parent="." unique_id=1751364183]
+[node name="BagStrap" type="MeshInstance3D" parent="." unique_id=1140539119]
 material_override = ExtResource("4_4x88h")
 mesh = ExtResource("5_4kx4e")
 
-[node name="Flag" type="MeshInstance3D" parent="." unique_id=829961845]
+[node name="Flag" type="MeshInstance3D" parent="." unique_id=1834474549]
 transform = Transform3D(0.38368908, 0, -0.17082939, 0, 0.42, 0, 0.17082939, 0, 0.38368908, 0.055, 1.08, -0.06)
 material_override = ExtResource("6_notej")
 mesh = ExtResource("7_2l77s")
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=1733164494]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1084357061]
 shape = SubResource("SphereShape3D_qe1w8")

@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fish.gdshader" id="1_efdjr"]
+[ext_resource type="Texture2D" path="res://assets/textures/net.webp" id="2_kdc0l"]
+[ext_resource type="Texture2D" path="res://assets/textures/fish_moorish_idol.webp" id="3_x3p4l"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_efdjr")
+shader_parameter/light_net = ExtResource("2_kdc0l")
+shader_parameter/net_strength = 1.0
+shader_parameter/picture = ExtResource("3_x3p4l")
+shader_parameter/metres = 0.24
+shader_parameter/sway = Vector4(0.008, -0.035, 0.095, 0.75)
+shader_parameter/flutter = 1.2
+shader_parameter/paddle = 0.75
+shader_parameter/shoulder = Vector3(0.0136, -0.01927, -0.03876)
+shader_parameter/hinge = Vector3(0, -0.02256, -0.1128)
+shader_parameter/opens = Vector2(0.34906584, 0.08726646)
+shader_parameter/wing = Vector2(0, 0)
+shader_parameter/shine = 0.25
+shader_parameter/silver = 0.0

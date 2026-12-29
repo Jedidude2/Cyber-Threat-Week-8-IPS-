@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/treasure_item.gd" id="1_ourg8"]
+[ext_resource type="Material" path="res://materials/compass.tres" id="2_pawls"]
+[ext_resource type="ArrayMesh" path="res://assets/models/compass.obj" id="3_g3npb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/compass_needle.obj" id="4_adehk"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="5_pgocn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hv8a0"]
+size = Vector3(0.102513, 0.108369, 0.180235)
+
+[sub_resource type="QuadMesh" id="QuadMesh_48nng"]
+size = Vector2(2, 2)
+
+[node name="BrassCompass" type="RigidBody3D" unique_id=1576030956]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_ourg8")
+what = &"brass_compass"
+held = Vector3(0.15, -0.155, -0.4)
+face = Vector3(38, -10, 0)
+close = Vector3(0, -0.055, -0.27)
+under = 0.055
+kind = &"treasure_brass_compass"
+size = Vector3(0.102513, 0.108369, 0.180235)
+density = 4.0
+slows = 0.08
+swims = true
+precious = true
+
+[node name="Look" type="Node3D" parent="." unique_id=774335107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0037215017, -0.0542165, 0.011588499)
+
+[node name="Case" type="MeshInstance3D" parent="Look" unique_id=1190523413]
+material_override = ExtResource("2_pawls")
+mesh = ExtResource("3_g3npb")
+
+[node name="Needle" type="MeshInstance3D" parent="Look" unique_id=944671455]
+material_override = ExtResource("2_pawls")
+mesh = ExtResource("4_adehk")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1250873950]
+shape = SubResource("BoxShape3D_hv8a0")
+
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=1898993980]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0.03467808, 0)
+material_override = ExtResource("5_pgocn")
+cast_shadow = 0
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+mesh = SubResource("QuadMesh_48nng")

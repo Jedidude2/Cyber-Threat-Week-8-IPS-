@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://6gtnsy3a84tu"
+path="res://.godot/imported/staghorn_a_far.obj-a1a898383515805f630d211ad02a3dfe.mesh"
+
+[deps]
+
+files=["res://.godot/imported/staghorn_a_far.obj-a1a898383515805f630d211ad02a3dfe.mesh"]
+
+source_file="res://assets/models/staghorn_a_far.obj"
+dest_files=["res://.godot/imported/staghorn_a_far.obj-a1a898383515805f630d211ad02a3dfe.mesh", "res://.godot/imported/staghorn_a_far.obj-a1a898383515805f630d211ad02a3dfe.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

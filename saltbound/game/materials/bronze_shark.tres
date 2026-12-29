@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/treasure.gdshader" id="1_0slvg"]
+[ext_resource type="Texture2D" path="res://assets/textures/bronze_shark.webp" id="2_ryygo"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0slvg")
+shader_parameter/picture = ExtResource("2_ryygo")
+shader_parameter/tint = Color(0.74, 0.62, 0.46, 1)
+shader_parameter/texture_scale = 1.0
+shader_parameter/hatching = 0.35
+shader_parameter/hatch_gap = 0.012
+shader_parameter/gleam = 0.55

@@ -14,7 +14,8 @@ enum Kind {
 	CONTROLLER, ## one controller only, the one numbered below
 }
 
-const ACTIONS: Array[StringName] = [&"sprint", &"jump", &"crouch", &"interact", &"use_tool", &"aim", &"bag", &"build", &"next_tool", &"last_tool", &"tool_1", &"tool_2"]
+const ACTIONS: Array[StringName] = [&"sprint", &"jump", &"crouch", &"interact", &"use_tool", &"aim", &"bag", &"build", &"book", &"torch", &"heal", &"next_tool", &"last_tool",
+	&"tool_1", &"tool_2", &"tool_3", &"tool_4", &"tool_5", &"tool_6", &"tool_7", &"tool_8", &"tool_9"]
 const MOVE_DEADZONE := 0.18
 const LOOK_DEADZONE := 0.12
 const PULLED := 0.5 ## how far a trigger has to be pulled to count as pressed
@@ -54,6 +55,7 @@ var _list_way := 0
 var _list_wait := 0.0
 var _mouse_steps := 0.0
 var _taps := 0 # lines to move that were asked for one press at a time
+var _last_pad := -1 # the controller that was touched last
 
 
 func _ready() -> void:
@@ -226,10 +228,17 @@ func list_steps(delta: float) -> int:
 
 
 ## Shakes the controller, if that is what is being used. weak and strong are its two motors, from 0 to 1.
+## This is a plain buzz. For something with a shape to it, such as a heartbeat or a bite, see feel.gd.
 func rumble(weak: float, strong: float, seconds: float) -> void:
-	if using_controller:
-		for id in _controllers():
-			Input.start_joy_vibration(id, weak, strong, seconds)
+	Feel.buzz(get_parent() as Player, weak, strong, seconds)
+
+
+## The controllers that shake for this person. Just the one in their hands, if several are plugged in.
+func pads() -> Array[int]:
+	var mine := _controllers()
+	if mine.has(_last_pad):
+		mine = [_last_pad]
+	return mine
 
 
 func forget_everything() -> void:
@@ -293,6 +302,8 @@ static func pad_name(button: JoyButton, id: int) -> String:
 		JOY_BUTTON_LEFT_SHOULDER: return "L1" if sony else ("L" if nintendo else "LB")
 		JOY_BUTTON_RIGHT_SHOULDER: return "R1" if sony else ("R" if nintendo else "RB")
 		JOY_BUTTON_DPAD_UP: return "D-pad up"
+		JOY_BUTTON_DPAD_DOWN: return "D-pad down"
+		JOY_BUTTON_DPAD_LEFT: return "D-pad left"
 		JOY_BUTTON_A: return "Cross" if sony else ("B" if nintendo else "A")
 		JOY_BUTTON_B: return "Circle" if sony else ("A" if nintendo else "B")
 		JOY_BUTTON_X: return "Square" if sony else ("Y" if nintendo else "X")
@@ -357,9 +368,11 @@ func _notice_device(event: InputEvent) -> void:
 	var pad := using_controller
 	if event is InputEventJoypadButton:
 		pad = true
+		_last_pad = event.device
 	elif event is InputEventJoypadMotion:
 		if absf((event as InputEventJoypadMotion).axis_value) > 0.35:
 			pad = true
+			_last_pad = event.device
 	elif event is InputEventKey or event is InputEventMouseButton:
 		pad = false
 	elif event is InputEventMouseMotion and (event as InputEventMouseMotion).screen_relative.length() > 4.0:

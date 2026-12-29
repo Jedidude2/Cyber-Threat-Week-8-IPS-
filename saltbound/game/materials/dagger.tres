@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/treasure.gdshader" id="1_arjhx"]
+[ext_resource type="Texture2D" path="res://assets/textures/dagger.webp" id="2_4o4xy"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_arjhx")
+shader_parameter/picture = ExtResource("2_4o4xy")
+shader_parameter/tint = Color(0.92, 0.9, 0.88, 1)
+shader_parameter/texture_scale = 1.0
+shader_parameter/hatching = 0.35
+shader_parameter/hatch_gap = 0.012
+shader_parameter/gleam = 0.45

@@ -6,7 +6,7 @@ mkdir -p "$out/windows" "$out/browser"; out="$(cd "$out" && pwd)"; cd "$here/gam
 timeout 200 "$G" --headless --path . --export-release Windows "$out/windows/Saltbound.exe" 2>&1 | grep -E 'ERROR|WARNING'
 timeout 200 "$G" --headless --path . --export-release Browser "$out/browser/index.html" 2>&1 | grep -E 'ERROR|WARNING'
 cp workshop/title.jpg assets/fonts/marker.woff2 assets/fonts/label.woff2 "$out/browser/"
-python3 ../tools/pack_as_text.py "$out/browser/index.pck" "$out/browser/game.json" && rm -f "$out/browser/index.pck" "$out/browser/index.png"
+python3 ../tools/pack_as_text.py "$out/browser/index.pck" "$out/browser" && rm -f "$out/browser/index.pck" "$out/browser/index.png"
 # One file to hand to a mate, with the licences that have to travel with it.
 python3 - "$out" "$here" <<'END'
 import sys, zipfile

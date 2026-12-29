@@ -8,7 +8,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/mast.obj" id="6_yo7uu"]
 [ext_resource type="Material" path="res://materials/rope.tres" id="7_aos5g"]
 [ext_resource type="ArrayMesh" path="res://assets/models/mast_rope.obj" id="8_y16v3"]
-[ext_resource type="Material" path="res://materials/cloth.tres" id="9_fmk60"]
+[ext_resource type="Material" path="res://materials/flag.tres" id="9_fmk60"]
 [ext_resource type="ArrayMesh" path="res://assets/models/flag.obj" id="10_1aao2"]
 [ext_resource type="PackedScene" path="res://scenes/props/lantern.tscn" id="11_h88t5"]
 [ext_resource type="Script" path="res://scripts/lantern.gd" id="12_73lub"]
@@ -17,49 +17,49 @@
 height = 3.0
 radius = 0.075
 
-[node name="Raft" type="AnimatableBody3D" unique_id=1613082387 node_paths=PackedStringArray("deck")]
+[node name="Raft" type="AnimatableBody3D" unique_id=1010897795 node_paths=PackedStringArray("deck")]
 collision_layer = 2
 collision_mask = 0
 sync_to_physics = false
 script = ExtResource("1_vj5nr")
 deck = NodePath("Deck")
 
-[node name="Deck" type="Node3D" parent="." unique_id=226504575]
+[node name="Deck" type="Node3D" parent="." unique_id=430004949]
 script = ExtResource("2_vroka")
 
-[node name="Floor1" type="Node3D" parent="Deck" unique_id=1464933230 instance=ExtResource("3_tmpfs")]
+[node name="Floor1" type="Node3D" parent="Deck" unique_id=331270765 instance=ExtResource("3_tmpfs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, -0.75)
 script = ExtResource("4_rubfg")
 
-[node name="Floor2" type="Node3D" parent="Deck" unique_id=1601071443 instance=ExtResource("3_tmpfs")]
+[node name="Floor2" type="Node3D" parent="Deck" unique_id=533756135 instance=ExtResource("3_tmpfs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, -0.75)
 script = ExtResource("4_rubfg")
 
-[node name="Floor3" type="Node3D" parent="Deck" unique_id=1497121344 instance=ExtResource("3_tmpfs")]
+[node name="Floor3" type="Node3D" parent="Deck" unique_id=2031900338 instance=ExtResource("3_tmpfs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 0.75)
 script = ExtResource("4_rubfg")
 
-[node name="Floor4" type="Node3D" parent="Deck" unique_id=1969347126 instance=ExtResource("3_tmpfs")]
+[node name="Floor4" type="Node3D" parent="Deck" unique_id=989921977 instance=ExtResource("3_tmpfs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0.75)
 script = ExtResource("4_rubfg")
 
-[node name="Mast" type="Node3D" parent="." unique_id=675046905]
+[node name="Mast" type="Node3D" parent="." unique_id=1314903200]
 
-[node name="Pole" type="MeshInstance3D" parent="Mast" unique_id=447774687]
+[node name="Pole" type="MeshInstance3D" parent="Mast" unique_id=664564063]
 material_override = ExtResource("5_woasy")
 mesh = ExtResource("6_yo7uu")
 
-[node name="Ropes" type="MeshInstance3D" parent="Mast" unique_id=1007839080]
+[node name="Ropes" type="MeshInstance3D" parent="Mast" unique_id=1483853654]
 material_override = ExtResource("7_aos5g")
 mesh = ExtResource("8_y16v3")
 
-[node name="Flag" type="MeshInstance3D" parent="Mast" unique_id=308698809]
+[node name="Flag" type="MeshInstance3D" parent="Mast" unique_id=1197514645]
 transform = Transform3D(0.9135454, 0, -0.40673664, 0, 1, 0, 0.40673664, 0, 0.9135454, 0.03, 3.05, 0)
 material_override = ExtResource("9_fmk60")
 cast_shadow = 2
 mesh = ExtResource("10_1aao2")
 
-[node name="Lantern" type="Area3D" parent="Mast" unique_id=1770276796 node_paths=PackedStringArray("light", "glass") instance=ExtResource("11_h88t5")]
+[node name="Lantern" type="Area3D" parent="Mast" unique_id=99006873 node_paths=PackedStringArray("light", "glass") instance=ExtResource("11_h88t5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.975, 0.05)
 collision_layer = 8
 collision_mask = 0
@@ -68,6 +68,6 @@ script = ExtResource("12_73lub")
 light = NodePath("Light")
 glass = NodePath("Glass")
 
-[node name="MastShape" type="CollisionShape3D" parent="." unique_id=793633189]
+[node name="MastShape" type="CollisionShape3D" parent="." unique_id=1433862229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("CylinderShape3D_71m4u")

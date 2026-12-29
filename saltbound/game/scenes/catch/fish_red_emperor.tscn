@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/fish_red_emperor.tres" id="1_3evn1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish_red_emperor.obj" id="2_r4owe"]
+
+[node name="FishRedEmperor" type="Node3D" unique_id=1252317524]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=895037970]
+material_override = ExtResource("1_3evn1")
+custom_aabb = AABB(-0.1969, -0.2872, -0.44149998, 0.3937, 0.55979997, 0.87549996)
+mesh = ExtResource("2_r4owe")

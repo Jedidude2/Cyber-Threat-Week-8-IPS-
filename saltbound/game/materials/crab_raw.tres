@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/bench.gdshader" id="1_o2vcp"]
+[ext_resource type="Texture2D" path="res://assets/textures/goods.webp" id="2_p1ogh"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_o2vcp")
+shader_parameter/picture = ExtResource("2_p1ogh")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/hatching = 0.35
+shader_parameter/shine = 0.3
+shader_parameter/done = 0.0
+shader_parameter/ready = Color(1, 0.3, 0.09, 1)
+shader_parameter/bars = 0.0
+shader_parameter/heat = 0.0
+shader_parameter/cracks = 0.0

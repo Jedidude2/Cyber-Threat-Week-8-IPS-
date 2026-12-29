@@ -307,7 +307,7 @@ func a_rest() -> void:
 	await ticks(3)
 	check("the bunk asks if you want a rest", world.hud.use_label.visible and world.hud.use_label.text.contains("Rest"), world.hud.use_label.text)
 	said.clear()
-	var number := world.saves.number
+	var number := world.saves.times
 	await tap(KEY_E)
 	await seconds(0.5)
 	var dark: bool = world.get("_out_cold") and world.hud.fader.modulate.a > 0.3
@@ -316,7 +316,7 @@ func a_rest() -> void:
 	check("a rest heals you and leaves you a little thirstier", player.needs.health == 100.0 and absf(player.needs.water - 49.5) < 1.5, "health %.0f, water %.0f" % [player.needs.health, player.needs.water])
 	check("the still is full and the net has been busy", still.full == 3.0 and net.held.size() > 0, "%.1f bottles, %d in the net" % [still.full, net.held.size()])
 	check("you are told what happened", said.size() == 1 and said[0].contains("slept") and said[0].contains("net"), str(said))
-	check("and it is saved", world.saves.number > number)
+	check("and it is saved", world.saves.times > number)
 	check("you get up beside the bunk", player.is_on_floor() and ship.to_local(player.global_position).distance_to(Vector3(2.25, 0, 1.15)) < 0.5, "%s" % on_deck())
 	look_at_spot(bunk.global_position + Vector3(0, 0.3, -0.35))
 	await ticks(3)

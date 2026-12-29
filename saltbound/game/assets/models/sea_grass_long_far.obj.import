@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bllbeda564yux"
+path="res://.godot/imported/sea_grass_long_far.obj-5095df326dd65efa16ac69e460defb50.mesh"
+
+[deps]
+
+files=["res://.godot/imported/sea_grass_long_far.obj-5095df326dd65efa16ac69e460defb50.mesh"]
+
+source_file="res://assets/models/sea_grass_long_far.obj"
+dest_files=["res://.godot/imported/sea_grass_long_far.obj-5095df326dd65efa16ac69e460defb50.mesh", "res://.godot/imported/sea_grass_long_far.obj-5095df326dd65efa16ac69e460defb50.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

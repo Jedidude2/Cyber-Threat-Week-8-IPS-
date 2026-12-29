@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/treasure.gdshader" id="1_j7mqi"]
+[ext_resource type="Texture2D" path="res://assets/textures/watch.webp" id="2_ykfnj"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_j7mqi")
+shader_parameter/picture = ExtResource("2_ykfnj")
+shader_parameter/tint = Color(1, 0.84, 0.56, 1)
+shader_parameter/texture_scale = 1.0
+shader_parameter/hatching = 0.35
+shader_parameter/hatch_gap = 0.012
+shader_parameter/gleam = 0.6

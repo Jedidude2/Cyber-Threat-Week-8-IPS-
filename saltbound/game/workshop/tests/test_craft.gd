@@ -277,7 +277,7 @@ func the_list() -> void:
 	key(KEY_S, true)
 	await seconds(1.2)
 	key(KEY_S, false)
-	check("holding S runs to the end and stops", list.at == Catalogue.RECIPES.size() - 1)
+	check("holding S runs to the end and stops", list.at == list._lines.size() - 1, "line %d of %d" % [list.at, list._lines.size()])
 	await tap(KEY_B)
 	await ticks(3)
 	check("B does nothing while the list is open", list.open and not b.active)

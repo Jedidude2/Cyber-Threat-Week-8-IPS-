@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/fish_moorish_idol.tres" id="1_vajw8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish_moorish_idol.obj" id="2_tiypa"]
+
+[node name="FishMoorishIdol" type="Node3D" unique_id=1905534044]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1136255365]
+material_override = ExtResource("1_vajw8")
+custom_aabb = AABB(-0.0578, -0.1356, -0.1502, 0.1156, 0.2716, 0.431)
+mesh = ExtResource("2_tiypa")

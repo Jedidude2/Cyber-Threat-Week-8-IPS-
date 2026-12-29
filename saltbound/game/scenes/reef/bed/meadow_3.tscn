@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/weed.tres" id="1_5mo6k"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/meadow_3_sea_grass_long_1.res" id="2_p5abc"]
+[ext_resource type="MultiMesh" path="res://scenes/reef/meadow_3_sea_grass_long_1_far.res" id="3_hifmp"]
+
+[node name="Meadow3" type="Node3D" unique_id=648883761]
+
+[node name="SeaGrassLong1" type="MultiMeshInstance3D" parent="." unique_id=180798105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2756636, -0.025072733, -0.012645464)
+material_override = ExtResource("1_5mo6k")
+cast_shadow = 0
+custom_aabb = AABB(-6.6212277, -0.6347741, -6.486802, 12.614671, 2.5905647, 13.377399)
+visibility_range_end = 6.5
+visibility_range_end_margin = 0.6
+multimesh = ExtResource("2_p5abc")
+
+[node name="SeaGrassLong1Far" type="MultiMeshInstance3D" parent="." unique_id=2075542878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2756636, -0.025072733, -0.012645464)
+material_override = ExtResource("1_5mo6k")
+cast_shadow = 0
+custom_aabb = AABB(-6.6212277, -0.6347741, -6.486802, 12.614671, 2.5905647, 13.377399)
+visibility_range_begin = 6.5
+visibility_range_begin_margin = 0.6
+visibility_range_end = 46.0
+multimesh = ExtResource("3_hifmp")

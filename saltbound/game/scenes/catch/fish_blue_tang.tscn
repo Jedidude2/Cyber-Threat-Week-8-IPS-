@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/fish_blue_tang.tres" id="1_ikug7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish_blue_tang.obj" id="2_vfw3o"]
+
+[node name="FishBlueTang" type="Node3D" unique_id=1016079696]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=756340380]
+material_override = ExtResource("1_ikug7")
+custom_aabb = AABB(-0.0657, -0.0974, -0.1566, 0.1314, 0.1948, 0.3116)
+mesh = ExtResource("2_vfw3o")

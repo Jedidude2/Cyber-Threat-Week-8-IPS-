@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ship_bell.gd" id="1_66pf3"]
+[ext_resource type="Material" path="res://materials/bell.tres" id="2_wld7y"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bell.obj" id="3_h3aqp"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="4_blyhx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bell_clapper.obj" id="5_fy3e6"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="6_scd31"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bell_rope.obj" id="7_p6hth"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="8_74d3r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y5eae"]
+size = Vector3(0.424, 0.5069, 0.4216)
+
+[sub_resource type="QuadMesh" id="QuadMesh_3f2jm"]
+size = Vector2(2, 2)
+
+[node name="ShipBell" type="RigidBody3D" unique_id=2028587856]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_66pf3")
+what = &"ship_bell"
+both = true
+held = Vector3(0, -0.36, -0.58)
+face = Vector3(4, 90, 0)
+close = Vector3(0, -0.05, -0.66)
+under = 0.1
+kind = &"treasure_ship_bell"
+size = Vector3(0.29, 0.29, 0.29)
+density = 5.4
+slows = 0.6
+swims = true
+precious = true
+
+[node name="Look" type="Node3D" parent="." unique_id=669605155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14455, 0)
+
+[node name="Bell" type="MeshInstance3D" parent="Look" unique_id=1009168812]
+material_override = ExtResource("2_wld7y")
+mesh = ExtResource("3_h3aqp")
+
+[node name="Clapper" type="Node3D" parent="Look" unique_id=1143598519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.288, 0)
+
+[node name="Tongue" type="MeshInstance3D" parent="Look/Clapper" unique_id=740410233]
+material_override = ExtResource("4_blyhx")
+mesh = ExtResource("5_fy3e6")
+
+[node name="Rope" type="MeshInstance3D" parent="Look/Clapper" unique_id=1506544710]
+visible = false
+material_override = ExtResource("6_scd31")
+mesh = ExtResource("7_p6hth")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1051546733]
+shape = SubResource("BoxShape3D_y5eae")
+
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=1873363035]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.162208, 0)
+material_override = ExtResource("8_74d3r")
+cast_shadow = 0
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+mesh = SubResource("QuadMesh_3f2jm")

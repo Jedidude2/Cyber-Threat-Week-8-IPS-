@@ -6,7 +6,10 @@ signal changed
 signal got(kind: StringName, amount: int)
 signal no_room(kind: StringName)
 
+const STRING := 5 ## how many dead fish hang on your string at most
+
 var goods: Dictionary[StringName, int] = {}
+var fish: Array[Dictionary] = [] ## dead ones, on a string at your belt: {"kind": StringName, "kilos": float}
 
 @onready var player: Player = get_parent()
 
@@ -86,6 +89,29 @@ func add_all(some: Dictionary, quietly := false) -> Dictionary:
 		if over > 0:
 			left[kind] = over
 	return left
+
+
+## Hangs a dead fish on your string. False if it is full.
+func add_fish(kind: StringName, kilos: float) -> bool:
+	if fish.size() >= STRING:
+		return false
+	fish.append({"kind": kind, "kilos": kilos})
+	changed.emit()
+	return true
+
+
+## How many pieces for the pan a fish of this weight gives.
+static func portions(kilos: float) -> int:
+	return clampi(roundi(kilos * 0.8), 1, 10)
+
+
+## Takes a fish off it, the last one if you don't say which. Nothing if there isn't one.
+func take_fish(which := -1) -> Dictionary:
+	if fish.is_empty() or which >= fish.size():
+		return {}
+	var one: Dictionary = fish.pop_at(which)
+	changed.emit()
+	return one
 
 
 func is_empty() -> bool:

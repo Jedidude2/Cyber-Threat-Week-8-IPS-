@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Saltbound"
 config/description="A game about living at sea."
-config/version="0.2.0"
+config/version="0.3.0"
 run/main_scene="res://scenes/world.tscn"
 config/features=PackedStringArray("4.8")
 boot_splash/bg_color=Color(0.055, 0.13, 0.155, 1)
@@ -23,6 +23,7 @@ config/icon="res://assets/icon.png"
 
 Sea="*res://scripts/sea.gd"
 Settings="*res://scripts/settings.gd"
+Weather="*res://scripts/weather.gd"
 
 [display]
 
@@ -439,7 +440,7 @@ torch={
 "meta_pressed": false,
 "pressed": false,
 "keycode": 0,
-"physical_keycode": 70,
+"physical_keycode": 84,
 "key_label": 0,
 "unicode": 0,
 "location": 0,
@@ -449,7 +450,7 @@ torch={
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": -1,
-"button_index": 14,
+"button_index": 12,
 "pressure": 0.0,
 "pressed": false,
 "script": null
@@ -804,14 +805,225 @@ tool_2={
 "script": null
 )])
 }
+book={
+"deadzone": 0.3,
+"events": Array[InputEvent]([Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 74,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"button_index": 13,
+"pressure": 0.0,
+"pressed": false,
+"script": null
+)])
+}
+heal={
+"deadzone": 0.3,
+"events": Array[InputEvent]([Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 72,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"button_index": 14,
+"pressure": 0.0,
+"pressed": false,
+"script": null
+)])
+}
+tool_3={
+"deadzone": 0.3,
+"events": Array[InputEvent]([Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 51,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)])
+}
+tool_4={
+"deadzone": 0.3,
+"events": Array[InputEvent]([Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 52,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)])
+}
+tool_5={
+"deadzone": 0.3,
+"events": Array[InputEvent]([Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 53,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)])
+}
+tool_6={
+"deadzone": 0.3,
+"events": Array[InputEvent]([Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 54,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)])
+}
+tool_7={
+"deadzone": 0.3,
+"events": Array[InputEvent]([Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 55,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)])
+}
+tool_8={
+"deadzone": 0.3,
+"events": Array[InputEvent]([Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 56,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)])
+}
+tool_9={
+"deadzone": 0.3,
+"events": Array[InputEvent]([Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 57,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)])
+}
 
 [layer_names]
 
+3d_render/layer_1="world"
+3d_render/layer_11="only player 1 sees"
+3d_render/layer_12="only player 2 sees"
+3d_render/layer_13="body of player 1"
+3d_render/layer_14="body of player 2"
 3d_physics/layer_1="world"
 3d_physics/layer_2="ship"
 3d_physics/layer_3="players"
 3d_physics/layer_4="things to use"
 3d_physics/layer_5="ground"
+3d_physics/layer_6="loose things"
 
 [physics]
 
@@ -846,4 +1058,116 @@ sea_shelter_floor={
 sun_direction={
 "type": "vec3",
 "value": Vector3(0.5, 0.5, 0.5)
+}
+sea_shelters={
+"type": "mat4",
+"value": Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+}
+sea_shelter_least={
+"type": "vec4",
+"value": Vector4(1, 1, 1, 1)
+}
+light_above={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.5)
+}
+light_below={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.5)
+}
+light_under={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.5)
+}
+light_sun={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.5)
+}
+sun_at={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.5)
+}
+moon_at={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.5)
+}
+sky_top={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.5)
+}
+sky_middle={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.5)
+}
+sky_low={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.5)
+}
+sky_haze={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.5)
+}
+cloud_lit={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.5)
+}
+cloud_dark={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.5)
+}
+sea_tint={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.5)
+}
+sea_shoal={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.5)
+}
+night={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+sky_glow={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+cloud_glow={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+cloud_grow={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+cloud_turn={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+storm_at={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+sea_mirror={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+sea_glint={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+wind={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+flat_light={
+"type": "float",
+"value": 0.0
+}
+bolt={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+squall={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
 }

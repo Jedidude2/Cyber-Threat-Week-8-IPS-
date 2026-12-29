@@ -1,22 +1,22 @@
 shader_type sky;
-// The painted sky. The picture covers the top half: the horizon is its bottom edge.
+// The painted sky. See sky_paint.gdshaderinc.
 
-#include "colour.gdshaderinc"
+#include "sky_paint.gdshaderinc"
 
-uniform sampler2D picture : source_color, filter_linear_mipmap, repeat_enable;
-uniform float turn = 0.0; // spins the sky, 1.0 is once round
-uniform float brightness = 1.0;
-uniform float saturation = 1.35;
-uniform float contrast = 1.10;
 uniform vec3 below : source_color = vec3(0.10, 0.25, 0.29);
+uniform float stamp = 0.0; // changing it makes the full version take a new look at the sky, for its haze
 
 void sky() {
 	vec3 d = normalize(EYEDIR);
-	float u = atan(d.x, -d.z) / TAU + turn;
-	float v = 1.0 - asin(clamp(d.y, 0.0, 1.0)) / (PI * 0.5);
 	float soft = AT_CUBEMAP_PASS ? 3.0 : 0.0;
-	vec3 c = paint_in(textureLod(picture, vec2(u, clamp(v, 0.002, 0.996)), soft).rgb) * brightness;
-	c = mix(vec3(dot(c, vec3(0.30, 0.59, 0.11))), c, saturation);
-	c = max(mix(vec3(0.42), c, contrast), vec3(0.0));
-	COLOR = paint_out(mix(c, paint_in(below), (1.0 - smoothstep(-0.25, 0.0, d.y))));
+	float px = AT_CUBEMAP_PASS ? 0.02 : length(fwidth(d)) * 0.6;
+	vec3 c = vec3(0.0);
+	if (cloud_grow.w < 0.995) {
+		c = sky_now(d, soft, px);
+	}
+	if (cloud_grow.w > 0.0) {
+		c = mix(c, sky_first_strong(sky_first(d, soft)), cloud_grow.w);
+	}
+	vec3 sea = paint_in(below) * (light_above + light_sun * 0.3) / vec3(0.69, 0.64, 0.54);
+	COLOR = paint_out(mix(c, sea, 1.0 - smoothstep(-0.25, 0.0, d.y)) + stamp * 0.0);
 }

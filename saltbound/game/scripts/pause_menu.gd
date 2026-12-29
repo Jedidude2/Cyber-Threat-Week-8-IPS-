@@ -13,6 +13,7 @@ signal quit_pressed
 @onready var stick_speed: HSlider = %StickSpeed
 @onready var volume: HSlider = %Volume
 @onready var invert: Button = %Invert
+@onready var rumble: Button = %Rumble
 @onready var graphics: Button = %Graphics
 @onready var fullscreen: Button = %Fullscreen
 @onready var again: Button = %Again
@@ -21,6 +22,7 @@ signal quit_pressed
 @onready var pad: MenuPad = $MenuPad
 
 const GRAPHICS_NAMES: Array[String] = ["Automatic", "Low", "Medium", "High"]
+const RUMBLE_NAMES: Array[String] = ["Off", "Soft", "Full"]
 const WARN := Color(1.0, 0.62, 0.42)
 
 var saves: Saves:
@@ -51,6 +53,7 @@ func _ready() -> void:
 	stick_speed.value_changed.connect(func(v: float) -> void: _set_option(&"stick_speed", v))
 	volume.value_changed.connect(func(v: float) -> void: _set_option(&"volume", v))
 	invert.pressed.connect(func() -> void: _set_option(&"invert_look", not Settings.invert_look))
+	rumble.pressed.connect(func() -> void: _step_rumble(1))
 	fullscreen.pressed.connect(func() -> void: _set_option(&"fullscreen", not Settings.fullscreen))
 	graphics.pressed.connect(func() -> void: _step_graphics(1))
 	pad.sideways.connect(_on_sideways)
@@ -115,12 +118,22 @@ func _unsure() -> void:
 func _on_sideways(line: Control, way: int) -> void:
 	if line == graphics:
 		_step_graphics(way)
+	elif line == rumble:
+		_step_rumble(way)
 	elif line == invert or line == fullscreen:
 		(line as Button).pressed.emit()
 
 
 func _step_graphics(way: int) -> void:
 	_set_option(&"graphics", posmod(Settings.graphics + way, GRAPHICS_NAMES.size()))
+
+
+## The controller shakes once the way it will from now on. The game stands still behind the menu, so this goes straight to it.
+func _step_rumble(way: int) -> void:
+	_set_option(&"rumble", posmod(Settings.rumble + way, RUMBLE_NAMES.size()))
+	if pad.pad >= 0:
+		var hard := Feel.STRENGTHS[Settings.rumble]
+		Feel.turn_motors(pad.pad, 0.4 * hard, 0.9 * hard, 0.18)
 
 
 func _show_help() -> void:
@@ -143,6 +156,7 @@ func _set_option(option: StringName, value: Variant) -> void:
 
 func _name_buttons() -> void:
 	invert.text = "Invert look:  %s" % ("On" if Settings.invert_look else "Off")
+	rumble.text = "Rumble:  %s" % RUMBLE_NAMES[Settings.rumble]
 	fullscreen.text = "Full screen:  %s" % ("On" if Settings.fullscreen else "Off")
 	graphics.text = "Graphics:  %s" % GRAPHICS_NAMES[Settings.graphics]
 	again.text = "Press again to lose this raft" if _sure else "Start again"

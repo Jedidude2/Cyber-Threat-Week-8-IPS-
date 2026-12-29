@@ -1,8 +1,7 @@
 // Pieces of the comic look that every surface shares: light that falls in steps, and pen hatching in the shade.
 
 #include "colour.gdshaderinc"
-
-global uniform vec3 sun_direction; // points from the ground towards the sun
+#include "hour.gdshaderinc"
 
 // A tone cut into steps, with edges just soft enough not to flicker.
 float ink_steps(float x, float n) {
@@ -23,25 +22,46 @@ float ink_hatch(vec3 p, vec3 n, float gap) {
 	return line * breaks * (1.0 - smoothstep(0.25, 0.6, w));
 }
 
+// Water takes the red out of light first and then the green, so things further down are bluer and darker.
+vec3 ink_deep(float y) {
+	return exp2(min(y + 1.5, 0.0) * vec3(0.12, 0.045, 0.015));
+}
+
 // Soft light from the whole sky, or from the water around you below the surface. n is the way the surface faces, y its height.
 vec3 ink_air(vec3 n, float y) {
-	vec3 air = mix(vec3(0.155, 0.270, 0.320), vec3(0.285, 0.350, 0.380), n.y * 0.5 + 0.5);
-	return mix(air, vec3(0.090, 0.430, 0.456), (1.0 - smoothstep(-0.8, -0.05, y)) * 0.8);
+	vec3 air = mix(light_below, light_above, n.y * 0.5 + 0.5);
+	return mix(air, light_under * ink_deep(y), (1.0 - smoothstep(-0.8, -0.05, y)) * 0.8);
+}
+
+// Adds the sun to the light of the sky. The strength of both comes from scripts/weather.gd and not from the light in the
+// scene, so there may only ever be one DirectionalLight3D.
+vec3 ink_sum(vec3 air, vec3 sun) {
+	vec3 day = air + light_sun * sun;
+#ifdef SCREEN_COLOURS
+	day = mix(day, paint_out(air + paint_in(light_sun) * 0.6976 * sun), flat_light);
+#endif
+	return day;
 }
 
 // Everything the sky and the sun do to a surface, together. "sun" is how much sun reaches it, 0 to 1 and a bit over.
-// scripts/world.gd evens out the strength of the sun for the browser version.
-vec3 ink_day(vec3 n, float y, vec3 light_colour, float sun) {
-	return paint_out(ink_air(n, y) + paint_in(light_colour / PI) * sun);
+vec3 ink_day(vec3 n, float y, vec3 _light_colour, float sun) {
+	return ink_sum(ink_air(n, y), vec3(sun));
 }
 
-// Light from a lamp, added on top.
+// Light from a lamp, added on top. The browser version adds lamps and daylight up as screen colours, where the same lamp
+// counts for far too much. So work out how much brighter it makes the light that is there already, and add only that.
 vec3 ink_lamp(vec3 light_colour, float amount) {
+	vec3 lamp = light_colour / PI * amount;
 #ifdef SCREEN_COLOURS
-	return light_colour / PI * amount * 0.55;
-#else
-	return light_colour / PI * amount;
+	vec3 day = light_above * 0.75 + light_sun * 0.3;
+	lamp = mix(paint_in(paint_out(day + lamp) - paint_out(day)), lamp * 0.55, flat_light);
 #endif
+	return lamp;
+}
+
+// Rain darkens whatever it has soaked, most of all what lies open to the sky. n is the way it faces, in the world.
+vec3 ink_wet(vec3 c, vec3 n) {
+	return c * (1.0 - night.z * (0.20 + 0.18 * smoothstep(0.1, 0.8, n.y)));
 }
 
 // Three tones: shade, half light, full light.
