@@ -10,6 +10,8 @@ A first-person ocean survival game in the making, drawn like a comic book. You s
 2. Open it, choose **Import**, and pick `game/project.godot`.
 3. Wait for the first import to finish, then press **F5**.
 
+The very first time, Godot prints a few red lines about a font. It is looking for the font before it has imported it. They do not come back.
+
 | Action | Keyboard and mouse | Controller |
 | --- | --- | --- |
 | Move | W A S D | Left stick |
