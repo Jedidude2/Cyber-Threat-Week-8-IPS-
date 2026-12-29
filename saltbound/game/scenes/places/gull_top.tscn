@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/bright_sand.tres" id="1_lhk2c"]
+[ext_resource type="ArrayMesh" path="res://scenes/places/parts/rock_sand.res" id="2_tjs2a"]
+[ext_resource type="Shape3D" path="res://scenes/places/parts/rock_sand_shape.res" id="3_cetiu"]
+
+[node name="GullTop" type="Node3D" unique_id=1106946754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -205)
+
+[node name="Sand" type="StaticBody3D" parent="." unique_id=1778220091 groups=["sand"]]
+
+[node name="Picture" type="MeshInstance3D" parent="Sand" unique_id=1131401917]
+material_override = ExtResource("1_lhk2c")
+mesh = ExtResource("2_tjs2a")
+
+[node name="Shape" type="CollisionShape3D" parent="Sand" unique_id=531282217]
+shape = ExtResource("3_cetiu")

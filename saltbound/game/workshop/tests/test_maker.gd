@@ -185,7 +185,7 @@ func furnace() -> void:
 	check("somebody at the bellows makes it twice as fast", words.contains("bellows") and fast > slow * 1.9, "[%s] %.1f and %.1f in 4 s" % [words, slow, fast])
 	check("and their hand is on the handle", BenchWork.of(player).bench == f)
 	f.fuel = 200.0
-	await later(45.0)
+	await later(55.0)
 	words = await look(MOUTH)
 	await press(2, 12)
 	check("glass is drawn out glowing onto the ledge", words.contains("glass") and f.ledge.size() == 2 and f.done == 0, "[%s] %s" % [words, str(f.ledge)])

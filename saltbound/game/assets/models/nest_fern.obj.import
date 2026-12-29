@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://e3anys51vkqx"
+path="res://.godot/imported/nest_fern.obj-211627cf8ae4d02d40209996f6e8eeae.mesh"
+
+[deps]
+
+files=["res://.godot/imported/nest_fern.obj-211627cf8ae4d02d40209996f6e8eeae.mesh"]
+
+source_file="res://assets/models/nest_fern.obj"
+dest_files=["res://.godot/imported/nest_fern.obj-211627cf8ae4d02d40209996f6e8eeae.mesh", "res://.godot/imported/nest_fern.obj-211627cf8ae4d02d40209996f6e8eeae.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

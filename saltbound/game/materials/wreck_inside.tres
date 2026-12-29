@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/wreck_inside.gdshader" id="1_ut5xx"]
+[ext_resource type="Texture2D" path="res://assets/textures/wreck_growth.webp" id="2_p43cl"]
+[ext_resource type="Texture2D" path="res://assets/textures/wreck_steel.webp" id="3_8jah5"]
+[ext_resource type="Texture2D" path="res://assets/textures/sea.png" id="4_y6alp"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ut5xx")
+shader_parameter/strokes = ExtResource("4_y6alp")
+shader_parameter/growth = ExtResource("2_p43cl")
+shader_parameter/lamp_colour = Color(1, 0.72, 0.36, 1)
+shader_parameter/lamp_strength = 1.0
+shader_parameter/power = 0.0
+shader_parameter/opened = 0.0
+shader_parameter/darkest = 0.045
+shader_parameter/murk_depth = 0.055
+shader_parameter/steel = ExtResource("3_8jah5")
+shader_parameter/shine = 0.1

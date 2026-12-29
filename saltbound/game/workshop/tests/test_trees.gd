@@ -111,6 +111,12 @@ func felling() -> void:
 	var away := palm.global_position - player.global_position
 	check("it fell away from you", Vector2(way.x, way.z).normalized().dot(Vector2(away.x, away.z).normalized()) > 0.5, "%s" % way)
 	check("and lies flat on the ground", trunk.state == FallenTrunk.State.LYING and absf(way.y) < 1.6, "tip %.2f above the foot" % way.y)
+	var under := 0
+	for i in 5:
+		var at := trunk.to_global(trunk.line.at(lerpf(trunk.low, trunk.high, i / 4.0)))
+		if not world.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(at + Vector3.UP * 4.0, at, Player.GROUND)).is_empty():
+			under += 1
+	check("all of it on top of the ground", under == 0, "%d of 5 places are under it" % under)
 	check("nobody was hurt", player.needs.health > 99.0)
 
 
@@ -129,19 +135,19 @@ func logs() -> void:
 		if not is_instance_valid(t) or t.is_queued_for_deletion():
 			continue
 		var spot := t.to_global(t.line.at(t.places[0])) if not t.places.is_empty() else t.tip()
-		await stand_by(spot, 1.2, 100.0, spot)
+		await stand_by(spot, 1.2, 100.0 + 180.0 * (go % 2) + 30.0 * floorf(go / 8.0), spot) # a log can lie in the way, so go round
 		mouse(MOUSE_BUTTON_LEFT, true)
 		await seconds(2.6)
 		mouse(MOUSE_BUTTON_LEFT, false)
 		await seconds(0.3)
 	var now := Loose.of(world).all()
 	var logs_now := now.filter(func(c: Carried) -> bool: return c.kind == &"log")
-	check("a palm makes three logs", logs_now.size() == 3, "%d logs, %d trunks left" % [logs_now.size(), trees.trunks().size()])
+	check("a palm makes three logs", logs_now.size() == 3, "%d logs, %d trunks left%s" % [logs_now.size(), trees.trunks().size(), why_not()])
 	check("and six palm leaves", now.filter(func(c: Carried) -> bool: return c.kind == &"palm_leaf").size() == 6, "%d things more" % (now.size() - before))
 	if logs_now.is_empty():
 		return
 	await seconds(1.0)
-	var leaves := now.filter(func(c: Carried) -> bool: return c.kind == &"palm_leaf")
+	var leaves := Loose.of(world).all().filter(func(c: Carried) -> bool: return c.kind == &"palm_leaf")
 	if not leaves.is_empty():
 		await pick((leaves[0] as Node3D).global_position)
 		check("a palm leaf goes in your pocket", player.pockets.goods.get(&"palm_leaf", 0) >= 1)
@@ -155,6 +161,17 @@ func logs() -> void:
 	await seconds(1.0)
 	key(KEY_S, false)
 	check("and slows you down", player.global_position.distance_to(from) < 3.2, "%.2f m in a second" % player.global_position.distance_to(from))
+
+
+## What keeps the axe from the trunk that is left, for the line in the list when it goes wrong.
+func why_not() -> String:
+	if trees.trunks().is_empty():
+		return ""
+	var t: FallenTrunk = trees.trunks()[0]
+	var spot := t.to_global(t.line.at(t.places[0])) if not t.places.is_empty() else t.tip()
+	var wall := axe._wall(2.0)
+	return ", state %d, places %s, crowned %s, at %s, you at %s in mode %d, %.2f m from your eyes, in the way: %s" % [t.state, t.places, t.crowned, spot,
+		player.global_position, player.mode, player.camera.global_position.distance_to(spot), (wall.collider as Node).name if not wall.is_empty() else &"nothing"]
 
 
 func log_in_hand() -> FelledLog:

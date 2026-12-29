@@ -150,7 +150,7 @@ func _physics_process(delta: float) -> void:
 		full = smoothstep(12.0, 28.0, off) * (1.0 - smoothstep(105.0, 130.0, off))
 		pull = PULL * fast * fast * full * up
 		var middle := ship.to_global(Vector3(ship.deck.middle.x, 0.0, ship.deck.middle.y))
-		var at := middle.lerp(global_position, 0.25)
+		var at := middle.lerp(global_position, 0.1) # it can seldom stand right in the middle, so that hardly turns the raft
 		at.y = global_position.y + 2.9
 		ship.push(at, Vector3(out.x, 0.0, out.y) * pull)
 		ship.keel(global_basis.z, BOARD * up)

@@ -7,6 +7,7 @@ render_mode cull_disabled, depth_draw_always, specular_disabled, shadows_disable
 #include "ink.gdshaderinc"
 #include "sky_paint.gdshaderinc"
 #include "wind.gdshaderinc"
+#include "wreck_roof.gdshaderinc"
 
 uniform sampler2D depth_picture : hint_depth_texture, repeat_disable, filter_nearest;
 uniform sampler2D strokes : filter_linear_mipmap_anisotropic, repeat_enable; // red: white strokes, green: ink, blue: height
@@ -283,6 +284,7 @@ void fragment() {
 		ALPHA = sound(cover) ? clamp(cover, 0.0, 1.0) : 1.0;
 	}
 	c = sound(c.r) && sound(c.g) && sound(c.b) ? c : paint_in(middle) * day;
+	c *= 1.0 - 0.88 * wreck_roof(spot); // it is dark inside the wreck
 	ALBEDO = vec3(1.0); // light() works in finished colours
 	EMISSION = paint_out(c);
 	n = sound(n.x + n.y + n.z) ? n : vec3(0.0, 1.0, 0.0);

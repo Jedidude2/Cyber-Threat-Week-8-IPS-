@@ -15,6 +15,7 @@ enum Way {AWAY, COMING, WAITING, LYING, GOING}
 
 const FAR := 780.0 ## metres off where it first shows, and where it is gone again
 const GAP := 4.7 ## metres of water between it and the raft
+const WIDER: Array[float] = [0.0, 5.0, 12.0, 22.0, 36.0] ## and this much more if there is no room
 const LANE := 46.0 ## it comes in straight for this long before it lies beside you
 const DOCK := 17.0 ## from here on it only creeps
 const FAST := 13.0 ## metres a second, far out
@@ -47,6 +48,7 @@ var raft: Ship
 var people: Array[Player] = []
 var chart: SeaChart
 
+var _gap := GAP
 var _side := Vector2.RIGHT # which side of the raft it lies on, and which way round
 var _turned := false
 var _beach := Vector2.ZERO
@@ -398,7 +400,7 @@ func _update_berth() -> void:
 
 func _berth_beside(side: Vector2, turned: bool) -> Array:
 	var half := raft.deck.half
-	var out := absf(side.x) * half.x + absf(side.y) * half.y + GAP + wide / 2.0
+	var out := absf(side.x) * half.x + absf(side.y) * half.y + _gap + wide / 2.0
 	var spot := raft.deck.middle + side * out
 	var place := raft.global_transform * Vector3(spot.x, 0.0, spot.y)
 	var yaw := raft.global_rotation.y + (0.0 if side.x != 0.0 else PI / 2.0) + (PI if turned else 0.0)
@@ -409,7 +411,7 @@ func _choose_berth(from: Vector2) -> bool:
 	var ashore := Vector2.ZERO
 	var many := 0
 	for who in people:
-		if is_instance_valid(who) and who.ship == null and who.mode == Player.Mode.WALK and _flat(who.global_position).distance_to(_flat(raft.global_position)) > 45.0:
+		if is_instance_valid(who) and who.ship != raft and who.mode == Player.Mode.WALK and _flat(who.global_position).distance_to(_flat(raft.global_position)) > 45.0:
 			ashore += _flat(who.global_position)
 			many += 1
 	if many > 0 and many == people.size() and _choose_beach(ashore / many, from):
@@ -417,24 +419,26 @@ func _choose_berth(from: Vector2) -> bool:
 	off_beach = false
 	var space := get_world_3d().direct_space_state
 	var best := INF
-	for side: Vector2 in [Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN, Vector2.UP]:
-		for turned: bool in [false, true]:
-			var b := _berth_beside(side, turned)
-			var spot: Vector2 = b[0]
-			var ahead := Vector2(-sin(b[1]), -cos(b[1]))
-			if not chart.hull_fits(space, spot, b[1], long, wide):
-				continue
-			var start := spot - ahead * LANE
-			var cost := from.distance_to(start) + LANE + absf(angle_difference(_towards(from, start), b[1])) * 22.0
-			cost += (1.0 - chart.open_line(start, spot)) * 400.0 + (1.0 - chart.open_line(spot, spot + ahead * 24.0)) * 150.0
-			if cost < best:
-				best = cost
-				_side = side
-				_turned = turned
-	if best == INF:
-		return false
-	_update_berth()
-	return true
+	for more: float in WIDER: # a raft close to the shore may have no room right beside it
+		_gap = GAP + more
+		for side: Vector2 in [Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN, Vector2.UP]:
+			for turned: bool in [false, true]:
+				var b := _berth_beside(side, turned)
+				var spot: Vector2 = b[0]
+				var ahead := Vector2(-sin(b[1]), -cos(b[1]))
+				if not chart.hull_fits(space, spot, b[1], long, wide):
+					continue
+				var start := spot - ahead * LANE
+				var cost := from.distance_to(start) + LANE + absf(angle_difference(_towards(from, start), b[1])) * 22.0
+				cost += (1.0 - chart.open_line(start, spot)) * 400.0 + (1.0 - chart.open_line(spot, spot + ahead * 24.0)) * 150.0
+				if cost < best:
+					best = cost
+					_side = side
+					_turned = turned
+		if best < INF:
+			_update_berth()
+			return true
+	return false
 
 
 ## The nearest place off the beach where it would float, along the shore.

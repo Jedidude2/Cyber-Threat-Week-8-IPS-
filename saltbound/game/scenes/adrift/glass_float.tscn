@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/flotsam.gd" id="1_8kddx"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="2_yemio"]
+[ext_resource type="ArrayMesh" path="res://assets/models/glass_float.obj" id="3_3dvso"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_llcj7"]
+radius = 0.38
+
+[node name="GlassFloat" type="Area3D" unique_id=1576508091]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_8kddx")
+kind = &"glass_float"
+title = "glass float"
+gives = Dictionary[StringName, Vector2i]({
+&"glass": Vector2i(1, 1),
+&"rope": Vector2i(0, 1)
+})
+wide = 0.3
+
+[node name="GlassFloat" type="MeshInstance3D" parent="." unique_id=1613359961]
+material_override = ExtResource("2_yemio")
+mesh = ExtResource("3_3dvso")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=258782429]
+shape = SubResource("SphereShape3D_llcj7")

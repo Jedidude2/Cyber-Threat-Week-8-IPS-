@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/flotsam.gd" id="1_g2l8d"]
+[ext_resource type="Material" path="res://materials/tyre.tres" id="2_ch30y"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tyre.obj" id="3_dpagf"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6hgbd"]
+radius = 0.4
+
+[node name="Tyre" type="Area3D" unique_id=293773774]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_g2l8d")
+kind = &"tyre"
+title = "tyre"
+gives = Dictionary[StringName, Vector2i]({
+&"rubber": Vector2i(1, 2)
+})
+wide = 0.36
+
+[node name="Tyre" type="MeshInstance3D" parent="." unique_id=2058282123]
+transform = Transform3D(0.9975641, -0.06975647, 0, 0.008501174, 0.121572465, -0.99254614, 0.06923652, 0.9901284, 0.121869326, 0, -0.02, 0)
+material_override = ExtResource("2_ch30y")
+mesh = ExtResource("3_dpagf")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1720783715]
+shape = SubResource("SphereShape3D_6hgbd")

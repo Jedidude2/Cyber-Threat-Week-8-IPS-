@@ -1,4 +1,4 @@
-SALTBOUND, STAGE 1
+SALTBOUND
 
 Double-click Saltbound.exe. There is nothing to install.
 
@@ -11,15 +11,24 @@ signed. Choose "More info", then "Run anyway".
   Jump, swim up, climb    Space                 A
   Sprint                  Shift                 Click the left stick
   Crouch or dive          C                     B
-  Throw, stab, build      Left click            RT
-  Hook back, turn piece   Right click           LT
-  Use, grab, drink        E                     X
-  Make something          Tab                   Y
+  Use what you hold       Left click            RT
+  Aim, bring back, turn   Right click           LT
+  Use, grab, drink, open  E                     X
+  Your bag and making     Tab                   Y
+  Turn a page in the bag  Q and E               LB and RB
   Build mode, on and off  B                     D-pad up
   Take a piece apart      Hold E in build mode  Hold X in build mode
-  Change tool or piece    Wheel                 LB and RB
+  Change tool or piece    Wheel, or 1 to 9      LB and RB
+  Log book                J                     D-pad left
+  Bandage                 H                     D-pad right
+  Head torch              T                     D-pad down
   Menu                    Escape                Menu button
   In the menu             Arrows and Enter      Left stick or D-pad, A and B
+
+TWO PLAYERS
+Press the Menu button on a second controller and the screen splits. Or open the
+menu and choose Second player. Either of you can leave and come back whenever
+you like, and your things are kept.
 
 If it runs slowly, open the menu and change Graphics.
 

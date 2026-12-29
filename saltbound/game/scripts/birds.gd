@@ -4,16 +4,18 @@ extends Node3D
 ##
 ## Birds.of(node).circle_over(point, 40.0)   a few come and circle there, and the terns dive. It shows where the fish are
 ## Birds.of(node).startle(point, 60.0)       something loud happened there, like a tree coming down
+## Birds.of(node).mob(who, 14.0)             the gulls about here go for somebody. Nests do this, see gull_nest.gd
 ##
 ## Everything is drawn in a few goes, and the wings move in shaders/bird.gdshader. The shapes come from tools/make_birds.py.
 
-enum Doing { FLY, HOVER, DIVE, LAND, STAND, WALK }
+enum Doing { FLY, HOVER, DIVE, LAND, STAND, WALK, MOB }
 
 const GULL := 0
 const TERN := 1
 const WADER := 2
 const AWAKE := 270.0 ## metres. Further than this from everyone they are not drawn and do nothing
 const NEAR := 45.0 ## metres. Closer than this they have shadows
+const PECK := 1.5 ## health lost when a gull gets you
 const EACH := 8 ## how many turns it takes to let every bird think once
 
 ## speed: metres a second. flaps: beats a second. turn: radians a second. nerve: how close you can come before it leaves, in metres.
@@ -85,6 +87,8 @@ class Bird:
 	var calling := 0.0
 	var peck := 0.0
 	var busy := 0.0 # left of the time it circles over something
+	var angry := 0.0 # left of the time it goes for somebody
+	var victim: Player = null
 	var owed := 0.0 # time it has not moved yet
 	# and the rest
 	var flapping := true
@@ -212,6 +216,28 @@ func startle(point: Vector3, reach := 40.0) -> void:
 			f.until_call = minf(f.until_call, randf_range(0.1, 0.5))
 
 
+## Sends up to four gulls that are near somebody down at their head, again and again, until they have gone or it is over.
+func mob(who: Player, seconds := 14.0) -> void:
+	var near: Array[Bird] = _all.filter(func(b: Bird) -> bool: return b.kind == GULL and b.out and b.flock.awake and b.doing not in [Doing.DIVE, Doing.HOVER] and b.at.distance_to(who.global_position) < 60.0)
+	near.sort_custom(func(a: Bird, c: Bird) -> bool: return a.at.distance_squared_to(who.global_position) < c.at.distance_squared_to(who.global_position))
+	for b: Bird in near.slice(0, 4):
+		if b.doing != Doing.MOB:
+			if b.doing in [Doing.STAND, Doing.WALK]:
+				_take_off(b, who.global_position)
+			b.on = null
+			b.doing = Doing.MOB
+			b.clock = randf_range(0.8, 3.0)
+		b.victim = who
+		b.angry = maxf(b.angry, seconds + randf_range(0.0, 3.0))
+	for f in _flocks:
+		f.until_call = minf(f.until_call, 0.2)
+
+
+## Every bird, for checks.
+func all() -> Array[Bird]:
+	return _all
+
+
 ## How many are standing about here. For checks.
 func standing_near(point: Vector3, reach: float) -> int:
 	return _all.filter(func(b: Bird) -> bool: return b.out and b.flock.awake and b.doing in [Doing.STAND, Doing.WALK] and b.at.distance_to(point) < reach).size()
@@ -259,6 +285,8 @@ func _move(b: Bird, delta: float) -> void:
 			_dive(b, delta)
 		Doing.LAND:
 			_come_in(b, delta)
+		Doing.MOB:
+			_go_for(b, delta)
 		_:
 			_stand(b, delta)
 
@@ -303,6 +331,53 @@ func _fly(b: Bird, delta: float) -> void:
 	b.look = lerpf(b.look, clampf(b.turning * 0.3, -0.35, 0.35), 1.0 - exp(-3.0 * delta))
 	b.at += (_forward(b) * b.pace + Vector3.UP * b.rise) * delta
 	b.busy -= delta
+
+
+## Down at somebody's head with its wings up, a peck if it gets there, then up and round for another go.
+func _go_for(b: Bird, delta: float) -> void:
+	b.angry -= delta
+	var gone := not is_instance_valid(b.victim) or b.victim.eyes_under or b.victim.global_position.distance_to(b.at) > 45.0
+	if b.angry <= 0.0 or gone:
+		b.doing = Doing.FLY
+		b.victim = null
+		b.hurry = 0.4
+		b.head_for = b.yaw
+		b.clock = randf_range(8.0, 25.0)
+		if b.flock.place != &"":
+			_own_circle(b)
+		return
+	var head := b.victim.camera.global_position + Vector3.UP * 0.12
+	var again := b.clock > 0.0
+	b.clock -= delta
+	var goal := head
+	if again:
+		var a := _clock * 0.9 + b.nerve * 7.0
+		goal += Vector3(cos(a) * 8.0, 4.2, sin(a) * 8.0)
+	var gap := goal - b.at
+	var level := Vector2(gap.x, gap.z).length()
+	var most := 2.3 if again else 3.2
+	b.turning = lerpf(b.turning, clampf(wrapf(atan2(-gap.x, -gap.z) - b.yaw, -PI, PI) * 3.0, -most, most), 1.0 - exp(-6.0 * delta))
+	b.yaw = wrapf(b.yaw + b.turning * delta, -PI, PI)
+	b.pace = lerpf(b.pace, 9.0 if again else 10.5, 1.0 - exp(-2.0 * delta))
+	b.rise = lerpf(b.rise, clampf(gap.y / maxf(level, 1.0) * b.pace, -6.0, 3.6), 1.0 - exp(-5.0 * delta))
+	b.at += (_forward(b) * b.pace + Vector3.UP * b.rise) * delta
+	b.hard = move_toward(b.hard, 1.0 if again else 0.25, delta * 4.0)
+	b.beat = fposmod(b.beat + delta * 3.6, 1.0)
+	b.fold = move_toward(b.fold, 0.0 if again else 0.40, delta * 3.0) # feet first
+	b.pitch = lerpf(b.pitch, atan2(b.rise, b.pace) * 0.8, 1.0 - exp(-5.0 * delta))
+	b.bank = lerpf(b.bank, clampf(atan(b.pace * b.turning / 9.8), -1.1, 1.1), 1.0 - exp(-5.0 * delta))
+	if again:
+		return
+	if gap.length() < 0.8:
+		b.clock = randf_range(1.6, 3.2)
+		b.victim.needs.harm(PECK, &"bite")
+		b.victim.shake(0.22)
+		b.victim.controls.rumble(0.5, 0.2, 0.10)
+		WorldSounds.play_at(&"gull", b.at, -9.0, 1.12)
+	elif level < 2.5 and gap.dot(_forward(b)) < 0.0: # it missed
+		b.clock = randf_range(1.2, 2.4)
+		if randf() < 0.4:
+			WorldSounds.play_at(&"gull", b.at, -12.0, 1.08)
 
 
 ## Beating hard on one spot, looking down.
@@ -417,7 +492,7 @@ func _stand(b: Bird, delta: float) -> void:
 	var bow := 0.0
 	if b.calling > 0.0: # head down first, then thrown right back
 		b.calling -= delta
-		bow = 0.45 if b.calling > 1.15 else -0.45 + 0.09 * sin(b.calling * 32.0)
+		bow = 0.45 if b.calling > 1.15 else -0.26 + 0.07 * sin(b.calling * 32.0)
 	elif b.peck > 0.0:
 		b.peck -= delta
 		bow = 0.95 * absf(sin(b.peck * (9.0 if b.kind == WADER else 4.0)))

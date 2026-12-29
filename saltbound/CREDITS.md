@@ -8,48 +8,76 @@ Powered by Poly Haven.
 
 | Model | Made by |
 | --- | --- |
-| [Barrel 02](https://polyhaven.com/a/Barrel_02) | Jorge Camacho |
-| [Stone Fire Pit](https://polyhaven.com/a/stone_fire_pit) | Sebastian Platen |
-| [Pot Enamel 01](https://polyhaven.com/a/pot_enamel_01) | Kuutti Siitonen |
-| [Bench Vice 01](https://polyhaven.com/a/bench_vice_01) | Antanas Kep, Yann Kervran |
-| [Cross Pein Hammer](https://polyhaven.com/a/cross_pein_hammer) | Tics |
-| [Handsaw Wood](https://polyhaven.com/a/handsaw_wood) | Konrad Szałankiewicz |
-| [Fish Knife](https://polyhaven.com/a/fish_knife) | Mateusz Sadek |
-| [Wine Barrel 01](https://polyhaven.com/a/wine_barrel_01) | James Ray Cock |
-| [Wooden Cutting Board](https://polyhaven.com/a/wooden_cutting_board) | Kuutti Siitonen |
-| [Barrel 03](https://polyhaven.com/a/barrel_03) | Serhii Khromov |
 | [Barrel 01](https://polyhaven.com/a/Barrel_01) | Jorge Camacho |
+| [Barrel 02](https://polyhaven.com/a/Barrel_02) | Jorge Camacho |
+| [Barrel 03](https://polyhaven.com/a/barrel_03) | Serhii Khromov |
+| [Bench Vice 01](https://polyhaven.com/a/bench_vice_01) | Antanas Kep, Yann Kervran |
+| [Brass Goblets](https://polyhaven.com/a/brass_goblets) | Tina |
+| [Bronze Shark Statue](https://polyhaven.com/a/bronze_shark_statue) | Tina |
 | [Calathea Orbifolia 01](https://polyhaven.com/a/calathea_orbifolia_01) | Rob Tuytel, Rico Cilliers |
+| [Cross Pein Hammer](https://polyhaven.com/a/cross_pein_hammer) | Tics |
 | [Dead Tree Trunk 02](https://polyhaven.com/a/dead_tree_trunk_02) | Jenelle van Heerden, Rico Cilliers |
 | [Dry Branches Medium 01](https://polyhaven.com/a/dry_branches_medium_01) | Rico Cilliers |
+| [Electric Stove](https://polyhaven.com/a/electric_stove) | Kuutti Siitonen |
 | [Fern 02](https://polyhaven.com/a/fern_02) | Rob Tuytel, Rico Cilliers |
+| [Fish Knife](https://polyhaven.com/a/fish_knife) | Mateusz Sadek |
+| [Handsaw Wood](https://polyhaven.com/a/handsaw_wood) | Konrad Szałankiewicz |
+| [Korean Fire Extinguisher 01](https://polyhaven.com/a/korean_fire_extinguisher_01) | UM JOORIN |
+| [Lambis Shell](https://polyhaven.com/a/lambis_shell) | Kuutti Siitonen |
 | [Lantern 01](https://polyhaven.com/a/Lantern_01) | Rajil Jose Macatangay |
 | [Lifebuoy](https://polyhaven.com/a/lifebuoy) | Hank Kaamura |
-| [Metal Jerrycan](https://polyhaven.com/a/metal_jerrycan) | Sean Buckley |
+| [Marble Bust 01](https://polyhaven.com/a/marble_bust_01) | Rico Cilliers |
 | [Metal Jerrycan Green](https://polyhaven.com/a/metal_jerrycan_green) | Ulan Cabanilla |
+| [Metal Jerrycan](https://polyhaven.com/a/metal_jerrycan) | Sean Buckley |
+| [Metal Office Desk](https://polyhaven.com/a/metal_office_desk) | Ulan Cabanilla |
+| [Metal Stool 01](https://polyhaven.com/a/metal_stool_01) | Ulan Cabanilla |
+| [Metal Tool Chest](https://polyhaven.com/a/metal_tool_chest) | Yann Kervran, John Hutcheson |
 | [Metal Toolbox](https://polyhaven.com/a/metal_toolbox) | Mateusz Sadek |
 | [Namaqualand Boulder 03](https://polyhaven.com/a/namaqualand_boulder_03) | Jenelle van Heerden, Dario Barresi |
 | [Namaqualand Boulder 04](https://polyhaven.com/a/namaqualand_boulder_04) | Jenelle van Heerden |
 | [Namaqualand Boulder 05](https://polyhaven.com/a/namaqualand_boulder_05) | Jenelle van Heerden, Dario Barresi |
 | [Namaqualand Boulder 06](https://polyhaven.com/a/namaqualand_boulder_06) | Greg Zaal, Jenelle van Heerden |
 | [Ocean Buoy](https://polyhaven.com/a/ocean_buoy) | Mateusz Sadek |
+| [Old Bed Frame](https://polyhaven.com/a/old_bed_frame) | Luca B |
+| [Old Military Compressor](https://polyhaven.com/a/old_military_compressor) | Brian Speight |
 | [Old Tyre](https://polyhaven.com/a/old_tyre) | MP |
+| [Ornate Medieval Dagger](https://polyhaven.com/a/ornate_medieval_dagger) | Sofia Pahaoja |
 | [Pachira Aquatica 01](https://polyhaven.com/a/pachira_aquatica_01) | Rob Tuytel, Rico Cilliers |
 | [Plastic Crate 01](https://polyhaven.com/a/plastic_crate_01) | PierreB3D |
 | [Plastic Crate 02](https://polyhaven.com/a/plastic_crate_02) | Fabi_G |
+| [Portable Generator](https://polyhaven.com/a/portable_generator) | James Ray Cock |
+| [Pot Enamel 01](https://polyhaven.com/a/pot_enamel_01) | Kuutti Siitonen |
+| [Rusted Spade 01](https://polyhaven.com/a/rusted_spade_01) | Blemonade |
+| [Seadogs Compass](https://polyhaven.com/a/seadogs_compass) | Benny Weimer |
+| [Steel Frame Shelves 03](https://polyhaven.com/a/steel_frame_shelves_03) | Ulan Cabanilla |
+| [Stone Fire Pit](https://polyhaven.com/a/stone_fire_pit) | Sebastian Platen |
+| [Treasure Chest](https://polyhaven.com/a/treasure_chest) | Rico Cilliers |
+| [Tree Stump 01](https://polyhaven.com/a/tree_stump_01) | Rob Tuytel |
+| [Utility Box 02](https://polyhaven.com/a/utility_box_02) | James Ray Cock |
+| [Vintage Pocket Watch](https://polyhaven.com/a/vintage_pocket_watch) | Tal Swicegood |
+| [Vintage Radio Transceiver](https://polyhaven.com/a/vintage_radio_transceiver) | Mateusz Sadek |
+| [Vintage Suitcase](https://polyhaven.com/a/vintage_suitcase) | Maximilian Schuster |
+| [Wine Barrel 01](https://polyhaven.com/a/wine_barrel_01) | James Ray Cock |
+| [Rock 07](https://polyhaven.com/a/rock_07) | Jenelle van Heerden |
+| [Rock 09](https://polyhaven.com/a/rock_09) | Jenelle van Heerden |
+| [Stone 01](https://polyhaven.com/a/stone_01) | Dario Barresi, Rico Cilliers |
 | [Wooden Bucket 01](https://polyhaven.com/a/wooden_bucket_01) | James Ray Cock |
 | [Wooden Crate 02](https://polyhaven.com/a/wooden_crate_02) | James Ray Cock, Jurita Burger |
+| [Wooden Cutting Board](https://polyhaven.com/a/wooden_cutting_board) | Kuutti Siitonen |
+| [Wooden Military Crate](https://polyhaven.com/a/wooden_military_crate) | Prabhjinder Singh |
 
 | Texture | Made by |
 | --- | --- |
+| [Blue Painted Planks](https://polyhaven.com/a/blue_painted_planks) | Rob Tuytel |
 | [Coast Sand 01](https://polyhaven.com/a/coast_sand_01) | Rob Tuytel |
 | [Coast Sand Rocks 02](https://polyhaven.com/a/coast_sand_rocks_02) | Rob Tuytel |
+| [Dark Rock](https://polyhaven.com/a/dark_rock) | Amal Kumar |
 | [Denim Fabric](https://polyhaven.com/a/denim_fabric) | Rob Tuytel |
 | [Palm Tree Bark](https://polyhaven.com/a/palm_tree_bark) | Dimitrios Savva, Rico Cilliers |
+| [Rusty Metal 02](https://polyhaven.com/a/rusty_metal_02) | Rob Tuytel |
 | [Rusty Metal 04](https://polyhaven.com/a/rusty_metal_04) | Amal Kumar |
 | [Rusty Metal 05](https://polyhaven.com/a/rusty_metal_05) | Amal Kumar |
 | [Rusty Painted Metal](https://polyhaven.com/a/rusty_painted_metal) | Amal Kumar |
-| [Blue Painted Planks](https://polyhaven.com/a/blue_painted_planks) | Rob Tuytel |
 | [Thatch Roof Angled](https://polyhaven.com/a/thatch_roof_angled) | Rob Tuytel, Dimitrios Savva |
 | [Weathered Brown Planks](https://polyhaven.com/a/weathered_brown_planks) | Dimitrios Savva, Rico Cilliers |
 | [Weathered Planks](https://polyhaven.com/a/weathered_planks) | Dario Barresi, Dimitrios Savva |
@@ -234,8 +262,8 @@ Only the wind and the lantern are made from scratch.
 
 | Font | Licence |
 | --- | --- |
-| [Permanent Marker](https://fonts.google.com/specimen/Permanent+Marker) | Apache 2.0, in `game/assets/fonts/marker-licence.txt` |
 | [Barlow Condensed](https://github.com/jpt/barlow) | SIL Open Font License 1.1, in `game/assets/fonts/label-licence.txt` |
+| [Permanent Marker](https://fonts.google.com/specimen/Permanent+Marker) | Apache 2.0, in `game/assets/fonts/marker-licence.txt` |
 
 ## Engine
 

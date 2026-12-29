@@ -11,7 +11,7 @@ const WORN := {
 	"palm_hat": [["palm_hat"], 205.0, 24.0, 0.0], "cap": [["cap"], 222.0, 16.0, 0.0], "welding_helmet": [["welding_helmet"], 208.0, 6.0, 0.0],
 	"dive_mask": [["dive_mask", "dive_mask_glass", "dive_mask_strap"], 210.0, 12.0, 0.0],
 	"work_shirt": [["work_shirt", "work_shirt_R", "work_shirt_L"], 180.0, 4.0, 0.0], "wetsuit": [["wetsuit", "wetsuit_R", "wetsuit_L", "wetsuit_leg_R", "wetsuit_leg_L"], 180.0, 2.0, 0.0],
-	"life_jacket": [["life_jacket"], 196.0, 4.0, 0.0], "tyre_vest": [["tyre_vest", "tyre_vest_R", "tyre_vest_L"], 192.0, 4.0, 0.0],
+	"life_jacket": [["life_jacket"], 196.0, 4.0, 0.0], "tyre_vest": [["tyre_vest"], 200.0, 4.0, 0.0],
 	"shark_suit": [["shark_suit", "shark_suit_R", "shark_suit_L", "shark_suit_leg_R", "shark_suit_leg_L"], 180.0, 2.0, 0.0],
 	"shorts": [["shorts_R", "shorts_L", "legs_top"], 188.0, 4.0, 0.0], "work_trousers": [["work_trousers_R", "work_trousers_L", "legs_top"], 186.0, 3.0, 0.0],
 	"tyre_guards": [["tyre_guards_R", "tyre_guards_L"], 196.0, 6.0, 0.0], "boots": [["boots_R", "boots_L"], 232.0, 20.0, 0.0],

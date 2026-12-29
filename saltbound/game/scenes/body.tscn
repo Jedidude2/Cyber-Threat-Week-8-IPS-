@@ -1,201 +1,205 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/body.gd" id="1_78oqp"]
-[ext_resource type="Material" path="res://materials/body_skin_a.tres" id="2_511l0"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_head.res" id="3_7j0jn"]
-[ext_resource type="Skin" path="res://scenes/people/body_a_bones.res" id="4_gbv2n"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_torso.res" id="5_megid"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_hips.res" id="6_p762s"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_arm_r.res" id="7_uqpkn"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_fore_r.res" id="8_7mq4i"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_fingers_r.res" id="9_xcg04"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_palm_r.res" id="10_e3slf"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_thigh_r.res" id="11_eqi67"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_shin_r.res" id="12_lx3yq"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_foot_r.res" id="13_d1n6b"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_arm_l.res" id="14_54cqx"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_fore_l.res" id="15_qaebo"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_fingers_l.res" id="16_x7fus"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_palm_l.res" id="17_dikq5"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_thigh_l.res" id="18_yx3l3"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_shin_l.res" id="19_lyp31"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_foot_l.res" id="20_igb5u"]
-[ext_resource type="Material" path="res://materials/body_wear.tres" id="21_c7nr5"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_shirt.res" id="22_62b5p"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_singlet.res" id="23_cdvop"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_shirt_r.res" id="24_ckthn"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_gloves_r.res" id="25_1juvd"]
-[ext_resource type="Material" path="res://materials/body_legs.tres" id="26_8cxf1"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_trousers_r.res" id="27_ndcq1"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shorts_r.res" id="28_en7tj"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_boots_r.res" id="29_t5voc"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_shirt_l.res" id="30_7p351"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_gloves_l.res" id="31_sjkf7"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_trousers_l.res" id="32_mnssr"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shorts_l.res" id="33_kc4bn"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_boots_l.res" id="34_x8k3t"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_legs_top.res" id="35_jgujs"]
-[ext_resource type="Material" path="res://materials/body_gear.tres" id="36_668w0"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit.res" id="37_ber02"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit_r.res" id="38_wn2jg"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit_leg_r.res" id="39_0s6cu"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit_l.res" id="40_10cnv"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit_leg_l.res" id="41_6wasu"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit.res" id="42_8scla"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit_r.res" id="43_2x8sd"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit_leg_r.res" id="44_cu6uo"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit_l.res" id="45_ihuw1"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit_leg_l.res" id="46_j5u8b"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_life_jacket.res" id="47_ejwfj"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_vest.res" id="48_5a8qf"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_vest_r.res" id="49_01b7q"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_guards_r.res" id="50_wse08"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_mesh_gloves_r.res" id="51_yq60p"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_flippers_r.res" id="52_10k78"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_vest_l.res" id="53_eerlp"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_guards_l.res" id="54_i0ids"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_mesh_gloves_l.res" id="55_mee4m"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_flippers_l.res" id="56_mehl4"]
-[ext_resource type="Material" path="res://materials/body_hair.tres" id="57_ij85n"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_hair.res" id="58_f3vuh"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_hair_low.res" id="59_6bbd1"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_beard.res" id="60_qiwc7"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_palm_hat.res" id="61_0mb48"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_cap.res" id="62_84n2d"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_dive_mask.res" id="63_ia22k"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_dive_mask_glass.res" id="64_5q6kr"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_dive_mask_strap.res" id="65_3vjbk"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_welding_helmet.res" id="66_qooab"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_backpack.res" id="67_0x00r"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_backpack_r.res" id="68_yk0y0"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_flippers_blade_r.res" id="69_7epdr"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_backpack_l.res" id="70_y0kpk"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_flippers_blade_l.res" id="71_csv0l"]
-[ext_resource type="Material" path="res://materials/body_skin_b.tres" id="72_rv2rj"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_head.res" id="73_s2eun"]
-[ext_resource type="Skin" path="res://scenes/people/body_b_bones.res" id="74_5qs06"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_torso.res" id="75_g1t85"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_hips.res" id="76_1wset"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_arm_r.res" id="77_bk7c5"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_fore_r.res" id="78_hfgrv"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_fingers_r.res" id="79_f306x"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_palm_r.res" id="80_8drbe"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_thigh_r.res" id="81_wdsl2"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_shin_r.res" id="82_qi18y"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_foot_r.res" id="83_d0und"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_arm_l.res" id="84_u2qwe"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_fore_l.res" id="85_8h1i0"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_fingers_l.res" id="86_8vk57"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_palm_l.res" id="87_m08io"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_thigh_l.res" id="88_pwbam"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_shin_l.res" id="89_tdrox"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_foot_l.res" id="90_mkuf3"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_work_shirt.res" id="91_ysvm4"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_singlet.res" id="92_bfgyn"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_work_shirt_r.res" id="93_8eoub"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_work_gloves_r.res" id="94_ai7dy"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_work_trousers_r.res" id="95_713ok"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_shorts_r.res" id="96_y3i32"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_boots_r.res" id="97_6uopf"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_work_shirt_l.res" id="98_fp8r6"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_work_gloves_l.res" id="99_ipj1w"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_work_trousers_l.res" id="100_4kki7"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_shorts_l.res" id="101_udcq6"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_boots_l.res" id="102_4kptm"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_legs_top.res" id="103_j3vvh"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_wetsuit.res" id="104_c0j7g"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_wetsuit_r.res" id="105_x73x8"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_wetsuit_leg_r.res" id="106_sl24s"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_wetsuit_l.res" id="107_pp2dv"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_wetsuit_leg_l.res" id="108_x442y"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_shark_suit.res" id="109_v0s6j"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_shark_suit_r.res" id="110_diryt"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_shark_suit_leg_r.res" id="111_nhsve"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_shark_suit_l.res" id="112_qf07h"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_shark_suit_leg_l.res" id="113_dm77u"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_life_jacket.res" id="114_qsx4q"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_tyre_vest.res" id="115_0kemr"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_tyre_vest_r.res" id="116_nvvqr"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_tyre_guards_r.res" id="117_8416n"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_mesh_gloves_r.res" id="118_a0dtc"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_flippers_r.res" id="119_lsjkc"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_tyre_vest_l.res" id="120_73wl1"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_tyre_guards_l.res" id="121_6mx3n"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_mesh_gloves_l.res" id="122_s3wva"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_flippers_l.res" id="123_bm4qi"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_hair.res" id="124_4ct8k"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_hair_low.res" id="125_g0vql"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_tail.res" id="126_7brsj"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_palm_hat.res" id="127_6pprc"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_cap.res" id="128_ql07l"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_dive_mask.res" id="129_oyq0l"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_dive_mask_glass.res" id="130_8035h"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_dive_mask_strap.res" id="131_r01r5"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_welding_helmet.res" id="132_rkit7"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_backpack.res" id="133_ayol2"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_backpack_r.res" id="134_u6qox"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_flippers_blade_r.res" id="135_mjovk"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_backpack_l.res" id="136_uekaf"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_flippers_blade_l.res" id="137_wyt22"]
-[ext_resource type="Material" path="res://materials/iron.tres" id="138_21haf"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hook_iron.obj" id="139_xvedg"]
-[ext_resource type="Material" path="res://materials/rope.tres" id="140_2bhnh"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hook_rope.obj" id="141_mqkq1"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="142_0qu7x"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_wood.obj" id="143_tgai0"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_iron.obj" id="144_juqt1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_rope.obj" id="145_clj4p"]
-[ext_resource type="Material" path="res://materials/scuffed.tres" id="146_pb36s"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_loop.obj" id="147_nr01s"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_tie.obj" id="148_q5rmy"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_band.obj" id="149_c5xlg"]
-[ext_resource type="ArrayMesh" path="res://assets/models/spear_web.obj" id="150_enptn"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hammer_wood.obj" id="151_mkm6a"]
-[ext_resource type="ArrayMesh" path="res://assets/models/hammer_iron.obj" id="152_ytgah"]
-[ext_resource type="Material" path="res://materials/fabric.tres" id="153_oun00"]
-[ext_resource type="ArrayMesh" path="res://assets/models/bandage_roll.obj" id="154_7ycs0"]
-[ext_resource type="ArrayMesh" path="res://assets/models/tongs.obj" id="155_dwh2d"]
-[ext_resource type="Material" path="res://materials/bar.tres" id="156_tlcth"]
-[ext_resource type="ArrayMesh" path="res://assets/models/bar.obj" id="157_cbct4"]
-[ext_resource type="Material" path="res://materials/bench_hammer.tres" id="158_ml7oe"]
-[ext_resource type="ArrayMesh" path="res://assets/models/bench_hammer.obj" id="159_uxlf6"]
-[ext_resource type="Material" path="res://materials/bench_knife.tres" id="160_nerqb"]
-[ext_resource type="ArrayMesh" path="res://assets/models/bench_knife.obj" id="161_eadjg"]
-[ext_resource type="Material" path="res://materials/rod_scuffed.tres" id="162_5ocem"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rod_blank.obj" id="163_gsu0c"]
-[ext_resource type="Material" path="res://materials/rod_rope.tres" id="164_e4u4e"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rod_rope.obj" id="165_kmjqn"]
-[ext_resource type="Material" path="res://materials/rod_iron.tres" id="166_kh18h"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rod_iron.obj" id="167_6j1l1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rod_crank.obj" id="168_fomnu"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rod_knob.obj" id="169_5ivc2"]
-[ext_resource type="ArrayMesh" path="res://assets/models/paddle_wood.obj" id="170_6bhkn"]
-[ext_resource type="ArrayMesh" path="res://assets/models/paddle_rope.obj" id="171_s4j5f"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gun_wood.obj" id="172_i7tw7"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gun_iron.obj" id="173_pb3xb"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gun_rope.obj" id="174_70qtj"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gun_rubber.obj" id="175_7fxgl"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gun_shaft.obj" id="176_eas0t"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gun_band.obj" id="177_ihgtc"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gun_wire.obj" id="178_yt0b4"]
-[ext_resource type="Material" path="res://materials/axe_wood.tres" id="179_e2byx"]
-[ext_resource type="ArrayMesh" path="res://assets/models/axe_wood.obj" id="180_dpnlk"]
-[ext_resource type="Material" path="res://materials/axe_iron.tres" id="181_xoaxo"]
-[ext_resource type="ArrayMesh" path="res://assets/models/axe_iron.obj" id="182_s36q8"]
-[ext_resource type="Material" path="res://materials/axe_edge.tres" id="183_n3drk"]
-[ext_resource type="ArrayMesh" path="res://assets/models/axe_edge.obj" id="184_7xeyx"]
-[ext_resource type="Material" path="res://materials/axe_rope.tres" id="185_ylsgm"]
-[ext_resource type="ArrayMesh" path="res://assets/models/axe_rope.obj" id="186_xvmq7"]
-[ext_resource type="ArrayMesh" path="res://assets/models/rope_coil.obj" id="187_iuhwj"]
+[ext_resource type="Script" path="res://scripts/body.gd" id="1_megid"]
+[ext_resource type="Material" path="res://materials/body_skin_a.tres" id="2_p762s"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_head.res" id="3_uqpkn"]
+[ext_resource type="Skin" path="res://scenes/people/body_a_bones.res" id="4_7mq4i"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_torso.res" id="5_xcg04"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_hips.res" id="6_e3slf"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_arm_r.res" id="7_eqi67"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_fore_r.res" id="8_lx3yq"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_fingers_r.res" id="9_d1n6b"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_palm_r.res" id="10_54cqx"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_thigh_r.res" id="11_qaebo"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_shin_r.res" id="12_x7fus"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_foot_r.res" id="13_dikq5"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_arm_l.res" id="14_yx3l3"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_fore_l.res" id="15_lyp31"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_fingers_l.res" id="16_igb5u"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_palm_l.res" id="17_c7nr5"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_thigh_l.res" id="18_62b5p"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_shin_l.res" id="19_cdvop"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_skin_foot_l.res" id="20_ckthn"]
+[ext_resource type="Material" path="res://materials/body_wear.tres" id="21_1juvd"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_shirt.res" id="22_8cxf1"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_singlet.res" id="23_ndcq1"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_shirt_r.res" id="24_en7tj"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_gloves_r.res" id="25_t5voc"]
+[ext_resource type="Material" path="res://materials/body_legs.tres" id="26_7p351"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_trousers_r.res" id="27_sjkf7"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shorts_r.res" id="28_mnssr"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_boots_r.res" id="29_kc4bn"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_shirt_l.res" id="30_x8k3t"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_gloves_l.res" id="31_jgujs"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_work_trousers_l.res" id="32_668w0"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shorts_l.res" id="33_ber02"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_boots_l.res" id="34_wn2jg"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_legs_top.res" id="35_0s6cu"]
+[ext_resource type="Material" path="res://materials/body_gear.tres" id="36_10cnv"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit.res" id="37_6wasu"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit_r.res" id="38_8scla"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit_leg_r.res" id="39_2x8sd"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit_l.res" id="40_cu6uo"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_wetsuit_leg_l.res" id="41_ihuw1"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit.res" id="42_j5u8b"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit_r.res" id="43_ejwfj"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit_leg_r.res" id="44_5a8qf"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit_l.res" id="45_01b7q"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_shark_suit_leg_l.res" id="46_wse08"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_life_jacket.res" id="47_yq60p"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_vest.res" id="48_10k78"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_vest_r.res" id="49_eerlp"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_guards_r.res" id="50_i0ids"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_mesh_gloves_r.res" id="51_mee4m"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_flippers_r.res" id="52_mehl4"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_vest_l.res" id="53_ij85n"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_guards_l.res" id="54_f3vuh"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_mesh_gloves_l.res" id="55_6bbd1"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_flippers_l.res" id="56_qiwc7"]
+[ext_resource type="Material" path="res://materials/body_hair.tres" id="57_0mb48"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_hair.res" id="58_84n2d"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_hair_low.res" id="59_ia22k"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_beard.res" id="60_5q6kr"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_palm_hat.res" id="61_3vjbk"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_cap.res" id="62_qooab"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_dive_mask.res" id="63_0x00r"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_dive_mask_glass.res" id="64_yk0y0"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_dive_mask_strap.res" id="65_7epdr"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_welding_helmet.res" id="66_y0kpk"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_backpack.res" id="67_csv0l"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_backpack_r.res" id="68_rv2rj"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_flippers_blade_r.res" id="69_s2eun"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_backpack_l.res" id="70_5qs06"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_flippers_blade_l.res" id="71_g1t85"]
+[ext_resource type="Material" path="res://materials/body_skin_b.tres" id="72_1wset"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_head.res" id="73_bk7c5"]
+[ext_resource type="Skin" path="res://scenes/people/body_b_bones.res" id="74_hfgrv"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_torso.res" id="75_f306x"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_hips.res" id="76_8drbe"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_arm_r.res" id="77_wdsl2"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_fore_r.res" id="78_qi18y"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_fingers_r.res" id="79_d0und"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_palm_r.res" id="80_u2qwe"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_thigh_r.res" id="81_8h1i0"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_shin_r.res" id="82_8vk57"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_foot_r.res" id="83_m08io"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_arm_l.res" id="84_pwbam"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_fore_l.res" id="85_tdrox"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_fingers_l.res" id="86_mkuf3"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_palm_l.res" id="87_ysvm4"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_thigh_l.res" id="88_bfgyn"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_shin_l.res" id="89_8eoub"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_skin_foot_l.res" id="90_ai7dy"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_work_shirt.res" id="91_713ok"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_singlet.res" id="92_y3i32"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_work_shirt_r.res" id="93_6uopf"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_work_gloves_r.res" id="94_fp8r6"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_work_trousers_r.res" id="95_ipj1w"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_shorts_r.res" id="96_4kki7"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_boots_r.res" id="97_udcq6"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_work_shirt_l.res" id="98_4kptm"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_work_gloves_l.res" id="99_j3vvh"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_work_trousers_l.res" id="100_c0j7g"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_shorts_l.res" id="101_x73x8"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_boots_l.res" id="102_sl24s"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_legs_top.res" id="103_pp2dv"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_wetsuit.res" id="104_x442y"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_wetsuit_r.res" id="105_v0s6j"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_wetsuit_leg_r.res" id="106_diryt"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_wetsuit_l.res" id="107_nhsve"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_wetsuit_leg_l.res" id="108_qf07h"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_shark_suit.res" id="109_dm77u"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_shark_suit_r.res" id="110_qsx4q"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_shark_suit_leg_r.res" id="111_0kemr"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_shark_suit_l.res" id="112_nvvqr"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_shark_suit_leg_l.res" id="113_8416n"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_life_jacket.res" id="114_a0dtc"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_tyre_vest.res" id="115_lsjkc"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_tyre_vest_r.res" id="116_73wl1"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_tyre_guards_r.res" id="117_6mx3n"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_mesh_gloves_r.res" id="118_s3wva"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_flippers_r.res" id="119_bm4qi"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_tyre_vest_l.res" id="120_4ct8k"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_tyre_guards_l.res" id="121_g0vql"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_mesh_gloves_l.res" id="122_7brsj"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_flippers_l.res" id="123_6pprc"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_hair.res" id="124_ql07l"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_hair_low.res" id="125_oyq0l"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_tail.res" id="126_8035h"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_palm_hat.res" id="127_r01r5"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_cap.res" id="128_rkit7"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_dive_mask.res" id="129_ayol2"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_dive_mask_glass.res" id="130_u6qox"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_dive_mask_strap.res" id="131_mjovk"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_welding_helmet.res" id="132_uekaf"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_backpack.res" id="133_wyt22"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_backpack_r.res" id="134_21haf"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_flippers_blade_r.res" id="135_xvedg"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_backpack_l.res" id="136_2bhnh"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_b_flippers_blade_l.res" id="137_mqkq1"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="138_0qu7x"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hook_iron.obj" id="139_tgai0"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="140_juqt1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hook_rope.obj" id="141_clj4p"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="142_pb36s"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_wood.obj" id="143_nr01s"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_iron.obj" id="144_q5rmy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_rope.obj" id="145_c5xlg"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="146_enptn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_loop.obj" id="147_mkm6a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_tie.obj" id="148_ytgah"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_band.obj" id="149_oun00"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spear_web.obj" id="150_7ycs0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hammer_wood.obj" id="151_dwh2d"]
+[ext_resource type="ArrayMesh" path="res://assets/models/hammer_iron.obj" id="152_tlcth"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="153_cbct4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bandage_roll.obj" id="154_ml7oe"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tongs.obj" id="155_uxlf6"]
+[ext_resource type="Material" path="res://materials/bar.tres" id="156_nerqb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bar.obj" id="157_eadjg"]
+[ext_resource type="Material" path="res://materials/bench_hammer.tres" id="158_5ocem"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bench_hammer.obj" id="159_gsu0c"]
+[ext_resource type="Material" path="res://materials/bench_knife.tres" id="160_e4u4e"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bench_knife.obj" id="161_kmjqn"]
+[ext_resource type="Material" path="res://materials/rod_scuffed.tres" id="162_kh18h"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_blank.obj" id="163_6j1l1"]
+[ext_resource type="Material" path="res://materials/rod_rope.tres" id="164_fomnu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_rope.obj" id="165_5ivc2"]
+[ext_resource type="Material" path="res://materials/rod_iron.tres" id="166_6bhkn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_iron.obj" id="167_s4j5f"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_crank.obj" id="168_i7tw7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rod_knob.obj" id="169_pb3xb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/paddle_wood.obj" id="170_70qtj"]
+[ext_resource type="ArrayMesh" path="res://assets/models/paddle_rope.obj" id="171_7fxgl"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_wood.obj" id="172_eas0t"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_iron.obj" id="173_ihgtc"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_rope.obj" id="174_yt0b4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_rubber.obj" id="175_e2byx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_shaft.obj" id="176_dpnlk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_band.obj" id="177_xoaxo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gun_wire.obj" id="178_s36q8"]
+[ext_resource type="Material" path="res://materials/axe_wood.tres" id="179_n3drk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axe_wood.obj" id="180_7xeyx"]
+[ext_resource type="Material" path="res://materials/axe_iron.tres" id="181_ylsgm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axe_iron.obj" id="182_xvmq7"]
+[ext_resource type="Material" path="res://materials/axe_edge.tres" id="183_iuhwj"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axe_edge.obj" id="184_bejft"]
+[ext_resource type="Material" path="res://materials/axe_rope.tres" id="185_fhajk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axe_rope.obj" id="186_if74s"]
+[ext_resource type="Material" path="res://materials/spade.tres" id="187_luymg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spade.obj" id="188_ctpxu"]
+[ext_resource type="Material" path="res://materials/loose_sand.tres" id="189_df51n"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sand_heap.obj" id="190_awoc1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/rope_coil.obj" id="191_2tgt5"]
 
-[node name="Body" type="Node3D" unique_id=1281769850]
-script = ExtResource("1_78oqp")
+[node name="Body" type="Node3D" unique_id=219163924]
+script = ExtResource("1_megid")
 grips = {
 "cradle": [Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.002, -0.022, 0.066), Array[Quaternion]([Quaternion(-0.03270007, 0.06131013, 0.018460039, 0.99741215), Quaternion(-0.016120061, 0.06602025, 0.01575006, 0.99756384), Quaternion(-0.012089996, 0.04952998, 0.011809995, 0.9986296), Quaternion(-0.0016900072, 0.087140374, 0.0008400036, 0.9961943), Quaternion(-0.0013500055, 0.06974028, 0.0006700027, 0.9975641), Quaternion(-0.0010199997, 0.05231999, 0.0004999999, 0.99862975), Quaternion(0.021550018, 0.10468009, -0.0135000115, 0.99418086), Quaternion(-0.0032999904, 0.078029774, -0.0075299786, 0.9969171), Quaternion(-0.0021999988, 0.052049972, -0.0050199977, 0.9986295), Quaternion(0.12101978, 0.09294984, -0.048289914, 0.98710823), Quaternion(0.012690063, 0.075360365, -0.041900206, 0.9961949), Quaternion(0.007619998, 0.045249987, -0.025159994, 0.99862975), Quaternion(0.043610025, -0.043840025, -0.04059002, 0.9972606), Quaternion(-0.032550026, -0.002240002, 0.01239001, 0.99939084), Quaternion(-0.048809983, -0.0033599988, 0.018579993, 0.9986296)])],
-"fist": [Transform3D(0.9702975, 0.23472986, -0.058520608, -5.8338046e-06, 0.24192852, 0.97029406, 0.24191478, -0.94147354, 0.23474401, 0.02328, 0.0815, 0.02675), Array[Quaternion]([Quaternion(-0.097589985, 0.21578997, 0.053439993, 0.9700799), Quaternion(-0.15593009, 0.63860035, 0.15232009, 0.7380204), Quaternion(-0.0077399933, 0.031689975, 0.0075599933, 0.9994392), Quaternion(-0.016820002, 0.42639005, 0.0023000003, 0.90438014), Quaternion(-0.012420047, 0.63997245, 0.0061400235, 0.76827294), Quaternion(-0.008020013, 0.4132107, 0.0039600064, 0.9105915), Quaternion(0.026900042, 0.5371708, -0.03467005, 0.8423313), Quaternion(-0.026020046, 0.61621106, -0.05947011, 0.78490144), Quaternion(-0.006250003, 0.14796008, -0.014280006, 0.9888705), Quaternion(0.24720132, 0.59230316, -0.20185108, 0.739814), Quaternion(0.085550144, 0.50812083, -0.28249046, 0.8091314), Quaternion(0.014990045, 0.08905027, -0.049510147, 0.99468297), Quaternion(0.1053699, 0.027939973, 0.21809979, 0.96981907), Quaternion(-0.25257012, -0.017390007, 0.096170045, 0.96263045), Quaternion(-0.33263117, -0.02290008, 0.12665044, 0.93423325)])],
-"hold_0": [Transform3D(0.97029346, 0.24060562, -0.025289342, -1.8551946e-06, 0.10453862, 0.99452084, 0.241931, -0.96497697, 0.101433635, 0.03586, 0.07757, 0.01734), Array[Quaternion]([Quaternion(-0.14023022, 0.39447063, 0.08718014, 0.9039514), Quaternion(-0.09887, 0.40493, 0.09659, 0.90384), Quaternion(-0.038839865, 0.15904945, 0.03793987, 0.9857766), Quaternion(-0.017839937, 0.48604828, 0.002299992, 0.8737469), Quaternion(-0.0077699907, 0.40014952, 0.0038399952, 0.91640896), Quaternion(-0.007859983, 0.4046991, 0.0038799911, 0.9144079), Quaternion(0.025380077, 0.56113166, -0.035570104, 0.8265724), Quaternion(-0.014639993, 0.34657982, -0.033449985, 0.93730956), Quaternion(-0.011670036, 0.27636087, -0.026670082, 0.96061295), Quaternion(0.24684048, 0.543621, -0.18659036, 0.7802115), Quaternion(0.052610237, 0.3124714, -0.17372079, 0.93242425), Quaternion(0.0062000155, 0.036830094, -0.020480052, 0.9990925), Quaternion(0.16000034, 0.14039029, 0.26185057, 0.94134206), Quaternion(-0.26104897, -0.017969929, 0.09939961, 0.96002626), Quaternion(-0.39031893, -0.026879925, 0.14861959, 0.9082075)])],
-"hold_1": [Transform3D(0.9902679, 0.1290424, -0.0521311, -5.4836273e-06, 0.37460935, 0.92718273, 0.13917468, -0.91815895, 0.3709643, 0.03467, 0.07788, 0.03665), Array[Quaternion]([Quaternion(-0.09380004, 0.20028007, 0.050490018, 0.97393036), Quaternion(-0.111810334, 0.45794138, 0.109230325, 0.8751326), Quaternion(-0.04371999, 0.17904995, 0.042709988, 0.98193973), Quaternion(-0.015850013, 0.3715103, 0.0022900018, 0.9282908), Quaternion(-0.008459979, 0.4359989, 0.00417999, 0.89989775), Quaternion(-0.0080599785, 0.4154589, 0.00397999, 0.9095676), Quaternion(0.02833015, 0.5138027, -0.03379018, 0.85677445), Quaternion(-0.01475001, 0.34932023, -0.03371002, 0.93628067), Quaternion(-0.012379997, 0.29323995, -0.028299993, 0.95553976), Quaternion(0.24715912, 0.569478, -0.1946993, 0.7594073), Quaternion(0.03236011, 0.19220068, -0.10686037, 0.9749834), Quaternion(0.02898002, 0.17211013, -0.095690064, 0.9799907), Quaternion(0.15199974, 0.050369915, 0.3021395, 0.9397184), Quaternion(-0.23071912, -0.015889939, 0.08784966, 0.9689163), Quaternion(-0.21108015, -0.0145300105, 0.08037006, 0.9740507)])],
-"hold_2": [Transform3D(0.9993906, 0.027503315, -0.021493934, 4.3576583e-06, 0.6156697, 0.78800434, 0.034905896, -0.7875243, 0.61529434, 0.04233, 0.05201, 0.04214), Array[Quaternion]([Quaternion(-0.10435994, 0.24365985, 0.058729965, 0.9624394), Quaternion(-0.115980014, 0.47500005, 0.11330002, 0.86492014), Quaternion(-0.054450113, 0.22300045, 0.05319011, 0.971842), Quaternion(-0.01752002, 0.46698058, 0.0023000028, 0.8840911), Quaternion(-0.007599975, 0.3915287, 0.0037499873, 0.9201269), Quaternion(-0.0076299952, 0.39327976, 0.0037699977, 0.9193795), Quaternion(0.017219923, 0.677307, -0.039699826, 0.7344268), Quaternion(-0.0058699735, 0.13891937, -0.01340994, 0.9901955), Quaternion(-0.012329987, 0.29207966, -0.02818997, 0.955899), Quaternion(0.2450101, 0.6776502, -0.22843008, 0.6546602), Quaternion(0.023420036, 0.13907021, -0.07732012, 0.9869816), Quaternion(0.004410003, 0.026210016, -0.014570008, 0.99954057), Quaternion(0.13866949, 0.098599635, 0.2139292, 0.96191645), Quaternion(-0.25729045, -0.017720032, 0.09797018, 0.9611917), Quaternion(-0.28921062, -0.019910043, 0.11012024, 0.950702)])],
+"fist": [Transform3D(0.9702975, 0.23472986, -0.058520608, -5.8338046e-06, 0.24192852, 0.97029406, 0.24191478, -0.94147354, 0.23474401, 0.02328, 0.0815, 0.02675), Array[Quaternion]([Quaternion(-0.097589985, 0.21578997, 0.053439993, 0.9700799), Quaternion(-0.15593009, 0.63860035, 0.15232009, 0.7380204), Quaternion(-0.0077399933, 0.031689975, 0.0075599933, 0.9994392), Quaternion(-0.016820002, 0.42639005, 0.0023000003, 0.90438014), Quaternion(-0.012420047, 0.63997245, 0.0061400235, 0.76827294), Quaternion(-0.008020013, 0.4132107, 0.0039600064, 0.9105915), Quaternion(0.026900042, 0.5371708, -0.03467005, 0.8423313), Quaternion(-0.026020046, 0.61621106, -0.05947011, 0.78490144), Quaternion(-0.006250003, 0.14796008, -0.014280006, 0.9888705), Quaternion(0.24720132, 0.59230316, -0.20185108, 0.739814), Quaternion(0.085550144, 0.50812083, -0.28249046, 0.8091314), Quaternion(0.014990045, 0.08905027, -0.049510147, 0.99468297), Quaternion(0.16187015, 0.023220023, 0.28693026, 0.94389087), Quaternion(-0.31395176, -0.02162012, 0.11954067, 0.9416353), Quaternion(-0.25220978, -0.017369986, 0.096029915, 0.9627392)])],
+"hold_0": [Transform3D(0.97029346, 0.24060562, -0.025289342, -1.8551946e-06, 0.10453862, 0.99452084, 0.241931, -0.96497697, 0.101433635, 0.0306, 0.07757, 0.01603), Array[Quaternion]([Quaternion(-0.14362079, 0.40902224, 0.08991049, 0.8966549), Quaternion(-0.12769945, 0.52301776, 0.12474947, 0.8334164), Quaternion(-0.028800048, 0.11796019, 0.028140046, 0.9922017), Quaternion(-0.018259965, 0.5114291, 0.0022999956, 0.8591284), Quaternion(-0.010199997, 0.5252698, 0.0050399983, 0.8508597), Quaternion(-0.008559969, 0.4409584, 0.004229985, 0.8974768), Quaternion(0.022689948, 0.6017286, -0.037049916, 0.7975182), Quaternion(-0.020159936, 0.47748846, -0.04607985, 0.8771972), Quaternion(-0.0118600335, 0.2809608, -0.027120078, 0.9592627), Quaternion(0.24721132, 0.58814317, -0.20055108, 0.743474), Quaternion(0.069610365, 0.41344216, -0.2298612, 0.8782846), Quaternion(0.0072499905, 0.043069944, -0.023949968, 0.9987587), Quaternion(0.15405986, 0.05506995, 0.3007997, 0.9395491), Quaternion(-0.22687954, -0.015619968, 0.08638983, 0.969958), Quaternion(-0.42959136, -0.029580096, 0.16357052, 0.88759285)])],
+"hold_1": [Transform3D(0.970297, 0.22430375, -0.09061812, -8.493662e-06, 0.37461513, 0.92718035, 0.24191697, -0.89963955, 0.3634898, 0.02927, 0.07788, 0.03973), Array[Quaternion]([Quaternion(-0.11185039, 0.27470094, 0.06462023, 0.95281327), Quaternion(-0.10342009, 0.42355043, 0.1010301, 0.8942608), Quaternion(-0.07077011, 0.28986043, 0.0691401, 0.9519414), Quaternion(-0.01654002, 0.41027048, 0.0023000028, 0.91181105), Quaternion(-0.008620047, 0.4441824, 0.0042600227, 0.8958848), Quaternion(-0.009770012, 0.5034406, 0.0048300056, 0.86396104), Quaternion(0.026029842, 0.55089664, -0.03518979, 0.8334249), Quaternion(-0.017570067, 0.41616157, -0.040160153, 0.90823346), Quaternion(-0.014460057, 0.34242135, -0.03305013, 0.9388537), Quaternion(0.24707967, 0.6093992, -0.20719974, 0.72432905), Quaternion(0.045589857, 0.27076918, -0.15053953, 0.9497071), Quaternion(0.033910062, 0.20142038, -0.111980215, 0.97249186), Quaternion(0.14268981, 0.056879926, 0.3132696, 0.93715876), Quaternion(-0.25865075, -0.01781005, 0.098480284, 0.96077275), Quaternion(-0.22399947, -0.015419964, 0.0852898, 0.9707277)])],
+"hold_2": [Transform3D(0.99939096, 0.028228372, -0.020516021, 5.532056e-06, 0.58778656, 0.809016, 0.034896247, -0.8085234, 0.58742845, 0.0364, 0.0631, 0.04715), Array[Quaternion]([Quaternion(-0.07882015, 0.13938026, 0.038860075, 0.9863319), Quaternion(-0.12668979, 0.51884913, 0.12375979, 0.8363186), Quaternion(-0.06979004, 0.28583017, 0.06818004, 0.9533006), Quaternion(-0.016280014, 0.39582038, 0.002290002, 0.9181809), Quaternion(-0.010079986, 0.5195293, 0.004979993, 0.85437876), Quaternion(-0.0081699835, 0.42107913, 0.0040399916, 0.90697813), Quaternion(0.021410028, 0.62014085, -0.03771005, 0.78329104), Quaternion(-0.014539996, 0.3442699, -0.03322999, 0.9381698), Quaternion(-0.011869978, 0.2810095, -0.027119951, 0.95924824), Quaternion(0.2461194, 0.6515284, -0.22032945, 0.68292826), Quaternion(0.038980093, 0.23154055, -0.12873031, 0.9634823), Quaternion(0.007730001, 0.045900002, -0.025520004, 0.9985901), Quaternion(0.09943974, 0.004669988, 0.25270936, 0.96240747), Quaternion(-0.21671905, -0.014919934, 0.082519636, 0.97262573), Quaternion(-0.25559086, -0.01760006, 0.097320326, 0.9617132)])],
 "open": [Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0.002, 0.06), Array[Quaternion]([Quaternion(1.0000026e-05, -0.035530094, -0.005650015, 0.99935263), Quaternion(0.0201401, -0.08248041, -0.019670099, 0.996195), Quaternion(0.012089996, -0.04952998, -0.011809995, 0.9986296), Quaternion(0.00050999864, -0.026169932, -0.00024999934, 0.9996574), Quaternion(0.002030005, -0.10450025, -0.0010000024, 0.9945224), Quaternion(0.0013500055, -0.06974028, -0.0006700027, 0.9975641), Quaternion(0.017619919, -0.017059924, -0.0027199876, 0.9996955), Quaternion(0.0043900097, -0.10395024, 0.010030022, 0.9945223), Quaternion(0.0029300123, -0.06937029, 0.0067000277, 0.9975642), Quaternion(0.08585039, -0.015010068, -0.0010000046, 0.99619454), Quaternion(-0.007619998, -0.045249987, 0.025159994, 0.99862975), Quaternion(-0.006349988, -0.037719928, 0.02096996, 0.9990481), Quaternion(0.028890058, -0.028970059, -0.027580056, 0.99878204), Quaternion(0.032550026, 0.002240002, -0.01239001, 0.99939084), Quaternion(0.032550026, 0.002240002, -0.01239001, 0.99939084)])],
 "pinch": [Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06363, -0.01395, 0.09719), Array[Quaternion]([Quaternion(-0.1297408, 0.31227192, 0.07105044, 0.9384058), Quaternion(-0.086560436, 0.35452178, 0.084560424, 0.92718464), Quaternion(-0.032159943, 0.13170975, 0.031419944, 0.99026823), Quaternion(-0.025539905, 0.43790838, 0.0003999985, 0.89865667), Quaternion(-0.008510025, 0.4382713, 0.0042000124, 0.8987927), Quaternion(-0.004689975, 0.24186873, 0.0023199879, 0.97029495), Quaternion(0.011629979, 0.5142891, -0.03904993, 0.85664845), Quaternion(-0.019719938, 0.46688855, -0.045059863, 0.88294727), Quaternion(-0.011580019, 0.27412045, -0.026460044, 0.96126163), Quaternion(0.21626031, 0.49652073, -0.19030027, 0.8188312), Quaternion(0.06382018, 0.37906107, -0.2107406, 0.89879256), Quaternion(0.040130083, 0.23834048, -0.13251027, 0.961262), Quaternion(-0.023480032, 0.055580076, 0.25773033, 0.96433127), Quaternion(-0.19415013, -0.013370009, 0.073930055, 0.9780907), Quaternion(0.050310206, 0.003460014, -0.019150078, 0.99854404)])],
 "rest": [Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0.002, 0.06), Array[Quaternion]([Quaternion(-0.040850036, 0.09432009, 0.025720024, 0.99437094), Quaternion(-0.040129896, 0.16433957, 0.039199896, 0.98480743), Quaternion(-0.024150059, 0.09892024, 0.023600057, 0.9945224), Quaternion(-0.0031999857, 0.16500928, 0.001579993, 0.9862856), Quaternion(-0.0041999826, 0.21638912, 0.0020699915, 0.97629607), Quaternion(-0.0023599914, 0.12183955, 0.0011699956, 0.9925463), Quaternion(0.025780039, 0.21652034, -0.021470033, 0.9757015), Quaternion(-0.010159959, 0.24058904, -0.023219906, 0.9702961), Quaternion(-0.005839987, 0.13840969, -0.01335997, 0.99026775), Quaternion(0.15417029, 0.20118035, -0.09094016, 0.96306175), Quaternion(0.03521985, 0.2091891, -0.1162995, 0.97029585), Quaternion(0.020259961, 0.120339766, -0.06690987, 0.9902681), Quaternion(-0.036949992, 0.07091998, 0.06259999, 0.9948298), Quaternion(-0.06506024, -0.0044800173, 0.024770094, 0.99756384), Quaternion(-0.09749014, -0.0067100096, 0.03712005, 0.99452144)])],
@@ -205,7 +209,7 @@ fingers = PackedStringArray("Index1", "Index2", "Index3", "Middle1", "Middle2", 
 to_arm = Basis(0.911837, 0.365223, 0.187527, 0.028864, 0.398608, -0.916667, -0.409538, 0.841263, 0.352924)
 eyes_at = Array[Vector3]([Vector3(0, 1.5750617, -0.13021527), Vector3(0, 1.535032, -0.12958464)])
 
-[node name="A" type="Skeleton3D" parent="." unique_id=284902189]
+[node name="A" type="Skeleton3D" parent="." unique_id=1655524250]
 bones/0/name = "Hips"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94500744, 0.004)
@@ -615,391 +619,391 @@ bones/50/rotation = Quaternion(0, 0, 0, 1)
 bones/50/scale = Vector3(1, 1, 1)
 bones/50/skin_scale = Vector3(1, 1, 1)
 
-[node name="SkinHead" type="MeshInstance3D" parent="A" unique_id=526736403]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("3_7j0jn")
-skin = ExtResource("4_gbv2n")
+[node name="SkinHead" type="MeshInstance3D" parent="A" unique_id=462444031]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("3_uqpkn")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinTorso" type="MeshInstance3D" parent="A" unique_id=277699120]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("5_megid")
-skin = ExtResource("4_gbv2n")
+[node name="SkinTorso" type="MeshInstance3D" parent="A" unique_id=629546576]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("5_xcg04")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinHips" type="MeshInstance3D" parent="A" unique_id=1654899825]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("6_p762s")
-skin = ExtResource("4_gbv2n")
+[node name="SkinHips" type="MeshInstance3D" parent="A" unique_id=2127483949]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("6_e3slf")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinArmR" type="MeshInstance3D" parent="A" unique_id=906473715]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("7_uqpkn")
-skin = ExtResource("4_gbv2n")
+[node name="SkinArmR" type="MeshInstance3D" parent="A" unique_id=1529359316]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("7_eqi67")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinForeR" type="MeshInstance3D" parent="A" unique_id=2101381991]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("8_7mq4i")
-skin = ExtResource("4_gbv2n")
+[node name="SkinForeR" type="MeshInstance3D" parent="A" unique_id=1187026867]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("8_lx3yq")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinFingersR" type="MeshInstance3D" parent="A" unique_id=756534999]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("9_xcg04")
-skin = ExtResource("4_gbv2n")
+[node name="SkinFingersR" type="MeshInstance3D" parent="A" unique_id=1523479362]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("9_d1n6b")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinPalmR" type="MeshInstance3D" parent="A" unique_id=246212614]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("10_e3slf")
-skin = ExtResource("4_gbv2n")
+[node name="SkinPalmR" type="MeshInstance3D" parent="A" unique_id=1149651736]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("10_54cqx")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinThighR" type="MeshInstance3D" parent="A" unique_id=1016126014]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("11_eqi67")
-skin = ExtResource("4_gbv2n")
+[node name="SkinThighR" type="MeshInstance3D" parent="A" unique_id=1968729311]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("11_qaebo")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinShinR" type="MeshInstance3D" parent="A" unique_id=621567536]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("12_lx3yq")
-skin = ExtResource("4_gbv2n")
+[node name="SkinShinR" type="MeshInstance3D" parent="A" unique_id=60127835]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("12_x7fus")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinFootR" type="MeshInstance3D" parent="A" unique_id=1751896700]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("13_d1n6b")
-skin = ExtResource("4_gbv2n")
+[node name="SkinFootR" type="MeshInstance3D" parent="A" unique_id=572063033]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("13_dikq5")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinArmL" type="MeshInstance3D" parent="A" unique_id=736277605]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("14_54cqx")
-skin = ExtResource("4_gbv2n")
+[node name="SkinArmL" type="MeshInstance3D" parent="A" unique_id=456178309]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("14_yx3l3")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinForeL" type="MeshInstance3D" parent="A" unique_id=1112277186]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("15_qaebo")
-skin = ExtResource("4_gbv2n")
+[node name="SkinForeL" type="MeshInstance3D" parent="A" unique_id=412025110]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("15_lyp31")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinFingersL" type="MeshInstance3D" parent="A" unique_id=951766474]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("16_x7fus")
-skin = ExtResource("4_gbv2n")
+[node name="SkinFingersL" type="MeshInstance3D" parent="A" unique_id=1255765578]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("16_igb5u")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinPalmL" type="MeshInstance3D" parent="A" unique_id=1060922219]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("17_dikq5")
-skin = ExtResource("4_gbv2n")
+[node name="SkinPalmL" type="MeshInstance3D" parent="A" unique_id=2113711343]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("17_c7nr5")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinThighL" type="MeshInstance3D" parent="A" unique_id=1879484684]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("18_yx3l3")
-skin = ExtResource("4_gbv2n")
+[node name="SkinThighL" type="MeshInstance3D" parent="A" unique_id=1537646786]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("18_62b5p")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinShinL" type="MeshInstance3D" parent="A" unique_id=1573352191]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("19_lyp31")
-skin = ExtResource("4_gbv2n")
+[node name="SkinShinL" type="MeshInstance3D" parent="A" unique_id=899802921]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("19_cdvop")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="SkinFootL" type="MeshInstance3D" parent="A" unique_id=90612760]
-material_override = ExtResource("2_511l0")
-mesh = ExtResource("20_igb5u")
-skin = ExtResource("4_gbv2n")
+[node name="SkinFootL" type="MeshInstance3D" parent="A" unique_id=536347123]
+material_override = ExtResource("2_p762s")
+mesh = ExtResource("20_ckthn")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="work_shirt" type="MeshInstance3D" parent="A" unique_id=1855213655]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("22_62b5p")
-skin = ExtResource("4_gbv2n")
+[node name="work_shirt" type="MeshInstance3D" parent="A" unique_id=582179666]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("22_8cxf1")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="singlet" type="MeshInstance3D" parent="A" unique_id=1342308893]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("23_cdvop")
-skin = ExtResource("4_gbv2n")
+[node name="singlet" type="MeshInstance3D" parent="A" unique_id=1169733865]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("23_ndcq1")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="work_shirt_R" type="MeshInstance3D" parent="A" unique_id=299519988]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("24_ckthn")
-skin = ExtResource("4_gbv2n")
+[node name="work_shirt_R" type="MeshInstance3D" parent="A" unique_id=1368586265]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("24_en7tj")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="work_gloves_R" type="MeshInstance3D" parent="A" unique_id=540654052]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("25_1juvd")
-skin = ExtResource("4_gbv2n")
+[node name="work_gloves_R" type="MeshInstance3D" parent="A" unique_id=1909518122]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("25_t5voc")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="work_trousers_R" type="MeshInstance3D" parent="A" unique_id=1768260986]
-material_override = ExtResource("26_8cxf1")
-mesh = ExtResource("27_ndcq1")
-skin = ExtResource("4_gbv2n")
+[node name="work_trousers_R" type="MeshInstance3D" parent="A" unique_id=1911614139]
+material_override = ExtResource("26_7p351")
+mesh = ExtResource("27_sjkf7")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="shorts_R" type="MeshInstance3D" parent="A" unique_id=1618250334]
-material_override = ExtResource("26_8cxf1")
-mesh = ExtResource("28_en7tj")
-skin = ExtResource("4_gbv2n")
+[node name="shorts_R" type="MeshInstance3D" parent="A" unique_id=54518189]
+material_override = ExtResource("26_7p351")
+mesh = ExtResource("28_mnssr")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="boots_R" type="MeshInstance3D" parent="A" unique_id=1139177918]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("29_t5voc")
-skin = ExtResource("4_gbv2n")
+[node name="boots_R" type="MeshInstance3D" parent="A" unique_id=651705771]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("29_kc4bn")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="work_shirt_L" type="MeshInstance3D" parent="A" unique_id=2030515820]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("30_7p351")
-skin = ExtResource("4_gbv2n")
+[node name="work_shirt_L" type="MeshInstance3D" parent="A" unique_id=1498715709]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("30_x8k3t")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="work_gloves_L" type="MeshInstance3D" parent="A" unique_id=1518627526]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("31_sjkf7")
-skin = ExtResource("4_gbv2n")
+[node name="work_gloves_L" type="MeshInstance3D" parent="A" unique_id=710265839]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("31_jgujs")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="work_trousers_L" type="MeshInstance3D" parent="A" unique_id=736611300]
-material_override = ExtResource("26_8cxf1")
-mesh = ExtResource("32_mnssr")
-skin = ExtResource("4_gbv2n")
+[node name="work_trousers_L" type="MeshInstance3D" parent="A" unique_id=448615692]
+material_override = ExtResource("26_7p351")
+mesh = ExtResource("32_668w0")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="shorts_L" type="MeshInstance3D" parent="A" unique_id=1841446920]
-material_override = ExtResource("26_8cxf1")
-mesh = ExtResource("33_kc4bn")
-skin = ExtResource("4_gbv2n")
+[node name="shorts_L" type="MeshInstance3D" parent="A" unique_id=1689408197]
+material_override = ExtResource("26_7p351")
+mesh = ExtResource("33_ber02")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="boots_L" type="MeshInstance3D" parent="A" unique_id=867710996]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("34_x8k3t")
-skin = ExtResource("4_gbv2n")
+[node name="boots_L" type="MeshInstance3D" parent="A" unique_id=116489714]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("34_wn2jg")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="legs_top" type="MeshInstance3D" parent="A" unique_id=428635002]
-material_override = ExtResource("26_8cxf1")
-mesh = ExtResource("35_jgujs")
-skin = ExtResource("4_gbv2n")
+[node name="legs_top" type="MeshInstance3D" parent="A" unique_id=1235151625]
+material_override = ExtResource("26_7p351")
+mesh = ExtResource("35_0s6cu")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="wetsuit" type="MeshInstance3D" parent="A" unique_id=60006741]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("37_ber02")
-skin = ExtResource("4_gbv2n")
+[node name="wetsuit" type="MeshInstance3D" parent="A" unique_id=498991968]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("37_6wasu")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="wetsuit_R" type="MeshInstance3D" parent="A" unique_id=1609430006]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("38_wn2jg")
-skin = ExtResource("4_gbv2n")
+[node name="wetsuit_R" type="MeshInstance3D" parent="A" unique_id=2058116836]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("38_8scla")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="wetsuit_leg_R" type="MeshInstance3D" parent="A" unique_id=1859309821]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("39_0s6cu")
-skin = ExtResource("4_gbv2n")
+[node name="wetsuit_leg_R" type="MeshInstance3D" parent="A" unique_id=1529100565]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("39_2x8sd")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="wetsuit_L" type="MeshInstance3D" parent="A" unique_id=876500349]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("40_10cnv")
-skin = ExtResource("4_gbv2n")
+[node name="wetsuit_L" type="MeshInstance3D" parent="A" unique_id=1489227655]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("40_cu6uo")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="wetsuit_leg_L" type="MeshInstance3D" parent="A" unique_id=990073586]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("41_6wasu")
-skin = ExtResource("4_gbv2n")
+[node name="wetsuit_leg_L" type="MeshInstance3D" parent="A" unique_id=67364285]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("41_ihuw1")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="shark_suit" type="MeshInstance3D" parent="A" unique_id=111976514]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("42_8scla")
-skin = ExtResource("4_gbv2n")
+[node name="shark_suit" type="MeshInstance3D" parent="A" unique_id=757294474]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("42_j5u8b")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="shark_suit_R" type="MeshInstance3D" parent="A" unique_id=333528719]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("43_2x8sd")
-skin = ExtResource("4_gbv2n")
+[node name="shark_suit_R" type="MeshInstance3D" parent="A" unique_id=1421825477]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("43_ejwfj")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="shark_suit_leg_R" type="MeshInstance3D" parent="A" unique_id=1776644420]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("44_cu6uo")
-skin = ExtResource("4_gbv2n")
+[node name="shark_suit_leg_R" type="MeshInstance3D" parent="A" unique_id=1778985989]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("44_5a8qf")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="shark_suit_L" type="MeshInstance3D" parent="A" unique_id=898531061]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("45_ihuw1")
-skin = ExtResource("4_gbv2n")
+[node name="shark_suit_L" type="MeshInstance3D" parent="A" unique_id=628962622]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("45_01b7q")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="shark_suit_leg_L" type="MeshInstance3D" parent="A" unique_id=547052905]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("46_j5u8b")
-skin = ExtResource("4_gbv2n")
+[node name="shark_suit_leg_L" type="MeshInstance3D" parent="A" unique_id=778818935]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("46_wse08")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="life_jacket" type="MeshInstance3D" parent="A" unique_id=482864864]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("47_ejwfj")
-skin = ExtResource("4_gbv2n")
+[node name="life_jacket" type="MeshInstance3D" parent="A" unique_id=929785537]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("47_yq60p")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="tyre_vest" type="MeshInstance3D" parent="A" unique_id=1050052086]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("48_5a8qf")
-skin = ExtResource("4_gbv2n")
+[node name="tyre_vest" type="MeshInstance3D" parent="A" unique_id=911616147]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("48_10k78")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="tyre_vest_R" type="MeshInstance3D" parent="A" unique_id=1092435112]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("49_01b7q")
-skin = ExtResource("4_gbv2n")
+[node name="tyre_vest_R" type="MeshInstance3D" parent="A" unique_id=446838085]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("49_eerlp")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="tyre_guards_R" type="MeshInstance3D" parent="A" unique_id=1631468429]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("50_wse08")
-skin = ExtResource("4_gbv2n")
+[node name="tyre_guards_R" type="MeshInstance3D" parent="A" unique_id=1503828997]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("50_i0ids")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="mesh_gloves_R" type="MeshInstance3D" parent="A" unique_id=93971285]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("51_yq60p")
-skin = ExtResource("4_gbv2n")
+[node name="mesh_gloves_R" type="MeshInstance3D" parent="A" unique_id=218262008]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("51_mee4m")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="flippers_R" type="MeshInstance3D" parent="A" unique_id=264609262]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("52_10k78")
-skin = ExtResource("4_gbv2n")
+[node name="flippers_R" type="MeshInstance3D" parent="A" unique_id=1554192202]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("52_mehl4")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="tyre_vest_L" type="MeshInstance3D" parent="A" unique_id=99294829]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("53_eerlp")
-skin = ExtResource("4_gbv2n")
+[node name="tyre_vest_L" type="MeshInstance3D" parent="A" unique_id=1990587278]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("53_ij85n")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="tyre_guards_L" type="MeshInstance3D" parent="A" unique_id=518919694]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("54_i0ids")
-skin = ExtResource("4_gbv2n")
+[node name="tyre_guards_L" type="MeshInstance3D" parent="A" unique_id=2083017888]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("54_f3vuh")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="mesh_gloves_L" type="MeshInstance3D" parent="A" unique_id=785872726]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("55_mee4m")
-skin = ExtResource("4_gbv2n")
+[node name="mesh_gloves_L" type="MeshInstance3D" parent="A" unique_id=1042663894]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("55_6bbd1")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="flippers_L" type="MeshInstance3D" parent="A" unique_id=1713294354]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("56_mehl4")
-skin = ExtResource("4_gbv2n")
+[node name="flippers_L" type="MeshInstance3D" parent="A" unique_id=1922546179]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("56_qiwc7")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="Hair" type="MeshInstance3D" parent="A" unique_id=1375753564]
-material_override = ExtResource("57_ij85n")
-mesh = ExtResource("58_f3vuh")
-skin = ExtResource("4_gbv2n")
+[node name="Hair" type="MeshInstance3D" parent="A" unique_id=994813299]
+material_override = ExtResource("57_0mb48")
+mesh = ExtResource("58_84n2d")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="HairLow" type="MeshInstance3D" parent="A" unique_id=1220100573]
-material_override = ExtResource("57_ij85n")
-mesh = ExtResource("59_6bbd1")
-skin = ExtResource("4_gbv2n")
+[node name="HairLow" type="MeshInstance3D" parent="A" unique_id=526384572]
+material_override = ExtResource("57_0mb48")
+mesh = ExtResource("59_ia22k")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="Beard" type="MeshInstance3D" parent="A" unique_id=94592842]
-material_override = ExtResource("57_ij85n")
-mesh = ExtResource("60_qiwc7")
-skin = ExtResource("4_gbv2n")
+[node name="Beard" type="MeshInstance3D" parent="A" unique_id=825820945]
+material_override = ExtResource("57_0mb48")
+mesh = ExtResource("60_5q6kr")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="palm_hat" type="MeshInstance3D" parent="A" unique_id=1946176362]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("61_0mb48")
-skin = ExtResource("4_gbv2n")
+[node name="palm_hat" type="MeshInstance3D" parent="A" unique_id=72083019]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("61_3vjbk")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="cap" type="MeshInstance3D" parent="A" unique_id=1252856510]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("62_84n2d")
-skin = ExtResource("4_gbv2n")
+[node name="cap" type="MeshInstance3D" parent="A" unique_id=743576553]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("62_qooab")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="dive_mask" type="MeshInstance3D" parent="A" unique_id=288807434]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("63_ia22k")
-skin = ExtResource("4_gbv2n")
+[node name="dive_mask" type="MeshInstance3D" parent="A" unique_id=1740369110]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("63_0x00r")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="dive_mask_glass" type="MeshInstance3D" parent="A" unique_id=913313506]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("64_5q6kr")
-skin = ExtResource("4_gbv2n")
+[node name="dive_mask_glass" type="MeshInstance3D" parent="A" unique_id=1886968639]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("64_yk0y0")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="dive_mask_strap" type="MeshInstance3D" parent="A" unique_id=798856226]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("65_3vjbk")
-skin = ExtResource("4_gbv2n")
+[node name="dive_mask_strap" type="MeshInstance3D" parent="A" unique_id=973022203]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("65_7epdr")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="welding_helmet" type="MeshInstance3D" parent="A" unique_id=153014618]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("66_qooab")
-skin = ExtResource("4_gbv2n")
+[node name="welding_helmet" type="MeshInstance3D" parent="A" unique_id=1417034609]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("66_y0kpk")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="backpack" type="MeshInstance3D" parent="A" unique_id=1589237897]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("67_0x00r")
-skin = ExtResource("4_gbv2n")
+[node name="backpack" type="MeshInstance3D" parent="A" unique_id=2055401160]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("67_csv0l")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="backpack_R" type="MeshInstance3D" parent="A" unique_id=688712479]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("68_yk0y0")
-skin = ExtResource("4_gbv2n")
+[node name="backpack_R" type="MeshInstance3D" parent="A" unique_id=5025243]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("68_rv2rj")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="flippers_blade_R" type="MeshInstance3D" parent="A" unique_id=196829523]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("69_7epdr")
-skin = ExtResource("4_gbv2n")
+[node name="flippers_blade_R" type="MeshInstance3D" parent="A" unique_id=2121535495]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("69_s2eun")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="backpack_L" type="MeshInstance3D" parent="A" unique_id=1130773582]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("70_y0kpk")
-skin = ExtResource("4_gbv2n")
+[node name="backpack_L" type="MeshInstance3D" parent="A" unique_id=449286660]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("70_5qs06")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="flippers_blade_L" type="MeshInstance3D" parent="A" unique_id=765116534]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("71_csv0l")
-skin = ExtResource("4_gbv2n")
+[node name="flippers_blade_L" type="MeshInstance3D" parent="A" unique_id=1003284948]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("71_g1t85")
+skin = ExtResource("4_7mq4i")
 skeleton = NodePath("..")
 
-[node name="B" type="Skeleton3D" parent="." unique_id=1558246144]
+[node name="B" type="Skeleton3D" parent="." unique_id=620149757]
 bones/0/name = "Hips"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92083865, 0.004)
@@ -1409,615 +1413,632 @@ bones/50/rotation = Quaternion(0, 0, 0, 1)
 bones/50/scale = Vector3(1, 1, 1)
 bones/50/skin_scale = Vector3(1, 1, 1)
 
-[node name="SkinHead" type="MeshInstance3D" parent="B" unique_id=52874622]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("73_s2eun")
-skin = ExtResource("74_5qs06")
+[node name="SkinHead" type="MeshInstance3D" parent="B" unique_id=238306409]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("73_bk7c5")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinTorso" type="MeshInstance3D" parent="B" unique_id=1979684663]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("75_g1t85")
-skin = ExtResource("74_5qs06")
+[node name="SkinTorso" type="MeshInstance3D" parent="B" unique_id=1099912147]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("75_f306x")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinHips" type="MeshInstance3D" parent="B" unique_id=1302383525]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("76_1wset")
-skin = ExtResource("74_5qs06")
+[node name="SkinHips" type="MeshInstance3D" parent="B" unique_id=92937663]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("76_8drbe")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinArmR" type="MeshInstance3D" parent="B" unique_id=418388997]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("77_bk7c5")
-skin = ExtResource("74_5qs06")
+[node name="SkinArmR" type="MeshInstance3D" parent="B" unique_id=1649677176]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("77_wdsl2")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinForeR" type="MeshInstance3D" parent="B" unique_id=1969404357]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("78_hfgrv")
-skin = ExtResource("74_5qs06")
+[node name="SkinForeR" type="MeshInstance3D" parent="B" unique_id=885889272]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("78_qi18y")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinFingersR" type="MeshInstance3D" parent="B" unique_id=750743411]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("79_f306x")
-skin = ExtResource("74_5qs06")
+[node name="SkinFingersR" type="MeshInstance3D" parent="B" unique_id=358308659]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("79_d0und")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinPalmR" type="MeshInstance3D" parent="B" unique_id=481312207]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("80_8drbe")
-skin = ExtResource("74_5qs06")
+[node name="SkinPalmR" type="MeshInstance3D" parent="B" unique_id=2147095681]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("80_u2qwe")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinThighR" type="MeshInstance3D" parent="B" unique_id=630245149]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("81_wdsl2")
-skin = ExtResource("74_5qs06")
+[node name="SkinThighR" type="MeshInstance3D" parent="B" unique_id=1250848841]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("81_8h1i0")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinShinR" type="MeshInstance3D" parent="B" unique_id=405052401]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("82_qi18y")
-skin = ExtResource("74_5qs06")
+[node name="SkinShinR" type="MeshInstance3D" parent="B" unique_id=371077871]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("82_8vk57")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinFootR" type="MeshInstance3D" parent="B" unique_id=1421292730]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("83_d0und")
-skin = ExtResource("74_5qs06")
+[node name="SkinFootR" type="MeshInstance3D" parent="B" unique_id=889996524]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("83_m08io")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinArmL" type="MeshInstance3D" parent="B" unique_id=2047519546]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("84_u2qwe")
-skin = ExtResource("74_5qs06")
+[node name="SkinArmL" type="MeshInstance3D" parent="B" unique_id=461155805]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("84_pwbam")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinForeL" type="MeshInstance3D" parent="B" unique_id=1072908974]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("85_8h1i0")
-skin = ExtResource("74_5qs06")
+[node name="SkinForeL" type="MeshInstance3D" parent="B" unique_id=1096771946]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("85_tdrox")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinFingersL" type="MeshInstance3D" parent="B" unique_id=1040590404]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("86_8vk57")
-skin = ExtResource("74_5qs06")
+[node name="SkinFingersL" type="MeshInstance3D" parent="B" unique_id=575959289]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("86_mkuf3")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinPalmL" type="MeshInstance3D" parent="B" unique_id=1271154190]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("87_m08io")
-skin = ExtResource("74_5qs06")
+[node name="SkinPalmL" type="MeshInstance3D" parent="B" unique_id=239796732]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("87_ysvm4")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinThighL" type="MeshInstance3D" parent="B" unique_id=650364616]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("88_pwbam")
-skin = ExtResource("74_5qs06")
+[node name="SkinThighL" type="MeshInstance3D" parent="B" unique_id=698755059]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("88_bfgyn")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinShinL" type="MeshInstance3D" parent="B" unique_id=405734935]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("89_tdrox")
-skin = ExtResource("74_5qs06")
+[node name="SkinShinL" type="MeshInstance3D" parent="B" unique_id=2066124669]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("89_8eoub")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="SkinFootL" type="MeshInstance3D" parent="B" unique_id=1418375308]
-material_override = ExtResource("72_rv2rj")
-mesh = ExtResource("90_mkuf3")
-skin = ExtResource("74_5qs06")
+[node name="SkinFootL" type="MeshInstance3D" parent="B" unique_id=940237228]
+material_override = ExtResource("72_1wset")
+mesh = ExtResource("90_ai7dy")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="work_shirt" type="MeshInstance3D" parent="B" unique_id=1204687219]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("91_ysvm4")
-skin = ExtResource("74_5qs06")
+[node name="work_shirt" type="MeshInstance3D" parent="B" unique_id=1776480088]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("91_713ok")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="singlet" type="MeshInstance3D" parent="B" unique_id=1219828248]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("92_bfgyn")
-skin = ExtResource("74_5qs06")
+[node name="singlet" type="MeshInstance3D" parent="B" unique_id=46889419]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("92_y3i32")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="work_shirt_R" type="MeshInstance3D" parent="B" unique_id=1152564062]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("93_8eoub")
-skin = ExtResource("74_5qs06")
+[node name="work_shirt_R" type="MeshInstance3D" parent="B" unique_id=1007010694]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("93_6uopf")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="work_gloves_R" type="MeshInstance3D" parent="B" unique_id=661110696]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("94_ai7dy")
-skin = ExtResource("74_5qs06")
+[node name="work_gloves_R" type="MeshInstance3D" parent="B" unique_id=353175510]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("94_fp8r6")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="work_trousers_R" type="MeshInstance3D" parent="B" unique_id=619305955]
-material_override = ExtResource("26_8cxf1")
-mesh = ExtResource("95_713ok")
-skin = ExtResource("74_5qs06")
+[node name="work_trousers_R" type="MeshInstance3D" parent="B" unique_id=286429803]
+material_override = ExtResource("26_7p351")
+mesh = ExtResource("95_ipj1w")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="shorts_R" type="MeshInstance3D" parent="B" unique_id=781395044]
-material_override = ExtResource("26_8cxf1")
-mesh = ExtResource("96_y3i32")
-skin = ExtResource("74_5qs06")
+[node name="shorts_R" type="MeshInstance3D" parent="B" unique_id=1600994010]
+material_override = ExtResource("26_7p351")
+mesh = ExtResource("96_4kki7")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="boots_R" type="MeshInstance3D" parent="B" unique_id=368405085]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("97_6uopf")
-skin = ExtResource("74_5qs06")
+[node name="boots_R" type="MeshInstance3D" parent="B" unique_id=2094682605]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("97_udcq6")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="work_shirt_L" type="MeshInstance3D" parent="B" unique_id=1274472935]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("98_fp8r6")
-skin = ExtResource("74_5qs06")
+[node name="work_shirt_L" type="MeshInstance3D" parent="B" unique_id=1238184369]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("98_4kptm")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="work_gloves_L" type="MeshInstance3D" parent="B" unique_id=815361653]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("99_ipj1w")
-skin = ExtResource("74_5qs06")
+[node name="work_gloves_L" type="MeshInstance3D" parent="B" unique_id=840757195]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("99_j3vvh")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="work_trousers_L" type="MeshInstance3D" parent="B" unique_id=1234835000]
-material_override = ExtResource("26_8cxf1")
-mesh = ExtResource("100_4kki7")
-skin = ExtResource("74_5qs06")
+[node name="work_trousers_L" type="MeshInstance3D" parent="B" unique_id=1594481479]
+material_override = ExtResource("26_7p351")
+mesh = ExtResource("100_c0j7g")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="shorts_L" type="MeshInstance3D" parent="B" unique_id=188893739]
-material_override = ExtResource("26_8cxf1")
-mesh = ExtResource("101_udcq6")
-skin = ExtResource("74_5qs06")
+[node name="shorts_L" type="MeshInstance3D" parent="B" unique_id=1195149937]
+material_override = ExtResource("26_7p351")
+mesh = ExtResource("101_x73x8")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="boots_L" type="MeshInstance3D" parent="B" unique_id=1025310039]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("102_4kptm")
-skin = ExtResource("74_5qs06")
+[node name="boots_L" type="MeshInstance3D" parent="B" unique_id=789016403]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("102_sl24s")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="legs_top" type="MeshInstance3D" parent="B" unique_id=1575839461]
-material_override = ExtResource("26_8cxf1")
-mesh = ExtResource("103_j3vvh")
-skin = ExtResource("74_5qs06")
+[node name="legs_top" type="MeshInstance3D" parent="B" unique_id=1127127656]
+material_override = ExtResource("26_7p351")
+mesh = ExtResource("103_pp2dv")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="wetsuit" type="MeshInstance3D" parent="B" unique_id=1329294483]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("104_c0j7g")
-skin = ExtResource("74_5qs06")
+[node name="wetsuit" type="MeshInstance3D" parent="B" unique_id=1277479951]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("104_x442y")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="wetsuit_R" type="MeshInstance3D" parent="B" unique_id=336717972]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("105_x73x8")
-skin = ExtResource("74_5qs06")
+[node name="wetsuit_R" type="MeshInstance3D" parent="B" unique_id=196971790]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("105_v0s6j")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="wetsuit_leg_R" type="MeshInstance3D" parent="B" unique_id=403584207]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("106_sl24s")
-skin = ExtResource("74_5qs06")
+[node name="wetsuit_leg_R" type="MeshInstance3D" parent="B" unique_id=1186195277]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("106_diryt")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="wetsuit_L" type="MeshInstance3D" parent="B" unique_id=1491489875]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("107_pp2dv")
-skin = ExtResource("74_5qs06")
+[node name="wetsuit_L" type="MeshInstance3D" parent="B" unique_id=367218690]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("107_nhsve")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="wetsuit_leg_L" type="MeshInstance3D" parent="B" unique_id=2081834460]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("108_x442y")
-skin = ExtResource("74_5qs06")
+[node name="wetsuit_leg_L" type="MeshInstance3D" parent="B" unique_id=1216679563]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("108_qf07h")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="shark_suit" type="MeshInstance3D" parent="B" unique_id=1637444600]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("109_v0s6j")
-skin = ExtResource("74_5qs06")
+[node name="shark_suit" type="MeshInstance3D" parent="B" unique_id=1027460034]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("109_dm77u")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="shark_suit_R" type="MeshInstance3D" parent="B" unique_id=144543381]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("110_diryt")
-skin = ExtResource("74_5qs06")
+[node name="shark_suit_R" type="MeshInstance3D" parent="B" unique_id=1326272954]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("110_qsx4q")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="shark_suit_leg_R" type="MeshInstance3D" parent="B" unique_id=174000588]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("111_nhsve")
-skin = ExtResource("74_5qs06")
+[node name="shark_suit_leg_R" type="MeshInstance3D" parent="B" unique_id=255651328]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("111_0kemr")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="shark_suit_L" type="MeshInstance3D" parent="B" unique_id=1534852282]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("112_qf07h")
-skin = ExtResource("74_5qs06")
+[node name="shark_suit_L" type="MeshInstance3D" parent="B" unique_id=768409699]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("112_nvvqr")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="shark_suit_leg_L" type="MeshInstance3D" parent="B" unique_id=1950619945]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("113_dm77u")
-skin = ExtResource("74_5qs06")
+[node name="shark_suit_leg_L" type="MeshInstance3D" parent="B" unique_id=1610194180]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("113_8416n")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="life_jacket" type="MeshInstance3D" parent="B" unique_id=1575642566]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("114_qsx4q")
-skin = ExtResource("74_5qs06")
+[node name="life_jacket" type="MeshInstance3D" parent="B" unique_id=998045902]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("114_a0dtc")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="tyre_vest" type="MeshInstance3D" parent="B" unique_id=1771960231]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("115_0kemr")
-skin = ExtResource("74_5qs06")
+[node name="tyre_vest" type="MeshInstance3D" parent="B" unique_id=438122382]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("115_lsjkc")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="tyre_vest_R" type="MeshInstance3D" parent="B" unique_id=74903573]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("116_nvvqr")
-skin = ExtResource("74_5qs06")
+[node name="tyre_vest_R" type="MeshInstance3D" parent="B" unique_id=403370760]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("116_73wl1")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="tyre_guards_R" type="MeshInstance3D" parent="B" unique_id=116456587]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("117_8416n")
-skin = ExtResource("74_5qs06")
+[node name="tyre_guards_R" type="MeshInstance3D" parent="B" unique_id=1823787776]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("117_6mx3n")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="mesh_gloves_R" type="MeshInstance3D" parent="B" unique_id=1828807701]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("118_a0dtc")
-skin = ExtResource("74_5qs06")
+[node name="mesh_gloves_R" type="MeshInstance3D" parent="B" unique_id=124343799]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("118_s3wva")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="flippers_R" type="MeshInstance3D" parent="B" unique_id=1433735876]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("119_lsjkc")
-skin = ExtResource("74_5qs06")
+[node name="flippers_R" type="MeshInstance3D" parent="B" unique_id=1920713246]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("119_bm4qi")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="tyre_vest_L" type="MeshInstance3D" parent="B" unique_id=1844014572]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("120_73wl1")
-skin = ExtResource("74_5qs06")
+[node name="tyre_vest_L" type="MeshInstance3D" parent="B" unique_id=627262478]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("120_4ct8k")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="tyre_guards_L" type="MeshInstance3D" parent="B" unique_id=1650780918]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("121_6mx3n")
-skin = ExtResource("74_5qs06")
+[node name="tyre_guards_L" type="MeshInstance3D" parent="B" unique_id=37263816]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("121_g0vql")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="mesh_gloves_L" type="MeshInstance3D" parent="B" unique_id=883194700]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("122_s3wva")
-skin = ExtResource("74_5qs06")
+[node name="mesh_gloves_L" type="MeshInstance3D" parent="B" unique_id=2119923792]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("122_7brsj")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="flippers_L" type="MeshInstance3D" parent="B" unique_id=1386242890]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("123_bm4qi")
-skin = ExtResource("74_5qs06")
+[node name="flippers_L" type="MeshInstance3D" parent="B" unique_id=827510355]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("123_6pprc")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="Hair" type="MeshInstance3D" parent="B" unique_id=135054150]
-material_override = ExtResource("57_ij85n")
-mesh = ExtResource("124_4ct8k")
-skin = ExtResource("74_5qs06")
+[node name="Hair" type="MeshInstance3D" parent="B" unique_id=752125621]
+material_override = ExtResource("57_0mb48")
+mesh = ExtResource("124_ql07l")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="HairLow" type="MeshInstance3D" parent="B" unique_id=1042728347]
-material_override = ExtResource("57_ij85n")
-mesh = ExtResource("125_g0vql")
-skin = ExtResource("74_5qs06")
+[node name="HairLow" type="MeshInstance3D" parent="B" unique_id=288077815]
+material_override = ExtResource("57_0mb48")
+mesh = ExtResource("125_oyq0l")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="Tail" type="MeshInstance3D" parent="B" unique_id=1472882201]
-material_override = ExtResource("57_ij85n")
-mesh = ExtResource("126_7brsj")
-skin = ExtResource("74_5qs06")
+[node name="Tail" type="MeshInstance3D" parent="B" unique_id=1631157810]
+material_override = ExtResource("57_0mb48")
+mesh = ExtResource("126_8035h")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="palm_hat" type="MeshInstance3D" parent="B" unique_id=2016143217]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("127_6pprc")
-skin = ExtResource("74_5qs06")
+[node name="palm_hat" type="MeshInstance3D" parent="B" unique_id=1283515711]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("127_r01r5")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="cap" type="MeshInstance3D" parent="B" unique_id=1395633971]
-material_override = ExtResource("21_c7nr5")
-mesh = ExtResource("128_ql07l")
-skin = ExtResource("74_5qs06")
+[node name="cap" type="MeshInstance3D" parent="B" unique_id=1169982953]
+material_override = ExtResource("21_1juvd")
+mesh = ExtResource("128_rkit7")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="dive_mask" type="MeshInstance3D" parent="B" unique_id=1868294702]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("129_oyq0l")
-skin = ExtResource("74_5qs06")
+[node name="dive_mask" type="MeshInstance3D" parent="B" unique_id=1133931373]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("129_ayol2")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="dive_mask_glass" type="MeshInstance3D" parent="B" unique_id=1550563973]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("130_8035h")
-skin = ExtResource("74_5qs06")
+[node name="dive_mask_glass" type="MeshInstance3D" parent="B" unique_id=356579798]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("130_u6qox")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="dive_mask_strap" type="MeshInstance3D" parent="B" unique_id=1407722549]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("131_r01r5")
-skin = ExtResource("74_5qs06")
+[node name="dive_mask_strap" type="MeshInstance3D" parent="B" unique_id=2019867384]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("131_mjovk")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="welding_helmet" type="MeshInstance3D" parent="B" unique_id=349924799]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("132_rkit7")
-skin = ExtResource("74_5qs06")
+[node name="welding_helmet" type="MeshInstance3D" parent="B" unique_id=1526738234]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("132_uekaf")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="backpack" type="MeshInstance3D" parent="B" unique_id=23749091]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("133_ayol2")
-skin = ExtResource("74_5qs06")
+[node name="backpack" type="MeshInstance3D" parent="B" unique_id=75846374]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("133_wyt22")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="backpack_R" type="MeshInstance3D" parent="B" unique_id=176220498]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("134_u6qox")
-skin = ExtResource("74_5qs06")
+[node name="backpack_R" type="MeshInstance3D" parent="B" unique_id=1297312644]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("134_21haf")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="flippers_blade_R" type="MeshInstance3D" parent="B" unique_id=2068351636]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("135_mjovk")
-skin = ExtResource("74_5qs06")
+[node name="flippers_blade_R" type="MeshInstance3D" parent="B" unique_id=510199173]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("135_xvedg")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="backpack_L" type="MeshInstance3D" parent="B" unique_id=496763429]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("136_uekaf")
-skin = ExtResource("74_5qs06")
+[node name="backpack_L" type="MeshInstance3D" parent="B" unique_id=96430232]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("136_2bhnh")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="flippers_blade_L" type="MeshInstance3D" parent="B" unique_id=1583894213]
-material_override = ExtResource("36_668w0")
-mesh = ExtResource("137_wyt22")
-skin = ExtResource("74_5qs06")
+[node name="flippers_blade_L" type="MeshInstance3D" parent="B" unique_id=683968255]
+material_override = ExtResource("36_10cnv")
+mesh = ExtResource("137_mqkq1")
+skin = ExtResource("74_hfgrv")
 skeleton = NodePath("..")
 
-[node name="Held" type="Node3D" parent="." unique_id=366046508]
+[node name="Held" type="Node3D" parent="." unique_id=774465690]
 
-[node name="Right" type="Node3D" parent="Held" unique_id=66418473]
+[node name="Right" type="Node3D" parent="Held" unique_id=1643200827]
 
-[node name="HookInHand" type="Node3D" parent="Held/Right" unique_id=1401688871]
+[node name="HookInHand" type="Node3D" parent="Held/Right" unique_id=540730860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.085)
 visible = false
 
-[node name="HookIron" type="MeshInstance3D" parent="Held/Right/HookInHand" unique_id=431713279]
-material_override = ExtResource("138_21haf")
-mesh = ExtResource("139_xvedg")
+[node name="HookIron" type="MeshInstance3D" parent="Held/Right/HookInHand" unique_id=67366370]
+material_override = ExtResource("138_0qu7x")
+mesh = ExtResource("139_tgai0")
 
-[node name="HookRope" type="MeshInstance3D" parent="Held/Right/HookInHand" unique_id=1363537094]
-material_override = ExtResource("140_2bhnh")
-mesh = ExtResource("141_mqkq1")
+[node name="HookRope" type="MeshInstance3D" parent="Held/Right/HookInHand" unique_id=498990577]
+material_override = ExtResource("140_juqt1")
+mesh = ExtResource("141_clj4p")
 
-[node name="SpearInHand" type="Node3D" parent="Held/Right" unique_id=520632182]
+[node name="SpearInHand" type="Node3D" parent="Held/Right" unique_id=151109643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
 visible = false
 
-[node name="SpearWood" type="MeshInstance3D" parent="Held/Right/SpearInHand" unique_id=1051825324]
-material_override = ExtResource("142_0qu7x")
-mesh = ExtResource("143_tgai0")
+[node name="SpearWood" type="MeshInstance3D" parent="Held/Right/SpearInHand" unique_id=621751035]
+material_override = ExtResource("142_pb36s")
+mesh = ExtResource("143_nr01s")
 
-[node name="SpearIron" type="MeshInstance3D" parent="Held/Right/SpearInHand" unique_id=1751835559]
-material_override = ExtResource("138_21haf")
-mesh = ExtResource("144_juqt1")
+[node name="SpearIron" type="MeshInstance3D" parent="Held/Right/SpearInHand" unique_id=542700188]
+material_override = ExtResource("138_0qu7x")
+mesh = ExtResource("144_q5rmy")
 
-[node name="SpearRope" type="MeshInstance3D" parent="Held/Right/SpearInHand" unique_id=1019571176]
-material_override = ExtResource("140_2bhnh")
-mesh = ExtResource("145_clj4p")
+[node name="SpearRope" type="MeshInstance3D" parent="Held/Right/SpearInHand" unique_id=897338365]
+material_override = ExtResource("140_juqt1")
+mesh = ExtResource("145_c5xlg")
 
-[node name="Loop" type="MeshInstance3D" parent="Held/Right/SpearInHand" unique_id=1240765982]
-material_override = ExtResource("146_pb36s")
-mesh = ExtResource("147_nr01s")
+[node name="Loop" type="MeshInstance3D" parent="Held/Right/SpearInHand" unique_id=1559915875]
+material_override = ExtResource("146_enptn")
+mesh = ExtResource("147_mkm6a")
 
-[node name="Tie" type="MeshInstance3D" parent="Held/Right/SpearInHand" unique_id=404936198]
-material_override = ExtResource("140_2bhnh")
-mesh = ExtResource("148_q5rmy")
+[node name="Tie" type="MeshInstance3D" parent="Held/Right/SpearInHand" unique_id=297185186]
+material_override = ExtResource("140_juqt1")
+mesh = ExtResource("148_ytgah")
 
-[node name="Band" type="MeshInstance3D" parent="Held/Right/SpearInHand" unique_id=608954329]
+[node name="Band" type="MeshInstance3D" parent="Held/Right/SpearInHand" unique_id=1866343364]
 visible = false
-material_override = ExtResource("146_pb36s")
-mesh = ExtResource("149_c5xlg")
+material_override = ExtResource("146_enptn")
+mesh = ExtResource("149_oun00")
 
-[node name="Web" type="MeshInstance3D" parent="Held/Right/SpearInHand" unique_id=1263360861]
+[node name="Web" type="MeshInstance3D" parent="Held/Right/SpearInHand" unique_id=233468317]
 visible = false
-material_override = ExtResource("146_pb36s")
-mesh = ExtResource("150_enptn")
+material_override = ExtResource("146_enptn")
+mesh = ExtResource("150_7ycs0")
 
-[node name="HammerInHand" type="Node3D" parent="Held/Right" unique_id=1746652684]
+[node name="HammerInHand" type="Node3D" parent="Held/Right" unique_id=1288675141]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, -0.03)
 visible = false
 
-[node name="HammerWood" type="MeshInstance3D" parent="Held/Right/HammerInHand" unique_id=2019524480]
-material_override = ExtResource("142_0qu7x")
-mesh = ExtResource("151_mkm6a")
+[node name="HammerWood" type="MeshInstance3D" parent="Held/Right/HammerInHand" unique_id=1457587986]
+material_override = ExtResource("142_pb36s")
+mesh = ExtResource("151_dwh2d")
 
-[node name="HammerIron" type="MeshInstance3D" parent="Held/Right/HammerInHand" unique_id=1936152507]
-material_override = ExtResource("138_21haf")
-mesh = ExtResource("152_ytgah")
+[node name="HammerIron" type="MeshInstance3D" parent="Held/Right/HammerInHand" unique_id=2060942979]
+material_override = ExtResource("138_0qu7x")
+mesh = ExtResource("152_tlcth")
 
-[node name="BandageInHand" type="Node3D" parent="Held/Right" unique_id=695637527]
+[node name="BandageInHand" type="Node3D" parent="Held/Right" unique_id=1523890201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.03)
 visible = false
 
-[node name="Roll" type="MeshInstance3D" parent="Held/Right/BandageInHand" unique_id=1920720094]
-material_override = ExtResource("153_oun00")
-mesh = ExtResource("154_7ycs0")
+[node name="Roll" type="MeshInstance3D" parent="Held/Right/BandageInHand" unique_id=266445967]
+material_override = ExtResource("153_cbct4")
+mesh = ExtResource("154_ml7oe")
 
-[node name="BenchWorkInHand" type="Node3D" parent="Held/Right" unique_id=728490609]
+[node name="BenchWorkInHand" type="Node3D" parent="Held/Right" unique_id=552920131]
 visible = false
 
-[node name="Tongs" type="Node3D" parent="Held/Right/BenchWorkInHand" unique_id=1737388104]
+[node name="Tongs" type="Node3D" parent="Held/Right/BenchWorkInHand" unique_id=1463285071]
 
-[node name="Iron" type="MeshInstance3D" parent="Held/Right/BenchWorkInHand/Tongs" unique_id=2064254795]
-material_override = ExtResource("138_21haf")
-mesh = ExtResource("155_dwh2d")
+[node name="Iron" type="MeshInstance3D" parent="Held/Right/BenchWorkInHand/Tongs" unique_id=1924077122]
+material_override = ExtResource("138_0qu7x")
+mesh = ExtResource("155_uxlf6")
 
-[node name="Bar" type="MeshInstance3D" parent="Held/Right/BenchWorkInHand/Tongs" unique_id=1630406446]
+[node name="Bar" type="MeshInstance3D" parent="Held/Right/BenchWorkInHand/Tongs" unique_id=1106413470]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, -0.505)
-material_override = ExtResource("156_tlcth")
-mesh = ExtResource("157_cbct4")
+material_override = ExtResource("156_nerqb")
+mesh = ExtResource("157_eadjg")
 
-[node name="Hammer" type="Node3D" parent="Held/Right/BenchWorkInHand" unique_id=534006831]
+[node name="Hammer" type="Node3D" parent="Held/Right/BenchWorkInHand" unique_id=1038934222]
 
-[node name="Hammer" type="MeshInstance3D" parent="Held/Right/BenchWorkInHand/Hammer" unique_id=2078694839]
-material_override = ExtResource("158_ml7oe")
-mesh = ExtResource("159_uxlf6")
+[node name="Hammer" type="MeshInstance3D" parent="Held/Right/BenchWorkInHand/Hammer" unique_id=924660602]
+material_override = ExtResource("158_5ocem")
+mesh = ExtResource("159_gsu0c")
 
-[node name="Knife" type="Node3D" parent="Held/Right/BenchWorkInHand" unique_id=1271864563]
+[node name="Knife" type="Node3D" parent="Held/Right/BenchWorkInHand" unique_id=993749029]
 
-[node name="Blade" type="MeshInstance3D" parent="Held/Right/BenchWorkInHand/Knife" unique_id=1877808353]
-material_override = ExtResource("160_nerqb")
-mesh = ExtResource("161_eadjg")
+[node name="Blade" type="MeshInstance3D" parent="Held/Right/BenchWorkInHand/Knife" unique_id=864784354]
+material_override = ExtResource("160_e4u4e")
+mesh = ExtResource("161_kmjqn")
 
-[node name="RodInHand" type="Node3D" parent="Held/Right" unique_id=1594705434]
+[node name="RodInHand" type="Node3D" parent="Held/Right" unique_id=446947766]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
 visible = false
 
-[node name="Blank" type="MeshInstance3D" parent="Held/Right/RodInHand" unique_id=1319106465]
-material_override = ExtResource("162_5ocem")
-mesh = ExtResource("163_gsu0c")
+[node name="Blank" type="MeshInstance3D" parent="Held/Right/RodInHand" unique_id=1843608485]
+material_override = ExtResource("162_kh18h")
+mesh = ExtResource("163_6j1l1")
 
-[node name="Rope" type="MeshInstance3D" parent="Held/Right/RodInHand" unique_id=1573472949]
-material_override = ExtResource("164_e4u4e")
-mesh = ExtResource("165_kmjqn")
+[node name="Rope" type="MeshInstance3D" parent="Held/Right/RodInHand" unique_id=274556766]
+material_override = ExtResource("164_fomnu")
+mesh = ExtResource("165_5ivc2")
 
-[node name="Iron" type="MeshInstance3D" parent="Held/Right/RodInHand" unique_id=709000634]
-material_override = ExtResource("166_kh18h")
-mesh = ExtResource("167_6j1l1")
+[node name="Iron" type="MeshInstance3D" parent="Held/Right/RodInHand" unique_id=779936369]
+material_override = ExtResource("166_6bhkn")
+mesh = ExtResource("167_s4j5f")
 
-[node name="Crank" type="Node3D" parent="Held/Right/RodInHand" unique_id=1866689915]
+[node name="Crank" type="Node3D" parent="Held/Right/RodInHand" unique_id=700053853]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042, 0.066, -0.155)
 
-[node name="Arm" type="MeshInstance3D" parent="Held/Right/RodInHand/Crank" unique_id=1819752200]
+[node name="Arm" type="MeshInstance3D" parent="Held/Right/RodInHand/Crank" unique_id=1112026551]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-material_override = ExtResource("138_21haf")
-mesh = ExtResource("168_fomnu")
+material_override = ExtResource("138_0qu7x")
+mesh = ExtResource("168_i7tw7")
 
-[node name="Knob" type="MeshInstance3D" parent="Held/Right/RodInHand/Crank" unique_id=1597315625]
+[node name="Knob" type="MeshInstance3D" parent="Held/Right/RodInHand/Crank" unique_id=395451872]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-material_override = ExtResource("146_pb36s")
-mesh = ExtResource("169_5ivc2")
+material_override = ExtResource("146_enptn")
+mesh = ExtResource("169_pb3xb")
 
-[node name="PaddleInHand" type="Node3D" parent="Held/Right" unique_id=339547544]
+[node name="PaddleInHand" type="Node3D" parent="Held/Right" unique_id=165942066]
 visible = false
 
-[node name="Idle" type="Node3D" parent="Held/Right/PaddleInHand" unique_id=356688281]
+[node name="Idle" type="Node3D" parent="Held/Right/PaddleInHand" unique_id=734226185]
 
-[node name="PaddleWood" type="MeshInstance3D" parent="Held/Right/PaddleInHand/Idle" unique_id=983753958]
-material_override = ExtResource("142_0qu7x")
-mesh = ExtResource("170_6bhkn")
+[node name="PaddleWood" type="MeshInstance3D" parent="Held/Right/PaddleInHand/Idle" unique_id=1320596671]
+material_override = ExtResource("142_pb36s")
+mesh = ExtResource("170_70qtj")
 
-[node name="PaddleRope" type="MeshInstance3D" parent="Held/Right/PaddleInHand/Idle" unique_id=2041529991]
-material_override = ExtResource("140_2bhnh")
-mesh = ExtResource("171_s4j5f")
+[node name="PaddleRope" type="MeshInstance3D" parent="Held/Right/PaddleInHand/Idle" unique_id=2039611005]
+material_override = ExtResource("140_juqt1")
+mesh = ExtResource("171_7fxgl")
 
-[node name="Real" type="Node3D" parent="Held/Right/PaddleInHand" unique_id=521311970]
+[node name="Real" type="Node3D" parent="Held/Right/PaddleInHand" unique_id=819447375]
 visible = false
 
-[node name="PaddleWood" type="MeshInstance3D" parent="Held/Right/PaddleInHand/Real" unique_id=269434347]
-material_override = ExtResource("142_0qu7x")
-mesh = ExtResource("170_6bhkn")
+[node name="PaddleWood" type="MeshInstance3D" parent="Held/Right/PaddleInHand/Real" unique_id=1991887878]
+material_override = ExtResource("142_pb36s")
+mesh = ExtResource("170_70qtj")
 
-[node name="PaddleRope" type="MeshInstance3D" parent="Held/Right/PaddleInHand/Real" unique_id=1388389901]
-material_override = ExtResource("140_2bhnh")
-mesh = ExtResource("171_s4j5f")
+[node name="PaddleRope" type="MeshInstance3D" parent="Held/Right/PaddleInHand/Real" unique_id=973048762]
+material_override = ExtResource("140_juqt1")
+mesh = ExtResource("171_7fxgl")
 
-[node name="SpearGunInHand" type="Node3D" parent="Held/Right" unique_id=332017988]
+[node name="SpearGunInHand" type="Node3D" parent="Held/Right" unique_id=1110724192]
 transform = Transform3D(1, 0, 0, 0, 0.30901697, 0.95105654, 0, -0.95105654, 0.30901697, 0, 0, 0)
 visible = false
 
-[node name="GunWood" type="MeshInstance3D" parent="Held/Right/SpearGunInHand" unique_id=155444915]
-material_override = ExtResource("142_0qu7x")
-mesh = ExtResource("172_i7tw7")
+[node name="GunWood" type="MeshInstance3D" parent="Held/Right/SpearGunInHand" unique_id=1878057549]
+material_override = ExtResource("142_pb36s")
+mesh = ExtResource("172_eas0t")
 
-[node name="GunIron" type="MeshInstance3D" parent="Held/Right/SpearGunInHand" unique_id=1768859174]
-material_override = ExtResource("138_21haf")
-mesh = ExtResource("173_pb3xb")
+[node name="GunIron" type="MeshInstance3D" parent="Held/Right/SpearGunInHand" unique_id=180299468]
+material_override = ExtResource("138_0qu7x")
+mesh = ExtResource("173_ihgtc")
 
-[node name="GunRope" type="MeshInstance3D" parent="Held/Right/SpearGunInHand" unique_id=1522351666]
-material_override = ExtResource("140_2bhnh")
-mesh = ExtResource("174_70qtj")
+[node name="GunRope" type="MeshInstance3D" parent="Held/Right/SpearGunInHand" unique_id=1706782803]
+material_override = ExtResource("140_juqt1")
+mesh = ExtResource("174_yt0b4")
 
-[node name="GunRubber" type="MeshInstance3D" parent="Held/Right/SpearGunInHand" unique_id=1532207838]
-material_override = ExtResource("146_pb36s")
-mesh = ExtResource("175_7fxgl")
+[node name="GunRubber" type="MeshInstance3D" parent="Held/Right/SpearGunInHand" unique_id=743772446]
+material_override = ExtResource("146_enptn")
+mesh = ExtResource("175_e2byx")
 
-[node name="Shaft" type="MeshInstance3D" parent="Held/Right/SpearGunInHand" unique_id=1221728064]
+[node name="Shaft" type="MeshInstance3D" parent="Held/Right/SpearGunInHand" unique_id=2006513776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.098, 0.055)
-material_override = ExtResource("138_21haf")
-mesh = ExtResource("176_eas0t")
+material_override = ExtResource("138_0qu7x")
+mesh = ExtResource("176_dpnlk")
 
-[node name="Band" type="MeshInstance3D" parent="Held/Right/SpearGunInHand" unique_id=1331699072]
-material_override = ExtResource("146_pb36s")
-mesh = ExtResource("177_ihgtc")
+[node name="Band" type="MeshInstance3D" parent="Held/Right/SpearGunInHand" unique_id=433512227]
+material_override = ExtResource("146_enptn")
+mesh = ExtResource("177_xoaxo")
 
-[node name="Wire" type="MeshInstance3D" parent="Held/Right/SpearGunInHand" unique_id=524280195]
-material_override = ExtResource("146_pb36s")
-mesh = ExtResource("178_yt0b4")
+[node name="Wire" type="MeshInstance3D" parent="Held/Right/SpearGunInHand" unique_id=562330445]
+material_override = ExtResource("146_enptn")
+mesh = ExtResource("178_s36q8")
 
-[node name="AxeInHand" type="Node3D" parent="Held/Right" unique_id=300183305]
+[node name="AxeInHand" type="Node3D" parent="Held/Right" unique_id=1751674610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3)
 visible = false
 
-[node name="Wood" type="MeshInstance3D" parent="Held/Right/AxeInHand" unique_id=1421720136]
-material_override = ExtResource("179_e2byx")
-mesh = ExtResource("180_dpnlk")
+[node name="Wood" type="MeshInstance3D" parent="Held/Right/AxeInHand" unique_id=475621593]
+material_override = ExtResource("179_n3drk")
+mesh = ExtResource("180_7xeyx")
 
-[node name="Iron" type="MeshInstance3D" parent="Held/Right/AxeInHand" unique_id=947625584]
-material_override = ExtResource("181_xoaxo")
-mesh = ExtResource("182_s36q8")
+[node name="Iron" type="MeshInstance3D" parent="Held/Right/AxeInHand" unique_id=853436166]
+material_override = ExtResource("181_ylsgm")
+mesh = ExtResource("182_xvmq7")
 
-[node name="Edge" type="MeshInstance3D" parent="Held/Right/AxeInHand" unique_id=1188575331]
-material_override = ExtResource("183_n3drk")
-mesh = ExtResource("184_7xeyx")
+[node name="Edge" type="MeshInstance3D" parent="Held/Right/AxeInHand" unique_id=786393975]
+material_override = ExtResource("183_iuhwj")
+mesh = ExtResource("184_bejft")
 
-[node name="Rope" type="MeshInstance3D" parent="Held/Right/AxeInHand" unique_id=191397464]
-material_override = ExtResource("185_ylsgm")
-mesh = ExtResource("186_xvmq7")
+[node name="Rope" type="MeshInstance3D" parent="Held/Right/AxeInHand" unique_id=1272274074]
+material_override = ExtResource("185_fhajk")
+mesh = ExtResource("186_if74s")
 
-[node name="Left" type="Node3D" parent="Held" unique_id=2095699503]
+[node name="SpadeInHand" type="Node3D" parent="Held/Right" unique_id=446467919]
+visible = false
 
-[node name="HookInHand" type="Node3D" parent="Held/Left" unique_id=1346664523]
+[node name="Spade" type="MeshInstance3D" parent="Held/Right/SpadeInHand" unique_id=224145082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.47)
+material_override = ExtResource("187_luymg")
+mesh = ExtResource("188_ctpxu")
+
+[node name="Load" type="MeshInstance3D" parent="Held/Right/SpadeInHand" unique_id=1705133560]
+transform = Transform3D(0.21, 0, 0, 0, 0.3, 0, 0, 0, 0.27, 0, 0.012, -0.845)
+visible = false
+material_override = ExtResource("189_df51n")
+mesh = ExtResource("190_awoc1")
+
+[node name="MapInHand" type="Node3D" parent="Held/Right" unique_id=109818189]
+visible = false
+
+[node name="Left" type="Node3D" parent="Held" unique_id=1235486467]
+
+[node name="HookInHand" type="Node3D" parent="Held/Left" unique_id=1204434751]
 transform = Transform3D(-2.7101061e-08, 0.62, 0, -0.62, -2.7101061e-08, 0, 0, 0, 0.62, 0, -0.105, 0)
 visible = false
 
-[node name="Coil" type="MeshInstance3D" parent="Held/Left/HookInHand" unique_id=171188096]
-material_override = ExtResource("140_2bhnh")
-mesh = ExtResource("187_iuhwj")
+[node name="Coil" type="MeshInstance3D" parent="Held/Left/HookInHand" unique_id=1930146067]
+material_override = ExtResource("140_juqt1")
+mesh = ExtResource("191_2tgt5")
 
-[node name="BandageInHand" type="Node3D" parent="Held/Left" unique_id=1886995113]
+[node name="BandageInHand" type="Node3D" parent="Held/Left" unique_id=1031193604]
 visible = false
 
-[node name="BenchWorkInHand" type="Node3D" parent="Held/Left" unique_id=103170966]
+[node name="BenchWorkInHand" type="Node3D" parent="Held/Left" unique_id=1847612817]
 visible = false
 
-[node name="Tongs" type="Node3D" parent="Held/Left/BenchWorkInHand" unique_id=336827941]
+[node name="Tongs" type="Node3D" parent="Held/Left/BenchWorkInHand" unique_id=522387091]
 
-[node name="Iron" type="MeshInstance3D" parent="Held/Left/BenchWorkInHand/Tongs" unique_id=1122398066]
-material_override = ExtResource("138_21haf")
-mesh = ExtResource("155_dwh2d")
+[node name="Iron" type="MeshInstance3D" parent="Held/Left/BenchWorkInHand/Tongs" unique_id=2016397289]
+material_override = ExtResource("138_0qu7x")
+mesh = ExtResource("155_uxlf6")
 
-[node name="Bar" type="MeshInstance3D" parent="Held/Left/BenchWorkInHand/Tongs" unique_id=1689530399]
+[node name="Bar" type="MeshInstance3D" parent="Held/Left/BenchWorkInHand/Tongs" unique_id=1832952563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, -0.505)
-material_override = ExtResource("156_tlcth")
-mesh = ExtResource("157_cbct4")
+material_override = ExtResource("156_nerqb")
+mesh = ExtResource("157_eadjg")

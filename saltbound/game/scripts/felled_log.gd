@@ -50,7 +50,7 @@ func unpack(d: Dictionary) -> void:
 # ---------------------------------------------------------------- on your shoulder
 
 func held_at() -> Transform3D:
-	return Transform3D(Basis.from_euler(Vector3(0.06, 0.05, 0.4)), Vector3(0.29 + 0.02 * thick, -0.17, -0.20))
+	return Transform3D(Basis.from_euler(Vector3(0.08, -0.09, 0.4)), Vector3(0.40 + 0.02 * thick, -0.215, -0.20))
 
 
 ## The hands stay on the log when you look up and down.
@@ -59,7 +59,7 @@ func pose() -> Array[Transform3D]:
 	if holder and is_instance_valid(holder):
 		var eyes := holder.camera.global_transform
 		level = eyes.affine_inverse() * Transform3D(Basis(Vector3.UP, eyes.basis.get_euler().y), eyes.origin)
-	return [level * Hands.at(Vector3(0.33, -0.31, -0.44), Vector3(8, 6, 0)), level * Hands.at(Vector3(0.10, -0.215, -0.60), Vector3(10, -28, -62))]
+	return [level * Hands.at(Vector3(0.39, -0.355, -0.44), Vector3(8, 6, 0)), level * Hands.at(Vector3(0.29, -0.165, -0.58), Vector3(12, -24, -50))] # one below it, one steadying the front
 
 
 func grips() -> Array[StringName]:

@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/wreck_plug.gd" id="1_pnn4a"]
+[ext_resource type="Material" path="res://materials/wreck_inside.tres" id="2_mro6t"]
+[ext_resource type="ArrayMesh" path="res://scenes/wreck/loose_plug_steel.res" id="3_1etud"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tpenk"]
+size = Vector3(0.16, 0.16, 0.3)
+
+[node name="WreckPlug" type="RigidBody3D" unique_id=1152724664]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_pnn4a")
+kind = &"wreck_plug"
+title = "plug"
+size = Vector3(0.16, 0.16, 0.3)
+density = 1.5
+slows = 0.08
+swims = true
+precious = true
+
+[node name="Look" type="MeshInstance3D" parent="." unique_id=2114241760]
+material_override = ExtResource("2_mro6t")
+mesh = ExtResource("3_1etud")
+
+[node name="Lead" type="MeshInstance3D" parent="." unique_id=1519789427]
+material_override = ExtResource("2_mro6t")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1830881944]
+shape = SubResource("BoxShape3D_tpenk")

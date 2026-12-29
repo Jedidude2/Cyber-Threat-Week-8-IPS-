@@ -298,7 +298,9 @@ func say_to(who: Player, sort: StringName, seconds := 0.0) -> void:
 func tell(who: Player, line: String, seconds := 0.0) -> void:
 	var long := seconds if seconds > 0.0 else clampf(2.2 + line.length() * 0.055, 3.0, 8.0)
 	skipper.talk(minf(long * 0.6, 3.5))
-	SpeechCard.of(who).show_line(title(), line, long)
+	var card := SpeechCard.of(who)
+	if card:
+		card.show_line(title(), line, long)
 
 
 # ---------------------------------------------------------------- pressing the button
@@ -338,12 +340,16 @@ func use(who: Player) -> void:
 
 # ---------------------------------------------------------------- being hit. The spear and the hook ask this of anything alive
 
+## A spear in the hull, the deck or the skipper. One that only goes past, after a fish, is nobody's business.
 func touched_by(from: Vector3, to: Vector3, radius: float) -> bool:
 	if boat.state == Visitor.Way.AWAY or boat.state == Visitor.Way.GOING:
 		return false
-	for i in 6:
-		var p := boat.to_local(from.lerp(to, i / 5.0))
-		if absf(p.x) < boat.wide / 2.0 + radius and absf(p.z) < boat.long / 2.0 + radius and p.y > -1.0 and p.y < 3.0:
+	for i in 9:
+		var p := boat.to_local(from.lerp(to, i / 8.0))
+		if absf(p.x) < boat.wide / 2.0 and absf(p.z) < boat.long / 2.0 and p.y > -0.5 and p.y < boat.deck_height + 0.05:
+			return true
+		var them := boat.to_local(skipper.global_position)
+		if Vector2(p.x - them.x, p.z - them.z).length() < 0.28 + radius and p.y > them.y and p.y < them.y + 1.75:
 			return true
 	return false
 

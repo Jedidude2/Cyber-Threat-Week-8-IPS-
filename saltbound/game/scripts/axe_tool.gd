@@ -51,7 +51,7 @@ func _ready() -> void:
 
 
 func grips() -> Array[StringName]:
-	return [&"hold", &"hold"]
+	return [&"fist", &"hold"] # you see into the upper hand, so it has to be closed tight
 
 
 func pose() -> Array[Transform3D]:
@@ -195,7 +195,7 @@ func _strike() -> void:
 	if _target.is_empty():
 		_hit_nothing()
 		return
-	var done: Dictionary = _target.what.call(&"chop", player, _target, player.hands.edge(&"axe")) # sharp from the grindstone, or not
+	var done: Dictionary = _target.what.call(&"chop", player, _target, player.hands.edge(&"axe"))
 	var through: float = done.through
 	var at: Vector3 = done.get("at", _target.at)
 	if done.has("clean"): # a bush: it goes right through

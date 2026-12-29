@@ -1,13 +1,13 @@
 class_name Crab
 extends Area3D
 ## One crab. It picks at the sand, freezes when it sees you, and runs sideways for its hole if you come too close.
-## Creep up, or cut it off from its hole, and grab it. A spear works too. With its claws up it pinches.
+## It sees badly behind it. Crouch and creep up on it there, or run after it, and grab it. Grab at its front and it pinches. A spear works too.
 ## Hermit crabs only pull themselves into their shells. Crabs makes all of them, draws them and lets the far ones rest.
 
 enum Doing { HIDDEN, PEEK, OUT, FROZEN, RUN, CLAWS, TAKEN }
 
 const HERMIT := &"hermit"
-const PINCH := 3.0 ## health
+const PINCH := 3.0 ## health. A big one pinches twice as hard
 const BACK_AFTER := Vector2(200.0, 380.0) ## seconds until another one lives where you took this one
 
 var kind := &"ghost" ## ghost, rock or hermit
@@ -18,6 +18,7 @@ var at := Vector3.ZERO ## its feet
 var up := Vector3.UP
 var yaw := 0.0
 var size := 1.0
+var big := false ## more meat, stronger claws
 var shade := Color.WHITE
 var nerve := 5.5 ## metres. Closer than this and it runs
 
@@ -46,7 +47,7 @@ func _init() -> void:
 # ---------------------------------------------------------------- for hands and spears
 
 func prompt(_who: Player) -> String:
-	return "Grab the crab"
+	return "Grab the big crab" if big else "Grab the crab"
 
 
 func usable(who: Player) -> bool:
@@ -54,13 +55,13 @@ func usable(who: Player) -> bool:
 
 
 func use(who: Player) -> void:
-	var to := (who.global_position - at) * Vector3(1, 0, 1)
-	if doing == Doing.CLAWS and not who.outfit.wears(&"mesh_gloves") and _forward().dot(to.normalized()) > 0.3 and randf() < 0.65:
-		who.needs.harm(PINCH, &"cut", &"hands")
+	if _front(who) > (0.6 if doing == Doing.RUN else 0.35) and not who.outfit.wears(&"mesh_gloves"):
+		who.needs.harm(PINCH * (2.0 if big else 1.0), &"cut", &"hands")
 		who.controls.rumble(0.7, 0.4, 0.15)
 		who.shake(0.25)
-		who.say("It pinched you. Come at it from behind", 3.0)
+		who.say("It pinched you. Creep up from behind", 3.0)
 		WorldSounds.play_at(&"crab_claw", at, -10.0)
+		claws = 1.0
 		_run_from(who.global_position)
 		return
 	caught_by(who)
@@ -89,7 +90,7 @@ func caught_by(who: Player) -> bool:
 	t.tween_callback(func() -> void:
 		who.sounds.play("pop", -17.0)
 		who.controls.rumble(0.15, 0.0, 0.05)
-		who.pockets.add(&"crab_meat", 1)
+		who.pockets.add(&"crab_meat", 2 if big else 1)
 		size = whole
 		at = hole
 		down = 1.0)
@@ -123,6 +124,8 @@ func live(delta: float, who: Player) -> void:
 		far = who.global_position.distance_to(at)
 		var pace := who.velocity.length()
 		scary = nerve * (0.42 if who.crouching else 1.0) * (0.75 if pace < 0.3 else (1.25 if pace > 4.4 else 1.0))
+		if who.crouching and _front(who) < 0.1: # it has not seen you
+			scary = 0.8
 	if kind == HERMIT:
 		_be_a_hermit(delta, far)
 	else:
@@ -297,6 +300,11 @@ func _be_a_hermit(delta: float, far: float) -> void:
 
 
 # ---------------------------------------------------------------- getting about
+
+## 1 when somebody is right in front of it, -1 right behind.
+func _front(who: Player) -> float:
+	return _forward().dot(((who.global_position - at) * Vector3(1, 0, 1)).normalized())
+
 
 func _forward() -> Vector3:
 	return Vector3(-sin(yaw), 0, -cos(yaw))

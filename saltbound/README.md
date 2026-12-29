@@ -2,7 +2,22 @@
 
 A first-person ocean survival game in the making, drawn like a comic book. You start on a scrap raft. The goal is to build a great ship and a great home island, then fill the island's pond, fish tank and trophy cabinet with what you find at sea. Saltbound is a working title.
 
-**Stage 1 is done.** You start on four floor pieces with a hook. Pull in what drifts past, build the raft in any shape you like, make drinking water, and keep a shark off it. The home island is there to visit, and gets its own stage next. One player for now, and split screen comes later.
+**Stages 1 to 4 are in.** For one player, or two on a split screen, who can join and leave at any time.
+
+| What you can do | How it works |
+| --- | --- |
+| Build a raft | Any shape, piece by piece, out of what drifts past. Paddle it, sail it, steer it, drop the anchor |
+| Live off the sea | Rod fishing with a fight, spearfishing on one breath, crabs, eggs, coconuts and seaweed |
+| Make things | A chain of benches: grill, furnace, workbench, loom, drying rack, grindstone, rain barrel, saw bench |
+| Fell trees | Notch by notch, and the log is yours to carry, split or saw |
+| Wear things | Clothes and armour with a job each, from a palm hat to a steel shark suit |
+| Meet what bites | Four sharks, a moray, a titan triggerfish, stonefish, stingrays and barracuda, each with its own ways |
+| Go places | A home island, a sandbar, gull rocks, a coral reef, and a wreck to swim into and bring back to life |
+| Settle down | Build a house on the home island, and hold off a rare raid |
+| Collect | Living fish in a tank or a pond, treasure in a cabinet, and a log book that keeps count |
+| Trade | Three skippers come by from time to time to buy, sell and order |
+
+Still to come: more places, and the island fort, the container ship town and the cruise ship town.
 
 ## Play it from the editor
 
@@ -19,17 +34,24 @@ The very first time, Godot prints a few red lines about a font. It is looking fo
 | Jump, swim up, climb | Space | A |
 | Sprint | Shift | Click the left stick |
 | Crouch or dive | C | B |
-| Throw the hook, stab, build | Left click, or F | RT |
-| Bring the hook back, turn a piece | Right click, or R | LT |
-| Use, grab, drink | E | X |
+| Use what is in your hands: throw, chop, cast, stab, build | Left click, or F | RT |
+| Aim, bring back, turn a piece | Right click, or R | LT |
+| Use, grab, drink, open | E | X |
+| Haul up the anchor, raise the sail | Hold E | Hold X |
+| Let the anchor go, lower the sail, take or leave the boom and the tiller | E | X |
+| Steer with the tiller, or walk the boom round | A and D, or walk | Left stick |
+| Paddle ahead and backwards, or shove off from sand and rock | Left click, right click | RT, LT |
 | Your bag, making things and what you wear | Tab | Y |
 | Turn a page in the bag | Q and E | LB and RB |
 | In the bag: do it, take half, drop it | Space, right click, G | A, LT, X |
 | Put on a bandage | H | D-pad right |
+| Log book, with your list of things to do | J | D-pad left |
+| Head torch | T | D-pad down |
 | Build mode, on and off | B | D-pad up |
 | Take a piece apart, in build mode | Hold E | Hold X |
-| Change tool or piece | Wheel, or Z and X | LB and RB |
+| Change tool or piece | Wheel, Z and X, or 1 to 9 | LB and RB |
 | Menu | Escape | Menu button |
+| Second player joins | From the menu | Menu button on another controller |
 
 ## Where things are
 
@@ -55,6 +77,7 @@ The very first time, Godot prints a few red lines about a font. It is looking fo
 | How rough the sea is | `game/scripts/sea.gd` | `roughness`: 0 is flat, 1 is a breeze, 2 is rough |
 | How fast you move and how high you jump | Click the player in `player.tscn`, then look in the Inspector | `Walk Speed`, `Sprint Speed`, `Jump Height` |
 | How heavy the raft feels | Click `Raft` in `raft.tscn` | `Bounce` and `Swing` |
+| How fast the raft goes | `game/scripts/paddle_tool.gd`, `sail.gd` and `tiller.gd` | `PUSH`, `PULL` and `BITE` at the top. `TOP` in `ship.gd` is the most it will ever do |
 | How many fish are in the lagoon | Click `LagoonFish` in `home_island.tscn` | `Shoals` and `Each` |
 | How loud your steps are | `game/scripts/player_sounds.gd` | `STEP`: one number for each kind of ground. 10 less sounds about half as loud |
 
@@ -64,7 +87,7 @@ These need Linux with Python, ffmpeg and xvfb. Set `GODOT` to where the Godot pr
 
 | Command | What it does |
 | --- | --- |
-| `./test.sh` | Plays the game by itself and checks more than 500 things: the hook, building any shape of raft by hand, every price, thirst, the shark, saving and loading, falling in and climbing out, every menu with a controller, and a very slow computer. Takes about 4 minutes. Add a name, such as `./test.sh shark`, to run only one |
+| `./test.sh` | Plays the game by itself and checks more than 1,700 things: the hook, building any shape of raft by hand, every price, thirst, sharks, fishing, trees, houses, the wreck, trading, saving and loading, two players, every menu with a controller, and a very slow computer. Takes about 15 minutes. Add a name, such as `./test.sh shark`, to run only one |
 | `./test.sh horizon` | Sweeps the camera round and looks for glitches in the picture |
 | `./test.sh hitch` | Shows everything in the game for the first time and checks that none of it makes the picture stop |
 | `./listen.sh` | Records what you hear in ten places and checks that none of them is too loud or too quiet. Also needs numpy |

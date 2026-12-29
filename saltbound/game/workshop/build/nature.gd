@@ -1,8 +1,11 @@
 extends RefCounted
 ## Builds plants, animals, the small islands and the new things adrift. Called by build_scenes.gd, which is "b" here.
 
+const Adrift := preload("res://workshop/build/adrift.gd")
+
 const ROCKS := Vector3(30.0, 0.0, -205.0)
 const SANDBAR := Vector3(-130.0, 0.0, 70.0)
+const HOME := Vector3(-27.0, 0.0, -50.0) ## the same as ISLAND in build_scenes.gd
 
 ## name: [texture, tint, shine]. Solid paint, the same as PAINT in build_scenes.gd.
 const SOLID := {
@@ -17,9 +20,17 @@ const SOLID := {
 const LEAVES := {
 	"flax": ["leaf.png", true, {"fresh": Color(0.36, 0.50, 0.20), "dry": Color(0.68, 0.50, 0.26), "sway": 0.10, "sway_speed": 1.4}],
 	"spinifex": ["leaf.png", true, {"fresh": Color(0.50, 0.57, 0.34), "dry": Color(0.84, 0.72, 0.44), "sway": 0.06, "sway_speed": 2.1}],
-	"weed": ["leaf.png", true, {"fresh": Color(0.30, 0.23, 0.10), "dry": Color(0.58, 0.44, 0.22), "sway": 0.0}],
+	"weed_shore": ["leaf.png", true, {"fresh": Color(0.30, 0.23, 0.10), "dry": Color(0.58, 0.44, 0.22), "sway": 0.0}],
 	"vine": ["leaf.png", true, {"fresh": Color(0.34, 0.55, 0.17), "dry": Color(0.70, 0.56, 0.22), "sway": 0.02}],
 	"petals": ["leaf.png", true, {"fresh": Color(0.76, 0.27, 0.60), "dry": Color(0.99, 0.88, 0.90), "sway": 0.03}],
+	"hibiscus": ["leaf.png", true, {"fresh": Color(0.22, 0.44, 0.13), "dry": Color(0.78, 0.60, 0.20), "sway": 0.05, "sway_speed": 1.5}],
+	"red_petals": ["leaf.png", true, {"fresh": Color(0.88, 0.13, 0.12), "dry": Color(1.0, 0.82, 0.30), "sway": 0.05, "sway_speed": 1.5}],
+	"sea_lettuce": ["leaf.png", true, {"fresh": Color(0.45, 0.64, 0.22), "dry": Color(0.88, 0.78, 0.40), "sway": 0.03, "sway_speed": 1.8}],
+	"nest_fern": ["leaf.png", true, {"fresh": Color(0.42, 0.62, 0.17), "dry": Color(0.62, 0.42, 0.18), "sway": 0.05, "sway_speed": 1.2}],
+	"taro": ["leaf.png", true, {"fresh": Color(0.25, 0.50, 0.20), "dry": Color(0.80, 0.70, 0.30), "sway": 0.07, "sway_speed": 1.3}],
+	"pandanus": ["leaf.png", true, {"fresh": Color(0.33, 0.50, 0.22), "dry": Color(0.68, 0.52, 0.28), "sway": 0.10, "sway_speed": 1.4}],
+	"banana": ["leaf.png", true, {"fresh": Color(0.40, 0.62, 0.18), "dry": Color(0.64, 0.44, 0.20), "sway": 0.12, "sway_speed": 1.1}],
+	"reeds": ["leaf.png", true, {"fresh": Color(0.42, 0.54, 0.24), "dry": Color(0.74, 0.62, 0.34), "sway": 0.12, "sway_speed": 1.9}],
 	"fish_net": ["net_shore.png", false, {"fresh": Color(1.0, 1.0, 1.0), "sway": 0.0, "cut": 0.42}],
 }
 
@@ -42,25 +53,79 @@ const PARTS := {
 	"shell_spire": [["shell_spire", "scuffed"]],
 	"shell_fan": [["shell_fan", "scuffed"]],
 	"starfish_shore": [["starfish_shore", "scuffed"]],
-	"weed_line": [["weed_line", "weed"]],
+	"weed_line": [["weed_line", "weed_shore"]],
 	"spinifex": [["spinifex", "spinifex"]],
 	"vine": [["vine", "vine"], ["vine_flowers", "petals"]],
 	"nest": [["nest", "branch"], ["eggs", "scuffed"]],
 	"net_floats": [["net_floats", "scuffed"]],
 	"grit_patch": [["grit_patch", "ground"]],
+	"hibiscus": [["hibiscus", "hibiscus"], ["hibiscus_flowers", "red_petals"], ["hibiscus_wood", "branch"]],
+	"sea_lettuce": [["sea_lettuce", "sea_lettuce"]],
+	"nest_fern": [["nest_fern", "nest_fern"]],
+	"taro": [["taro", "taro"]],
+	"pandanus": [["pandanus_wood", "branch"], ["pandanus_heads", "pandanus"]],
+	"banana": [["banana_stem", "scuffed"], ["banana_leaves", "banana"]],
+	"reeds": [["reeds", "reeds"]],
+	"old_frond": [["old_frond", "nest_fern"]],
 }
 
 static func make(b: SceneTree) -> void:
 	for folder: String in ["places", "places/parts", "animals"]:
 		DirAccess.make_dir_recursive_absolute("res://scenes/" + folder)
+	adrift(b)
 	birds(b)
+	crabs(b)
+	lizards(b)
 	gull_rocks(b)
 	sandbar(b)
 
 
+## For workshop/make_icons.gd.
+static func icons() -> Dictionary:
+	return {"egg": [[["eggs", "scuffed"]], 20.0, 30.0, 0.0, 4.0]}
+
+
+## Things worth more than a plank. How often each one comes is in LUCK in scripts/drift.gd.
+static func adrift(b: SceneTree) -> void:
+	Adrift.thing(b, &"tyre", "tyre", [["tyre", "tyre", Vector3(0, -0.02, 0), Vector3(83, 0, 4)]], 0.0, 0.36, {&"rubber": Vector2i(1, 2)})
+	Adrift.thing(b, &"net_ball", "tangled net", [["net_ball", "scuffed", Vector3(0, -0.03, 0), Vector3.ZERO]], 0.0, 0.42, {&"rope": Vector2i(1, 2), &"twine": Vector2i(2, 3)})
+	Adrift.thing(b, &"drum", "steel drum", [["barrel_steel", "barrel_steel", Vector3(0.44, -0.04, 0), Vector3(0, 0, 87)]], 0.0, 0.46, {&"scrap": Vector2i(2, 3)}, Vector2i(0, 1), 0.5)
+	Adrift.thing(b, &"coconuts", "coconuts", [["coconut_husk", "husk", Vector3(0, -0.01, 0), Vector3(0, 0, 20)], ["coconut_husk", "husk", Vector3(0.24, -0.02, 0.10), Vector3(20, 70, 0)], ["coconut_husk", "husk", Vector3(-0.10, -0.02, 0.27), Vector3(0, 130, 40)]], 0.0, 0.40, {&"coconut": Vector2i(2, 3)})
+	Adrift.thing(b, &"cooler", "cooler box", [["cooler", "scuffed", Vector3(0, -0.13, 0), Vector3(5, 0, 7)]], 0.0, 0.40, {&"plastic": Vector2i(2, 3)}, Vector2i(1, 2), 0.0)
+	Adrift.thing(b, &"glass_float", "glass float", [["glass_float", "scuffed", Vector3.ZERO, Vector3.ZERO]], 0.0, 0.30, {&"glass": Vector2i(1, 1), &"rope": Vector2i(0, 1)})
+
+
 static func place(_b: SceneTree, world: Node3D) -> void:
-	for scene: String in ["places/gull_rocks", "places/sandbar", "animals/birds"]:
+	for scene: String in ["places/gull_rocks", "places/sandbar", "animals/birds", "animals/crabs", "animals/lizards"]:
 		world.add_child((load("res://scenes/%s.tscn" % scene) as PackedScene).instantiate())
+
+
+## Shrubs, shells, crab holes and weed on the home island. Its middle is at the origin here.
+static func on_island(b: SceneTree, island: Node3D) -> void:
+	var plan := read("shore_plants")
+	var shore := branch(island, "PlantsShore") # land.gd hides whatever is under a floor, in every branch that starts with Plants
+	var frogs := Marker3D.new()
+	frogs.name = "Frogs"
+	frogs.set_script(load("res://scripts/frogs.gd"))
+	frogs.position = Vector3(14.0, 0.0, 17.0) # the lagoon
+	shore.add_child(frogs)
+	var things := island.get_node(^"Things")
+	for title: String in plan:
+		match title:
+			"hermit": # only a place for one to live, see crabs()
+				continue
+			"pandanus", "banana": # these have a trunk you can bump into
+				for p: Array in plan[title]:
+					var n := hard(b, title, "can", Vector3(0.16, 1.6, 0) if title == "pandanus" else Vector3(0.22, 1.7, 0), Vector3(0, 0.8, 0))
+					n.name = "%s%d" % [title.to_pascal_case(), things.get_child_count() + 1]
+					n.transform = b.place(p)
+					for m: Node in n.get_children():
+						if m is MeshInstance3D:
+							(m as MeshInstance3D).visibility_range_end = 150.0
+					things.add_child(n)
+			_:
+				var far: float = {"hibiscus": 120.0, "sea_lettuce": 110.0, "spinifex": 80.0, "taro": 70.0, "reeds": 70.0, "nest_fern": 50.0, "vine": 60.0, "weed_line": 60.0, "old_frond": 50.0}.get(title, 24.0)
+				many(b, shore, "home", title, plan[title], far, title in ["hibiscus", "sea_lettuce", "taro", "spinifex", "nest_fern"], 20.0)
 
 
 # ---------------------------------------------------------------- pieces both places use
@@ -199,14 +264,35 @@ static func on_the_rocks(b: SceneTree, place: Node3D, plan: Dictionary) -> void:
 	dice.seed = 77
 	for deg: float in [12.0, 47.0, 88.0, 118.0, 225.0, 262.0, 300.0, 335.0]:
 		var at := on_top(faces, table + Vector2.RIGHT.rotated(deg_to_rad(deg)) * dice.randf_range(3.3, 4.1))
-		nests.append(put(at + Vector3.DOWN * 0.02, dice.randf() * 360.0, dice.randf_range(0.9, 1.15)))
+		var nest := Area3D.new()
+		nest.name = "Nest%d" % (things.get_child_count() + 1)
+		nest.collision_layer = 8
+		nest.collision_mask = 0
+		nest.monitoring = false
+		nest.set_script(load("res://scripts/gull_nest.gd"))
+		nest.position = at + Vector3.DOWN * 0.02
+		nest.rotation.y = dice.randf() * TAU
+		nest.add_child(b.shown("nest", "branch", "Straw"))
+		var eggs: MeshInstance3D = b.shown("eggs", "scuffed", "Eggs")
+		nest.add_child(eggs)
+		nest.set("eggs", eggs)
+		nest.add_child(b.box_shape("Shape", Vector3(0.62, 0.30, 0.62), Vector3(0, 0.12, 0)))
+		for m: MeshInstance3D in [nest.get_node(^"Straw"), eggs]:
+			m.visibility_range_end = 70.0
+		things.add_child(nest)
 		var by := on_top(faces, table + Vector2.RIGHT.rotated(deg_to_rad(deg + dice.randf_range(10.0, 20.0))) * dice.randf_range(3.2, 4.4))
 		if absf(by.y - at.y) < 0.5:
 			tufts.append(put(by + Vector3.DOWN * 0.04, dice.randf() * 360.0, dice.randf_range(0.45, 0.75)))
 	for p: Array in (plan.perches as Array).slice(0, 60, 9): # and on the high ledges
 		nests.append(put(Vector3(p[0], p[1] - 0.03, p[2]), dice.randf() * 360.0, 1.0))
-	many(b, things, "rocks", "nest", nests, 60.0)
-	many(b, things, "rocks", "spinifex", tufts, 90.0, true)
+	var bushes := []
+	for at: Vector2 in [table + Vector2(-3.6, -2.2), table + Vector2(3.1, 2.7), table + Vector2(-2.4, 3.5), Vector2(-12.5, 0.6), Vector2(-20.4, -10.6), Vector2(-19.3, -9.9)]:
+		var on := on_top(faces, at)
+		bushes.append(put(on + Vector3.DOWN * 0.05, at.x * 50.0, dice.randf_range(0.40, 0.62)))
+	var plants := branch(place, "PlantsShore")
+	many(b, plants, "rocks", "nest", nests, 60.0)
+	many(b, plants, "rocks", "spinifex", tufts, 90.0, true)
+	many(b, plants, "rocks", "sea_lettuce", bushes, 90.0, true)
 	var pile := on_top(faces, table + Vector2(0.9, -3.0))
 	var high := 0.0
 	for one: Array in [["stone_b", 0.0, 1.35, 0.17], ["stone_a", 70.0, 1.30, 0.13], ["stone_c", 20.0, 1.25, 0.10], ["stone_a", 200.0, 0.95, 0.09], ["stone_c", 110.0, 0.85, 0.07], ["stone_b", 300.0, 0.55, 0.06]]:
@@ -239,6 +325,14 @@ static func on_the_rocks(b: SceneTree, place: Node3D, plan: Dictionary) -> void:
 				wet.append(Vector3(foam.x + x * float(foam.step), 0.0, foam.z + z * float(foam.step)))
 	breakers.set("spots", wet)
 	place.add_child(breakers)
+	var colony := Marker3D.new() # all the birds at once
+	colony.name = "Colony"
+	colony.position = Vector3(-5.0, 12.0, -5.0)
+	colony.set_script(load("res://scripts/breakers.gd"))
+	colony.set("kind", &"colony")
+	colony.set("loud", -14.0)
+	colony.set("size", 16.0)
+	place.add_child(colony)
 
 
 ## The highest point of a mesh above this spot.
@@ -350,9 +444,67 @@ static func birds(b: SceneTree) -> void:
 		b.special(kind, "bird", {"wrist": d.wrist, "shoulder": d.shoulder, "neck": d.neck, "lift": d.lift})
 		mesh.surface_set_material(0, b.paint[kind])
 		home.set(kind, b.keep(mesh, "res://scenes/animals/%s.res" % kind))
-	home.set("rock_perches", moved(threes_in(read("gull_rocks").perches), ROCKS))
+	var perches := threes_in(read("gull_rocks").perches)
+	var faces := (b.model("gull_rocks") as Mesh).get_faces()
+	for i in 14: # the flat top, all round the nests
+		perches.append(on_top(faces, Vector2(-16.5, 8.5) + Vector2.from_angle(i * 2.4) * (1.6 + 2.6 * fposmod(i * 0.618, 1.0))))
+	home.set("rock_perches", moved(perches, ROCKS))
 	home.set("bar_perches", moved(threes_in(read("sandbar_things").perches), SANDBAR))
 	b.pack(home, "res://scenes/animals/birds.tscn")
+
+
+## See tools/make_crabs.py for the shapes, shaders/crab.gdshader for how they walk and scripts/crab.gd for what they do.
+static func crabs(b: SceneTree) -> void:
+	var plan := read("crabs")
+	var home := Node3D.new()
+	home.name = "Crabs"
+	home.set_script(load("res://scripts/crabs.gd"))
+	for kind: String in ["ghost", "rock", "hermit"]:
+		var d: Dictionary = plan[kind]
+		var mesh := animal(d)
+		b.special(kind + "_crab", "crab", {"strokes": b.tex("sea.png"), "forward": kind == "hermit", "stride": 0.012 if kind == "hermit" else 0.035, "spots": 0.35 if kind == "hermit" else 1.0})
+		mesh.surface_set_material(0, b.paint[kind + "_crab"])
+		home.set(kind, b.keep(mesh, "res://scenes/animals/%s_crab.res" % kind))
+	var bar := read("sandbar_things")
+	var shore := read("shore_plants")
+	var holes := moved(threes_in(bar.things["crab_hole"]), SANDBAR)
+	holes.append_array(moved(threes_in(shore["crab_hole"]), HOME))
+	home.set("holes", holes)
+	var strolls := moved(threes_in(shore["hermit"]), HOME)
+	for i in 4:
+		strolls.append(holes[i * 7 + 2] + Vector3(0.6, 0.0, 0.4))
+	home.set("strolls", strolls)
+	b.pack(home, "res://scenes/animals/crabs.tscn")
+
+
+static func lizards(b: SceneTree) -> void:
+	b.special("lizard", "lizard", {"strokes": b.tex("sea.png")})
+	var mesh := animal(read("lizard").lizard)
+	mesh.surface_set_material(0, b.paint["lizard"])
+	var home := Node3D.new()
+	home.name = "Lizards"
+	home.set_script(load("res://scripts/lizards.gd"))
+	home.set("mesh", b.keep(mesh, "res://scenes/animals/lizard.res"))
+	b.pack(home, "res://scenes/animals/lizards.tscn")
+
+
+## A mesh whose points know which part of the animal they are on. The numbers come from tools/make_crabs.py and make_lizard.py.
+static func animal(d: Dictionary) -> ArrayMesh:
+	var a := []
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX] = threes(d.at)
+	a[Mesh.ARRAY_NORMAL] = threes(d.normal)
+	var colours := PackedColorArray()
+	for c in threes(d.colour):
+		colours.append(Color(c.x, c.y, c.z))
+	a[Mesh.ARRAY_COLOR] = colours
+	a[Mesh.ARRAY_TEX_UV] = twos(d.part)
+	a[Mesh.ARRAY_CUSTOM0] = PackedFloat32Array(d.joint)
+	a[Mesh.ARRAY_INDEX] = PackedInt32Array(d.index)
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+	mesh.custom_aabb = AABB(Vector3(-0.4, -0.3, -0.4), Vector3(0.8, 0.8, 1.2))
+	return mesh
 
 
 static func threes(flat: Array) -> PackedVector3Array:
@@ -398,7 +550,7 @@ static func sandbar(b: SceneTree) -> void:
 	land.add_child(c)
 	place.add_child(land)
 	var things := branch(place, "Things")
-	var small := branch(place, "Small")
+	var small := branch(place, "PlantsShore")
 	for title: String in plan.things:
 		var spots: Array = plan.things[title]
 		match title:
@@ -426,9 +578,9 @@ static func sandbar(b: SceneTree) -> void:
 					things.add_child(n)
 			_:
 				var far := 26.0
-				if title in ["spinifex", "vine", "weed_line"]:
+				if title in ["spinifex", "vine", "weed_line", "sea_lettuce"]:
 					far = 90.0
-				many(b, small, "bar", title, spots, far, title == "spinifex")
+				many(b, small, "bar", title, spots, far, title in ["spinifex", "sea_lettuce"])
 	for title: String in plan.marks:
 		var at: Array = plan.marks[title]
 		mark(place, title, Vector3(at[0], at[1], at[2]))

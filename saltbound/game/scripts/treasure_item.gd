@@ -116,7 +116,9 @@ func pose() -> Array[Transform3D]:
 
 
 func grips() -> Array[StringName]:
-	return [&"cradle", &"cradle"] if both else [&"cradle", &"none"]
+	if both:
+		return [&"cradle", &"cradle"]
+	return [&"cradle", &"none"]
 
 
 func _process(delta: float) -> void:
@@ -149,3 +151,9 @@ func _point(delta: float) -> void:
 	_swing += (off * 26.0 - _swing * 1.9) * d
 	_turning = wrapf(_turning + _swing * d, -PI, PI)
 	_needle.rotation.y = _turning
+
+
+## How far above the floor its middle is when it stands there.
+func lies_at() -> float:
+	var solid := get_node_or_null(^"Shape") as CollisionShape3D
+	return (solid.shape as BoxShape3D).size.y * 0.5 + 0.004 if solid else size.y * 0.5

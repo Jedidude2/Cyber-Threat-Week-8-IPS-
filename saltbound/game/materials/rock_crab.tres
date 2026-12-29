@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/crab.gdshader" id="1_bw2ga"]
+[ext_resource type="Texture2D" path="res://assets/textures/sea.png" id="2_44ctl"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bw2ga")
+shader_parameter/strokes = ExtResource("2_44ctl")
+shader_parameter/stride = 0.035
+shader_parameter/forward = false
+shader_parameter/spots = 1.0

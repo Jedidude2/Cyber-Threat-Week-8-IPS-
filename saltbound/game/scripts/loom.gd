@@ -67,7 +67,8 @@ func use_at(part: StringName, who: Player) -> void:
 	if making == &"":
 		var kind := choice(part, who, _options(who))
 		if kind == &"sew":
-			BagScreen.open_bench(who, &"loom")
+			if _since > 0.9: # one press too many at the end of a cloth should not open the list
+				BagScreen.open_bench(who, &"loom")
 			return
 		if kind == &"" or not who.pockets.pay(MAKES[kind].cost):
 			who.sounds.play("cant", -20.0)
@@ -137,17 +138,18 @@ func _land() -> void:
 
 
 func _done() -> void:
-	var kind := making
+	_again = false
+	var gives: int = MAKES[making].gives
+	var here := _last != null and is_instance_valid(_last)
+	if not here or int(_last.pockets.room().get(making, 0)) < gives:
+		if here:
+			_last.say("You have no room for it", 2.5)
+		rows = MAKES[making].rows - 1 # it stays on the loom, one throw short
+		return
+	hand_over(_last, making, gives)
 	making = &""
 	rows = 0
-	_again = false
 	WorldSounds.play_at(&"ready", global_position + Vector3.UP, -14.0)
-	if _last and is_instance_valid(_last):
-		var over := hand_over(_last, kind, MAKES[kind].gives)
-		if over > 0:
-			_last.say("You have no room for it", 2.5)
-			making = kind
-			rows = MAKES[kind].rows - 1 # it stays on the loom, one throw short
 
 
 func _show(delta: float) -> void:

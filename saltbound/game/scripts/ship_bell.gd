@@ -1,7 +1,6 @@
 class_name ShipBell
 extends TreasureItem
-## The freighter's bell. Far too heavy to swim up with, so it takes bags of air to lift it. It rings if you swing it,
-## if you put it down hard, and by itself when the sea is rough and it hangs at home.
+## The freighter's bell. It is so heavy that you swim very slowly with it. It rings if you swing it, and if you put it down hard.
 
 var _ring := 0.0 # how far the clapper swings
 var _phase := 0.0

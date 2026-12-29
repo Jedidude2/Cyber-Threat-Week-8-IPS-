@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/foliage.gdshader" id="1_ofyal"]
+[ext_resource type="Texture2D" path="res://assets/textures/net_shore.png" id="2_jo0fi"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ofyal")
+shader_parameter/picture = ExtResource("2_jo0fi")
+shader_parameter/drawn_leaf = false
+shader_parameter/fresh = Color(0.8, 0.86, 0.78, 1)
+shader_parameter/dry = Color(0.7, 0.55, 0.25, 1)
+shader_parameter/cut = 0.42
+shader_parameter/sway = 0.0
+shader_parameter/sway_speed = 1.1
+shader_parameter/glow_through = 0.45
+shader_parameter/sway_from_height = false

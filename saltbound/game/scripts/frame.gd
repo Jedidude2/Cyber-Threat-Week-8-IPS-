@@ -433,12 +433,14 @@ func _make_solid() -> void:
 			Place.CORNER:
 				want[["corner", slot]] = [Vector3(0.17, CEILING, 0.17), where(slot, 0) * Transform3D(Basis.IDENTITY, Vector3(0, CEILING * 0.5, 0))]
 			Place.STAIRS:
-				want[["stairs", slot, p.turn]] = [Vector3(1.24, 0.24, 3.90), where(slot, p.turn) * Transform3D(Basis(Vector3.RIGHT, atan2(Deck.STOREY, Deck.CELL * 2.0)), Vector3(0, Deck.STOREY * 0.5, -Deck.CELL * 0.5) + Vector3(0, -0.094, -0.078))]
+				var ramp := _ramp(-Deck.CELL * 1.5 + 0.03, Deck.STOREY, atan2(Deck.STOREY, Deck.CELL * 2.0), 4.02, 0.24)
+				want[["stairs", slot, p.turn]] = [ramp[0], where(slot, p.turn) * (ramp[1] as Transform3D)]
 			Place.ROOF:
 				pass
 			_:
 				if p.kind == &"steps":
-					want[["steps", slot]] = [Vector3(1.24, 0.2, 2.9), where(slot, 0) * Transform3D(Basis(Vector3.RIGHT, atan2(0.19, 0.27)).rotated(Vector3.UP, PI), Vector3(0, -0.10, -Deck.CELL * 0.5) + Vector3(0, -0.82, -1.13))]
+					var ramp := _ramp(Deck.CELL * 0.5 + 0.03, 0.0, atan2(0.19, 0.27), 2.9, 0.2)
+					want[["steps", slot]] = [ramp[0], where(slot, 0) * Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO) * (ramp[1] as Transform3D)]
 				elif p.kind == &"ladder":
 					want[["ladder", slot]] = [Vector3(0.5, CEILING, 0.06), where(slot, 0) * Transform3D(Basis.IDENTITY, Vector3(0, CEILING * 0.5, -Deck.CELL * 0.5 + 0.10))]
 	for key: Array in lines:
@@ -471,9 +473,19 @@ func _make_solid() -> void:
 			_boxes[key] = solid(box, want[key][1])
 
 
+## The slope you walk up on: its size and where it is. It comes down towards +z from the edge of a floor this high. The solid
+## part of a floor sticks out 3 cm past its boards, and the slope ends a finger higher than that, or your feet would catch on it.
+static func _ramp(edge: float, high: float, steep: float, long: float, thick: float) -> Array:
+	var down := Vector3(0, -sin(steep), cos(steep))
+	var up := Vector3(0, cos(steep), sin(steep))
+	var top := Vector3(0, high + 0.010 + 0.015 * tan(steep), edge - 0.015)
+	return [Vector3(1.24, thick, long), Transform3D(Basis(Vector3.RIGHT, steep), top + down * long * 0.5 - up * thick * 0.5)]
+
+
 ## A solid shape has to be right under the ship. This puts one there.
 func solid(shape: Shape3D, at: Transform3D) -> CollisionShape3D:
 	var c := CollisionShape3D.new()
+	c.set_meta(&"of_a_house", true)
 	c.shape = shape
 	c.transform = deck.transform * at
 	deck.ship.add_child(c)

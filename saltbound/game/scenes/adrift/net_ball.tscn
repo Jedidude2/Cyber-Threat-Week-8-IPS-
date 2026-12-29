@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/flotsam.gd" id="1_xnww2"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="2_fnlfu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/net_ball.obj" id="3_tt6dm"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_caleo"]
+radius = 0.46
+
+[node name="NetBall" type="Area3D" unique_id=881885909]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_xnww2")
+kind = &"net_ball"
+title = "tangled net"
+gives = Dictionary[StringName, Vector2i]({
+&"rope": Vector2i(1, 2),
+&"twine": Vector2i(2, 3)
+})
+wide = 0.42
+
+[node name="NetBall" type="MeshInstance3D" parent="." unique_id=700588543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
+material_override = ExtResource("2_fnlfu")
+mesh = ExtResource("3_tt6dm")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1234554023]
+shape = SubResource("SphereShape3D_caleo")

@@ -55,7 +55,8 @@ func _add(kind: StringName, where: Vector3, dice: RandomNumberGenerator) -> void
 	c.hole = where
 	c.at = where
 	c.yaw = dice.randf() * TAU
-	c.size = dice.randf_range(0.80, 1.20) * (1.15 if kind == &"hermit" else 1.0)
+	c.big = kind != &"hermit" and dice.randf() < 0.3
+	c.size = dice.randf_range(1.45, 1.65) if c.big else dice.randf_range(0.85, 1.10) * (1.15 if kind == &"hermit" else 1.0)
 	c.nerve = dice.randf_range(4.2, 6.4)
 	var pale := dice.randf_range(0.86, 1.06)
 	c.shade = Color(pale, pale * dice.randf_range(0.93, 1.0), pale * dice.randf_range(0.86, 1.0))

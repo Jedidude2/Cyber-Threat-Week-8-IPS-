@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/adrift_bottle.gd" id="1_4jvf0"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="2_el2st"]
+[ext_resource type="ArrayMesh" path="res://assets/models/map_roll.obj" id="3_7a8ba"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="4_bdubr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cork.obj" id="5_ntg38"]
+[ext_resource type="Material" path="res://materials/map_glass.tres" id="6_c64rp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/map_bottle.obj" id="7_u0131"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="8_2oi82"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_7kxtl"]
+size = Vector2(2, 2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ongbt"]
+radius = 0.4
+
+[node name="MapBottle" type="Area3D" unique_id=701485690]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_4jvf0")
+kind = &"map_bottle"
+title = "bottle. There is something in it"
+sits_at = 0.02
+wide = 0.3
+tip = 0.6
+
+[node name="Look" type="Node3D" parent="." unique_id=848634842]
+transform = Transform3D(0.3721105, -1.2977033, 0, 1.2977033, 0.3721105, 0, 0, 0, 1.35, 0.13, -0.02, 0)
+
+[node name="Roll" type="MeshInstance3D" parent="Look" unique_id=1244050570]
+material_override = ExtResource("2_el2st")
+mesh = ExtResource("3_7a8ba")
+
+[node name="Cork" type="MeshInstance3D" parent="Look" unique_id=2092767739]
+material_override = ExtResource("4_bdubr")
+mesh = ExtResource("5_ntg38")
+
+[node name="Glass" type="MeshInstance3D" parent="Look" unique_id=286184742]
+material_override = ExtResource("6_c64rp")
+cast_shadow = 0
+mesh = ExtResource("7_u0131")
+
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=231176931]
+transform = Transform3D(1.5999999, 0, 0, 0, 1.5999999, 0, 0, 0, 1.5999999, -0.1, 0.1, 0)
+material_override = ExtResource("8_2oi82")
+cast_shadow = 0
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+mesh = SubResource("QuadMesh_7kxtl")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1989100706]
+shape = SubResource("SphereShape3D_ongbt")

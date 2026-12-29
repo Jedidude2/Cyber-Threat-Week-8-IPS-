@@ -494,10 +494,12 @@ func the_book() -> void:
 	await seconds(0.4)
 	check("and turn the page", book.tab == 1 and book.at == 0)
 	var page := Control.new()
-	book.add_page("Maps", page)
-	await tap(KEY_SPACE)
-	await seconds(0.4)
-	check("somebody else's page fits in", book.tab == 2 and page.visible and page.size == LogBook.PAGE)
+	book.add_page("Notes", page)
+	for i in 9: # other pages may come first
+		if not page.visible:
+			await tap(KEY_SPACE)
+			await seconds(0.4)
+	check("somebody else's page fits in", book.tab >= 2 and page.visible and page.size == LogBook.PAGE)
 	await tap(KEY_J)
 	await seconds(0.4)
 	check("it closes again", not book.open and not player.controls.in_list)
@@ -531,10 +533,13 @@ func with_a_controller() -> void:
 	await ticks(3)
 	button(JOY_BUTTON_DPAD_LEFT, false)
 	await seconds(0.4)
-	button(JOY_BUTTON_A, true)
-	await ticks(3)
-	button(JOY_BUTTON_A, false)
-	await seconds(0.4)
+	for i in 9: # it opens where it was last closed, so leaf through to the fish
+		button(JOY_BUTTON_A, true)
+		await ticks(3)
+		button(JOY_BUTTON_A, false)
+		await seconds(0.4)
+		if book.tab == 0:
+			break
 	var was := book.at
 	button(JOY_BUTTON_DPAD_DOWN, true)
 	await ticks(3)

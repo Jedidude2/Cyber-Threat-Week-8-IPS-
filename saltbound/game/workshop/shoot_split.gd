@@ -4,9 +4,9 @@ extends SceneTree
 ## side  low    how the screen is shared, for the pictures that come after it          one   the second player leaves
 ## hour=21.5    the time of day                                                       goods=20  fills both pairs of pockets
 ## graphics=2   how good it looks, for all of them. 3 is what everyone gets, 2 is quicker to draw
-## raft  under  menu  menu2  build  craft  land  down  far  offer  unplugged  words  feel  news  bag    each of these is a picture
+## raft  under  menu  menu2  build  craft  land  down  far  offer  unplugged  words  feel  news  bag  meet  bagone  haul    each of these is a picture
 
-const NAMES := ["raft", "under", "menu", "menu2", "build", "craft", "land", "down", "far", "offer", "unplugged", "words", "alone", "feel", "news", "bag"]
+const NAMES := ["raft", "under", "menu", "menu2", "build", "craft", "land", "down", "far", "offer", "unplugged", "words", "alone", "feel", "news", "bag", "meet", "bagone", "haul"]
 
 var _folder := ""
 var _way := "side"
@@ -146,8 +146,8 @@ func _craft() -> void:
 
 
 func _down() -> void:
-	_put(one, Vector3(-0.6, 0, 1.2), -60.0, -35.0)
-	_put(two, Vector3(0.5, 0, 0.7), 20.0, 0.0)
+	_put(one, Vector3(-1.2, 0, 1.25), -52.0, -30.0)
+	_put(two, Vector3(0.7, 0, 0.9), 40.0, 0.0)
 	await _wait(0.6)
 	two.get("needs").call("harm", 500.0, &"cut")
 	await _wait(1.5)
@@ -168,6 +168,32 @@ func _words() -> void:
 	for who: Node in [one, two]:
 		who.call("say", "You passed out and came to on the raft\nWhat you carried is in a bag 12 m away. The gold marker shows where", 9.0)
 	await _wait(0.3)
+
+
+## They look at each other, across the raft.
+func _meet() -> void:
+	_put(one, Vector3(-1.15, 0, 1.15), -90.0, -8.0)
+	_put(two, Vector3(1.15, 0, 1.15), 90.0, -8.0)
+	await _wait(1.0)
+
+
+## One has the bag open, and the other looks on.
+func _bagone() -> void:
+	(one.get("pockets") as Node).call("add_all", {&"timber": 14, &"plastic": 9, &"rope": 22, &"scrap": 5, &"cloth": 4}, true)
+	await _meet()
+	(one.get("hud") as Node).get_node("BagScreen").call("open_at", &"bag")
+	await _wait(0.7)
+
+
+## One is in the water and looks up at the other, who can pull them aboard.
+func _haul() -> void:
+	(one.get("hud") as Node).get_node("BagScreen").call("close")
+	_put(one, Vector3(-0.8, 0, 1.25), 180.0, -34.0)
+	_put(two, Vector3(-0.8, -1.4, 2.8), 0.0, 30.0)
+	await _wait(1.2)
+	_put(one, Vector3(-0.8, 0, 1.25), 180.0, -34.0)
+	two.set("pitch", 0.5)
+	await _wait(0.4)
 
 
 func _news() -> void:

@@ -14,6 +14,8 @@ extends Node3D
 ## How likely each kind is. Bigger is more often. The names are files in scenes/adrift.
 const LUCK: Dictionary[StringName, int] = {
 	&"plank": 30, &"can": 14, &"box": 14, &"rope": 17, &"barrel": 10, &"pallet": 6, &"lifebuoy": 5, &"crate": 4,
+	&"map_bottle": 0, # never by luck. See treasure_hunt.gd
+	&"tyre": 5, &"net_ball": 6, &"drum": 5, &"coconuts": 5, &"cooler": 3, &"glass_float": 3,
 }
 
 const IDLE := 45 ## seconds that something can sit still beside the ship before it sinks
@@ -42,10 +44,11 @@ func _ready() -> void:
 	_until_patch = patch_every * 0.6
 	_begin()
 	ship.moved_far.connect(func() -> void: # the raft is back where it was saved, so what drifted by has to be there too
+		all = all.filter(func(f: Flotsam) -> bool: return is_instance_valid(f))
 		for f in all:
-			if is_instance_valid(f) and not f.is_bag():
+			if f.state == Flotsam.State.ADRIFT and not f.is_bag(): # what lies in a net came along
 				f.queue_free()
-		all = all.filter(func(f: Flotsam) -> bool: return is_instance_valid(f) and f.is_bag())
+		all = all.filter(func(f: Flotsam) -> bool: return not f.is_queued_for_deletion())
 		_begin())
 
 
@@ -129,7 +132,7 @@ func _tidy() -> void:
 ## A new thing, not yet anywhere in particular. No name means pick one by luck.
 func make(kind := &"") -> Flotsam:
 	if kind == &"":
-		var n := randi() % 100
+		var n: int = randi() % LUCK.values().reduce(func(a: int, c: int) -> int: return a + c)
 		for k in LUCK:
 			n -= LUCK[k]
 			if n < 0:

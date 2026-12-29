@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/map_bottle.gd" id="1_cflo2"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="2_8ne6l"]
+[ext_resource type="ArrayMesh" path="res://assets/models/map_roll.obj" id="3_3pdh3"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="4_7yfhc"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cork.obj" id="5_lkbee"]
+[ext_resource type="Material" path="res://materials/map_glass.tres" id="6_20k4s"]
+[ext_resource type="ArrayMesh" path="res://assets/models/map_bottle.obj" id="7_r5sfw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q20gc"]
+size = Vector3(0.09, 0.32, 0.09)
+
+[node name="MapBottle" type="RigidBody3D" unique_id=1421275053]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_cflo2")
+kind = &"map_bottle"
+title = "bottle"
+size = Vector3(0.09, 0.09, 0.3)
+density = 0.5
+slows = 0.0
+swims = true
+precious = true
+
+[node name="Look" type="Node3D" parent="." unique_id=1158827759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+
+[node name="Roll" type="MeshInstance3D" parent="Look" unique_id=548540485]
+material_override = ExtResource("2_8ne6l")
+mesh = ExtResource("3_3pdh3")
+
+[node name="Cork" type="MeshInstance3D" parent="Look" unique_id=1973374474]
+material_override = ExtResource("4_7yfhc")
+mesh = ExtResource("5_lkbee")
+
+[node name="Glass" type="MeshInstance3D" parent="Look" unique_id=272841967]
+material_override = ExtResource("6_20k4s")
+cast_shadow = 0
+mesh = ExtResource("7_r5sfw")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=701288709]
+shape = SubResource("BoxShape3D_q20gc")

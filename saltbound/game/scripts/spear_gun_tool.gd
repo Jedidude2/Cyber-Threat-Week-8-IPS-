@@ -29,6 +29,7 @@ var _loading := false
 func _ready() -> void:
 	super()
 	drives = 2.0
+	held_as = &"spear_gun"
 
 
 func line_start() -> Vector3:

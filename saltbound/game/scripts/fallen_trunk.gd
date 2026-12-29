@@ -279,6 +279,8 @@ func _strike_down() -> void:
 func _land(fast: Vector3) -> void:
 	state = State.SETTLING
 	_clock = 0.0
+	_angle = _lands_at - deg_to_rad(1.0) # never further than the ground, which is a thin sheet that a fast trunk goes through
+	global_transform = _tipped(_angle)
 	_shapes()
 	Trees.of(self).landed(self, fast)
 	collision_layer = 32
@@ -293,6 +295,8 @@ func _land(fast: Vector3) -> void:
 func _settle(delta: float) -> void:
 	_blown = _blown.lerp(Vector3.ZERO, 1.0 - exp(-5.0 * delta))
 	_float()
+	if _tick % 5 == 0:
+		_stay_on_top()
 	_since_thump += delta
 	var jolt := (linear_velocity - _before).length()
 	_before = linear_velocity
@@ -309,6 +313,22 @@ func _settle(delta: float) -> void:
 		_still = _still + delta if linear_velocity.length() < 0.16 and angular_velocity.length() < 0.2 else 0.0
 		if _still > 0.3 or _clock > 7.0:
 			_lie()
+
+
+## The ground is a sheet with nothing under it. If any of the trunk has got through, this puts it back on top.
+func _stay_on_top() -> void:
+	var space := get_world_3d().direct_space_state
+	var lift := 0.0
+	for i in 4:
+		var along := lerpf(low, high, i / 3.0)
+		var at := to_global(line.at(along))
+		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(at + Vector3.UP * 4.0, at, Player.GROUND))
+		if not hit.is_empty():
+			lift = maxf(lift, (hit.position as Vector3).y + line.thick(along) - at.y)
+	if lift > 0.0:
+		global_position += Vector3.UP * (lift + 0.02)
+		linear_velocity = Vector3.ZERO
+		angular_velocity *= 0.3
 
 
 ## Water holds up whatever is in it.
@@ -337,7 +357,7 @@ func _lie() -> void:
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	for b in get_colliding_bodies():
-		if b is Ship:
+		if b is Ship and not b is Plot: # it goes along with a raft, a house stays where it is
 			reparent(b)
 			break
 	collision_layer = 1
@@ -539,7 +559,7 @@ func log_between(from: float, to: float) -> Dictionary:
 	var mid := (from + to) * 0.5
 	var z := global_basis * (line.at(to) - line.at(from)).normalized()
 	var x := Vector3.UP.cross(z)
-	x = x.normalized() if x.length() > 0.05 else global_basis.x
+	x = x.normalized() if x.length() > 0.05 else (global_basis.x - z * global_basis.x.dot(z)).normalized() # it stands on its end
 	return {"at": Transform3D(Basis(x, z.cross(x), z), to_global(line.at(mid))), "thick": line.thick(mid) / FelledLog.THICK, "long": (to - from) / FelledLog.LONG}
 
 

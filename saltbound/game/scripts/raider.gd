@@ -21,6 +21,7 @@ var scared := false
 var body: Node3D
 
 var _at := 0 # the last point he passed
+var _looked_at := -1 # the point he has looked ahead to
 var _fear := 0.0
 var _left := TAKES
 var _until_step := 0.0
@@ -72,6 +73,11 @@ func _walk(step: int, far: float) -> bool:
 		var next := _at + step
 		if next < 0 or next >= way.size():
 			return true
+		if _looked_at != next:
+			_looked_at = next
+			if _is_shut(way[next]) and step > 0: # somebody has shut the door in the meantime
+				doing = Doing.GOING
+				return false
 		var to := way[next] - global_position
 		to.y = 0.0
 		var length := to.length()
@@ -90,6 +96,21 @@ func _walk(step: int, far: float) -> bool:
 		_face(to, 0.18)
 		far = 0.0
 	return false
+
+
+## Is there a wall or a shut door between him and this point? On the way out he opens the door.
+func _is_shut(to: Vector3) -> bool:
+	if on_sand[_at] and on_sand[_looked_at]:
+		return false
+	var up := Vector3.UP * 1.05
+	var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(global_position + up, to + up, 2))
+	if hit.is_empty():
+		return false
+	if doing == Doing.GOING and is_instance_valid(locker) and locker.piece:
+		for part: Frame.Part in locker.piece.deck.frame.parts.values():
+			if part.node is Door and not (part.node as Door).open and (part.node as Door).global_position.distance_to(global_position) < 2.2:
+				(part.node as Door).swing(true, false)
+	return true
 
 
 func _face(to: Vector3, part: float) -> void:

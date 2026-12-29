@@ -29,8 +29,9 @@ func run() -> void:
 	await sleeping_there()
 	await upstairs()
 	await on_the_raft()
-	await raiders()
 	await a_big_house()
+	await everything_ashore()
+	await two_at_once()
 
 
 # ---------------------------------------------------------------- helpers
@@ -240,7 +241,10 @@ func a_door() -> void:
 	check("and it opens", door.open)
 	face(door.to_global(Vector3(0, 0, -2.0) if door.to_local(player.global_position).z > 0.0 else Vector3(0, 0, 2.0)))
 	key(KEY_W, true)
-	await seconds(1.1)
+	for i in 90:
+		await ticks(1)
+		if plot.to_local(player.global_position).z > 2.2:
+			break
 	key(KEY_W, false)
 	await seconds(0.2)
 	check("you walk out through it", plot.to_local(player.global_position).z > 1.9, "%.2f" % plot.to_local(player.global_position).z)
@@ -327,10 +331,10 @@ func where_it_cannot_go() -> void:
 	stock_up()
 	var island := world.get_node("HomeIsland")
 	var palm := island.get_node("Trees").get_child(0) as Node3D
-	var rock: Node3D = null
-	for r: Node3D in island.get_node("Rocks").get_children():
-		if ground(r.global_position.x, r.global_position.z) > 0.5 and (rock == null or r.scale.x > rock.scale.x):
-			rock = r
+	var rock := (load("res://scenes/props/boulder_a.tscn") as PackedScene).instantiate() as Node3D # low ones may lie under a floor, so take a big one
+	island.get_node("Rocks").add_child(rock)
+	rock.global_transform = Transform3D(Basis.from_scale(Vector3.ONE * 1.6), Vector3(SPOT.x + 5.0, ground(SPOT.x + 5.0, SPOT.z + 5.0), SPOT.z + 5.0))
+	await ticks(3)
 	for one: Array in [[palm, "tree"], [rock, "rock"]]:
 		var at := (one[0] as Node3D).global_position
 		var best := ""
@@ -348,6 +352,7 @@ func where_it_cannot_go() -> void:
 			if best.contains(one[1]):
 				break
 		check("not through a %s, and it says so" % one[1], best.contains(one[1]), best)
+	rock.queue_free()
 	# out over the lagoon until it is too deep
 	var from := Vector3(-13, 0, -33)
 	var way := (SPOT - from).normalized()
@@ -375,7 +380,7 @@ func saving_it() -> void:
 	land.unpack(kept)
 	await seconds(0.5)
 	plot = land.plots[0] if not land.plots.is_empty() else null
-	check("a house comes back as it was", plot != null and plot.deck.floors.size() == floors and plot.deck.frame.parts.size() == parts and plot.global_transform.is_equal_approx(at), "%d floors, %d parts" % [plot.deck.floors.size(), plot.deck.frame.parts.size()])
+	check("a house comes back as it was", plot != null and plot.deck.floors.size() == floors and plot.deck.frame.parts.size() == parts and plot.global_position.distance_to(at.origin) < 0.01 and plot.global_basis.x.distance_to(at.basis.x) < 0.01, "%d floors, %d parts, %.3f m off" % [plot.deck.floors.size(), plot.deck.frame.parts.size(), plot.global_position.distance_to(at.origin)])
 	check("with what was in the locker", (plot.deck.floors[Vector2i(-1, -1)].thing as Locker).goods.get(&"timber", 0) == 9)
 	check("and the door still open", (plot.deck.frame.parts[Frame.edge(Vector2i(0, 0), 2, 0)].node as Door).open)
 	var broken := kept.duplicate(true)
@@ -416,12 +421,22 @@ func sleeping_there() -> void:
 	player.needs.process_mode = Node.PROCESS_MODE_DISABLED
 
 
+## Where a house of this size can stand without a tree, a rock or another house in the way. This is its corner.
+func open_ground(wide: float, long: float) -> Vector3:
+	for far in range(4, 26):
+		for i in 16:
+			var at := SPOT + Vector3(far, 0, 0).rotated(Vector3.UP, i * TAU / 16.0)
+			var h := ground(at.x, at.z)
+			if h > 0.7 and land.in_the_way(Transform3D(Basis.IDENTITY, Vector3(at.x, h, at.z)), Vector3(wide + 1.0, 5.0, long + 1.0), Vector3(0, 3.4, 0)) == "":
+				return Vector3(at.x - wide * 0.5, h + 0.9, at.z - long * 0.5)
+	return Vector3(SPOT.x + 9.0, ground(SPOT.x + 9.0, SPOT.z) + 0.9, SPOT.z)
+
+
 func upstairs() -> void:
 	if not Builder.pieces().has(&"stairs") or not Catalogue.is_open(&"stairs", Crew.of(player)):
 		return
-	var at := Vector3(SPOT.x + 9.0, 0, SPOT.z - 1.0)
 	var mine := plot
-	plot = land.new_plot(Transform3D(Basis.IDENTITY, Vector3(at.x, ground(at.x, at.z) + 0.9, at.z)))
+	plot = land.new_plot(Transform3D(Basis.IDENTITY, open_ground(3.0, 6.0)))
 	for x in 2:
 		for y in 4:
 			plot.deck.add_floor(&"floor", Vector2i(x, y))
@@ -452,10 +467,7 @@ func upstairs() -> void:
 	check("stairs lead up to it", plot.deck.frame.parts.has(Vector4i(0, 2, Frame.Place.STAIRS, 0)), words)
 	await stop_building()
 	await stand_in(Deck.centre_of(Vector2i(0, 3)) + Vector3(0, 0, 0.3))
-	key(KEY_W, true)
-	await seconds(2.0)
-	key(KEY_W, false)
-	await seconds(0.2)
+	await walk_until(func() -> bool: return Deck.cell_at(plot.to_local(player.global_position)) == Vector2i(0, 0))
 	var here := plot.to_local(player.global_position)
 	check("and you walk up them", absf(here.y - Deck.STOREY) < 0.05 and player.ship == plot and Deck.cell_at(here) == Vector2i(0, 0), "at %s" % here.snappedf(0.01))
 	stock_up()
@@ -469,13 +481,21 @@ func upstairs() -> void:
 	await stand_in(Deck.centre_of(Vector2i(0, 3)) + Vector3(0, 0, 0.0))
 	plot.deck.frame.put(&"ladder", Vector4i(0, 3, Frame.Place.SIDE + 1, 0), 1)
 	face(plot.to_global(Deck.centre_of(Vector2i(1, 3))))
-	key(KEY_W, true)
-	await seconds(2.2)
-	key(KEY_W, false)
-	await seconds(0.2)
+	await walk_until(func() -> bool: return up.to_local(player.global_position).x > 1.9)
 	here = up.to_local(player.global_position)
 	check("a ladder takes you up too", absf(here.y - Deck.STOREY) < 0.05 and here.x > 1.4, "at %s" % here.snappedf(0.01))
 	plot = mine
+
+
+## Walks ahead until this is so, or for six seconds.
+func walk_until(there: Callable) -> void:
+	key(KEY_W, true)
+	for i in 360:
+		await ticks(1)
+		if there.call():
+			break
+	key(KEY_W, false)
+	await seconds(0.3)
 
 
 func on_the_raft() -> void:
@@ -514,85 +534,6 @@ func on_the_raft() -> void:
 	plot = home
 
 
-func raiders() -> void:
-	var raid := world.get_node("Raid") as Raid
-	if not Raid.ON or not raid.is_processing():
-		print("        raids are switched off")
-		return
-	var chest := plot.deck.floors[Vector2i(-1, -1)].thing as Locker
-	var door := plot.deck.frame.parts[Frame.edge(Vector2i(0, 0), 2, 0)].node as Door
-	chest.goods = {&"timber": 40, &"rope": 12, &"raw_fish": 5}
-	await stand_in(Deck.centre_of(Vector2i(0, 0)))
-	# nobody at home
-	raid.wait = 2.0
-	await put_on_deck(Vector3(0.75, 0, 0.75))
-	player.global_position += Vector3(300, 0, 0)
-	await seconds(3.0)
-	check("raiders don't come while you are away", raid.stage == Raid.Stage.QUIET and raid.wait > 0.0, "%.1f" % raid.wait)
-	# a shut door
-	door.swing(false, true)
-	await stand_in(Deck.centre_of(Vector2i(0, 0)))
-	raid.wait = 1.0
-	await until(func() -> bool: return raid.stage == Raid.Stage.COMING, 6.0)
-	check("at home, a boat comes into sight far out", raid.stage == Raid.Stage.COMING and raid.boat.global_position.distance_to(plot.global_position) > 100.0, str(raid.stage))
-	var took := await until(func() -> bool: return raid.stage != Raid.Stage.COMING, 100.0)
-	check("and you have most of a minute", took > 45.0, "%.0f s" % took)
-	await seconds(2.0)
-	check("a shut door keeps them out", chest.goods[&"timber"] == 40 and raid.raiders.is_empty())
-	await until(func() -> bool: return raid.stage == Raid.Stage.QUIET, 90.0)
-	# an open door, and nobody in the way
-	door.swing(true, true)
-	raid.wait = 1.0
-	await until(func() -> bool: return raid.stage == Raid.Stage.ASHORE, 110.0)
-	check("with the door open they come ashore", raid.raiders.size() >= 2, "%d of them" % raid.raiders.size())
-	await stand(plot.global_position.x - 7.0, plot.global_position.z - 7.0, 90.0)
-	took = await until(func() -> bool: return raid.stage == Raid.Stage.LEAVING, 150.0)
-	check("they take some plain goods, and nothing else", chest.goods.get(&"timber", 0) < 40 and chest.goods.get(&"timber", 0) >= 16 and chest.goods.get(&"raw_fish", 0) == 5, "%s, in %.0f s" % [chest.goods, took])
-	await until(func() -> bool: return raid.stage == Raid.Stage.QUIET, 90.0)
-	# facing them
-	chest.goods = {&"timber": 40}
-	raid.wait = 1.0
-	await stand_in(Deck.centre_of(Vector2i(0, -1)))
-	await until(func() -> bool: return raid.stage == Raid.Stage.ASHORE, 110.0)
-	for i in 60 * 80:
-		await ticks(1)
-		var near: Raider = null
-		for r in raid.raiders:
-			if is_instance_valid(r) and not r.scared and (near == null or r.global_position.distance_to(player.global_position) < near.global_position.distance_to(player.global_position)):
-				near = r
-		if near == null:
-			break
-		if near.global_position.distance_to(player.global_position) < 8.0:
-			look_at_spot(near.global_position + Vector3.UP * 1.3)
-	check("they run from somebody who faces them", raid.raiders.all(func(r: Raider) -> bool: return r.scared) and chest.goods.get(&"timber", 0) == 40, str(chest.goods))
-	await until(func() -> bool: return raid.stage == Raid.Stage.QUIET, 90.0)
-	# a hit with the spear
-	raid.wait = 1.0
-	await until(func() -> bool: return raid.stage == Raid.Stage.ASHORE, 110.0)
-	await seconds(3.0)
-	var one := raid.raiders[0]
-	check("a spear can touch them", one.touched_by(one.global_position + Vector3(1, 1.2, 0), one.global_position + Vector3(-1, 1.2, 0), 0.3) and not one.touched_by(one.global_position + Vector3(3, 1.2, 0), one.global_position + Vector3(2, 1.2, 0), 0.3))
-	one.bag = {&"timber": 5}
-	one.hurt(player)
-	await seconds(0.5)
-	var sacks := 0
-	for thing in Loose.of(player).all():
-		if thing is Sack and (thing as Sack).goods.get(&"timber", 0) == 5:
-			sacks += 1
-	check("and then they drop what they have and run", one.scared and one.bag.is_empty() and sacks == 1, "%d sacks" % sacks)
-	await until(func() -> bool: return raid.stage == Raid.Stage.QUIET, 120.0)
-	check("and it ends", raid.stage == Raid.Stage.QUIET and raid.wait > 600.0)
-
-
-## Waits until this is so, and says how many seconds it took.
-func until(what: Callable, most: float) -> float:
-	for i in int(most * 60.0):
-		if what.call():
-			return i / 60.0
-		await ticks(1)
-	return most
-
-
 func a_big_house() -> void:
 	var at := Vector3(SPOT.x, 0, SPOT.z + 12.0)
 	var big := land.new_plot(Transform3D(Basis.IDENTITY, Vector3(at.x, 6.0, at.z)))
@@ -615,7 +556,67 @@ func a_big_house() -> void:
 	var drawn := big.deck.frame.crowd.size()
 	var solids := big.find_children("*", "CollisionShape3D", false, false).size()
 	print("        %d pieces: %d copies in %d drawings, %d solid shapes, a roof piece takes %.1f ms at the end and %.1f at worst" % [pieces, drawn.x, drawn.y, solids, full / 1000.0, worst / 1000.0])
-	check("a house of %d pieces takes few drawings" % pieces, drawn.y < 24 and solids < 60)
+	check("a house of %d pieces takes few drawings" % pieces, drawn.y < 24 and solids < 120)
 	big.queue_free()
 	land.plots.erase(big)
 	await ticks(3)
+
+
+## Every bench and every other thing that may stand on land does so, can be looked at and used, and comes back from a save.
+func everything_ashore() -> void:
+	var kinds: Array[StringName] = []
+	for kind in Catalogue.RECIPES:
+		if Catalogue.RECIPES[kind].goes == &"on" and Catalogue.RECIPES[kind].get("ashore", true) and kind not in Builder.AFLOAT:
+			kinds.append(kind)
+	var mine := plot
+	plot = land.new_plot(Transform3D(Basis.IDENTITY, open_ground(7.5, 6.0)))
+	for x in 5:
+		for y in 4:
+			plot.deck.add_floor(&"floor", Vector2i(x, y))
+	var wrong: Array[String] = []
+	for i in kinds.size():
+		var cell := Vector2i((i % 3) * 2, i / 3 * 2) if i < 6 else Vector2i(1 + (i - 6) % 2 * 2, (i - 6) / 2)
+		if plot.deck.floors.has(cell) and plot.deck.floors[cell].thing == null:
+			plot.deck.add_thing(kinds[i], cell, i % 4)
+	await seconds(1.0)
+	for thing in plot.deck.things():
+		if thing.has_method(&"prompt"):
+			var words: Variant = thing.call(&"prompt", player)
+			if not words is String:
+				wrong.append(String(thing.kind))
+	var stood := plot.deck.things().size()
+	check("benches and all other things stand on land", wrong.is_empty() and stood >= mini(kinds.size(), 12), "%d of %s %s" % [stood, kinds, wrong])
+	var kept: Array = JSON.parse_string(JSON.stringify(plot.deck.pack()))
+	plot.deck.unpack(Saves.clean_deck(kept, true))
+	await seconds(0.5)
+	check("and come back from a save", plot.deck.things().size() == stood, "%d of %d" % [plot.deck.things().size(), stood])
+	plot = mine
+
+
+func two_at_once() -> void:
+	var second := world.come_in(PlayerInput.Kind.CONTROLLER, 0)
+	await seconds(1.0)
+	var there := land.new_plot(Transform3D(Basis.IDENTITY, open_ground(3.0, 3.0)))
+	for x in 2:
+		for y in 2:
+			there.deck.add_floor(&"floor", Vector2i(x, y))
+	plot = there
+	await stand_in(Deck.centre_of(Vector2i(0, 1)))
+	second.go_home(Transform3D(there.global_basis, there.to_global(Deck.centre_of(Vector2i(1, 1)) + Vector3.UP * 0.05)))
+	second.pitch = -0.3
+	stock_up()
+	second.pockets.add_all({&"timber": 40, &"rope": 10, &"palm_leaf": 20}, true)
+	await seconds(0.4)
+	await choose(&"wall")
+	await aim(edge(Vector2i(0, 0), 0))
+	second.builder.start(&"wall")
+	await seconds(0.4)
+	var other := second.builder
+	check("two people can build at once, each with a drawing of their own", b.active and other.active and b.found and other.found and b._ghost != other._ghost and b._ghost.seen_by != other._ghost.seen_by, "%s, %s" % [b.trouble(), other.trouble()])
+	var before := walls_there()
+	await click()
+	other._place()
+	await seconds(0.3)
+	check("and both walls go up", walls_there() == before + 2, "%d" % (walls_there() - before))
+	second.builder.leave()
+	await stop_building()

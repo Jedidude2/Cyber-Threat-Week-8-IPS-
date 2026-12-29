@@ -169,6 +169,8 @@ def plan():
             put("weed_line", x, z, -math.degrees(math.atan2(HOME[1], HOME[0])) + 90 - d + rng.uniform(-14, 14), rng.uniform(0.75, 1.25), 0.0, 1.0)
     hummock = [on_spine(-17, 1.0), on_spine(-13, 1.6), on_spine(-21, -0.4)]
     scatter("spinifex", 15, 0.8, 2.0, 0.55, (0.7, 1.2), near=hummock, follow=0.4)
+    scatter("sea_lettuce", 5, 0.75, 2.0, 1.1, (0.55, 0.95), near=hummock, follow=0.4, sink=0.04)
+    scatter("sea_lettuce", 8, 0.62, 2.0, 1.0, (0.40, 0.70), near=[on_spine(24, 0.5), on_spine(50, 0.0)], follow=0.4, sink=0.04)
     for d, o, yaw in ((-26, 1.0, 0), (-8, 2.4, 80), (31, 0.4, 200)):
         put("vine", *on_spine(d, o), yaw, 1.0, 0.0, 1.0)
     spots = {"TreasureSpot1": on_spine(-19, 2.6), "TreasureSpot2": on_spine(50, 0.4)}

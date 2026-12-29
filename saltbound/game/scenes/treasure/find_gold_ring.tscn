@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/small_find.gd" id="1_spyed"]
+[ext_resource type="Material" path="res://materials/gold.tres" id="2_oogud"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gold_ring.obj" id="3_thlww"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="4_m4esd"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ring_stone.obj" id="5_0vvby"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="6_gmcq7"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_ctb2m"]
+size = Vector2(2, 2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uao5e"]
+radius = 0.2
+
+[node name="GoldRing" type="Area3D" unique_id=468683953]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_spyed")
+kind = &"gold_ring"
+
+[node name="Look" type="Node3D" parent="." unique_id=294799892]
+
+[node name="GoldRing" type="MeshInstance3D" parent="Look" unique_id=1391952517]
+transform = Transform3D(1.35, 0, 0, 0, 1.2685851, -0.46172717, 0, 0.46172717, 1.2685851, 0, 0.004, 0)
+material_override = ExtResource("2_oogud")
+mesh = ExtResource("3_thlww")
+
+[node name="RingStone" type="MeshInstance3D" parent="Look" unique_id=85893495]
+transform = Transform3D(1.35, 0, 0, 0, 1.2685851, -0.46172717, 0, 0.46172717, 1.2685851, 0, 0.004, 0)
+material_override = ExtResource("4_m4esd")
+mesh = ExtResource("5_0vvby")
+
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=783618634]
+transform = Transform3D(0.79999995, 0, 0, 0, 0.79999995, 0, 0, 0, 0.79999995, 0, 0.05, 0)
+material_override = ExtResource("6_gmcq7")
+cast_shadow = 0
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+mesh = SubResource("QuadMesh_ctb2m")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1058832170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("SphereShape3D_uao5e")

@@ -5,7 +5,7 @@ extends Node
 ## Any short sound in assets/audio can be played by its name, and a name with no file is simply silent.
 
 const VOICES := 14 ## how many can sound at once
-const STEP := {&"wood": -14.0, &"sand": -14.0, &"grass": -15.0, &"water": -15.0} ## decibels, at a walk
+const STEP := {&"wood": -14.0, &"sand": -14.0, &"grass": -15.0, &"water": -15.0, &"metal": -14.0} ## decibels, at a walk
 
 @onready var player: Player = get_parent()
 
@@ -61,7 +61,7 @@ func _on_stepped(ground: StringName, louder := 0.0) -> void:
 	_left_foot = not _left_foot
 	var speed := Vector2(player.velocity.x, player.velocity.z).length()
 	var loud: float = STEP[ground] + clampf((speed - player.walk_speed) * 1.4, -7.0, 3.5) + louder
-	play("step_" + ground, loud + randf_range(-1.5, 0.5) - (1.0 if _left_foot else 0.0), 0.05, 0.96 if _left_foot else 1.02)
+	play("metal_step" if ground == &"metal" else "step_" + ground, loud + randf_range(-1.5, 0.5) - (1.0 if _left_foot else 0.0), 0.05, 0.96 if _left_foot else 1.02)
 
 
 func _on_landed(speed: float) -> void:
@@ -70,4 +70,4 @@ func _on_landed(speed: float) -> void:
 	if ground == &"water":
 		play("splash_small", loud)
 	else:
-		play("land_wood" if ground == &"wood" else "land_sand", loud)
+		play("land_wood" if ground in [&"wood", &"metal"] else "land_sand", loud)

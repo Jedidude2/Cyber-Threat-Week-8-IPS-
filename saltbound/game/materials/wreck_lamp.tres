@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/wreck_lamp.gdshader" id="1_ekt2y"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ekt2y")
+shader_parameter/power = 0.0
+shader_parameter/lamp_colour = Color(1, 0.72, 0.36, 1)

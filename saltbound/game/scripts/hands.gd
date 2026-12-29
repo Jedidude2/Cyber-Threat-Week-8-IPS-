@@ -10,7 +10,7 @@ extends Node3D
 ## -z, and goes through the middle of the fist, so put the model of the tool where its grip is at 0, 0, 0. The arms
 ## (arm.gd) take hold there by themselves. Fists go round the handle whichever way suits the elbow, so only the middle and
 ## the way of the handle matter in pose(). The grips are:
-##   hold    a fist round 3.5 cm         thick  round 7 cm            fist   round a rope, 2.5 cm
+##   hold    a fist round 3.5 cm         thick  round 7 cm            fist   round a rope, 2.5 cm, or tight round a handle
 ##   pinch   finger and thumb, the thing runs along z                 rest   relaxed, fingers along -z, palm in
 ##   open    flat, fingers along -z, palm in, 0 is the palm           cradle palm up, fingers along -z, 0 is on the palm
 ##   none    out of the picture
@@ -18,7 +18,7 @@ extends Node3D
 
 signal swapped(tool: StringName)
 
-const ORDER: Array[StringName] = [&"hook", &"spear", &"axe", &"rod", &"spade", &"paddle", &"spear_gun"] ## every tool there is
+const ORDER: Array[StringName] = [&"hook", &"spear", &"axe", &"rod", &"spade", &"paddle", &"spear_gun", &"map"] ## every tool there is
 const AWAY := Transform3D(Basis.IDENTITY, Vector3(-0.3, -0.9, -0.4)) ## out of sight
 
 ## One stroke of the right hand: where it is, the way the fingers point, and the way the palm faces. The first half pulls

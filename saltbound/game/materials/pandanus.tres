@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/foliage.gdshader" id="1_0rhpk"]
+[ext_resource type="Texture2D" path="res://assets/textures/leaf.png" id="2_fosuh"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0rhpk")
+shader_parameter/picture = ExtResource("2_fosuh")
+shader_parameter/drawn_leaf = true
+shader_parameter/fresh = Color(0.33, 0.5, 0.22, 1)
+shader_parameter/dry = Color(0.68, 0.52, 0.28, 1)
+shader_parameter/cut = 0.5
+shader_parameter/sway = 0.1
+shader_parameter/sway_speed = 1.4
+shader_parameter/glow_through = 0.45
+shader_parameter/sway_from_height = false

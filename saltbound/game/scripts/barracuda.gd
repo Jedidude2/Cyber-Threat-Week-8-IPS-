@@ -119,9 +119,8 @@ func _hang(delta: float, d: Dictionary) -> void:
 	var side := Vector3(off.x, 0.0, off.z).normalized()
 	if side == Vector3.ZERO:
 		side = Vector3.RIGHT
-	side = side.rotated(Vector3.UP, 0.25 * _way)
 	var ring := lerpf(6.0, 3.4, clampf(_here / 12.0, 0.0, 1.0))
-	var spot := chest + side * ring + Vector3.UP * 0.15
+	var spot := chest + side * ring + Vector3.UP * 0.15 # when that has moved far enough it glides after it, and hangs again
 	var far := _at.distance_to(spot)
 	fish.gape = 0.22 + 0.12 * sin(_here * 1.3) # the grin
 	if far > 1.6 or (_speed > 0.4 and far > 0.5):

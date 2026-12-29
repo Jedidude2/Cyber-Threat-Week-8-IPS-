@@ -877,7 +877,8 @@ func _place() -> void:
 		_refuse(short_words(missing), missing)
 		return
 	player.pockets.pay(price())
-	if starting:
+	var begins := starting # standing on a new building makes us forget
+	if begins:
 		_stand_on(Land.of(player).new_plot(site * Transform3D(Basis.IDENTITY, -Deck.centre_of(Vector2i.ZERO))))
 		cell = Vector2i.ZERO
 	var ship := _ship
@@ -886,7 +887,6 @@ func _place() -> void:
 	var into := slot
 	var up := storey
 	var way := turn
-	var begins := starting
 	var where := ship.to_global(Deck.centre_of(at, up))
 	var mended := mending
 	var knock := &"build" # what each blow of the hammer sounds like
@@ -1178,7 +1178,8 @@ func _process(delta: float) -> void:
 	_ghost.visible = found or refused_here != ""
 	if _ghost.visible:
 		var to := _drawn_at()
-		_ghost.draw(shown(), _ship.deck.open_sides(cell) if _ship else [])
+		var open: Array[Vector2i] = []
+		_ghost.draw(shown(), _ship.deck.open_sides(cell) if _ship else open)
 		_ghost.colour(trouble() == "" and player.pockets.can_pay(price()))
 		to.origin.y += 0.02 + 0.015 * sin(Time.get_ticks_msec() * 0.005)
 		var jump := not was_shown or _ghost.position.distance_to(to.origin) > Deck.CELL * 2.5

@@ -13,6 +13,7 @@ var in_arms: LiveFish = null ## the one in both your hands
 var power := 0.0 ## how far the band is drawn, for the ring round the dot
 var strain := 0.0 ## and how close the point is to tearing out
 var drives := 1.0 ## how hard it hits, next to a pole spear
+var held_as := &"spear" ## its name in Hands
 
 var _pull := false # hauling
 var _pulls := 0.0
@@ -190,6 +191,7 @@ func _take_it() -> void:
 	add_child(in_arms)
 	in_arms.held(player)
 	in_arms.transform = _across()
+	_both_hands(true)
 	_arms_for = 0.0
 	if alive:
 		Feel.play(player, &"flop")
@@ -213,11 +215,17 @@ func _across() -> Transform3D:
 	return Transform3D(Basis.from_euler(Vector3(0.0, deg_to_rad(78.0), deg_to_rad(6.0))), Vector3(0.02, -0.17 - long * 0.05, -0.36 - long * 0.30))
 
 
+## Holding up a fish takes both hands, so what you hunt with is out of sight for as long.
+func _both_hands(full: bool) -> void:
+	(get(&"in_hand") as Node3D).visible = not full and (get_parent() as Hands).shows(held_as)
+
+
 func _hang_it() -> void:
 	var one := in_arms
 	in_arms = null
 	if one == null:
 		return
+	_both_hands(false)
 	FishString.of(player).hang(one.kind, one.kilos)
 	one.queue_free()
 

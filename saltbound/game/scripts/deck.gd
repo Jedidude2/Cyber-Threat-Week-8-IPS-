@@ -382,7 +382,9 @@ func unpack(pieces: Array) -> void:
 	frame.clear()
 	for p: FloorPiece in floors.values() + upper.values():
 		for thing in p.things():
+			thing.set_meta(&"put_away", true) # it comes back from the save, so nothing falls out of it
 			take_out(thing)
+	for p: FloorPiece in floors.values() + upper.values(): # only now, because everybody hears about each thing that goes
 		p.free()
 	floors.clear()
 	upper.clear()

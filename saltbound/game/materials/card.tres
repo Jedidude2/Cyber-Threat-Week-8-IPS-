@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/card.gdshader" id="1_e6ww0"]
+[ext_resource type="Texture2D" path="res://assets/icons/raw_fish.png" id="2_v1i87"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_e6ww0")
+shader_parameter/icon = ExtResource("2_v1i87")
+shader_parameter/paper = Color(0.9, 0.82, 0.64, 1)
+shader_parameter/known = 1.0
+shader_parameter/at = Vector2(0.5, 0.4)
+shader_parameter/big = 0.86
+shader_parameter/shape = 1.12

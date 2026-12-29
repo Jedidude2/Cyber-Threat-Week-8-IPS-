@@ -1,11 +1,10 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://shaders/clear.gdshader" id="1_uva8n"]
+[ext_resource type="Shader" path="res://shaders/pane.gdshader" id="1_uva8n"]
 
 [resource]
-render_priority = 0
+render_priority = 3
 shader = ExtResource("1_uva8n")
-shader_parameter/tint = Color(0.78, 0.92, 0.95, 1)
-shader_parameter/cover = 0.2
-shader_parameter/line = 0.6
-shader_parameter/drops = 0.22
+shader_parameter/tint = Color(0.86, 0.96, 0.96, 1)
+shader_parameter/cover = 0.05
+shader_parameter/streaks = 0.26

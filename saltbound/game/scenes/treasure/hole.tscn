@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hole.gd" id="1_egt52"]
+[ext_resource type="Material" path="res://materials/hole.tres" id="2_miu5c"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/hole_sheet.res" id="3_3de15"]
+[ext_resource type="Material" path="res://materials/bright_sand.tres" id="4_5fxo3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sand_lip.obj" id="5_kr1u5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sand_heap.obj" id="6_qcl0a"]
+
+[node name="Hole" type="Node3D" unique_id=748416836]
+script = ExtResource("1_egt52")
+
+[node name="Sheet" type="MeshInstance3D" parent="." unique_id=110872044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+material_override = ExtResource("2_miu5c")
+cast_shadow = 0
+mesh = ExtResource("3_3de15")
+
+[node name="Lip" type="MeshInstance3D" parent="." unique_id=1547503471]
+material_override = ExtResource("4_5fxo3")
+mesh = ExtResource("5_kr1u5")
+
+[node name="Heap" type="MeshInstance3D" parent="." unique_id=2121557340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, -0.01, -0.12)
+material_override = ExtResource("4_5fxo3")
+mesh = ExtResource("6_qcl0a")

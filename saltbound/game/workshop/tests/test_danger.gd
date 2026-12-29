@@ -265,7 +265,8 @@ func shark_remembers() -> void:
 			stay_at(spot)
 			look_at_spot(shark.global_position)
 			await get_tree().physics_frame
-			if is_instance_valid(Wits.of(player).get("_far")) and get_tree().get_nodes_in_group(&"bait").is_empty():
+			var off := shark.global_position.distance_to(player.global_position) # with its nose right there, E pushes it away instead
+			if (off > 5.0 or all.is_friend()) and is_instance_valid(Wits.of(player).get("_far")) and get_tree().get_nodes_in_group(&"bait").is_empty():
 				break
 		var before: int = meals[0]
 		if i == 2: # this one off the string, let go in the water

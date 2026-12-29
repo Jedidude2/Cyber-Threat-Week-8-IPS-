@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/wreck_pane.gdshader" id="1_jm2al"]
+[ext_resource type="Texture2D" path="res://assets/textures/wreck_growth.webp" id="2_aotbt"]
+[ext_resource type="Texture2D" path="res://assets/textures/sea.png" id="3_mdnbg"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_jm2al")
+shader_parameter/strokes = ExtResource("3_mdnbg")
+shader_parameter/growth = ExtResource("2_aotbt")
+shader_parameter/lamp_colour = Color(1, 0.72, 0.36, 1)
+shader_parameter/lamp_strength = 1.0
+shader_parameter/power = 0.0
+shader_parameter/opened = 0.0
+shader_parameter/darkest = 0.045
+shader_parameter/murk_depth = 0.055

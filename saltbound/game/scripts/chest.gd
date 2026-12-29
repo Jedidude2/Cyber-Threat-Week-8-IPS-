@@ -141,3 +141,33 @@ func unpack(d: Dictionary) -> void:
 	goods = Saves.clean_goods(Saves.part(d, "goods"), 60)
 	if is_node_ready():
 		_show()
+
+
+# ---------------------------------------------------------------- out of the ground
+
+## Comes up out of a hole: a heave, a wait, and another heave. Then it tips over the edge and lies beside it.
+func rise(from: Vector3, to: Vector3, hole: Node3D) -> void:
+	var turned := global_basis
+	lie_here(Transform3D(turned, from))
+	_until_look = 1000.0 # nothing is under it on the way up, and that is fine
+	collision_layer = 0
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	var beside := hole.global_position - hole.global_basis.z * 0.80
+	var t := create_tween()
+	t.tween_interval(0.55)
+	t.tween_callback(func() -> void: WorldSounds.play_at(&"dig", from, -10.0, 0.8))
+	t.tween_method(func(k: float) -> void:
+		global_transform = Transform3D(turned * Basis(Vector3.BACK, sin(k * 9.0) * 0.07), from.lerp(to, 0.55 * k)), 0.0, 1.0, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_interval(0.16)
+	t.tween_method(func(k: float) -> void:
+		global_transform = Transform3D(turned * Basis(Vector3.BACK, sin(k * 7.0) * 0.08), from.lerp(to, 0.55 + 0.45 * k)), 0.0, 1.0, 0.42).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_callback(func() -> void:
+		if hole is Hole:
+			(hole as Hole).take_lid())
+	t.tween_method(func(k: float) -> void:
+		global_transform = Transform3D(turned, to.lerp(beside + Vector3.UP * 0.30, k) + Vector3.UP * sin(k * PI) * 0.12), 0.0, 1.0, 0.36)
+	t.tween_callback(func() -> void:
+		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_INHERIT
+		resting = false
+		let_go(global_transform, Vector3.ZERO)
+		WorldSounds.play_at(&"knock", global_position, -9.0, 0.7))

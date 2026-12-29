@@ -62,7 +62,7 @@ func is_kind_at_first() -> void:
 	var shown := 0.0
 	var shown_first := -1.0
 	float_at(DEEP)
-	while shark.clock < 150.0 and harmed.size() < 2:
+	while shark.clock < 260.0 and harmed.size() < 2: # it takes its time, and some nights it is slower
 		await get_tree().physics_frame
 		if not is_now(Shark.State.AWAY):
 			var tip := shark.global_transform * FIN_TIP

@@ -316,7 +316,9 @@ func _sell(one: Dictionary, n: int) -> void:
 			if thing:
 				thing.queue_free()
 		&"live", &"dead":
-			(one.take as Callable).call()
+			var got: Dictionary = one.take.call()
+			if got.is_empty(): # somebody else was quicker
+				return
 			var usual := (Species.ALL[one.kind].kilos as Vector3).y
 			if one.sort == &"live":
 				_remark(&"live_fish")

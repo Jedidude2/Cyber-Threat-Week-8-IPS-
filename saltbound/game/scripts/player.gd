@@ -547,6 +547,9 @@ func _find_ledge(lowest: float, highest: float, wet := false) -> Dictionary:
 	var space := get_world_3d().direct_space_state
 	var ahead := _facing() * Vector3.FORWARD
 	var over_head := Vector3(global_position.x, highest + 0.12, global_position.z)
+	# nobody climbs up through a ceiling
+	if not space.intersect_ray(PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.7, over_head, collision_mask, [get_rid()])).is_empty():
+		return {}
 	var flattest := cos(floor_max_angle) + 0.01 if wet else 0.72
 	for distance: float in ([0.42, 0.58, 0.76, 0.96, 1.18] if wet else [0.42, 0.58, 0.76]):
 		var top := over_head + ahead * distance
@@ -682,6 +685,8 @@ func ground() -> StringName:
 		return &"wood"
 	if depth > 0.05:
 		return &"water"
+	if global_position.distance_to(Vector3(150.0, 0.0, -78.0)) < 50.0: # nothing but the freighter stands out of the sea there
+		return &"metal"
 	return &"grass" if depth < -1.75 else &"sand"
 
 

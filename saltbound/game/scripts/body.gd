@@ -114,7 +114,7 @@ func dress(worn: Dictionary) -> void:
 		legs = &"shorts"
 	var show := {
 		"SkinHead": true, "SkinTorso": bare, "SkinArm": bare, "SkinFore": not suit, "SkinFingers": hand != &"mesh_gloves", "SkinPalm": hand not in [&"work_gloves", &"mesh_gloves"],
-		"SkinThigh": false, "SkinShin": legs == &"shorts" and not suit, "SkinFoot": feet == &"", "SkinHips": false, "singlet": bare, "legs_top": not suit,
+		"SkinThigh": legs == &"shorts" and not suit, "SkinShin": legs == &"shorts" and not suit, "SkinFoot": feet == &"", "SkinHips": false, "singlet": bare, "legs_top": not suit,
 		"Hair": hat == &"", "HairLow": hat != &"welding_helmet", "Beard": hat != &"welding_helmet", "Tail": true,
 	}
 	var worn_now: Array[String] = [String(top), String(feet), String(hand), String(hat), String(worn.get(&"face", &"")), String(worn.get(&"back", &""))]

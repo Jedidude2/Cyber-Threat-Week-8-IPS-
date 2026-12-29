@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/flotsam.gd" id="1_3ep5j"]
+[ext_resource type="Material" path="res://materials/barrel_steel.tres" id="2_cuwvv"]
+[ext_resource type="ArrayMesh" path="res://assets/models/barrel_steel.obj" id="3_kytjx"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0ly8w"]
+
+[node name="Drum" type="Area3D" unique_id=62727161]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_3ep5j")
+kind = &"drum"
+title = "steel drum"
+gives = Dictionary[StringName, Vector2i]({
+&"scrap": Vector2i(2, 3)
+})
+extras = Vector2i(0, 1)
+scrap_luck = 0.5
+wide = 0.46
+
+[node name="BarrelSteel" type="MeshInstance3D" parent="." unique_id=2039920430]
+transform = Transform3D(0.052335974, -0.9986295, 0, 0.9986295, 0.052335974, 0, 0, 0, 1, 0.44, -0.04, 0)
+material_override = ExtResource("2_cuwvv")
+mesh = ExtResource("3_kytjx")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=464987410]
+shape = SubResource("SphereShape3D_0ly8w")

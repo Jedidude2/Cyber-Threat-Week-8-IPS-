@@ -45,7 +45,7 @@ void fragment() {
 	// the birds' own whitewash, run down from every ledge
 	float steep = smoothstep(0.85, 0.50, n.y); // it only runs down where it is steep, and the sea washes the low parts clean
 	float mess = COLOR.r * 1.15 + mix(blot * 0.75 + fine * 0.10, streak * 1.25 + fine * 0.55, steep) + (light - 0.11) * 1.1
-			- 0.40 * (1.0 - steep * 0.7) * smoothstep(2.6, 1.0, spot.y);
+			- 0.60 * smoothstep(2.5, 1.1, spot.y);
 	float rim = clamp(fwidth(mess), 0.02, 0.3);
 	float is_white = smoothstep(0.42 - rim, 0.42 + rim, mess);
 	c *= 1.0 - 0.5 * (1.0 - smoothstep(0.0, rim * 1.6 + 0.02, abs(mess - 0.42)));

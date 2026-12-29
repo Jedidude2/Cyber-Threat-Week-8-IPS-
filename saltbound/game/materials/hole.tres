@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/hole.gdshader" id="1_eevi4"]
+[ext_resource type="Texture2D" path="res://assets/textures/sand.webp" id="2_rqyqx"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood.webp" id="3_reqow"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_eevi4")
+shader_parameter/sand = ExtResource("2_rqyqx")
+shader_parameter/wood = ExtResource("3_reqow")
+shader_parameter/wide = 0.44
+shader_parameter/deep = 0.6
+shader_parameter/lid = 0.0

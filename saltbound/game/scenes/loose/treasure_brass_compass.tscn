@@ -7,12 +7,12 @@
 [ext_resource type="Material" path="res://materials/glint.tres" id="5_pgocn"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hv8a0"]
-size = Vector3(0.102513, 0.108369, 0.180235)
+size = Vector3(0.101627, 0.108385, 0.180255)
 
 [sub_resource type="QuadMesh" id="QuadMesh_48nng"]
 size = Vector2(2, 2)
 
-[node name="BrassCompass" type="RigidBody3D" unique_id=1576030956]
+[node name="BrassCompass" type="RigidBody3D" unique_id=105917554]
 freeze_mode = 1
 continuous_cd = true
 contact_monitor = true
@@ -24,28 +24,28 @@ face = Vector3(38, -10, 0)
 close = Vector3(0, -0.055, -0.27)
 under = 0.055
 kind = &"treasure_brass_compass"
-size = Vector3(0.102513, 0.108369, 0.180235)
+size = Vector3(0.101627, 0.108385, 0.180255)
 density = 4.0
 slows = 0.08
 swims = true
 precious = true
 
-[node name="Look" type="Node3D" parent="." unique_id=774335107]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0037215017, -0.0542165, 0.011588499)
+[node name="Look" type="Node3D" parent="." unique_id=756438634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0037385002, -0.0541685, 0.0115785)
 
-[node name="Case" type="MeshInstance3D" parent="Look" unique_id=1190523413]
+[node name="Case" type="MeshInstance3D" parent="Look" unique_id=307974659]
 material_override = ExtResource("2_pawls")
 mesh = ExtResource("3_g3npb")
 
-[node name="Needle" type="MeshInstance3D" parent="Look" unique_id=944671455]
+[node name="Needle" type="MeshInstance3D" parent="Look" unique_id=1490546608]
 material_override = ExtResource("2_pawls")
 mesh = ExtResource("4_adehk")
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=1250873950]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1561196644]
 shape = SubResource("BoxShape3D_hv8a0")
 
-[node name="Glint" type="MeshInstance3D" parent="." unique_id=1898993980]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0.03467808, 0)
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=957687450]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0.034683198, 0)
 material_override = ExtResource("5_pgocn")
 cast_shadow = 0
 custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)

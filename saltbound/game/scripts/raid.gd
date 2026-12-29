@@ -24,6 +24,11 @@ const LOOKS: Array[Dictionary] = [
 	{"body": &"b", "skin": Color(0.62, 0.42, 0.30), "hair": Color(0.55, 0.30, 0.14), "shirt": Color(0.20, 0.22, 0.24), "leather": Color(0.36, 0.25, 0.16), "trousers": Color(0.30, 0.25, 0.18)},
 	{"body": &"a", "skin": Color(0.90, 0.68, 0.54), "hair": Color(0.62, 0.60, 0.56), "shirt": Color(0.34, 0.34, 0.20), "leather": Color(0.20, 0.17, 0.15), "trousers": Color(0.16, 0.20, 0.22)},
 ]
+const WORN: Array[Dictionary] = [
+	{&"body": &"tyre_vest", &"legs": &"work_trousers", &"feet": &"boots", &"head": &"cap"},
+	{&"body": &"work_shirt", &"legs": &"work_trousers", &"feet": &"boots", &"hands": &"work_gloves"},
+	{&"body": &"", &"legs": &"tyre_guards", &"feet": &"boots", &"head": &"welding_helmet"},
+]
 
 var stage := Stage.QUIET
 var wait := FIRST ## seconds left, counted only while somebody is at home and there is something to take
@@ -56,6 +61,8 @@ func _process(delta: float) -> void:
 			if _until_look > 0.0 or _busy:
 				return
 			_until_look = 1.0
+			if Visits.of(self) and Visits.of(self).on_the_way: # one boat at a time
+				return
 			if _somebody_within(HOME) and _worth() >= WORTH:
 				wait -= 1.0
 				if wait <= 0.0:
@@ -73,7 +80,7 @@ func _process(delta: float) -> void:
 			if not _somebody_within(AWAY): # not while you are all away, so what they hold goes back
 				_put_back()
 				_leave()
-			elif raiders.all(func(r: Raider) -> bool: return r.doing == Raider.Doing.GONE):
+			elif (_seen > 6.0 or not raiders.is_empty()) and raiders.all(func(r: Raider) -> bool: return r.doing == Raider.Doing.GONE):
 				for r in raiders:
 					for kind in r.bag:
 						taken[kind] = taken.get(kind, 0) + r.bag[kind]
@@ -218,6 +225,7 @@ func _crew() -> int:
 func _dress(body: Node, i: int) -> void:
 	if body.has_method(&"wear"):
 		body.call(&"wear", LOOKS[i % LOOKS.size()])
+		body.call(&"dress", WORN[i % WORN.size()])
 
 
 ## Sets the boat on the water at its place along the way.

@@ -1,20 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://materials/shop_body_gear.tres" id="1_k8m7s"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_vest.res" id="2_x20m8"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_vest_r.res" id="3_rt7kj"]
-[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_vest_l.res" id="4_lq7yo"]
+[ext_resource type="Material" path="res://materials/shop_body_gear.tres" id="1_2offx"]
+[ext_resource type="ArrayMesh" path="res://scenes/people/body_a_tyre_vest.res" id="2_f6pud"]
 
-[node name="TyreVest" type="Node3D" unique_id=1925583488]
+[node name="TyreVest" type="Node3D" unique_id=2041330379]
 
-[node name="tyre_vest" type="MeshInstance3D" parent="." unique_id=501584929]
-material_override = ExtResource("1_k8m7s")
-mesh = ExtResource("2_x20m8")
-
-[node name="tyre_vest_R" type="MeshInstance3D" parent="." unique_id=840231270]
-material_override = ExtResource("1_k8m7s")
-mesh = ExtResource("3_rt7kj")
-
-[node name="tyre_vest_L" type="MeshInstance3D" parent="." unique_id=1968849368]
-material_override = ExtResource("1_k8m7s")
-mesh = ExtResource("4_lq7yo")
+[node name="tyre_vest" type="MeshInstance3D" parent="." unique_id=873655063]
+material_override = ExtResource("1_2offx")
+mesh = ExtResource("2_f6pud")

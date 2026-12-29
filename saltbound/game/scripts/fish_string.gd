@@ -9,7 +9,7 @@ extends Node3D
 ##   crouch and interact, held together, drops the last one, and so does  drop_one()  from the bag
 
 const APART := 0.30 ## metres of string between two fish
-const BELT := Vector3(-0.24, -0.62, 0.10) ## the knot, measured from the eyes, with the head level
+const BELT := Vector3(-0.30, -0.58, -0.16) ## the knot, measured from the eyes, with the head level. At the front, so that you see your fish when you look down
 const HEAVY := 0.032 ## how much each kilo slows a swimmer
 const DRIPS := 3.5 ## seconds between two whiffs of blood
 

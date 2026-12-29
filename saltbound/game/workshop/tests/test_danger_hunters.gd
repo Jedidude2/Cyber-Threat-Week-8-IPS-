@@ -141,12 +141,16 @@ func blood_brings_them() -> void:
 	world.shark.clock = 2000.0
 	seed(4)
 	all.asleep = false
-	var alone := await hang(10.0, null, func() -> bool: return t.visible)
+	var look := func() -> bool: # five times as many chances as usual, to leave luck out of it
+		if Engine.get_physics_frames() % 15 == 0:
+			all.call("_who_comes")
+		return t.visible
+	var alone := await hang(10.0, null, look)
 	all.smell(DEEP + Vector3(6, 0, 0), 0.8)
 	all.smell(DEEP + Vector3(6, 0, 0), 0.8)
 	all.smell(DEEP + Vector3(6, 0, 0), 0.8)
-	var came := await hang(90.0, null, func() -> bool: return t.visible)
-	check("nothing is due yet, but blood in the water brings a shark", not alone and came)
+	var came := await hang(90.0, null, look)
+	check("nothing is due yet, but blood in the water brings a shark", not alone and came, "too soon: %s, came: %s, the right place: %s, others near: %d" % [alone, came, all.suits(&"tiger_shark", player), all.near_to(player)])
 	away_with_you()
 	Weather.hour = 12.0
 	t.leave(0.0)

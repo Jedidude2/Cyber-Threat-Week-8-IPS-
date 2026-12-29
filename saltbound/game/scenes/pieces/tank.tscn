@@ -1,0 +1,300 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tank.gd" id="1_14qku"]
+[ext_resource type="Material" path="res://materials/tank_wood.tres" id="2_o3e71"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tank_stand.obj" id="3_o8g7j"]
+[ext_resource type="Material" path="res://materials/tank_iron.tres" id="4_klpbe"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tank_frame.obj" id="5_d670h"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="6_cx8od"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tank_back.obj" id="7_4t32i"]
+[ext_resource type="Material" path="res://materials/tank_sand.tres" id="8_5dcjr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tank_sand.obj" id="9_m5ra4"]
+[ext_resource type="Material" path="res://materials/lamp_strip.tres" id="10_noy0b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tank_lamp.obj" id="11_qf4o3"]
+[ext_resource type="Material" path="res://materials/reef.tres" id="12_yyc0t"]
+[ext_resource type="ArrayMesh" path="res://assets/models/brain_coral.obj" id="13_07f77"]
+[ext_resource type="Material" path="res://materials/weed.tres" id="14_t2vss"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sea_grass.obj" id="15_0ijgq"]
+[ext_resource type="ArrayMesh" path="res://assets/models/anemone.obj" id="16_67wde"]
+[ext_resource type="Material" path="res://materials/stone_b.tres" id="17_igua2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/stone_b.obj" id="18_cxbx3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/shell_fan.obj" id="19_24svt"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tube_sponge.obj" id="20_cqhfm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sea_stone_b.obj" id="21_8k3et"]
+[ext_resource type="ArrayMesh" path="res://assets/models/leather_coral.obj" id="22_3rgu3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/starfish.obj" id="23_gqm2g"]
+[ext_resource type="Material" path="res://materials/stone_a.tres" id="24_1nqfs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/stone_a.obj" id="25_ywa0m"]
+[ext_resource type="ArrayMesh" path="res://assets/models/table_coral.obj" id="26_ymqc3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bush_coral.obj" id="27_880kp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/carnation_coral.obj" id="28_mf2iw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/shell_spire.obj" id="29_ilr8f"]
+[ext_resource type="Material" path="res://materials/stone_c.tres" id="30_5gmay"]
+[ext_resource type="Material" path="res://materials/tank_water.tres" id="31_gel8r"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/tank_water.res" id="32_egi6x"]
+[ext_resource type="Material" path="res://materials/pane.tres" id="33_ghawc"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/tank_glass.res" id="34_4nqd5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tank_end.obj" id="35_ut45a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tank_end_wood.obj" id="36_2xr7b"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/tank_end_water.res" id="37_b2jkr"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/tank_end_glass.res" id="38_ir4h2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tank_side_right.obj" id="39_gclb7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tank_side_left.obj" id="40_kj1ew"]
+[ext_resource type="SphereMesh" path="res://scenes/bits/drops.res" id="41_w24af"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="42_cwbge"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hk0ey"]
+size = Vector3(1.5, 1.42, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oai67"]
+size = Vector3(1.5, 1.42, 0.86)
+
+[node name="Tank" type="Node3D" unique_id=52256085]
+script = ExtResource("1_14qku")
+kind = &"tank"
+
+[node name="Stand" type="MeshInstance3D" parent="." unique_id=1496898938]
+material_override = ExtResource("2_o3e71")
+mesh = ExtResource("3_o8g7j")
+
+[node name="Frame" type="MeshInstance3D" parent="." unique_id=1367593373]
+material_override = ExtResource("4_klpbe")
+mesh = ExtResource("5_d670h")
+
+[node name="Back" type="MeshInstance3D" parent="." unique_id=1057404722]
+material_override = ExtResource("6_cx8od")
+mesh = ExtResource("7_4t32i")
+
+[node name="Sand" type="MeshInstance3D" parent="." unique_id=2126350291]
+material_override = ExtResource("8_5dcjr")
+mesh = ExtResource("9_m5ra4")
+
+[node name="Lamp" type="MeshInstance3D" parent="." unique_id=605759189]
+material_override = ExtResource("10_noy0b")
+mesh = ExtResource("11_qf4o3")
+
+[node name="Inside" type="Node3D" parent="." unique_id=877643946]
+
+[node name="Garden1" type="Node3D" parent="Inside" unique_id=1755791900]
+
+[node name="BrainCoral" type="MeshInstance3D" parent="Inside/Garden1" unique_id=785261994]
+transform = Transform3D(0.25980762, 0, 0.15, 0, 0.3, 0, -0.15, 0, 0.25980762, -0.42, 0.575, -0.44)
+material_override = ExtResource("12_yyc0t")
+mesh = ExtResource("13_07f77")
+
+[node name="SeaGrass" type="MeshInstance3D" parent="Inside/Garden1" unique_id=93721428]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 0.1, 0.575, -0.56)
+material_override = ExtResource("14_t2vss")
+mesh = ExtResource("15_0ijgq")
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="Inside/Garden1" unique_id=571561733]
+transform = Transform3D(0.12849969, 0, 0.72875774, 0, 0.74, 0, -0.72875774, 0, 0.12849969, 0.3, 0.575, -0.6)
+material_override = ExtResource("14_t2vss")
+mesh = ExtResource("15_0ijgq")
+
+[node name="Anemone" type="MeshInstance3D" parent="Inside/Garden1" unique_id=1244535573]
+transform = Transform3D(0.2658981, 0, 0.04688501, 0, 0.27, 0, -0.04688501, 0, 0.2658981, 0.5, 0.59, -0.38)
+material_override = ExtResource("12_yyc0t")
+mesh = ExtResource("16_67wde")
+
+[node name="StoneB" type="MeshInstance3D" parent="Inside/Garden1" unique_id=1264871702]
+transform = Transform3D(0.5362311, 0, 0.4499513, 0, 0.7, 0, -0.4499513, 0, 0.5362311, -0.12, 0.6, -0.18)
+material_override = ExtResource("17_igua2")
+mesh = ExtResource("18_cxbx3")
+
+[node name="ShellFan" type="MeshInstance3D" parent="Inside/Garden1" unique_id=1397737317]
+transform = Transform3D(-0.84572333, 0, 0.30781817, 0, 0.9, 0, -0.30781817, 0, -0.84572333, 0.24, 0.615, -0.12)
+material_override = ExtResource("6_cx8od")
+mesh = ExtResource("19_24svt")
+
+[node name="Garden2" type="Node3D" parent="Inside" unique_id=737223584]
+visible = false
+
+[node name="TubeSponge" type="MeshInstance3D" parent="Inside/Garden2" unique_id=336207428]
+transform = Transform3D(-0.39467087, 0, -0.14364846, 0, 0.42, 0, 0.14364846, 0, -0.39467087, 0.38, 0.575, -0.5)
+material_override = ExtResource("12_yyc0t")
+mesh = ExtResource("20_cqhfm")
+
+[node name="SeaStoneB" type="MeshInstance3D" parent="Inside/Garden2" unique_id=1575742692]
+transform = Transform3D(0.082084835, 0, 0.22552623, 0, 0.24, 0, -0.22552623, 0, 0.082084835, -0.36, 0.57, -0.48)
+material_override = ExtResource("17_igua2")
+mesh = ExtResource("21_8k3et")
+
+[node name="SeaGrass" type="MeshInstance3D" parent="Inside/Garden2" unique_id=1456294886]
+transform = Transform3D(-0.51423013, 0, 0.6128356, 0, 0.8, 0, -0.6128356, 0, -0.51423013, -0.56, 0.575, -0.56)
+material_override = ExtResource("14_t2vss")
+mesh = ExtResource("15_0ijgq")
+
+[node name="LeatherCoral" type="MeshInstance3D" parent="Inside/Garden2" unique_id=1791376096]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.3, 0.71, -0.44)
+material_override = ExtResource("12_yyc0t")
+mesh = ExtResource("22_3rgu3")
+
+[node name="Starfish" type="MeshInstance3D" parent="Inside/Garden2" unique_id=300303227]
+transform = Transform3D(0.39467087, 0, 0.14364845, 0, 0.42, 0, -0.14364845, 0, 0.39467087, 0.06, 0.625, -0.2)
+material_override = ExtResource("12_yyc0t")
+mesh = ExtResource("23_gqm2g")
+
+[node name="StoneA" type="MeshInstance3D" parent="Inside/Garden2" unique_id=676789092]
+transform = Transform3D(-0.3078181, 0, 0.84572333, 0, 0.9, 0, -0.84572333, 0, -0.3078181, 0.58, 0.6, -0.2)
+material_override = ExtResource("24_1nqfs")
+mesh = ExtResource("25_ywa0m")
+
+[node name="Garden3" type="Node3D" parent="Inside" unique_id=902956938]
+visible = false
+
+[node name="TableCoral" type="MeshInstance3D" parent="Inside/Garden3" unique_id=2125242451]
+transform = Transform3D(0.11999999, 0, 0.2078461, 0, 0.24, 0, -0.2078461, 0, 0.11999999, -0.34, 0.575, -0.46)
+material_override = ExtResource("12_yyc0t")
+mesh = ExtResource("26_ymqc3")
+
+[node name="BushCoral" type="MeshInstance3D" parent="Inside/Garden3" unique_id=600898145]
+transform = Transform3D(0.52, 0, 0, 0, 0.52, 0, 0, 0, 0.52, 0.22, 0.575, -0.54)
+material_override = ExtResource("12_yyc0t")
+mesh = ExtResource("27_880kp")
+
+[node name="CarnationCoral" type="MeshInstance3D" parent="Inside/Garden3" unique_id=801777247]
+transform = Transform3D(0.33705956, 0, 0.28282654, 0, 0.44, 0, -0.28282654, 0, 0.33705956, 0.52, 0.575, -0.44)
+material_override = ExtResource("12_yyc0t")
+mesh = ExtResource("28_mf2iw")
+
+[node name="SeaGrass" type="MeshInstance3D" parent="Inside/Garden3" unique_id=1893434380]
+transform = Transform3D(0.6201972, 0, 0.2257333, 0, 0.66, 0, -0.2257333, 0, 0.6201972, -0.06, 0.575, -0.6)
+material_override = ExtResource("14_t2vss")
+mesh = ExtResource("15_0ijgq")
+
+[node name="ShellSpire" type="MeshInstance3D" parent="Inside/Garden3" unique_id=296519685]
+transform = Transform3D(0.57850885, 0, 0.68943995, 0, 0.9, 0, -0.68943995, 0, 0.57850885, -0.1, 0.615, -0.14)
+material_override = ExtResource("6_cx8od")
+mesh = ExtResource("29_ilr8f")
+
+[node name="StoneB" type="MeshInstance3D" parent="Inside/Garden3" unique_id=1272525568]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.4, 0.6, -0.16)
+material_override = ExtResource("30_5gmay")
+mesh = ExtResource("18_cxbx3")
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=159125422]
+material_override = ExtResource("31_gel8r")
+cast_shadow = 0
+mesh = ExtResource("32_egi6x")
+
+[node name="Glass" type="MeshInstance3D" parent="." unique_id=1592599702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.46, 0.064)
+material_override = ExtResource("33_ghawc")
+cast_shadow = 0
+mesh = ExtResource("34_4nqd5")
+
+[node name="Right" type="Node3D" parent="." unique_id=1069163533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.33)
+
+[node name="Frame" type="MeshInstance3D" parent="Right" unique_id=1953863503]
+material_override = ExtResource("4_klpbe")
+mesh = ExtResource("35_ut45a")
+
+[node name="Boards" type="MeshInstance3D" parent="Right" unique_id=581306643]
+material_override = ExtResource("2_o3e71")
+mesh = ExtResource("36_2xr7b")
+
+[node name="Water" type="MeshInstance3D" parent="Right" unique_id=1852270102]
+material_override = ExtResource("31_gel8r")
+cast_shadow = 0
+mesh = ExtResource("37_b2jkr")
+
+[node name="Glass" type="MeshInstance3D" parent="Right" unique_id=1070049659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.742, 0.46, 0.4)
+material_override = ExtResource("33_ghawc")
+cast_shadow = 0
+mesh = ExtResource("38_ir4h2")
+
+[node name="Sand" type="MeshInstance3D" parent="Right" unique_id=1588865802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.33)
+material_override = ExtResource("8_5dcjr")
+mesh = ExtResource("39_gclb7")
+
+[node name="Left" type="Node3D" parent="." unique_id=1373914770]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -0.33)
+
+[node name="Frame" type="MeshInstance3D" parent="Left" unique_id=47293271]
+material_override = ExtResource("4_klpbe")
+mesh = ExtResource("35_ut45a")
+
+[node name="Boards" type="MeshInstance3D" parent="Left" unique_id=476293759]
+material_override = ExtResource("2_o3e71")
+mesh = ExtResource("36_2xr7b")
+
+[node name="Water" type="MeshInstance3D" parent="Left" unique_id=680741946]
+material_override = ExtResource("31_gel8r")
+cast_shadow = 0
+mesh = ExtResource("37_b2jkr")
+
+[node name="Glass" type="MeshInstance3D" parent="Left" unique_id=925454904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.742, 0.46, 0.4)
+material_override = ExtResource("33_ghawc")
+cast_shadow = 0
+mesh = ExtResource("38_ir4h2")
+
+[node name="Sand" type="MeshInstance3D" parent="Left" unique_id=877623369]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.8849517e-08, 0, -0.33)
+material_override = ExtResource("8_5dcjr")
+mesh = ExtResource("40_kj1ew")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1933840255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, -0.23)
+light_color = Color(0.74, 0.96, 0.92, 1)
+light_energy = 0.0
+omni_range = 2.7
+omni_attenuation = 1.2
+
+[node name="Bubbles" type="CPUParticles3D" parent="." unique_id=1664276074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 0.62, -0.22)
+cast_shadow = 0
+emitting = false
+amount = 9
+lifetime = 2.6
+mesh = ExtResource("41_w24af")
+emission_shape = 1
+emission_sphere_radius = 0.018
+direction = Vector3(0, 1, 0)
+spread = 6.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.16
+initial_velocity_max = 0.25
+scale_amount_min = 0.005
+scale_amount_max = 0.014
+color = Color(0.92, 1, 1, 1)
+
+[node name="Food" type="CPUParticles3D" parent="." unique_id=448387173]
+cast_shadow = 0
+emitting = false
+amount = 16
+lifetime = 2.4
+one_shot = true
+explosiveness = 0.8
+mesh = ExtResource("41_w24af")
+emission_shape = 1
+emission_sphere_radius = 0.1
+direction = Vector3(0, -1, 0)
+spread = 6.0
+gravity = Vector3(0, -0.1, 0)
+initial_velocity_min = 0.16
+initial_velocity_max = 0.25
+scale_amount_min = 0.006
+scale_amount_max = 0.012
+color = Color(0.95, 0.52, 0.18, 1)
+
+[node name="Solid" type="Node3D" parent="." unique_id=2014793573]
+
+[node name="Box" type="CollisionShape3D" parent="Solid" unique_id=1429716414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, -0.33)
+shape = SubResource("BoxShape3D_hk0ey")
+
+[node name="Use" type="Area3D" parent="." unique_id=1372463446 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("42_cwbge")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=2065969331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, -0.33)
+shape = SubResource("BoxShape3D_oai67")

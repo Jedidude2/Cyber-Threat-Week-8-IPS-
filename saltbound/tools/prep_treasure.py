@@ -73,6 +73,12 @@ def save(ob, name, angle, out):
 
 
 def cut(ob, tris):
+    """Fewer triangles. The scan is split along the edges of its picture, so join those first, or they would gape open."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=max(ob.dimensions) * 2e-5)
+    bm.to_mesh(ob.data)
+    bm.free()
     ob.data.calc_loop_triangles()
     before = len(ob.data.loop_triangles)
     if before > tris:

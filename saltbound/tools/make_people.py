@@ -596,8 +596,8 @@ def grips(arm):
     flat = (np.eye(3), np.array([0.016, 0.002, 0.060]))              # seen from the middle of the palm, fingers along -z
     up = np.array([[0, 1.0, 0], [-1, 0, 0], [0, 0, 1]])              # the same with the palm up
     first = None
-    for i, lean in enumerate((6, 22, 38)):
-        pose, middle, way = G.wrap(hand, 0.0175, lean, tris, first=first)
+    for i, lean in enumerate((6, 22, 36)):                            # a little thinner than most handles, so that the fingers sink in and look closed
+        pose, middle, way = G.wrap(hand, 0.0138, lean, tris, first=first)
         first = first or pose["Thumb"]
         out["hold_%d" % i] = (pose, G.frame(middle, way))
     small = {f: (a + 6, m + 14, t + 8) for f, (a, m, t) in G.LIKE.items()}

@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/tank_water.gdshader" id="1_2kyle"]
+[ext_resource type="Texture2D" path="res://assets/textures/sea.png" id="2_0v66n"]
+
+[resource]
+render_priority = 2
+shader = ExtResource("1_2kyle")
+shader_parameter/strokes = ExtResource("2_0v66n")
+shader_parameter/deep = Color(0.05, 0.36, 0.42, 1)
+shader_parameter/shallow = Color(0.42, 0.86, 0.8, 1)
+shader_parameter/tilt = Vector2(0, 0)
+shader_parameter/along = 0.0
+shader_parameter/half_long = 0.75
+shader_parameter/middle_z = -0.33
+shader_parameter/stir = 0.12
+shader_parameter/lamp = 0.0

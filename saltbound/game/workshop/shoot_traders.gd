@@ -76,6 +76,16 @@ func _run() -> void:
 			"trade":
 				(visits.get("on_the_way") as Object).call("use", player)
 				await _wait(0.6)
+			"two": # somebody else sits down to play, comes aboard and trades as well
+				var other: Node3D = world.call("come_in", 2, 1)
+				await _wait(0.5)
+				other.call("go_home", Transform3D(Basis.IDENTITY, boat.to_global(_v(s[1]) + Vector3(0, 0.05, 0))))
+				await _wait(0.6)
+				(visits.get("on_the_way") as Object).call("use", other)
+				await _wait(0.6)
+			"one":
+				world.call("go_out")
+				await _wait(0.4)
 			"say":
 				(visits.get("on_the_way") as Object).call("tell", player, s[1], 6.0)
 				await _wait(2.4)
@@ -89,6 +99,13 @@ func _run() -> void:
 			"eye":
 				(world.get("hud") as Control).visible = true
 				(player.get("camera") as Camera3D).make_current()
+				await _snap(s[1])
+			"face": # whoever sails it, from close up
+				var them: Node3D = (visits.get("on_the_way") as Object).get("skipper")
+				(world.get("hud") as Control).visible = false
+				_free.fov = 44.0
+				_free.make_current()
+				_free.look_at_from_position(them.global_transform * Vector3(0.35, 1.66, -1.25), them.global_transform * Vector3(0, 1.36, 0))
 				await _snap(s[1])
 			"boat", "raft":
 				var home := boat if s[0] == "boat" else raft

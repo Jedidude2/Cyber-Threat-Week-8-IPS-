@@ -24,6 +24,7 @@ const GOODS: Dictionary[StringName, String] = {
 	&"rubber": "Rubber",
 	# to eat and drink
 	&"coconut": "Coconut",
+	&"egg": "Gull egg",
 	&"raw_fish": "Raw fish",
 	&"grilled_fish": "Grilled fish",
 	&"smoked_fish": "Smoked fish",
@@ -54,11 +55,17 @@ const GOODS: Dictionary[StringName, String] = {
 	&"backpack": "Backpack",
 	# to use up
 	&"lift_bag": "Lift bag",
+	# found in the sand
+	&"old_coin": "Old coin",
+	&"shark_tooth": "Shark tooth",
+	&"medal": "Medal",
+	&"gold_ring": "Gold ring",
 }
 
 ## What eating one of these does. Both are out of 100. "sick" is the chance that it was a mistake.
 const FOOD: Dictionary[StringName, Dictionary] = {
 	&"coconut": {"food": 8, "water": 22},
+	&"egg": {"food": 11, "water": 3, "sick": 0.10},
 	&"raw_fish": {"food": 9, "water": 2, "sick": 0.25},
 	&"grilled_fish": {"food": 28, "water": 0},
 	&"smoked_fish": {"food": 34, "water": -4},
@@ -135,7 +142,7 @@ const RECIPES: Dictionary[StringName, Dictionary] = {
 	&"sail": {"name": "Sail", "goes": &"on", "cost": {&"cloth": 6, &"timber": 4, &"rope": 4}, "says": "Turn it to the wind and go", "needs": &"sail"},
 	&"tiller": {"name": "Tiller", "goes": &"on", "cost": {&"timber": 5, &"scrap": 2, &"rope": 2}, "says": "The raft goes where you point it", "needs": &"tiller"},
 	# treasure
-	&"spade": {"name": "Spade", "goes": &"hand", "cost": {&"timber": 2, &"scrap": 3}, "says": "For digging where the map says", "ready": false},
+	&"spade": {"name": "Spade", "goes": &"hand", "cost": {&"timber": 2, &"scrap": 3}, "says": "For digging where the map says"},
 	# benches
 	&"workbench": {"name": "Workbench", "goes": &"on", "cost": {&"timber": 8, &"stone": 2, &"scrap": 2}, "says": "For finer work than bare hands can do"},
 	&"grill": {"name": "Grill", "goes": &"on", "cost": {&"stone": 4, &"scrap": 2}, "says": "Cooks what you catch"},
@@ -165,8 +172,8 @@ const RECIPES: Dictionary[StringName, Dictionary] = {
 	&"roof_palm": {"name": "Thatched roof", "short": "roof", "goes": &"roof", "group": &"roofs", "sound": &"thatch", "cost": {&"palm_leaf": 3, &"timber": 1}, "says": "Shapes itself to the house. Keeps the rain off"},
 	&"roof_tin": {"name": "Sheet metal roof", "short": "roof", "goes": &"roof", "group": &"roofs", "sound": &"metal_step", "cost": {&"scrap": 2, &"timber": 1}, "says": "Shapes itself to the house. Loud in the rain"},
 	# home
-	&"cabinet": {"name": "Trophy cabinet", "goes": &"on", "cost": {&"timber": 6, &"glass": 2}, "says": "Shows off your treasure", "ready": false},
-	&"tank": {"name": "Fish tank", "goes": &"on", "cost": {&"glass": 3, &"scrap": 1}, "says": "Small fish live here. Put tanks side by side and they join up", "ready": false},
+	&"cabinet": {"name": "Trophy cabinet", "goes": &"on", "cost": {&"timber": 6, &"glass": 2}, "says": "Shows off your treasure and your best fish"},
+	&"tank": {"name": "Fish tank", "goes": &"on", "cost": {&"glass": 3, &"scrap": 1}, "says": "Small fish live here. Put tanks side by side and they join up"},
 }
 
 

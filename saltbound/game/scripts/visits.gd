@@ -8,7 +8,7 @@ extends Node3D
 const KEPT_AS := "traders"
 const FIRST := Vector2(560.0, 640.0) ## seconds until the first one
 const NEXT := Vector2(480.0, 720.0) ## and between one leaving and the next setting out
-const ROUGH := 1.45 ## a sea like this keeps them at home
+const ROUGH := 1.3 ## a sea like this keeps them at home
 const AGAIN := 20.0 ## seconds until it looks once more when something is in the way
 
 signal set_out(who: Trader) ## a boat is on its way
@@ -97,6 +97,9 @@ func _physics_process(delta: float) -> void:
 func is_good_time() -> bool:
 	if is_foul() or world.get(&"_out_cold") or world.players.is_empty():
 		return false
+	var raid := world.get_node_or_null(^"Raid") as Raid
+	if raid and raid.stage != Raid.Stage.QUIET: # one boat at a time
+		return false
 	if world.shark and world.shark.state != Shark.State.AWAY and world.shark.state != Shark.State.CIRCLE:
 		return false
 	for who in world.players:
@@ -106,7 +109,7 @@ func is_good_time() -> bool:
 
 
 static func is_foul() -> bool:
-	return Weather.rain > 0.35 or Sea.roughness > ROUGH
+	return Weather.rain > 0.35 or Weather.squall_near > 0.4 or Sea.roughness > ROUGH
 
 
 ## Never the same one twice running. The first is somebody who wants what you have: fish go to Nola, scrap to Boof.
@@ -222,10 +225,12 @@ static func _note(out: Array[Dictionary], one: Dictionary, alive: bool, take: Ca
 		out.append({"kind": StringName(one.kind), "kilos": float(one.kilos), "alive": alive, "take": take})
 
 
-static func _let_go_of(who: Player) -> void:
+static func _let_go_of(who: Player) -> Dictionary:
 	var thing := who.hand_over()
-	if thing:
-		thing.queue_free()
+	if thing == null:
+		return {}
+	thing.queue_free()
+	return {"gone": true}
 
 
 func take_order(kind: StringName) -> void:

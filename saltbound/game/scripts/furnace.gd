@@ -175,7 +175,9 @@ func _draw(who: Player) -> void:
 		if left == all:
 			who.say("You have no room for more", 2.5)
 			return
-		done = ceili(left / 2.0)
+		done = left / 2
+		if left % 2 == 1: # the odd piece lands at your feet
+			who.pockets.add_or_drop({gives: 1})
 		WorldSounds.play_at(&"stone_drop", global_position + Vector3.UP * 0.5, -17.0)
 		return
 	if ledge.size() >= LEDGE:

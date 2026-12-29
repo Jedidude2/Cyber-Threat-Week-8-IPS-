@@ -235,9 +235,8 @@ static func catamaran(b: SceneTree) -> void:
 			Vector3(x, 0.92, -4.85), Vector3(x, -0.46, 3.0), Vector3(x, -0.46, -1.8), Vector3(x, -0.2, -4.5)])
 		hull.shape = shape
 		n.add_child(hull)
-		box(b, n, which + "Step", Vector3(0.68, 0.34, 1.35), Vector3(x, 0.17, 3.80))
+		box(b, n, which + "Step", Vector3(0.72, 0.90, 1.35), Vector3(x, -0.11, 3.80)) # well down into the water, or a swimmer goes under it
 		box(b, n, which + "Tread", Vector3(0.50, 0.16, 0.26), Vector3(s * 1.86, 0.46, 3.24))
-		side(n, which + "Grab", Vector3(s * 2.18, 0.35, 4.15), Vector3(s * 2.18, 0.35, 3.15), 1.0, 0.06)
 	box(b, n, "Net", Vector3(3.2, 0.06, 1.75), Vector3(0, 0.60, -3.32))
 	box(b, n, "Hut", Vector3(2.04, 1.92, 1.68), Vector3(0, 1.68, 1.98))
 	box(b, n, "Mast", Vector3(0.17, 3.0, 0.17), Vector3(0, 2.2, -0.35))

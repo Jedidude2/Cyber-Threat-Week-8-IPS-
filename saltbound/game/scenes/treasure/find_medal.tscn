@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/small_find.gd" id="1_lvo0n"]
+[ext_resource type="Material" path="res://materials/gold.tres" id="2_i5abi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/medal.obj" id="3_3libp"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="4_ewnva"]
+[ext_resource type="ArrayMesh" path="res://assets/models/medal_ribbon.obj" id="5_u3gvv"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="6_o1l3n"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_oe0ab"]
+size = Vector2(2, 2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_t8oa7"]
+radius = 0.2
+
+[node name="Medal" type="Area3D" unique_id=610423352]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_lvo0n")
+kind = &"medal"
+
+[node name="Look" type="Node3D" parent="." unique_id=1220188530]
+
+[node name="Medal" type="MeshInstance3D" parent="Look" unique_id=113170723]
+transform = Transform3D(1.3426046, -0.14111343, 0, 0.13692176, 1.3027235, -0.32659456, 0.03413843, 0.32480547, 1.3098992, 0, 0.004, 0)
+material_override = ExtResource("2_i5abi")
+mesh = ExtResource("3_3libp")
+
+[node name="MedalRibbon" type="MeshInstance3D" parent="Look" unique_id=1644695701]
+transform = Transform3D(1.3426046, -0.14111343, 0, 0.13692176, 1.3027235, -0.32659456, 0.03413843, 0.32480547, 1.3098992, 0, 0.004, 0)
+material_override = ExtResource("4_ewnva")
+mesh = ExtResource("5_u3gvv")
+
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=720598987]
+transform = Transform3D(0.79999995, 0, 0, 0, 0.79999995, 0, 0, 0, 0.79999995, 0, 0.05, 0)
+material_override = ExtResource("6_o1l3n")
+cast_shadow = 0
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+mesh = SubResource("QuadMesh_oe0ab")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=952473121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("SphereShape3D_t8oa7")

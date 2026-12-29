@@ -6,12 +6,12 @@
 [ext_resource type="Material" path="res://materials/glint.tres" id="4_nqvgi"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wa8lt"]
-size = Vector3(0.244472, 0.463812, 0.269846)
+size = Vector3(0.244794, 0.463684, 0.26975)
 
 [sub_resource type="QuadMesh" id="QuadMesh_5djah"]
 size = Vector2(2, 2)
 
-[node name="MarbleHead" type="RigidBody3D" unique_id=192268540]
+[node name="MarbleHead" type="RigidBody3D" unique_id=338053582]
 freeze_mode = 1
 continuous_cd = true
 contact_monitor = true
@@ -24,23 +24,23 @@ face = Vector3(6, 0, 0)
 close = Vector3(0, -0.02, -0.62)
 under = 0.16
 kind = &"treasure_marble_head"
-size = Vector3(0.244472, 0.463812, 0.269846)
+size = Vector3(0.244794, 0.463684, 0.26975)
 density = 2.6
 slows = 0.45
 swims = true
 precious = true
 
-[node name="Look" type="Node3D" parent="." unique_id=1786366710]
+[node name="Look" type="Node3D" parent="." unique_id=495992722]
 
-[node name="Head" type="MeshInstance3D" parent="Look" unique_id=1113242361]
+[node name="Head" type="MeshInstance3D" parent="Look" unique_id=488952415]
 material_override = ExtResource("2_l4j3i")
 mesh = ExtResource("3_4p6rx")
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=755805619]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1061009508]
 shape = SubResource("BoxShape3D_wa8lt")
 
-[node name="Glint" type="MeshInstance3D" parent="." unique_id=1977298472]
-transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.14841984, 0)
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=150602123]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.14837888, 0)
 material_override = ExtResource("4_nqvgi")
 cast_shadow = 0
 custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)

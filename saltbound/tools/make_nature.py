@@ -388,7 +388,7 @@ def driftwood_b():
 def crab_hole():
     """A hole with the sand its owner threw out, in little balls."""
     m, rng = Mesh(), random.Random(9)
-    sand, wet, dark = (0.80, 0.68, 0.50), (0.60, 0.49, 0.36), (0.05, 0.04, 0.04)
+    sand, wet, dark = (0.80, 0.595, 0.33), (0.62, 0.445, 0.24), (0.05, 0.04, 0.04) # the same as the ground round it
     n = 10
     rings, cols = [], []
     for r, y, c in ((0.030, 0.004, dark), (0.043, 0.010, wet), (0.066, 0.020, wet), (0.120, 0.005, sand), (0.150, -0.012, sand)):
@@ -698,7 +698,304 @@ def net_floats():
 
 # ---------------------------------------------------------------- the list
 
+# ---------------------------------------------------------------- shrubs
+
+def bush(m, rng, count, tall, wide, leaf, low=0.12, power=0.55, rise=(5, 40), **more):
+    """Leaves over a dome, each one facing out. leaf: (long, wide), each a pair to choose between."""
+    for i in range(count):
+        y = low + (1 - low) * ((i + 0.5) / count) ** power * 0.98
+        a = i * 2.39996 + rng.uniform(-0.3, 0.3)
+        r = wide * math.sqrt(max(1 - (y * 0.96) ** 2.2, 0.02)) * rng.uniform(0.70, 1.02)
+        base = v3(r * 0.86 * math.cos(a), tall * y * rng.uniform(0.90, 1.04), r * 0.86 * math.sin(a))
+        oval_leaf(m, base, heading(a + rng.uniform(-0.6, 0.6)), rng.uniform(*leaf[0]), rng.uniform(*leaf[1]), rng.uniform(*rise) + 42 * y ** 2, rng,
+                  shade=rng.uniform(0.62, 0.80) + 0.42 * y, dry=rng.uniform(0, 0.14) if rng.random() < 0.93 else rng.uniform(0.5, 0.9), swing=0.35 + 0.5 * y, **more)
+
+
+def core(m, rows, dark=0.34):
+    """The dark inside of a bush, so that you don't see through between the leaves. A row is how high and how wide."""
+    limb(m, [v3(0, y, 0) for y, _ in rows], [r for _, r in rows], 8, 1.0, (0.3, 0.6), [(dark * (0.75 + 0.5 * i / len(rows)), 0.08, 0.35 * i / len(rows)) for i in range(len(rows))])
+
+
+def stars(m, rng, count, middle, wide, tall, leaf, leaves=6, low=-0.55, out=0.5, fall=0.1, cup=0.25, shade=(0.62, 1.12)):
+    """Leaves in stars round the ends of twigs, all over a dome, so that it looks full from every side.
+    leaf: (long, wide), each a pair to choose between. out: how far a leaf points away from the bush, and fall: how far its tip does."""
+    for i in range(count):
+        y = low + (0.98 - low) * (i + 0.5) / count
+        a = i * 2.39996 + rng.uniform(-0.15, 0.15)
+        flat = math.sqrt(1 - y * y)
+        axis = unit(v3(flat * math.cos(a) / wide, y / tall + 0.25, flat * math.sin(a) / wide))
+        at = middle + v3(flat * math.cos(a) * wide, y * tall, flat * math.sin(a) * wide) * rng.uniform(0.86, 1.0)
+        one = unit(np.cross(axis, v3(0.13, 1, 0.21)))
+        two = np.cross(axis, one)
+        light = shade[0] + (shade[1] - shade[0]) * (y - low) / (1 - low)
+        turn = rng.uniform(0, 1)
+        for j in range(leaves):
+            b = 2 * math.pi * (j + turn + rng.uniform(-0.12, 0.12)) / leaves
+            way = one * math.cos(b) + two * math.sin(b)
+            side = np.cross(way, axis)
+            long, w = rng.uniform(*leaf[0]), rng.uniform(*leaf[1])
+            half = at + unit(way + axis * out) * long * 0.55
+            tip = half + unit(way + axis * fall - v3(0, 0.25, 0)) * long * 0.45
+            c = light * rng.uniform(0.88, 1.10)
+            g = rng.uniform(0, 0.14) if rng.random() < 0.94 else rng.uniform(0.5, 0.9)
+            go = 0.35 + 0.4 * max(y, 0)
+            m.add([at, half - side * w + axis * w * cup, half, half + side * w + axis * w * cup, tip], [(0, 2, 1), (0, 3, 2), (1, 2, 4), (2, 3, 4)],
+                  [((0, 0.5), (0.5, 0.5), (0.5, 0)), ((0, 0.5), (0.5, 1), (0.5, 0.5)), ((0.5, 0), (0.5, 0.5), (1, 0.5)), ((0.5, 0.5), (0.5, 1), (1, 0.5))],
+                  [(c * 0.6, g, go * 0.6), (c, g, go), (c * 0.9, g, go), (c, g, go), (c * 1.06, min(1, g * 1.3), go)])
+
+
+HIBISCUS = (v3(0, 0.98, 0), 0.66, 0.58)
+
+
+def hibiscus():
+    """A tall bush of dark green, for the red flowers."""
+    m, rng = Mesh(), random.Random(41)
+    stars(m, rng, 46, *HIBISCUS, ((0.20, 0.28), (0.062, 0.086)), low=-0.75, out=0.45, fall=-0.15)
+    core(m, [(0.56, 0.05), (0.66, 0.30), (0.92, 0.46), (1.15, 0.42), (1.34, 0.24), (1.42, 0.03)])
+    return m, 180, clump_light(own=0.35)
+
+
+def hibiscus_flowers():
+    m, rng = Mesh(), random.Random(43)
+    middle, wide, tall = HIBISCUS
+    for i in range(15):
+        y = -0.35 + 1.2 * ((i * 0.618) % 1)
+        a = i * 2.39996 + 0.7
+        flat = math.sqrt(max(1 - y * y, 0.02))
+        way = unit(v3(flat * math.cos(a), 0.25 + 0.6 * max(y, 0), flat * math.sin(a)))
+        p = middle + v3(flat * math.cos(a) * wide, y * tall, flat * math.sin(a) * wide) * 1.10
+        trumpet(m, p, way, rng.uniform(0.070, 0.092), 0.055, rng, dry=0.0)
+        side = unit(np.cross(way, v3(0.2, 1, 0.1)))
+        m.add([p + side * 0.006, p - side * 0.006, p + way * 0.125], [(0, 1, 2)], [((0.2, 0.2), (0.2, 0.8), (0.9, 0.5))], (1.1, 1.0, 0.2))
+    return m, 60, lambda p, n: unit(v3(p[0], p[1] * 0.6 + 0.3, p[2]))
+
+
+def hibiscus_wood():
+    m, rng = Mesh(), random.Random(44)
+    for i in range(6):
+        a = i * 1.05 + 0.3
+        k = rng.uniform(0.30, 0.52)
+        limb(m, [heading(a) * 0.05 - v3(0, 0.05, 0), heading(a) * k * 0.45 + v3(0, 0.42, 0), heading(a + 0.3) * k + v3(0, rng.uniform(0.9, 1.25), 0)], [0.026, 0.018, 0.008], 5, 1.0, (0.05, 0.4), (0.9, 0.88, 0.85))
+    return m, 60
+
+
+def sea_lettuce():
+    """Beach cabbage: a low bright dome with thick leaves like spoons, right behind the sand."""
+    m, rng = Mesh(), random.Random(51)
+    stars(m, rng, 44, v3(0, 0.16, 0), 0.80, 0.66, ((0.20, 0.27), (0.050, 0.068)), low=-0.10, out=0.7, fall=0.45)
+    core(m, [(-0.05, 0.56), (0.16, 0.66), (0.40, 0.58), (0.60, 0.36), (0.72, 0.04)])
+    for i in range(16):          # small white flowers
+        y = 0.15 + 0.8 * ((i * 0.618) % 1); a = i * 2.4
+        r = 0.93 * math.sqrt(1 - y * y)
+        p = v3(r * math.cos(a), 0.16 + 0.78 * y, r * math.sin(a)); s = 0.022
+        m.add([p + v3(-s, 0, 0), p + v3(0, 0.01, s), p + v3(s, 0, 0), p + v3(0, 0.02, -s)], [(0, 1, 2, 3)], [((0.3, 0.3),) * 4], (2.6, 0.30, 0.6))
+    return m, 180, clump_light(own=0.35)
+
+
+def nest_fern():
+    """Bird's nest fern: one big shuttlecock of shiny straps."""
+    m, rng = Mesh(), random.Random(61)
+    for i in range(24):
+        t = i / 24
+        a = i * 2.39996
+        blade(m, heading(a) * (0.05 + 0.05 * (1 - t)), heading(a + rng.uniform(-0.15, 0.15)), rng.uniform(0.62, 0.92) * (1.0 - 0.35 * t), rng.uniform(0.050, 0.068) * (1 - 0.25 * t), 26 + 52 * t, 34 - 14 * t, rng, 5, 0.30,
+              rng.uniform(0.78, 1.0) + 0.18 * t, 0.9 if i in (1, 4) else 0.05 * rng.random(), 0.1, 0.45, thin=3.2, foot=0.40, dark=0.6)
+    return m, 180, clump_light(own=0.6)
+
+
+def taro():
+    """Big leaves like hearts, held up on stalks."""
+    m, rng = Mesh(), random.Random(71)
+    for i in range(11):
+        a = i * 2.39996
+        tall = rng.uniform(0.48, 1.05)
+        out = heading(a) * rng.uniform(0.16, 0.42)
+        top = out + v3(0, tall, 0)
+        limb(m, [out * 0.15, out * 0.55 + v3(0, tall * 0.62, 0), top], [0.016, 0.011, 0.007], 4, 1.0, (0.3, 0.6), [(0.75, 0.15, 0.0), (0.85, 0.12, 0.4), (0.9, 0.1, 0.7)])
+        long, w = rng.uniform(0.36, 0.52), rng.uniform(0.15, 0.20)
+        way, across = heading(a), unit(np.cross(heading(a), UP))
+        tilt = math.radians(rng.uniform(-52, -22))
+        d = way * math.cos(tilt) + UP * math.sin(tilt)
+        n = unit(np.cross(across, d))
+        if n[1] < 0:
+            n = -n
+        shade = rng.uniform(0.85, 1.12)
+        # two lobes behind the stalk, broad shoulders, one point
+        row = [(-0.30, 0.55), (-0.10, 0.98), (0.18, 0.95), (0.52, 0.62), (0.80, 0.26), (1.0, 0.0)]
+        verts, cols, uvs, faces = [], [], [], []
+        for t, k in row:
+            c = top + d * long * t - n * 0.05 * max(t, 0) ** 2
+            notch = 0.0 if t > -0.2 else 0.45
+            for s in (-1, -0.5, 0, 0.5, 1):
+                q = c + across * w * k * s + n * (0.035 * abs(s) * k) + (d * long * 0.28 if s == 0 and t < -0.2 else 0)
+                verts.append(q); cols.append((shade * (0.86 + 0.16 * abs(s)), 0.04, 0.8)); uvs.append((0.10 + 0.86 * (t + 0.3) / 1.3, 0.5 + 0.44 * s * min(k + 0.2, 1)))
+        for i0 in range(5):
+            for j in range(4):
+                a0 = i0 * 5 + j
+                faces.append((a0, a0 + 1, a0 + 6, a0 + 5))
+        m.add(verts, faces, [tuple(uvs[k] for k in f) for f in faces], cols)
+    return m, 180, clump_light(own=0.7)
+
+
+PANDANUS = [((0, 0), 0.0, 2.25, 0.10), ((0.05, 0.02), 1.9, 1.95, 0.55), ((-0.02, 0.05), 4.2, 1.70, 0.62)]    # where each branch starts, which way it leans, how tall, how far out
+
+
+def pandanus_heads():
+    """Screw pines carry their leaves in spirals at the ends of the branches."""
+    m, rng = Mesh(), random.Random(81)
+    for (x, z), az, tall, out in PANDANUS:
+        top = v3(x, tall, z) + heading(az) * out
+        for i in range(34):
+            t = i / 34
+            a = i * 2 * math.pi / 3 + i * 0.24
+            blade(m, top + v3(0, -0.12 + 0.22 * t, 0), heading(a), rng.uniform(0.85, 1.15) * (1 - 0.32 * t), rng.uniform(0.028, 0.036), 8 + 70 * t, 84 - 40 * t, rng, 5, 0.42,
+                  rng.uniform(0.80, 1.02) + 0.12 * t, 0.85 if t < 0.10 else 0.08 * rng.random(), 0.45, 0.7, thin=2.3, foot=0.8, dark=0.7)
+    return m, 180, lambda p, n: n if n[1] > 0 else -n
+
+
+def pandanus_wood():
+    """A ringed trunk standing on props, with a knobbly fruit."""
+    m, rng = Mesh(), random.Random(82)
+    fork = v3(0, 0.95, 0)
+    limb(m, [v3(0, 0.10, 0), v3(0.02, 0.55, 0.01), fork], [0.070, 0.078, 0.074], 7, 1.4, (0.05, 0.45), (1.0, 0.97, 0.92), bumps=0.08, rng=rng)
+    for (x, z), az, tall, out in PANDANUS:
+        top = v3(x, tall, z) + heading(az) * out
+        limb(m, [fork, fork * 0.45 + top * 0.55 + heading(az) * 0.08 * out, top], [0.058, 0.050, 0.046], 6, 1.4, (0.05, 0.45), (0.98, 0.95, 0.90), bumps=0.08, rng=rng)
+    for i in range(9):
+        a = i * 0.70 + rng.uniform(-0.15, 0.15)
+        h, r = rng.uniform(0.38, 0.78), rng.uniform(0.34, 0.58)
+        limb(m, [heading(a) * 0.05 + v3(0, h, 0), heading(a) * r * 0.6 + v3(0, h * 0.62, 0), heading(a) * r - v3(0, 0.10, 0)], [0.024, 0.021, 0.018], 5, 1.4, (0.45, 0.8), (0.92, 0.88, 0.80))
+    return m, 60
+
+
+def banana_leaves():
+    """Great torn leaves."""
+    m, rng = Mesh(), random.Random(91)
+    for i in range(9):
+        a = i * 2.39996
+        t = i / 9
+        base = heading(a) * 0.06 + v3(0, 1.62 + 0.35 * t, 0)
+        long, w = rng.uniform(1.35, 1.75) * (1 - 0.25 * t), rng.uniform(0.17, 0.22)
+        way, across = heading(a), unit(np.cross(heading(a), UP))
+        rise, bend = 34 + 42 * t, rng.uniform(78, 104) - 48 * t
+        old = i in (0, 1)
+        n = 8
+        p, mid, dirs = base, [], []
+        for k in range(n + 1):
+            e = math.radians(rise - bend * (k / n) ** 1.3)
+            d = way * math.cos(e) + UP * math.sin(e)
+            mid.append(p.copy()); dirs.append(d); p = p + d * long / n
+        shade = rng.uniform(0.92, 1.12)
+        for side in (-1, 1):
+            k = 1
+            while k < n:                      # each side is torn into a few pieces that hang on their own
+                more = min(rng.choice([1, 2, 2, 3]), n - k)
+                sag = rng.uniform(0.02, 0.22)
+                verts, cols, uvs, faces = [], [], [], []
+                for q in range(k, k + more + 1):
+                    u = q / n
+                    ww = w * math.sin(math.pi * min(u * 0.92 + 0.10, 1)) ** 0.55
+                    up = unit(np.cross(across, dirs[q])); up = up if up[1] > 0 else -up
+                    pull = 0.03 * long / n if q == k else (-0.03 * long / n if q == k + more else 0)
+                    edge = mid[q] + across * side * ww * math.cos(sag * 2) + up * ww * (0.22 - sag * 2.4) + dirs[q] * pull * 6
+                    verts += [mid[q], edge]
+                    cols += [(shade * 1.08, 0.9 if old else 0.0, 0.5 * u), (shade * 0.94, 1.0 if old else 0.10, 0.7 * u + 0.2)]
+                    uvs += [(u, 0.5), (u, 0.5 + 0.42 * side)]
+                for q in range(more):
+                    f = (q * 2, q * 2 + 1, q * 2 + 3, q * 2 + 2)
+                    faces.append(f if side > 0 else f[::-1])
+                m.add(verts, faces, [tuple(uvs[j] for j in f) for f in faces], cols)
+                k += more
+    return m, 60, lambda p, n: n if n[1] > 0 else -n
+
+
+def banana_stem():
+    """The stem, and a bunch of small green ones."""
+    m, rng = Mesh(), random.Random(92)
+    green, tan = (0.52, 0.60, 0.26), (0.58, 0.46, 0.28)
+    limb(m, [v3(0, -0.05, 0), v3(0.02, 0.5, 0.01), v3(0.0, 1.1, 0.0), v3(0.02, 1.75, 0.01)], [0.115, 0.098, 0.082, 0.058], 9, 1.0, (0, 1), [tan, green, green, green], bumps=0.05, rng=rng)
+    limb(m, [v3(0.03, 1.72, 0), v3(0.26, 1.80, 0.05), v3(0.40, 1.55, 0.08), v3(0.42, 1.18, 0.08)], [0.024, 0.022, 0.018, 0.012], 5, 1.0, (0, 1), green)
+    for k in range(4):
+        for i in range(7):
+            a = i * 0.9 + k * 0.45
+            c = v3(0.41, 1.52 - 0.085 * k, 0.08) + heading(a) * 0.045
+            limb(m, [c, c + heading(a) * 0.045 + v3(0, 0.02, 0), c + heading(a) * 0.055 + v3(0, 0.085, 0)], [0.012, 0.016, 0.006], 4, 1.0, (0, 1), (0.60, 0.68, 0.22))
+    limb(m, [v3(0.42, 1.18, 0.08), v3(0.42, 1.12, 0.08), v3(0.42, 0.98, 0.08)], [0.012, 0.045, 0.004], 6, 1.0, (0, 1), (0.42, 0.12, 0.20))
+    return m, 50
+
+
+def reeds():
+    m, rng = Mesh(), random.Random(95)
+    for i in range(30):
+        a = rng.uniform(0, 6.28)
+        blade(m, heading(a) * rng.uniform(0.02, 0.26) - v3(0, 0.25, 0), heading(a + rng.uniform(-0.5, 0.5)), rng.uniform(1.0, 1.75), rng.uniform(0.010, 0.017), rng.uniform(74, 89), rng.uniform(8, 38), rng, 4, 0.4,
+              rng.uniform(0.7, 1.05), rng.uniform(0, 0.45), 0.6, 0.9, thin=2.0, foot=0.9)
+    return m, 180, clump_light(own=0.5)
+
+
+def old_frond():
+    """A dead palm leaf on the sand."""
+    m, rng = Mesh(), random.Random(97)
+    spine = [v3(-1.05 + 2.1 * t, 0.045 + 0.10 * math.sin(t * 3.1), 0.10 * math.sin(t * 2.6)) for t in np.linspace(0, 1, 8)]
+    limb(m, spine, [0.030, 0.020, 0.016, 0.014, 0.012, 0.010, 0.008, 0.004], 4, 1.0, (0.3, 0.6), (0.85, 1.0, 0.0))
+    for i in range(44):
+        t = 0.20 + 0.78 * (i // 2) / 22
+        p = v3(-1.05 + 2.1 * t, 0.045 + 0.10 * math.sin(t * 3.1), 0.10 * math.sin(t * 2.6))
+        s = 1 if i % 2 else -1
+        if rng.random() < 0.12:
+            continue
+        blade(m, p, unit(v3(0.62, 0, s)), rng.uniform(0.40, 0.62) * math.sin(math.pi * min(t * 0.8 + 0.18, 1)) ** 0.5, 0.016, rng.uniform(4, 26), rng.uniform(22, 46), rng, 3, 0.4, rng.uniform(0.75, 1.1), rng.uniform(0.75, 1.0), 0, 0, thin=2.2)
+        for k in range(len(m.v) - 12, len(m.v)):
+            m.v[k][1] = max(m.v[k][1], 0.008)
+    return m, 180, clump_light(own=0.6)
+
+
+# ---------------------------------------------------------------- adrift
+
+def net_ball():
+    """A knot of old fishing net with a few floats in it."""
+    m, rng = Mesh(), random.Random(101)
+    colours = [(0.16, 0.42, 0.40), (0.22, 0.52, 0.46), (0.80, 0.42, 0.16), (0.40, 0.44, 0.40)]
+    big = v3(0.36, 0.24, 0.32)
+    n, rings = 9, []
+    for j in range(1, 6):
+        e = math.pi * j / 6
+        rings.append([big * 0.86 * v3(math.sin(e) * math.cos(2 * math.pi * k / n), math.cos(e), math.sin(e) * math.sin(2 * math.pi * k / n)) * rng.uniform(0.9, 1.06) for k in range(n)])
+    m.loft(rings, [0, 0.2, 0.4, 0.6, 0.8], [k / n for k in range(n + 1)], [(0.10, 0.17, 0.16)] * (n * 5))
+    for i in range(17):
+        a, b = unit(v3(rng.gauss(0, 1), rng.gauss(0, 0.8), rng.gauss(0, 1))), unit(v3(rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1)))
+        side = unit(np.cross(a, b)); up = np.cross(side, a)
+        off = a * rng.uniform(-0.45, 0.45)
+        k = math.sqrt(1 - np.dot(off, off))
+        path = [big * (off + (side * math.cos(q) + up * math.sin(q)) * k) * rng.uniform(0.96, 1.08) for q in np.linspace(0, 2 * math.pi, 11)]
+        path[-1] = path[0]
+        limb(m, path, rng.uniform(0.010, 0.019), 4, 1.0, (0, 1), colours[i % 4])
+    for i in range(3):          # ends that trail in the water
+        a = i * 2.2
+        limb(m, [big * heading(a) * 0.9, big * heading(a + 0.2) * 1.3 - v3(0, 0.05, 0), big * heading(a + 0.5) * 1.75 - v3(0, 0.13, 0)], [0.013, 0.011, 0.007], 4, 1.0, (0, 1), colours[i])
+    for a, y, c in ((0.4, 0.17, (0.92, 0.46, 0.12)), (2.6, 0.13, (0.92, 0.46, 0.12)), (4.4, 0.18, (0.90, 0.86, 0.72)), (5.4, 0.02, (0.92, 0.46, 0.12))):
+        float_ball(m, heading(a) * 0.25 + v3(0, y, 0), 0.066, c, (0.30, 0.30, 0.28))
+    return m, 40
+
+
+def glass_float():
+    """A glass ball in a net of cord, the kind that crosses oceans."""
+    m = Mesh()
+    float_ball(m, v3(0, 0.03, 0), 0.135, (0.38, 0.72, 0.60))
+    cord = (0.66, 0.54, 0.36)
+    for k in range(4):
+        a = k * math.pi / 4
+        limb(m, [v3(0.140 * math.sin(q) * math.cos(a), 0.03 + 0.140 * math.cos(q), 0.140 * math.sin(q) * math.sin(a)) for q in np.linspace(0, 2 * math.pi, 13)], 0.0065, 4, 1.0, (0, 1), cord)
+    for y, r in ((0.08, 0.131), (-0.03, 0.127)):
+        limb(m, [v3(r * math.cos(q), y, r * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 13)], 0.0065, 4, 1.0, (0, 1), cord)
+    limb(m, [v3(0, 0.165, 0), v3(0.05, 0.19, 0.02), v3(0.10, 0.15, 0.05), v3(0.17, 0.02, 0.07)], 0.007, 4, 1.0, (0, 1), cord)
+    return m, 50
+
+
 MAKE = {
+    "net_ball": net_ball, "glass_float": glass_float,
+    "hibiscus": hibiscus, "hibiscus_flowers": hibiscus_flowers, "hibiscus_wood": hibiscus_wood, "sea_lettuce": sea_lettuce, "nest_fern": nest_fern, "taro": taro,
+    "pandanus_heads": pandanus_heads, "pandanus_wood": pandanus_wood, "banana_leaves": banana_leaves, "banana_stem": banana_stem, "reeds": reeds, "old_frond": old_frond,
     "stick_a": stick_a, "stick_b": stick_b,
     "flax_full": lambda: flax(False), "flax_cut": lambda: flax(True),
     "palm_lean": palm_lean, "umbrella_cloth": umbrella_cloth, "umbrella_pole": umbrella_pole, "cooler": cooler, "dinghy": dinghy,

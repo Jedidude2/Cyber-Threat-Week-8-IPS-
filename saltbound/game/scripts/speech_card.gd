@@ -14,8 +14,10 @@ var _shown := 0.0 # how much of it has slid in
 var _letters := 0.0 # how much of the line has been said
 
 
-## This person's card. It is made the first time somebody talks to them.
+## This person's card. It is made the first time somebody talks to them. Null while they have no screen yet.
 static func of(who: Player) -> SpeechCard:
+	if who.hud == null:
+		return null
 	var card := who.hud.get_node_or_null(^"SpeechCard") as SpeechCard
 	if card == null:
 		card = SpeechCard.new()

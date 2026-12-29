@@ -315,6 +315,16 @@ func _in_the_sea() -> bool:
 
 
 func _swim_away() -> void:
+	var pond := Pond.of(self)
+	if pond and pond.has_inside(global_position) and pond.put_fish(fish, global_position): # it lives there from now on
+		Bits.splash(self, global_position, 0.9)
+		WorldSounds.play_at(&"fish_splash", global_position, -6.0)
+		if is_instance_valid(_last):
+			_last.say("The %s takes a look round its new home" % title, 3.0)
+			Goals.tell(_last, &"pond")
+		fish = {}
+		queue_free()
+		return
 	var f := _body
 	_body = null
 	Bits.splash(self, global_position, clampf(f.metres, 0.3, 1.2))

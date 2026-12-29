@@ -51,8 +51,9 @@ func dress(worn: Dictionary) -> void:
 	var glove: StringName = worn.get(&"hands", &"")
 	var top: StringName = worn.get(&"body", &"")
 	var long: bool = top in [&"wetsuit", &"shark_suit"]
+	var wrist := not long and glove != &"mesh_gloves" # nothing covers it
 	var show := {"SkinTips": glove != &"mesh_gloves", "SkinPalm": glove == &"", "SkinFore": not long, "SkinElbow": not long and top != &"work_shirt",
-		"Watch": scale.x < 0.0 and not long, "Cord": scale.x > 0.0 and not long}
+		"Watch": scale.x < 0.0 and wrist, "Cord": scale.x > 0.0 and wrist}
 	for m: MeshInstance3D in bones.get_children():
 		m.visible = show.get(String(m.name), m.name == glove or m.name == top)
 
@@ -77,7 +78,7 @@ func hold_on(handle: Transform3D, grip: StringName, delta: float) -> void:
 		var least := _opens(sorts[-1][0])
 		way = _way(ahead, _wrist, least - MOST_OUT, widest + MOST_IN)
 		stretch = _reach(_wrist, way)
-		var lean := 0.0 if sorts.size() == 1 else clampf(inverse_lerp(widest, least, clampf(way[2] + 8.0, least, widest)), 0.0, 1.0) * (sorts.size() - 1)
+		var lean := 0.0 if sorts.size() == 1 else clampf(inverse_lerp(widest, least, clampf(way[2] + 16.0, least, widest)), 0.0, 1.0) * (sorts.size() - 1)
 		var a := int(minf(lean, sorts.size() - 1))
 		var b := mini(a + 1, sorts.size() - 1)
 		_bend(sorts[a], sorts[b], lean - a, quick)

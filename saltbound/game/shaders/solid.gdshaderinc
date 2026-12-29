@@ -39,6 +39,9 @@ void vertex() {
 #endif
 	high = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
 #ifdef HELD
+	if (CAMERA_POSITION_WORLD.y > 0.4) { // as long as your eyes are in the air so is what you hold, even a spade held low on a beach
+		high = max(high, 0.0);
+	}
 	// Drawn at a third of the distance and a third of the size, which looks the same but never pokes through a wall.
 	POSITION = PROJECTION_MATRIX * vec4((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz * 0.33, 1.0);
 #endif

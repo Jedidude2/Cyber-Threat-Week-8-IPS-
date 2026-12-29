@@ -256,4 +256,7 @@ func unpack(d: Dictionary) -> void:
 		var at := Vector3(Saves.number(one, "x", 0, -2000, 2000), Saves.number(one, "y", 0, -5, 200), Saves.number(one, "z", 0, -2000, 2000))
 		var p := new_plot(Transform3D(Basis(Vector3.UP, Saves.number(one, "yaw", 0, -7, 7)), at))
 		p.deck.unpack(pieces)
+		if p.deck.floors.is_empty():
+			plots.erase(p)
+			p.queue_free()
 	_look_after_plants()

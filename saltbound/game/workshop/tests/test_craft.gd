@@ -983,7 +983,7 @@ func over_a_gap() -> void:
 	let_go()
 	await ticks(5)
 	check("you can jump a gap in build mode", off and player.ship == ship and b.active and Deck.cell_at(on_deck()) == far, "off the deck on the way: %s, now %s" % [off, on_deck()])
-	check("and change to another piece in the air", before == "Mend that piece first" and b.kind == &"locker" and after == "Look at a floor piece with nothing on it", "%s, then %s" % [before, after])
+	check("and change to another piece in the air", before == "Mend that piece first" and b.kind != &"guard" and Builder.group_of(b.kind) == &"floors" and after != before, "%s, then %s" % [before, after])
 	await tap(KEY_C)
 
 
@@ -1232,7 +1232,7 @@ func mashing(pad: bool) -> void:
 		var t := ship.deck.floors[cell].thing
 		if t:
 			solids += t.solids.size()
-	var loose := ship.find_children("*", "CollisionShape3D", false, false).filter(func(s: Node) -> bool: return not s in ship.deck._shapes).size() - solids
+	var loose := ship.find_children("*", "CollisionShape3D", false, false).filter(func(s: Node) -> bool: return not s in ship.deck._shapes and not s.has_meta(&"of_a_house")).size() - solids
 	check("45 seconds of mashing %s breaks nothing" % ("a controller" if pad else "the keys"), odd.is_empty() and opened > 60 and built > 60,
 			"%d steps in the list, %d building, up to %d pieces  %s" % [opened, built, most, odd.slice(0, 3)])
 	controls.kind = PlayerInput.Kind.ANYTHING

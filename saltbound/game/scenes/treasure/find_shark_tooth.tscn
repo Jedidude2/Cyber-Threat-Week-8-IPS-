@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/small_find.gd" id="1_2oncp"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="2_roctp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/shark_tooth.obj" id="3_qlqts"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="4_agwcv"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_138xk"]
+size = Vector2(2, 2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bcoir"]
+radius = 0.2
+
+[node name="SharkTooth" type="Area3D" unique_id=1222492517]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_2oncp")
+kind = &"shark_tooth"
+
+[node name="Look" type="Node3D" parent="." unique_id=2138366303]
+
+[node name="SharkTooth" type="MeshInstance3D" parent="Look" unique_id=2037099621]
+transform = Transform3D(1.1691343, 0.1403404, 0.66024965, 0, 1.3204993, -0.2806808, -0.675, 0.2430767, 1.1435859, 0, 0.004, 0)
+material_override = ExtResource("2_roctp")
+mesh = ExtResource("3_qlqts")
+
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=1565963744]
+transform = Transform3D(0.79999995, 0, 0, 0, 0.79999995, 0, 0, 0, 0.79999995, 0, 0.05, 0)
+material_override = ExtResource("4_agwcv")
+cast_shadow = 0
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+mesh = SubResource("QuadMesh_138xk")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1268728325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("SphereShape3D_bcoir")
