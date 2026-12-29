@@ -43,6 +43,11 @@ void vertex() { // in the world, see world_vertex_coords
 		push.y -= dot(push.xz, push.xz) * 0.30; // bends down as it leans
 		VERTEX += push;
 	}
+#ifdef FROM_THE_DEEP
+	// Tall weed that stands in deep water is folded away for somebody above it. Its thin tops would look like bright wire.
+	float deep = 1.0 - smoothstep(-6.0, -4.5, MODEL_MATRIX[3].y);
+	VERTEX = mix(VERTEX, MODEL_MATRIX[3].xyz, deep * smoothstep(0.35, 0.8, CAMERA_POSITION_WORLD.y));
+#endif
 }
 
 vec3 grown_colour(vec3 painted) {

@@ -3,6 +3,7 @@ render_mode specular_disabled, cull_disabled, ambient_light_disabled, world_vert
 stencil_mode write, 1; // tells the browser version's pen this is a leaf
 // Kelp, sea grass and brown weed. Light shines through the leaves, and the pen goes easy on them.
 
+#define FROM_THE_DEEP
 #include "reef.gdshaderinc"
 
 void fragment() {

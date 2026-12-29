@@ -80,7 +80,9 @@ def hook_iron():
 def hook_rope():
     """A grip wound round the shank, and a loop through the eye that is tied off behind it."""
     m = Mesh()
-    lash(m, (0, 0, 0.085), (0, 0, 1), 0.013, 5, 0.0075)
+    # thin cord round a thicker middle. Rope as thick as a finger looks like more fingers between the real ones
+    m.tube([(0, 0, 0.1235), (0, 0, 0.0465)], 0.0212, 10, 6.0)
+    lash(m, (0, 0, 0.085), (0, 0, 1), 0.0207, 13, 0.0030)
     m.tube(ring((0, 0, 0.210), (0, 1, 0.2), 0.021, 12, 1.15), 0.0080, 6, 6.0, loop=True)
     lash(m, (0, 0, 0.246), (0, 0, 1), 0.0105, 3, 0.0078, 5)
     m.tube([(0, 0, 0.225), (0.001, 0.001, 0.265), (0.004, -0.002, 0.290), (0.003, -0.008, 0.315)], 0.0088, 6, 6.0)
