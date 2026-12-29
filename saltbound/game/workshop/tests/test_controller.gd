@@ -2,6 +2,10 @@ extends "res://workshop/tests/test_kit.gd"
 ## The same things with a controller, plus the menu.
 
 
+func _init() -> void:
+	peaceful = true
+
+
 func run() -> void:
 	controls.kind = PlayerInput.Kind.CONTROLLER
 	controls.controller = 0
@@ -12,7 +16,7 @@ func run() -> void:
 
 
 func sticks() -> void:
-	await put_on_deck(Vector3(-1.0, 0, 1.6))
+	await put_on_deck(Vector3(-0.8, 0, 1.0))
 	stick(JOY_AXIS_LEFT_Y, -0.1)
 	await seconds(0.5)
 	check("a resting stick does nothing", player.velocity.length() < 0.01, "%.3f m/s" % player.velocity.length())
@@ -24,7 +28,7 @@ func sticks() -> void:
 	var full := Vector2(player.velocity.x, player.velocity.z).length()
 	stick(JOY_AXIS_LEFT_Y, 0.0)
 	check("a gentle push walks slower than a hard push", half > 0.4 and half < full * 0.75 and absf(full - player.walk_speed) < 0.2, "%.1f then %.1f m/s" % [half, full])
-	await put_on_deck(Vector3(-1.0, 0, 1.6))
+	await put_on_deck(Vector3(-0.8, 0, 1.0))
 	var yaw := player.yaw
 	stick(JOY_AXIS_RIGHT_X, 1.0)
 	await seconds(0.5)
@@ -39,7 +43,7 @@ func sticks() -> void:
 
 
 func buttons() -> void:
-	await put_on_deck(Vector3(-1.0, 0, 1.4))
+	await put_on_deck(Vector3(-0.8, 0, 1.0))
 	button(JOY_BUTTON_A, true)
 	await ticks(3)
 	button(JOY_BUTTON_A, false)
@@ -60,7 +64,7 @@ func buttons() -> void:
 	await seconds(0.3)
 	check("B crouches, and again stands up", low and not player.crouching)
 	# sprint: click the left stick while pushing it
-	await put_on_deck(Vector3(-1.2, 0, 1.9))
+	await put_on_deck(Vector3(-0.9, 0, 1.2))
 	stick(JOY_AXIS_LEFT_Y, -1.0)
 	await ticks(4)
 	button(JOY_BUTTON_LEFT_STICK, true)
@@ -73,7 +77,7 @@ func buttons() -> void:
 	stick(JOY_AXIS_LEFT_Y, 0.0)
 	check("clicking the left stick sprints", fast > player.walk_speed + 0.8, "%.1f m/s" % fast)
 	# look at the lantern and use it
-	await put_on_deck(Vector3(0.5, 0, 1.3))
+	await put_on_deck(Vector3(0.5, 0, 1.2))
 	var lantern := ship.get_node("Mast/Lantern") as Lantern
 	for i in 40:
 		var d := lantern.global_position + Vector3(0, 0.14, 0) - player.camera.global_position
@@ -98,10 +102,11 @@ func menu() -> void:
 		check("Start opens the menu and stops the game" + who, world.menu.visible and get_tree().paused)
 		check("something is selected straight away" + who, picked() == "Resume", picked())
 		var seen := {}
-		for i in 9: # go down through the list with the D-pad, and round to the top again
+		var lines := lines_in_menu()
+		for i in lines: # go down through the list with the D-pad, and round to the top again
 			await press(JOY_BUTTON_DPAD_DOWN, pad)
 			seen[picked()] = true
-		check("the D-pad reaches every option and wraps round" + who, seen.size() == 9 and picked() == "Resume", str(seen.keys()))
+		check("the D-pad reaches every option and wraps round" + who, lines >= 10 and seen.size() == lines and picked() == "Resume", str(seen.keys()))
 		await press(JOY_BUTTON_DPAD_UP, pad)
 		check("up from the top goes to the bottom" + who, picked() == "Quit", picked())
 		await go_to("Invert", pad)
@@ -180,13 +185,20 @@ func menu_with_the_stick(settings: Node) -> void:
 	await press(JOY_BUTTON_START)
 
 
+func lines_in_menu() -> int:
+	var n := 0
+	for c: Control in world.menu.find_children("*", "Control", true, false):
+		n += 1 if c.is_visible_in_tree() and (c is Button or c is Slider) else 0
+	return n
+
+
 func picked() -> String:
 	var f := get_viewport().gui_get_focus_owner()
 	return str(f.name) if f else "nothing"
 
 
 func go_to(line: String, pad := 0) -> void:
-	for i in 12:
+	for i in 16:
 		if picked() == line:
 			return
 		await press(JOY_BUTTON_DPAD_DOWN, pad)
@@ -206,7 +218,7 @@ func frames(n: int) -> void:
 
 
 func wrong_controller() -> void:
-	await put_on_deck(Vector3(-1.0, 0, 1.4))
+	await put_on_deck(Vector3(-0.8, 0, 1.0))
 	var e := InputEventJoypadMotion.new()
 	e.device = 3
 	e.axis = JOY_AXIS_LEFT_Y

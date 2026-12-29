@@ -4,6 +4,10 @@ extends "res://workshop/tests/test_kit.gd"
 var _worst := 0.0
 
 
+func _init() -> void:
+	peaceful = true
+
+
 ## Runs after everything else has moved, so the eyes and the feet are from the same moment.
 func _process(_delta: float) -> void:
 	process_priority = 1000
@@ -13,7 +17,7 @@ func _process(_delta: float) -> void:
 
 
 func run() -> void:
-	await put_on_deck(Vector3(-1.0, 0, 1.4))
+	await put_on_deck(Vector3(-0.8, 0, 0.9))
 	_worst = 0.0
 	var landings := [0]
 	player.landed.connect(func(_speed: float) -> void: landings[0] += 1)

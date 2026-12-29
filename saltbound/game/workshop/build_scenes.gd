@@ -43,7 +43,13 @@ const PAINT := {
 	"container_teal": ["paint_teal", Color(1.0, 1.0, 1.0), 0.15],
 	"container_yellow": ["paint_yellow", Color(1.0, 1.0, 1.0), 0.15],
 	"sapling_bark": ["sapling_bark", Color(1.0, 1.0, 1.0), 0.0],
+	"iron": ["iron", Color(0.68, 0.68, 0.70), 0.25],
+	"scuffed": ["scuffed", Color(1.0, 1.0, 1.0), 0.15], # these two take their colour from the mesh
+	"fabric": ["fabric", Color(1.0, 1.0, 1.0), 0.0],
 }
+
+## Painted for things in your hands as well, as "wood_held" and so on. See shaders/held.gdshader.
+const HELD: Array[String] = ["wood", "rope", "iron", "scuffed", "fabric"]
 
 ## Solid shapes for the things you can bump into: [kind, size, middle]
 const SOLID := {
@@ -71,20 +77,17 @@ var sky_turn: float
 
 
 func _initialize() -> void:
-	for d: String in ["materials", "scenes/props", "scenes/plants"]:
+	for d: String in ["materials", "scenes/props", "scenes/plants", "scenes/pieces", "scenes/adrift", "scenes/bits"]:
 		DirAccess.make_dir_recursive_absolute("res://" + d)
 	var a := deg_to_rad(SUN_TURN)
 	var h := deg_to_rad(SUN_HEIGHT)
 	sun_dir = Vector3(sin(a) * cos(h), sin(h), -cos(a) * cos(h))
 	sky_turn = fposmod(SKY_SUN - SUN_TURN / 360.0, 1.0)
-	make_theme()
 	make_paint()
 	make_props()
-	make_ship()
+	for part: String in ["pieces", "adrift", "people", "shark", "craft", "screen"]:
+		(load("res://workshop/build/%s.gd" % part) as GDScript).call("make", self)
 	make_island()
-	make_player()
-	make_hud()
-	make_menu()
 	make_world()
 	var check: MultiMesh = load("res://scenes/plants/grass_a_1.res")
 	print("all scenes built, first grass patch holds ", check.buffer.size() / 12, " of ", check.instance_count)
@@ -180,6 +183,16 @@ func make_paint() -> void:
 		m.set_shader_parameter("tint", PAINT[title][1])
 		m.set_shader_parameter("shine", PAINT[title][2])
 		paint[title] = keep(m, "res://materials/%s.tres" % title)
+	for title in HELD:
+		var m := paint[title].duplicate() as ShaderMaterial
+		m.shader = load("res://shaders/held.gdshader")
+		paint[title + "_held"] = keep(m, "res://materials/%s_held.tres" % title)
+	special("clear", "clear", {})
+	special("bottle", "clear", {"tint": Color(0.86, 0.95, 0.97), "cover": 0.16, "line": 1.0})
+	special("water", "surface", {"picture": tex("scuffed"), "tint": Color(0.13, 0.60, 0.72), "hatching": 0.0, "shine": 0.3})
+	special("ghost", "ghost", {})
+	special("ghost_no", "ghost", {"pen": Color(1.0, 0.34, 0.22)})
+	special("shark", "shark", {"scars": tex("scuffed")})
 	leaf("palm", "leaf.png", true, {"fresh": Color(0.40, 0.56, 0.18), "dry": Color(0.72, 0.55, 0.26), "sway": 0.20})
 	leaf("grass", "leaf.png", true, {"fresh": Color(0.45, 0.58, 0.20), "dry": Color(0.80, 0.68, 0.34), "sway": 0.10, "sway_speed": 1.9})
 	leaf("fern", "fern", false, {"fresh": Color(1.15, 1.15, 1.0), "sway": 0.05, "sway_from_height": true})
@@ -232,6 +245,14 @@ func make_paint() -> void:
 		town.shader = load("res://shaders/town.gdshader")
 		town.set_shader_parameter("glow", 2.2 if t == "town_lights" else 0.0)
 		paint[t] = keep(town, "res://materials/%s.tres" % t)
+
+
+func special(title: String, shader: String, options: Dictionary) -> void:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/%s.gdshader" % shader)
+	for k: String in options:
+		m.set_shader_parameter(k, options[k])
+	paint[title] = keep(m, "res://materials/%s.tres" % title)
 
 
 func leaf(title: String, picture: String, drawn: bool, options: Dictionary) -> void:
@@ -313,102 +334,6 @@ func make_props() -> void:
 	l.set("light", lamp)
 	l.set("glass", glass)
 	pack(l, "res://scenes/props/lantern.tscn")
-
-
-# ---------------------------------------------------------------- the raft
-
-func make_ship() -> void:
-	var ship := AnimatableBody3D.new()
-	ship.name = "Raft"
-	ship.set_script(load("res://scripts/ship.gd"))
-	ship.sync_to_physics = false
-	ship.collision_layer = 2
-	ship.collision_mask = 0
-
-	var deck := Node3D.new()
-	deck.name = "Deck"
-	ship.add_child(deck)
-	var n := 0
-	for i in 3:
-		for j in 3:
-			var piece := Node3D.new()
-			piece.name = "Floor%d" % (n + 1)
-			piece.position = Vector3((i - 1) * 1.5, 0, (j - 1) * 1.5)
-			piece.rotation_degrees.y = 180.0 if (i * 2 + j) % 3 == 1 else 0.0
-			var kind: String = ["a", "b", "c", "b", "a", "a", "c", "b", "a"][n]
-			piece.add_child(shown("deck_" + kind, "wood", "Boards"))
-			piece.add_child(shown("deck_rope", "rope", "Lashings"))
-			for z: float in [-0.4, 0.4]:
-				var drum := shown("barrel_blue", "barrel_blue", "DrumFront" if z < 0 else "DrumBack")
-				drum.transform = Transform3D(Basis(Vector3.RIGHT, n * 1.3 + z) * Basis(Vector3.BACK, PI / 2), Vector3(0.0, -0.395, z))
-				piece.add_child(drum)
-			deck.add_child(piece)
-			n += 1
-
-	var rig := Node3D.new()
-	rig.name = "Mast"
-	rig.add_child(shown("mast", "wood", "Pole"))
-	rig.add_child(shown("mast_rope", "rope", "Ropes"))
-	var flag := shown("flag", "cloth", "Flag")
-	flag.position = Vector3(0.03, 3.05, 0)
-	flag.rotation_degrees.y = -24
-	flag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
-	rig.add_child(flag)
-	var lantern: Node3D = (load("res://scenes/props/lantern.tscn") as PackedScene).instantiate()
-	lantern.position = Vector3(0.5, 1.975, 0.05)
-	rig.add_child(lantern)
-	ship.add_child(rig)
-
-	var cargo := Node3D.new()
-	cargo.name = "Cargo"
-	ship.add_child(cargo)
-	# [thing, where, turn, lean, solid]
-	var things := [
-		["crate_wood", Vector3(1.72, 0, -1.30), 3.0, 0.0, true],
-		["crate_yellow", Vector3(1.72, 0.46, -1.52), -9.0, 0.0, true],
-		["toolbox", Vector3(1.66, 0, -0.30), 72.0, 0.0, true],
-		["barrel_red", Vector3(-1.80, 0, -1.78), 40.0, 0.0, true],
-		["jerrycan", Vector3(-1.86, 0, -1.18), 84.0, 0.0, true],
-		["jerrycan_green", Vector3(-1.84, 0, -0.92), 97.0, 0.0, true],
-		["bucket", Vector3(1.82, 0, 1.72), 15.0, 0.0, true],
-	]
-	for t: Array in things:
-		var m := shown(t[0], paint_for(t[0]))
-		m.position = t[1]
-		m.rotation_degrees.y = t[2]
-		cargo.add_child(m)
-		if t[4]:
-			var s := solid(t[0])
-			s.transform = m.transform * s.transform
-			ship.add_child(s)
-	var coil := shown("rope_coil", "rope")
-	coil.position = Vector3(1.05, 0, 1.70)
-	coil.rotation_degrees.y = 130
-	cargo.add_child(coil)
-	var buoy := shown("lifebuoy", "lifebuoy")
-	buoy.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(38)) * Basis(Vector3.RIGHT, deg_to_rad(-14)), Vector3(-1.52, 0.41, -1.42))
-	cargo.add_child(buoy)
-	var plant := shown("fern_a", "fern", "HerbPot")
-	plant.position = Vector3(1.72, 0.56, -1.52)
-	plant.scale = Vector3.ONE * 0.55
-	cargo.add_child(plant)
-	for f: Array in [[Vector3(2.40, -0.10, 0.95), 90.0], [Vector3(-2.40, -0.12, 0.30), 90.0], [Vector3(-0.75, -0.11, -2.40), 0.0], [Vector3(0.9, -0.12, 2.40), 0.0]]:
-		var tyre := shown("tyre", "tyre", "Fender%d" % cargo.get_child_count())
-		tyre.position = f[0]
-		tyre.rotation_degrees = Vector3(0, f[1], 0)
-		cargo.add_child(tyre)
-
-	ship.add_child(box_shape("DeckShape", Vector3(4.56, 0.16, 4.56), Vector3(0, -0.08, 0)))
-	ship.add_child(box_shape("FloatShape", Vector3(4.40, 0.48, 4.40), Vector3(0, -0.40, 0)))
-	var pole := CollisionShape3D.new()
-	pole.name = "MastShape"
-	var can := CylinderShape3D.new()
-	can.radius = 0.075
-	can.height = 3.0
-	pole.shape = can
-	pole.position.y = 1.5
-	ship.add_child(pole)
-	pack(ship, "res://scenes/raft.tscn")
 
 
 func box_shape(title: String, size: Vector3, at: Vector3) -> CollisionShape3D:
@@ -528,226 +453,6 @@ func crowd(home: Node3D, title: String, mesh: Mesh, material: String, spots: Arr
 		home.add_child(m)
 
 
-# ---------------------------------------------------------------- the player
-
-func make_player() -> void:
-	var p := CharacterBody3D.new()
-	p.name = "Player"
-	p.set_script(load("res://scripts/player.gd"))
-	p.collision_layer = 4
-	p.collision_mask = 3
-	var c := CollisionShape3D.new()
-	c.name = "Shape"
-	var body := CapsuleShape3D.new()
-	body.radius = 0.3
-	body.height = 1.75
-	c.shape = body
-	c.position.y = 0.875
-	p.add_child(c)
-	var controls := Node.new()
-	controls.name = "Controls"
-	controls.set_script(load("res://scripts/player_input.gd"))
-	p.add_child(controls)
-	var sounds := Node.new()
-	sounds.name = "Sounds"
-	sounds.set_script(load("res://scripts/player_sounds.gd"))
-	p.add_child(sounds)
-	var cam := Camera3D.new()
-	cam.name = "Camera"
-	cam.fov = 68.0
-	cam.near = 0.05
-	cam.far = 4000.0
-	cam.position.y = 1.62
-	cam.current = true
-	var ray := RayCast3D.new()
-	ray.name = "UseRay"
-	ray.target_position = Vector3(0, 0, -2.6)
-	ray.collision_mask = 1 | 2 | 8
-	ray.collide_with_areas = true
-	cam.add_child(ray)
-	p.add_child(cam)
-	p.add_to_group(&"players", true)
-	pack(p, "res://scenes/player.tscn")
-
-
-# ---------------------------------------------------------------- words and menus
-
-func make_theme() -> void:
-	var t := Theme.new()
-	var label: Font = load("res://assets/fonts/label.woff2")
-	t.default_font = label
-	t.default_font_size = 30
-	var ink := Color(0.04, 0.05, 0.07)
-	var paper := Color(0.95, 0.93, 0.86)
-	var gold := Color(0.98, 0.72, 0.26)
-	for state: String in ["normal", "hover", "pressed", "focus"]:
-		var b := StyleBoxFlat.new()
-		b.bg_color = {"normal": Color(0.10, 0.20, 0.23, 0.92), "hover": Color(0.16, 0.31, 0.34, 0.95), "pressed": gold, "focus": Color(0, 0, 0, 0)}[state]
-		b.border_color = gold if state == "focus" else ink
-		b.set_border_width_all(4)
-		b.skew = Vector2(0.06, 0.0)
-		b.set_content_margin_all(12)
-		b.content_margin_left = 26
-		b.content_margin_right = 26
-		if state == "focus":
-			b.set_expand_margin_all(4)
-			b.draw_center = false
-		t.set_stylebox(state, "Button", b)
-	for state: String in ["font_color", "font_hover_color", "font_focus_color"]:
-		t.set_color(state, "Button", paper)
-	t.set_color("font_pressed_color", "Button", ink)
-	t.set_color("font_color", "Label", paper)
-	t.set_color("font_outline_color", "Label", ink)
-	t.set_constant("outline_size", "Label", 10)
-	var track := StyleBoxFlat.new()
-	track.bg_color = ink
-	track.content_margin_top = 7
-	track.content_margin_bottom = 7
-	t.set_stylebox("slider", "HSlider", track)
-	var fill := track.duplicate() as StyleBoxFlat
-	fill.bg_color = Color(0.30, 0.58, 0.58)
-	t.set_stylebox("grabber_area", "HSlider", fill)
-	var fill_on := track.duplicate() as StyleBoxFlat
-	fill_on.bg_color = gold
-	t.set_stylebox("grabber_area_highlight", "HSlider", fill_on)
-	keep(t, "res://assets/theme.tres")
-
-
-func words(title: String, text: String, size: int) -> Label:
-	var l := Label.new()
-	l.name = title
-	l.text = text
-	l.add_theme_font_size_override("font_size", size)
-	return l
-
-
-func make_hud() -> void:
-	var h := Control.new()
-	h.name = "Hud"
-	h.set_script(load("res://scripts/hud.gd"))
-	h.set_anchors_preset(Control.PRESET_FULL_RECT)
-	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var under := ColorRect.new()
-	under.name = "Under"
-	under.set_anchors_preset(Control.PRESET_FULL_RECT)
-	under.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	under.visible = false
-	var um := ShaderMaterial.new()
-	um.shader = load("res://shaders/under.gdshader")
-	under.material = um
-	h.add_child(under)
-	var dot := Panel.new()
-	dot.name = "Dot"
-	var ds := StyleBoxFlat.new()
-	ds.bg_color = Color(0.97, 0.95, 0.88)
-	ds.border_color = Color(0.04, 0.05, 0.07)
-	ds.set_border_width_all(2)
-	ds.set_corner_radius_all(6)
-	dot.add_theme_stylebox_override("panel", ds)
-	dot.set_anchors_preset(Control.PRESET_CENTER)
-	dot.offset_left = -5
-	dot.offset_top = -5
-	dot.offset_right = 5
-	dot.offset_bottom = 5
-	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(dot)
-	var use := words("Use", "", 34)
-	use.set_anchors_preset(Control.PRESET_CENTER)
-	use.offset_left = -400
-	use.offset_right = 400
-	use.offset_top = 46
-	use.offset_bottom = 96
-	use.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	use.visible = false
-	h.add_child(use)
-	var hints := words("Hints", "", 28)
-	hints.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	hints.offset_left = 44
-	hints.offset_top = -340
-	hints.offset_bottom = -36
-	hints.offset_right = 600
-	hints.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	h.add_child(hints)
-	var message := words("Message", "", 40)
-	message.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	message.offset_left = -600
-	message.offset_right = 600
-	message.offset_top = 90
-	message.offset_bottom = 150
-	message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	message.modulate.a = 0.0
-	h.add_child(message)
-	pack(h, "res://scenes/hud.tscn")
-
-
-func make_menu() -> void:
-	var m := Control.new()
-	m.name = "PauseMenu"
-	m.set_script(load("res://scripts/pause_menu.gd"))
-	m.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var shade := ColorRect.new()
-	shade.name = "Shade"
-	shade.color = Color(0.02, 0.06, 0.08, 0.62)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	m.add_child(shade)
-	var list := VBoxContainer.new()
-	list.name = "List"
-	list.set_anchors_preset(Control.PRESET_CENTER_LEFT)
-	list.offset_left = 130
-	list.offset_right = 760
-	list.offset_top = -430
-	list.offset_bottom = 430
-	list.alignment = BoxContainer.ALIGNMENT_CENTER
-	list.add_theme_constant_override("separation", 14)
-	m.add_child(list)
-	var title := words("Title", "Saltbound", 104)
-	title.add_theme_font_override("font", load("res://assets/fonts/marker.woff2"))
-	title.add_theme_color_override("font_color", Color(0.98, 0.72, 0.26))
-	title.add_theme_constant_override("outline_size", 22)
-	list.add_child(title)
-	list.add_child(button("Resume", "Resume"))
-	for s: Array in [["MouseSpeed", "Mouse speed", 0.2, 3.0], ["StickSpeed", "Stick speed", 0.2, 3.0], ["Volume", "Sound", 0.0, 1.0]]:
-		var row := HBoxContainer.new()
-		row.name = s[0] + "Row"
-		row.add_theme_constant_override("separation", 24)
-		var l := words(s[0] + "Label", s[1], 30)
-		l.custom_minimum_size.x = 190
-		row.add_child(l)
-		var slider := HSlider.new()
-		slider.name = s[0]
-		slider.unique_name_in_owner = true
-		slider.min_value = s[2]
-		slider.max_value = s[3]
-		slider.step = 0.05
-		slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		slider.custom_minimum_size = Vector2(0, 40)
-		row.add_child(slider)
-		list.add_child(row)
-	list.add_child(button("Invert", "Invert look:  Off"))
-	list.add_child(button("Fullscreen", "Full screen:  Off"))
-	list.add_child(button("Graphics", "Graphics:  Automatic"))
-	list.add_child(button("Home", "Back to the raft"))
-	list.add_child(button("Quit", "Quit"))
-	var help := words("Help", "", 28)
-	help.unique_name_in_owner = true
-	list.add_child(help)
-	var pad := MenuPad.new()
-	pad.name = "MenuPad"
-	m.add_child(pad)
-	pad.first = list.get_node("Resume")
-	pack(m, "res://scenes/pause_menu.tscn")
-
-
-func button(title: String, text: String) -> Button:
-	var b := Button.new()
-	b.name = title
-	b.text = text
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.unique_name_in_owner = true
-	return b
-
-
 # ---------------------------------------------------------------- everything together
 
 func make_world() -> void:
@@ -851,25 +556,24 @@ func make_world() -> void:
 	var ship: Node3D = (load("res://scenes/raft.tscn") as PackedScene).instantiate()
 	w.add_child(ship)
 
-	var adrift := Node3D.new()
-	adrift.name = "Adrift"
-	w.add_child(adrift)
-	# [thing, where, how high its middle sits, starting lean, scale]
-	for a: Array in [
-		["barrel_blue", Vector3(9.0, 0, -9.0), 0.02, Vector3(0, 30, 84)], ["crate_wood", Vector3(-8.0, 0, 7.0), -0.28, Vector3(6, 20, 4)],
-		["lifebuoy", Vector3(13.0, 0, 3.5), 0.02, Vector3(86, 0, 0)], ["barrel_steel", Vector3(-15.0, 0, -7.0), -0.30, Vector3(14, 0, 9)],
-		["buoy", Vector3(26.0, 0, -30.0), -0.5, Vector3(0, 0, 3)], ["buoy", Vector3(60.0, 0, -118.0), -0.5, Vector3(0, 70, 2)],
-		["tyre", Vector3(6.0, 0, 12.0), 0.0, Vector3(84, 0, 0)],
-	]:
+	for a: Array in [[Vector3(26.0, 0, -30.0), 0.0, 3.0], [Vector3(60.0, 0, -118.0), 70.0, 2.0]]:
 		var f := Node3D.new()
 		f.set_script(load("res://scripts/floater.gd"))
-		f.name = "%s%d" % [(a[0] as String).to_pascal_case(), adrift.get_child_count() + 1]
-		f.position = a[1]
-		f.set("sits_at", a[2])
-		var m := shown(a[0], paint_for(a[0]), "Picture")
-		m.rotation_degrees = a[3]
+		f.name = "Buoy%d" % (1 if a[1] == 0.0 else 2)
+		f.position = a[0]
+		f.set("sits_at", -0.5)
+		var m := shown("buoy", "buoy", "Picture")
+		m.rotation_degrees = Vector3(0, a[1], a[2])
 		f.add_child(m)
-		adrift.add_child(f)
+		w.add_child(f)
+	var drift := Node3D.new()
+	drift.name = "Drift"
+	drift.set_script(load("res://scripts/drift.gd"))
+	w.add_child(drift)
+	drift.set("ship", ship)
+	var shark: Node3D = (load("res://scenes/shark.tscn") as PackedScene).instantiate()
+	w.add_child(shark)
+	shark.set("ship", ship)
 
 	var ocean := MeshInstance3D.new()
 	ocean.name = "Ocean"
@@ -890,7 +594,7 @@ func make_world() -> void:
 		w.add_child(pen)
 
 	var player: Node3D = (load("res://scenes/player.tscn") as PackedScene).instantiate()
-	player.position = (load("res://scripts/world.gd") as GDScript).get_script_constant_map()["HOME"] + Vector3.UP * 0.5
+	player.position = Vector3(-0.75, 0.5, 0.75)
 	w.add_child(player)
 
 	var ambience := Node.new()
@@ -900,6 +604,13 @@ func make_world() -> void:
 	ambience.set("player", player)
 	ambience.set("ship", ship)
 	ambience.set("island", island)
+
+	for title: String in ["WorldSounds", "Saves"]:
+		var n := Node.new()
+		n.name = title
+		n.set_script(load("res://scripts/%s.gd" % title.to_snake_case()))
+		w.add_child(n)
+	w.get_node("Saves").set("world", w)
 
 	var layer := CanvasLayer.new()
 	layer.name = "Screen"
@@ -914,6 +625,9 @@ func make_world() -> void:
 	w.set("ship", ship)
 	w.set("hud", hud)
 	w.set("menu", menu)
+	w.set("drift", drift)
+	w.set("shark", shark)
+	w.set("saves", w.get_node("Saves"))
 	w.set("sun", sun)
 	w.set("above", above)
 	w.set("below", below)

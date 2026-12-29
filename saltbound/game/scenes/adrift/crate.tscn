@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/flotsam.gd" id="1_ywhtl"]
+[ext_resource type="Material" path="res://materials/crate_wood.tres" id="2_5b7gt"]
+[ext_resource type="ArrayMesh" path="res://assets/models/crate_wood.obj" id="3_i042j"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_73lku"]
+
+[node name="Crate" type="Area3D" unique_id=1560645199]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_ywhtl")
+kind = &"crate"
+title = "crate"
+gives = Dictionary[StringName, Vector2i]({
+&"timber": Vector2i(2, 3)
+})
+extras = Vector2i(3, 5)
+scrap_luck = 1.0
+wide = 0.46
+
+[node name="CrateWood" type="MeshInstance3D" parent="." unique_id=848975809]
+transform = Transform3D(0.9975641, -0.06975647, 0, 0.06949103, 0.9937681, -0.08715574, 0.0060796766, 0.08694343, 0.9961947, 0, -0.28, 0)
+material_override = ExtResource("2_5b7gt")
+mesh = ExtResource("3_i042j")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=350390201]
+shape = SubResource("SphereShape3D_73lku")

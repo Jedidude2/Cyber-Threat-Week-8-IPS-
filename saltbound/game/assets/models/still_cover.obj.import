@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bm7c1a1xk4iyx"
+path="res://.godot/imported/still_cover.obj-e6116a6f33d3d33ff5e5d216b8107c12.mesh"
+
+[deps]
+
+files=["res://.godot/imported/still_cover.obj-e6116a6f33d3d33ff5e5d216b8107c12.mesh"]
+
+source_file="res://assets/models/still_cover.obj"
+dest_files=["res://.godot/imported/still_cover.obj-e6116a6f33d3d33ff5e5d216b8107c12.mesh", "res://.godot/imported/still_cover.obj-e6116a6f33d3d33ff5e5d216b8107c12.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

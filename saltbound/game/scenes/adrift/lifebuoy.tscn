@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/flotsam.gd" id="1_o5f8o"]
+[ext_resource type="Material" path="res://materials/lifebuoy.tres" id="2_hn31j"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lifebuoy.obj" id="3_jicm2"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uhrr5"]
+radius = 0.44
+
+[node name="Lifebuoy" type="Area3D" unique_id=1179027985]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_o5f8o")
+kind = &"lifebuoy"
+title = "lifebuoy"
+gives = Dictionary[StringName, Vector2i]({
+&"plastic": Vector2i(1, 1),
+&"rope": Vector2i(1, 2)
+})
+sits_at = 0.02
+
+[node name="Lifebuoy" type="MeshInstance3D" parent="." unique_id=1213161739]
+transform = Transform3D(1, 0, 0, 0, 0.034899496, -0.99939084, 0, 0.99939084, 0.034899496, 0, 0, 0)
+material_override = ExtResource("2_hn31j")
+mesh = ExtResource("3_jicm2")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=644768563]
+shape = SubResource("SphereShape3D_uhrr5")

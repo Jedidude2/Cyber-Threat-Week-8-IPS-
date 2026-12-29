@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Saltbound</title>
-<meta name="claude:search" content="Saltbound, Stage 0: a small first person game that plays in the browser. You start on a floating raft in a comic book style sea, then walk, jump, swim, dive and climb your way to a tropical island with a lagoon. Bold ink outlines, painted clouds, teal water. An early build of an ocean survival and crafting game, in the vein of Raft and Stranded Deep.">
+<meta name="claude:search" content="Saltbound, Stage 1: a first person survival game that plays in the browser. You start on a tiny raft in a comic book style sea. Throw a hook at what drifts past, build the raft bigger piece by piece, make drinking water, fight off a shark, and swim to a tropical island with a lagoon. It saves by itself. Bold ink outlines, painted clouds, teal water. An early build of an ocean survival and crafting game, in the vein of Raft and Stranded Deep.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="index.icon.png">
 <style>
@@ -16,7 +16,7 @@ canvas { position: fixed; inset: 0; display: block; outline: none }
 #cover { position: fixed; inset: 0; overflow: auto; background: #0b2a33 url("title.jpg") 62% 50% / cover no-repeat; transition: opacity .5s }
 #cover::before { content: ""; position: fixed; inset: 0; background: linear-gradient(90deg, rgba(5, 24, 31, .88) 0, rgba(5, 24, 31, .70) 32%, rgba(5, 24, 31, 0) 66%) }
 .playing #cover { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .5s, visibility 0s .5s }
-main { position: relative; min-height: 100%; width: 100%; max-width: 640px; padding: 28px clamp(20px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 16px }
+main { position: relative; min-height: 100%; width: 100%; max-width: 710px; padding: 28px clamp(20px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 16px }
 h1 { margin: 0; font: 400 clamp(56px, 9vw, 104px)/1 "Marker", "Arial Black", sans-serif; color: #fab842; paint-order: stroke fill; -webkit-text-stroke: 14px #0a0d12; margin-left: -4px }
 p { margin: 0; max-width: 34em }
 #go { display: flex; flex-wrap: wrap; gap: 12px; min-height: 58px }
@@ -47,7 +47,7 @@ tbody th { color: #b9d3d1 }
 <div id="cover">
 <main>
 <h1>Saltbound</h1>
-<p>Stage 0. A raft, a sea and the island that will be home. Swim over, have a look around, and find the fish in the lagoon.</p>
+<p>Stage 1. Four floor pieces, a hook, and a sea full of things worth having. Pull them in, build something bigger, and keep the shark off it. The game saves by itself.</p>
 <div id="go">
 <div id="load"><div role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div><span>Loading</span></div>
 <button id="play" hidden>Play <small>or press A</small></button>
@@ -63,7 +63,13 @@ tbody th { color: #b9d3d1 }
 <tr><th>Jump, swim up, climb</th><td>Space</td><td>A</td></tr>
 <tr><th>Sprint</th><td>Shift</td><td>Click left stick</td></tr>
 <tr><th>Crouch or dive</th><td>C</td><td>B</td></tr>
-<tr><th>Use</th><td>E</td><td>X</td></tr>
+<tr><th>Throw the hook, stab, build</th><td>Left click</td><td>RT</td></tr>
+<tr><th>Bring the hook back, turn a piece</th><td>Right click</td><td>LT</td></tr>
+<tr><th>Use, grab, drink</th><td>E</td><td>X</td></tr>
+<tr><th>Make something</th><td>Tab</td><td>Y</td></tr>
+<tr><th>Build mode, on and off</th><td>B</td><td>D-pad up</td></tr>
+<tr><th>Take a piece apart</th><td>Hold E in build mode</td><td>Hold X</td></tr>
+<tr><th>Change tool or piece</th><td>Wheel</td><td>LB and RB</td></tr>
 <tr><th>Menu</th><td>Escape</td><td>Menu button</td></tr>
 </tbody>
 </table>
@@ -84,6 +90,25 @@ function fail(problem) {
 	load.hidden = true;
 	say('The game could not start in this browser. ' + (problem && problem.message ? problem.message : problem || '') + ' Try the latest Chrome, Edge or Firefox on a computer.');
 }
+
+// Each page reads the saved raft once, as it loads, and then works on its own copy. Two being played at once would write
+// over each other, so only one may play at a time.
+const TURN = 'saltbound', others = window.BroadcastChannel ? new BroadcastChannel(TURN) : null;
+async function taken() {
+	try { return (await navigator.locks.query()).held.some(held => held.name === TURN); }
+	catch (e) { return false; } // an old browser, or a page that may not ask
+}
+function busy() {
+	for (const part of [load, el('play'), el('full'), el('anyway')]) part.hidden = true;
+	say('Saltbound is being played in another tab. Close that one, then reload this page.');
+}
+function takeTurn() {
+	try {
+		navigator.locks.request(TURN, { ifAvailable: true }, turn => turn && new Promise(() => {})).catch(() => {}); // kept until this page closes
+		if (others) others.postMessage('playing');
+	} catch (e) {}
+}
+if (others) others.onmessage = () => { if (document.body.className !== 'playing') busy(); };
 
 // The game's own data. It travels as text in rows, because some hosts only pass on kinds of file they know.
 // export.sh makes game.json out of the .pck file that Godot writes.
@@ -107,9 +132,10 @@ async function fetchData(progress, tries = 4) {
 	}
 }
 
-function start() {
+async function start() {
 	el('anyway').hidden = true;
 	load.hidden = false;
+	if (await taken()) return busy();
 	const missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
 	if (missing.length) return fail('It needs: ' + missing.join(', ') + '.');
 	const bar = load.querySelector('i'), words = load.querySelector('span'), track = load.querySelector('div');
@@ -125,8 +151,9 @@ function start() {
 	Promise.all([
 		engine.init(config.executable),
 		fetchData(now => { data = now; show(); }).then(bytes => engine.preloadFile(bytes, pack)),
-	]).then(() => engine.start()).then(() => {
+	]).then(() => engine.start()).then(async () => {
 		load.hidden = true;
+		if (await taken()) return busy(); // somebody started playing in another tab while this one was loading
 		el('play').hidden = false;
 		el('full').hidden = !document.fullscreenEnabled;
 	}, fail);
@@ -143,6 +170,7 @@ function lock() {
 function play() {
 	document.body.className = 'playing';
 	canvas.focus();
+	takeTurn();
 }
 
 el('play').onclick = () => { play(); lock(); };

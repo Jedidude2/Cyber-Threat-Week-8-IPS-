@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/flotsam.gd" id="1_wkphp"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_k2h3a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/adrift_plank.obj" id="3_vs4q6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_o31td"]
+radius = 0.38
+
+[node name="Plank" type="Area3D" unique_id=782718649]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_wkphp")
+kind = &"plank"
+title = "timber"
+gives = Dictionary[StringName, Vector2i]({
+&"timber": Vector2i(1, 2)
+})
+wide = 0.34
+
+[node name="AdriftPlank" type="MeshInstance3D" parent="." unique_id=2133320679]
+material_override = ExtResource("2_k2h3a")
+mesh = ExtResource("3_vs4q6")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1358916396]
+shape = SubResource("SphereShape3D_o31td")

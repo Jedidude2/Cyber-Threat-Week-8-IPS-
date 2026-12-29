@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/locker.gd" id="1_h3g85"]
+[ext_resource type="Material" path="res://materials/crate_wood.tres" id="2_602c2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/crate_wood.obj" id="3_pycbd"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="4_wp2sw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r43oh"]
+size = Vector3(1.17, 0.46, 0.53)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e8aav"]
+size = Vector3(1.23, 0.52, 0.59)
+
+[node name="Locker" type="Node3D" unique_id=348310783]
+script = ExtResource("1_h3g85")
+kind = &"locker"
+
+[node name="Box" type="MeshInstance3D" parent="." unique_id=1224120301]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -0.45)
+material_override = ExtResource("2_602c2")
+mesh = ExtResource("3_pycbd")
+
+[node name="Solid" type="Node3D" parent="." unique_id=1634274405]
+
+[node name="Box" type="CollisionShape3D" parent="Solid" unique_id=1163006919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, -0.45)
+shape = SubResource("BoxShape3D_r43oh")
+
+[node name="Use" type="Area3D" parent="." unique_id=382472635 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_wp2sw")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=1581281415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.45)
+shape = SubResource("BoxShape3D_e8aav")

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/catch_net.gd" id="1_01how"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_p66a3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/net_wood.obj" id="3_1ip1e"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="4_hmioa"]
+[ext_resource type="ArrayMesh" path="res://assets/models/net_rope.obj" id="5_2mshj"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="6_h7lsi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vn14d"]
+size = Vector3(1.36, 0.1, 1.36)
+
+[node name="Net" type="Node3D" unique_id=1326368942]
+script = ExtResource("1_01how")
+kind = &"net"
+
+[node name="Frame" type="MeshInstance3D" parent="." unique_id=1305946264]
+material_override = ExtResource("2_p66a3")
+mesh = ExtResource("3_1ip1e")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1072584678]
+material_override = ExtResource("4_hmioa")
+mesh = ExtResource("5_2mshj")
+
+[node name="Use" type="Area3D" parent="." unique_id=2092370818 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_h7lsi")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=681945745]
+shape = SubResource("BoxShape3D_vn14d")

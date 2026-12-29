@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/rope.tres" id="1_1q0df"]
+[ext_resource type="ArrayMesh" path="res://assets/models/guard_rope.obj" id="2_l0r3f"]
+[ext_resource type="Material" path="res://materials/tyre.tres" id="3_3dow8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tyre.obj" id="4_f0vmy"]
+
+[node name="Guard" type="Node3D" unique_id=1175421585]
+
+[node name="Rope" type="MeshInstance3D" parent="." unique_id=719258989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.75)
+material_override = ExtResource("1_1q0df")
+mesh = ExtResource("2_l0r3f")
+
+[node name="Tyre" type="MeshInstance3D" parent="." unique_id=1156397849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0.925)
+material_override = ExtResource("3_3dow8")
+mesh = ExtResource("4_f0vmy")

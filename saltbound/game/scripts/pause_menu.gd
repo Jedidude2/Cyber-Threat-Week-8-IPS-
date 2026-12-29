@@ -5,6 +5,8 @@ extends Control
 signal opened
 signal closed
 signal go_home_pressed
+signal start_again_pressed
+signal quit_pressed
 
 @onready var first: Button = %Resume
 @onready var mouse_speed: HSlider = %MouseSpeed
@@ -13,13 +15,22 @@ signal go_home_pressed
 @onready var invert: Button = %Invert
 @onready var graphics: Button = %Graphics
 @onready var fullscreen: Button = %Fullscreen
+@onready var again: Button = %Again
 @onready var quit: Button = %Quit
 @onready var help: Label = %Help
 @onready var pad: MenuPad = $MenuPad
 
 const GRAPHICS_NAMES: Array[String] = ["Automatic", "Low", "Medium", "High"]
+const WARN := Color(1.0, 0.62, 0.42)
+
+var saves: Saves:
+	set(s):
+		saves = s
+		saves.saved.connect(func(_worked: bool) -> void: _show_help())
 
 var _filling := false
+var _sure := false # "Start again" has been pressed once
+var _asked_for := 0.0 # and the question has been up this long
 
 
 func _ready() -> void:
@@ -27,7 +38,10 @@ func _ready() -> void:
 	visible = false
 	first.pressed.connect(close)
 	%Home.pressed.connect(func() -> void: go_home_pressed.emit())
-	quit.pressed.connect(func() -> void: get_tree().quit())
+	quit.pressed.connect(func() -> void: quit_pressed.emit())
+	again.pressed.connect(_on_again)
+	again.focus_exited.connect(_unsure)
+	again.mouse_exited.connect(_unsure)
 	quit.visible = not OS.has_feature("web")
 	fullscreen.visible = not OS.has_feature("web")
 	var last: Control = quit if quit.visible else %Home as Control
@@ -48,6 +62,7 @@ func open(controller := -1) -> void:
 	if visible:
 		return
 	pad.pad = controller
+	_unsure()
 	_filling = true
 	mouse_speed.value = Settings.mouse_speed
 	stick_speed.value = Settings.stick_speed
@@ -77,6 +92,25 @@ func _unhandled_input(event: InputEvent) -> void:
 		close()
 
 
+func _process(delta: float) -> void:
+	_asked_for += delta
+
+
+## Losing a raft takes two presses. Moving off the line in between puts it back as it was.
+func _on_again() -> void:
+	if not _sure:
+		_sure = true
+		_asked_for = 0.0
+		_name_buttons()
+	elif _asked_for > 0.7: # a double click is not an answer
+		start_again_pressed.emit()
+
+
+func _unsure() -> void:
+	_sure = false
+	_name_buttons()
+
+
 ## Left and right change an option, the same as pressing it.
 func _on_sideways(line: Control, way: int) -> void:
 	if line == graphics:
@@ -94,6 +128,8 @@ func _show_help() -> void:
 		help.text = "Enter  select      Escape  back"
 	else:
 		help.text = "%s  select      %s  back" % [PlayerInput.pad_name(JOY_BUTTON_A, pad.pad), PlayerInput.pad_name(JOY_BUTTON_B, pad.pad)]
+	if saves and saves.in_words() != "":
+		help.text += "\n" + saves.in_words()
 
 
 func _set_option(option: StringName, value: Variant) -> void:
@@ -101,6 +137,7 @@ func _set_option(option: StringName, value: Variant) -> void:
 		return
 	Settings.set(option, value)
 	Settings.apply()
+	Settings.save_soon()
 	_name_buttons()
 
 
@@ -108,3 +145,9 @@ func _name_buttons() -> void:
 	invert.text = "Invert look:  %s" % ("On" if Settings.invert_look else "Off")
 	fullscreen.text = "Full screen:  %s" % ("On" if Settings.fullscreen else "Off")
 	graphics.text = "Graphics:  %s" % GRAPHICS_NAMES[Settings.graphics]
+	again.text = "Press again to lose this raft" if _sure else "Start again"
+	for part: StringName in [&"font_color", &"font_focus_color", &"font_hover_color"]:
+		if _sure:
+			again.add_theme_color_override(part, WARN)
+		else:
+			again.remove_theme_color_override(part)

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/shark.gd" id="1_f40hg"]
+[ext_resource type="Material" path="res://materials/shark.tres" id="2_4m6ut"]
+[ext_resource type="ArrayMesh" path="res://assets/models/shark.obj" id="3_gx357"]
+[ext_resource type="Material" path="res://materials/wake.tres" id="4_kbhwa"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/wake.res" id="5_q38ne"]
+
+[node name="Shark" type="Node3D" unique_id=626414024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -8, 30)
+script = ExtResource("1_f40hg")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=2136340810]
+material_override = ExtResource("2_4m6ut")
+cast_shadow = 0
+extra_cull_margin = 0.8
+mesh = ExtResource("3_gx357")
+
+[node name="Wake" type="MeshInstance3D" parent="." unique_id=1495556310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.42)
+material_override = ExtResource("4_kbhwa")
+cast_shadow = 0
+mesh = ExtResource("5_q38ne")

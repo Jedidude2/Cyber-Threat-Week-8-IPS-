@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dsbcx382oe2dm"
+path="res://.godot/imported/bag_strap.obj-7770b34dcbcd828051a6ff4b6e958218.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bag_strap.obj-7770b34dcbcd828051a6ff4b6e958218.mesh"]
+
+source_file="res://assets/models/bag_strap.obj"
+dest_files=["res://.godot/imported/bag_strap.obj-7770b34dcbcd828051a6ff4b6e958218.mesh", "res://.godot/imported/bag_strap.obj-7770b34dcbcd828051a6ff4b6e958218.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

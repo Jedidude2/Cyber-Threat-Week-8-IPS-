@@ -2,6 +2,10 @@ extends "res://workshop/tests/test_kit.gd"
 ## Falling in, swimming, diving and climbing back aboard.
 
 
+func _init() -> void:
+	peaceful = true
+
+
 func run() -> void:
 	for rough: float in [1.0, 2.2]:
 		sea.set("roughness", rough)

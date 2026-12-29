@@ -15,6 +15,7 @@ var fullscreen := false
 var _slow_for := 0.0
 var _auto_scale := 1.0
 var _settle := 4.0
+var _until_save := 0.0
 
 
 func _ready() -> void:
@@ -36,7 +37,18 @@ func load_all() -> void:
 	fullscreen = f.get_value("picture", "fullscreen", fullscreen)
 
 
+## Saves in a moment, so that dragging a slider doesn't write the file a hundred times.
+func save_soon() -> void:
+	_until_save = 0.5
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and _until_save > 0.0:
+		save_all()
+
+
 func save_all() -> void:
+	_until_save = 0.0
 	var f := ConfigFile.new()
 	f.set_value("look", "mouse_speed", mouse_speed)
 	f.set_value("look", "stick_speed", stick_speed)
@@ -76,14 +88,24 @@ func apply() -> void:
 	changed.emit()
 
 
-## On automatic, draw a little less sharply if the computer can't keep up.
 func _process(delta: float) -> void:
+	if _until_save > 0.0:
+		_until_save -= delta
+		if _until_save <= 0.0:
+			save_all()
+	_keep_up(delta)
+
+
+## On automatic, draw a little less sharply if the computer can't keep up.
+func _keep_up(delta: float) -> void:
 	if graphics != 0 or _auto_scale <= 0.55 or get_tree().paused:
 		return
 	_settle -= delta
 	if _settle > 0.0 or delta > 0.5: # ignore loading hiccups
 		return
-	_slow_for = _slow_for + delta if delta > 1.0 / 50.0 else maxf(_slow_for - delta * 2.0, 0.0)
+	var most := DisplayServer.screen_get_refresh_rate() # pictures a second the screen can show. Below zero if nobody knows
+	var enough := minf(50.0, most * 0.8) if most > 0.0 else 50.0
+	_slow_for = _slow_for + delta if delta > 1.0 / enough else maxf(_slow_for - delta * 2.0, 0.0)
 	if _slow_for > 1.5:
 		_auto_scale = maxf(_auto_scale - 0.15, 0.55)
 		_slow_for = 0.0

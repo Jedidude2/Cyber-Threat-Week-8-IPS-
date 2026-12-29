@@ -1,85 +1,352 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/hud.gd" id="1_oo0fn"]
-[ext_resource type="Shader" path="res://shaders/under.gdshader" id="2_5ysmq"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_qkknv"]
+[ext_resource type="Shader" path="res://shaders/under.gdshader" id="2_uxdf7"]
+[ext_resource type="Script" path="res://scripts/bag_marks.gd" id="3_5357l"]
+[ext_resource type="Script" path="res://scripts/sight.gd" id="4_iypfu"]
+[ext_resource type="Script" path="res://scripts/tick_box.gd" id="5_qpprf"]
+[ext_resource type="Script" path="res://scripts/meter.gd" id="6_3xg78"]
+[ext_resource type="Texture2D" path="res://assets/icons/health.png" id="7_48y67"]
+[ext_resource type="Texture2D" path="res://assets/icons/water.png" id="8_084dp"]
+[ext_resource type="Texture2D" path="res://assets/icons/timber.png" id="9_y2nlu"]
+[ext_resource type="Texture2D" path="res://assets/icons/plastic.png" id="10_kp442"]
+[ext_resource type="Texture2D" path="res://assets/icons/rope.png" id="11_gltyx"]
+[ext_resource type="Texture2D" path="res://assets/icons/scrap.png" id="12_mgfyp"]
+[ext_resource type="Texture2D" path="res://assets/icons/hook.png" id="13_ptr5m"]
+[ext_resource type="Texture2D" path="res://assets/icons/spear.png" id="14_of3ib"]
+[ext_resource type="PackedScene" path="res://scenes/craft_list.tscn" id="15_7600b"]
+[ext_resource type="Script" path="res://scripts/craft_list.gd" id="16_e558t"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6fi6k"]
-shader = ExtResource("2_5ysmq")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_frrke"]
+shader = ExtResource("2_uxdf7")
+shader_parameter/colour = Color(0.01, 0.1, 0.13, 0.75)
+shader_parameter/amount = 1.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uo2fv"]
-bg_color = Color(0.97, 0.95, 0.88, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vh1iw"]
+shader = ExtResource("2_uxdf7")
+shader_parameter/colour = Color(0.55, 0.05, 0.03, 0.9)
+shader_parameter/amount = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fgtve"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1, 0.2, 0.23, 0.8)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
 border_color = Color(0.04, 0.05, 0.07, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
 
-[node name="Hud" type="Control" unique_id=297008889]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_03o4m"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1, 0.2, 0.23, 0.8)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.04, 0.05, 0.07, 1)
+
+[node name="Hud" type="Control" unique_id=1965774368]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-script = ExtResource("1_oo0fn")
+script = ExtResource("1_qkknv")
 
-[node name="Under" type="ColorRect" parent="." unique_id=1174993545]
+[node name="Under" type="ColorRect" parent="." unique_id=782459663]
 visible = false
-material = SubResource("ShaderMaterial_6fi6k")
+material = SubResource("ShaderMaterial_frrke")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Dot" type="Panel" parent="." unique_id=914920998]
+[node name="Hurt" type="ColorRect" parent="." unique_id=1401044063]
+visible = false
+material = SubResource("ShaderMaterial_vh1iw")
 layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="BagMarks" type="Control" parent="." unique_id=1311540882]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("3_5357l")
+
+[node name="Sight" type="Control" parent="." unique_id=2058319285]
+anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -5.0
-offset_top = -5.0
-offset_right = 5.0
-offset_bottom = 5.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uo2fv")
+script = ExtResource("4_iypfu")
 
-[node name="Use" type="Label" parent="." unique_id=213949922]
+[node name="Use" type="Label" parent="." unique_id=166127980]
 visible = false
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -400.0
+offset_left = -500.0
 offset_top = 46.0
-offset_right = 400.0
+offset_right = 500.0
 offset_bottom = 96.0
 theme_override_font_sizes/font_size = 34
 horizontal_alignment = 1
 
-[node name="Hints" type="Label" parent="." unique_id=149607009]
+[node name="Hints" type="Label" parent="." unique_id=1683956921]
 layout_mode = 0
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 44.0
-offset_top = -340.0
-offset_right = 600.0
-offset_bottom = -36.0
+offset_top = -480.0
+offset_right = 604.0
+offset_bottom = -150.0
 theme_override_font_sizes/font_size = 28
 vertical_alignment = 2
 
-[node name="Message" type="Label" parent="." unique_id=456632165]
+[node name="Message" type="Label" parent="." unique_id=1857109344]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -600.0
-offset_top = 90.0
-offset_right = 600.0
-offset_bottom = 150.0
+offset_left = -700.0
+offset_top = 150.0
+offset_right = 700.0
+offset_bottom = 210.0
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
+
+[node name="Goal" type="HBoxContainer" parent="." unique_id=1045143405]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 36.0
+offset_right = 944.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Tick" type="Control" parent="Goal" unique_id=1151974255]
+custom_minimum_size = Vector2(38, 44)
+layout_mode = 2
+script = ExtResource("5_qpprf")
+
+[node name="Lines" type="VBoxContainer" parent="Goal" unique_id=380360587]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Words" type="Label" parent="Goal/Lines" unique_id=1951912964]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+
+[node name="How" type="Label" parent="Goal/Lines" unique_id=1491919037]
+layout_mode = 2
+theme_override_font_sizes/font_size = 29
+
+[node name="Meters" type="VBoxContainer" parent="." unique_id=322725770]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -132.0
+offset_right = 364.0
+offset_bottom = -32.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Health" type="Control" parent="Meters" unique_id=1284301210]
+custom_minimum_size = Vector2(320, 44)
+layout_mode = 2
+script = ExtResource("6_3xg78")
+picture = ExtResource("7_48y67")
+colour = Color(0.86, 0.3, 0.22, 1)
+
+[node name="Water" type="Control" parent="Meters" unique_id=1475603340]
+custom_minimum_size = Vector2(320, 44)
+layout_mode = 2
+script = ExtResource("6_3xg78")
+picture = ExtResource("8_084dp")
+colour = Color(0.22, 0.68, 0.86, 1)
+
+[node name="Goods" type="HBoxContainer" parent="." unique_id=1344698928]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -804.0
+offset_top = 34.0
+offset_right = -44.0
+offset_bottom = 98.0
+mouse_filter = 2
+theme_override_constants/separation = 26
+alignment = 2
+
+[node name="Timber" type="HBoxContainer" parent="Goods" unique_id=300776218]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Picture" type="TextureRect" parent="Goods/Timber" unique_id=1639221546]
+texture_filter = 4
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_y2nlu")
+expand_mode = 1
+
+[node name="Mine" type="Label" parent="Goods/Timber" unique_id=1465114937]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0"
+
+[node name="Stored" type="Label" parent="Goods/Timber" unique_id=1064854537]
+modulate = Color(1, 1, 1, 0.75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+
+[node name="Plastic" type="HBoxContainer" parent="Goods" unique_id=1046281987]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Picture" type="TextureRect" parent="Goods/Plastic" unique_id=890024758]
+texture_filter = 4
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_kp442")
+expand_mode = 1
+
+[node name="Mine" type="Label" parent="Goods/Plastic" unique_id=1194468896]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0"
+
+[node name="Stored" type="Label" parent="Goods/Plastic" unique_id=957994464]
+modulate = Color(1, 1, 1, 0.75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+
+[node name="Rope" type="HBoxContainer" parent="Goods" unique_id=917498426]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Picture" type="TextureRect" parent="Goods/Rope" unique_id=2114264994]
+texture_filter = 4
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("11_gltyx")
+expand_mode = 1
+
+[node name="Mine" type="Label" parent="Goods/Rope" unique_id=686941040]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0"
+
+[node name="Stored" type="Label" parent="Goods/Rope" unique_id=1919078101]
+modulate = Color(1, 1, 1, 0.75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+
+[node name="Scrap" type="HBoxContainer" parent="Goods" unique_id=231273566]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Picture" type="TextureRect" parent="Goods/Scrap" unique_id=949351142]
+texture_filter = 4
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("12_mgfyp")
+expand_mode = 1
+
+[node name="Mine" type="Label" parent="Goods/Scrap" unique_id=33906474]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0"
+
+[node name="Stored" type="Label" parent="Goods/Scrap" unique_id=361634148]
+modulate = Color(1, 1, 1, 0.75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+
+[node name="Tools" type="HBoxContainer" parent="." unique_id=1101331429]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -116.0
+offset_right = 300.0
+offset_bottom = -36.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Hook" type="PanelContainer" parent="Tools" unique_id=903783527]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fgtve")
+
+[node name="Picture" type="TextureRect" parent="Tools/Hook" unique_id=649688099]
+texture_filter = 4
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("13_ptr5m")
+expand_mode = 1
+
+[node name="Spear" type="PanelContainer" parent="Tools" unique_id=1593889397]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_03o4m")
+
+[node name="Picture" type="TextureRect" parent="Tools/Spear" unique_id=2116072814]
+texture_filter = 4
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("14_of3ib")
+expand_mode = 1
+
+[node name="Pops" type="VBoxContainer" parent="." unique_id=1254730259]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 130.0
+offset_top = -330.0
+offset_right = 630.0
+offset_bottom = -30.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="CraftList" type="Control" parent="." unique_id=910092012 instance=ExtResource("15_7600b")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("16_e558t")
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1695490511]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.04, 0.05, 0.07, 1)

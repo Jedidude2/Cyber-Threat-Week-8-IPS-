@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/flotsam.gd" id="1_dcw8c"]
+[ext_resource type="Material" path="res://materials/barrel_blue.tres" id="2_6862q"]
+[ext_resource type="ArrayMesh" path="res://assets/models/barrel_blue.obj" id="3_7l1cn"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_anpqe"]
+radius = 0.4
+
+[node name="Barrel" type="Area3D" unique_id=1968802897]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_dcw8c")
+kind = &"barrel"
+title = "barrel"
+gives = Dictionary[StringName, Vector2i]({
+&"plastic": Vector2i(1, 2)
+})
+extras = Vector2i(3, 4)
+scrap_luck = 0.5
+sits_at = 0.02
+wide = 0.36
+
+[node name="BarrelBlue" type="MeshInstance3D" parent="." unique_id=1502455740]
+transform = Transform3D(0.10452842, -0.9945219, 0, 0.9945219, 0.10452842, 0, 0, 0, 1, 0, 0.02, 0)
+material_override = ExtResource("2_6862q")
+mesh = ExtResource("3_7l1cn")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=233182674]
+shape = SubResource("SphereShape3D_anpqe")

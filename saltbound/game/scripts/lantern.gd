@@ -23,11 +23,11 @@ func _ready() -> void:
 
 func use(_who: Player) -> void:
 	lit = not lit
-	_click.stream = load("res://assets/audio/lantern_%s.ogg" % ("on" if lit else "off"))
+	_click.stream = WorldSounds.sound("lantern_on" if lit else "lantern_off")
 	_click.play()
 
 
-func prompt() -> String:
+func prompt(_who: Player) -> String:
 	return "Put out the lantern" if lit else "Light the lantern"
 
 

@@ -8,6 +8,13 @@ signal landed(speed: float)
 signal splashed(speed: float)
 signal climbed
 signal looking_at(thing: Node)
+signal hooked(thing: Flotsam) ## your hook has caught something
+signal grabbed(thing: Flotsam) ## and now it is in your pockets
+signal made(kind: StringName) ## you made or built something
+signal mended ## you made a chewed piece good again
+signal struck(creature: Node) ## your spear found something
+signal rested(bunk: Bunk)
+signal said(text: String, seconds: float) ## a line for your own screen
 
 enum Mode { WALK, SWIM, CLIMB }
 
@@ -48,6 +55,12 @@ var depth := 0.0 ## how far your feet are below the water. Negative when you are
 var eyes_under := false
 
 @onready var controls: PlayerInput = $Controls
+@onready var sounds: PlayerSounds = $Sounds
+@onready var pockets: Pockets = $Pockets
+@onready var needs: Needs = $Needs
+@onready var builder: Builder = $Builder
+@onready var goals: Goals = $Goals
+@onready var hands: Hands = $Camera/Hands
 @onready var camera: Camera3D = $Camera
 @onready var shape: CollisionShape3D = $Shape
 @onready var use_ray: RayCast3D = $Camera/UseRay
@@ -70,9 +83,11 @@ var _climb_from := Vector3.ZERO
 var _climb_to := Vector3.ZERO
 var _climb_clock := 0.0
 var _climb_after := false # crouch once up, if there is no room to stand
-var _start := Transform3D.IDENTITY
 var _target: Node = null
 var _until_check := 0.0
+var _shake := 0.0
+var _shake_clock := 0.0
+var _pace := 0.0 # how fast you are walking just now, 1 is a normal walk
 
 
 func _ready() -> void:
@@ -87,7 +102,6 @@ func _ready() -> void:
 	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	yaw = global_rotation.y
 	global_rotation = Vector3.ZERO
-	_start = global_transform
 	use_ray.add_exception(self)
 
 
@@ -113,7 +127,11 @@ func _process(delta: float) -> void:
 	var facing := yaw + (ship.smooth_yaw() if ship else 0.0)
 	# Your head is lowest as each foot lands, which is also when it makes its sound.
 	_bob = lerpf(_bob, -cos(_steps * TAU) * 0.014 if mode == Mode.WALK else 0.0, 1.0 - exp(-18.0 * delta))
-	camera.global_transform = Transform3D(Basis.from_euler(Vector3(pitch, facing, 0.0)), feet + Vector3.UP * (_eye_height + _dip + _bob))
+	_shake = move_toward(_shake, 0.0, delta * 1.8)
+	_shake_clock += delta
+	var rattle := _shake * _shake * 0.07
+	var turned := Vector3(pitch + sin(_shake_clock * 41.0) * rattle, facing + sin(_shake_clock * 33.0 + 1.0) * rattle, sin(_shake_clock * 37.0 + 2.0) * rattle * 0.8)
+	camera.global_transform = Transform3D(Basis.from_euler(turned), feet + Vector3.UP * (_eye_height + _dip + _bob))
 	eyes_under = camera.global_position.y < Sea.height_at(camera.global_position.x, camera.global_position.z) - 0.02
 
 
@@ -154,7 +172,8 @@ func _walk(delta: float) -> void:
 	var push := controls.move()
 	var sprinting := _choose_sprint(push)
 	var speed := crouch_speed if crouching else (sprint_speed if sprinting else walk_speed)
-	speed *= lerpf(1.0, 0.45, clampf((depth - 0.3) / 0.9, 0.0, 1.0)) # wading is slow
+	var wading := 0.0 if ship else clampf((depth - 0.3) / 0.9, 0.0, 1.0) # the sea can stand higher than the boards of a big ship
+	speed *= lerpf(1.0, 0.45, wading) * needs.pace() # wading is slow, and so are you when parched
 	var want := _facing() * Vector3(push.x, 0.0, -push.y) * speed
 
 	var flat := Vector3(velocity.x, 0.0, velocity.z)
@@ -214,7 +233,7 @@ func _swim(delta: float) -> void:
 		want.y -= 0.9
 	if rising and too_deep > 0.0:
 		want.y += 0.9
-	var speed := fast_swim_speed if _choose_sprint(push) else swim_speed
+	var speed := (fast_swim_speed if _choose_sprint(push) else swim_speed) * needs.pace()
 	want = want.limit_length(1.0) * speed
 
 	var ease_in := 1.0 - exp(-3.6 * delta)
@@ -305,6 +324,7 @@ func _board(other: Ship) -> void:
 func _enter_water() -> void:
 	_board(null)
 	mode = Mode.SWIM
+	_crouch_locked = false
 	_stand_up_shape(true)
 	_last_water_known = false
 	_push_time = 0.0
@@ -427,12 +447,15 @@ func _feet(delta: float) -> void:
 		# 1.9 a second crouched, 2.4 at a walk and 2.9 at a sprint.
 		var speed := Vector2(velocity.x, velocity.z).length()
 		var before := floorf(_steps)
+		_pace = lerpf(_pace, clampf(speed / walk_speed, 0.0, 1.5), 1.0 - exp(-9.0 * delta))
 		if speed > 0.3:
 			_steps += pow(speed, 0.35) / 0.65 * delta
 		elif speed < 0.05:
 			_steps = before + 0.55 # so the first step comes soon after setting off
 		if floorf(_steps) > before:
 			stepped.emit(ground())
+	else:
+		_pace = lerpf(_pace, 0.0, 1.0 - exp(-9.0 * delta))
 	_was_on_floor = is_on_floor()
 
 
@@ -447,9 +470,9 @@ func ground() -> StringName:
 
 func _look_for_things() -> void:
 	var found: Node = null
-	if use_ray.is_colliding():
+	if use_ray.is_colliding() and not builder.active: # the same button takes things apart while you build
 		var n := use_ray.get_collider() as Node
-		if n and n.has_method(&"use"):
+		if n and n.has_method(&"use") and (not n.has_method(&"usable") or n.call(&"usable", self)):
 			found = n
 	if found != _target:
 		_target = found
@@ -458,7 +481,26 @@ func _look_for_things() -> void:
 		_target.call(&"use", self)
 
 
-## Puts you back where you started. Used by the menu, and if something goes badly wrong.
+## Rattles your view. 1 is a hard knock.
+func shake(strength: float) -> void:
+	_shake = clampf(_shake + strength, 0.0, 1.2)
+
+
+## Where you are in a stride, for anything that should move with your steps. Nothing while you stand still.
+func stride() -> Vector2:
+	var s := sin(_steps * PI)
+	return Vector2(s, s) * _pace
+
+
+func say(text: String, seconds := 4.0) -> void:
+	said.emit(text, seconds)
+
+
+func rest(bunk: Bunk) -> void:
+	rested.emit(bunk)
+
+
+## Puts you somewhere, standing still. Used to start, to wake up, and if something goes badly wrong.
 func go_home(at: Transform3D) -> void:
 	_board(null)
 	mode = Mode.WALK

@@ -19,6 +19,8 @@ func _ready() -> void:
 	mesh = _build()
 	custom_aabb = AABB(Vector3(-5000, -20, -5000), Vector3(10000, 40, 10000))
 	_paint = material_override as ShaderMaterial
+	if ship:
+		_paint.set_shader_parameter(&"ship_cells", ship.deck.map)
 
 
 func _process(_delta: float) -> void:
@@ -28,7 +30,6 @@ func _process(_delta: float) -> void:
 		global_position = Vector3(snappedf(p.x, SNAP), 0.0, snappedf(p.z, SNAP))
 	if ship and _paint:
 		_paint.set_shader_parameter(&"ship_inverse", Projection(ship.get_global_transform_interpolated().affine_inverse()))
-		_paint.set_shader_parameter(&"ship_size", Vector4(ship.half_width, ship.half_length, 0.17, 1.0))
 
 
 func _build() -> ArrayMesh:

@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/shark.gdshader" id="1_g6s70"]
+[ext_resource type="Texture2D" path="res://assets/textures/scuffed.webp" id="2_72skr"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_g6s70")
+shader_parameter/scars = ExtResource("2_72skr")
+shader_parameter/swim = 0.0
+shader_parameter/effort = 1.0
+shader_parameter/gape = 0.0
+shader_parameter/sting = 0.0
+shader_parameter/back = Color(0.23, 0.33, 0.38, 1)
+shader_parameter/belly = Color(0.86, 0.87, 0.8, 1)
+shader_parameter/mouth = Color(0.48, 0.07, 0.07, 1)

@@ -3,10 +3,11 @@ extends Node
 ## What one player hears of themselves: footsteps, landings, splashes, swimming.
 ## Every file is equally loud to the ear (tools/make_sounds.py sees to that), so the numbers here set the balance.
 
-const FOLDER := "res://assets/audio/"
 const KINDS := {
 	"step_wood": 7, "step_sand": 8, "step_grass": 8, "step_water": 6, "land_wood": 3, "land_sand": 3,
 	"splash_big": 3, "splash_small": 4, "swim": 5, "climb": 2,
+	"throw": 3, "tug": 4, "pop": 4, "stow": 2, "build": 3, "undo": 2, "craft": 2, "drink": 2, "stab": 3, "hurt": 3,
+	"done": 1, "page": 2, "tick": 2, "cant": 2,
 } ## name: how many versions there are
 const STEP := {&"wood": -14.0, &"sand": -14.0, &"grass": -15.0, &"water": -15.0} ## decibels, at a walk
 
@@ -24,7 +25,7 @@ func _ready() -> void:
 	for kind: String in KINDS:
 		_streams[kind] = []
 		for i: int in KINDS[kind]:
-			_streams[kind].append(load("%s%s_%d.ogg" % [FOLDER, kind, i + 1]))
+			_streams[kind].append(WorldSounds.sound("%s_%d" % [kind, i + 1]))
 	for i in 8:
 		var v := AudioStreamPlayer.new()
 		add_child(v)

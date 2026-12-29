@@ -1,4 +1,4 @@
-SALTBOUND, STAGE 0
+SALTBOUND, STAGE 1
 
 Double-click Saltbound.exe. There is nothing to install.
 
@@ -11,13 +11,22 @@ signed. Choose "More info", then "Run anyway".
   Jump, swim up, climb    Space                 A
   Sprint                  Shift                 Click the left stick
   Crouch or dive          C                     B
-  Use                     E                     X
+  Throw, stab, build      Left click            RT
+  Hook back, turn piece   Right click           LT
+  Use, grab, drink        E                     X
+  Make something          Tab                   Y
+  Build mode, on and off  B                     D-pad up
+  Take a piece apart      Hold E in build mode  Hold X in build mode
+  Change tool or piece    Wheel                 LB and RB
   Menu                    Escape                Menu button
   In the menu             Arrows and Enter      Left stick or D-pad, A and B
 
 If it runs slowly, open the menu and change Graphics.
 
-To remove it, delete this folder and the settings in
+The game saves by itself. The save, and two older copies of it, are in
+%APPDATA%\Godot\app_userdata\Saltbound\saves
+
+To remove the game, delete this folder and
 %APPDATA%\Godot\app_userdata\Saltbound
 
 Who made what is in Credits.txt.

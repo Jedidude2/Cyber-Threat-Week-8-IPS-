@@ -63,7 +63,7 @@ func _input(event: InputEvent) -> void:
 			_use(-1)
 	elif event is InputEventKey or event is InputEventMouseButton:
 		_use(-1)
-		var way := int(event.is_action_pressed(&"ui_right", true)) - int(event.is_action_pressed(&"ui_left", true))
+		var way := int(event.is_action_pressed(&"ui_right")) - int(event.is_action_pressed(&"ui_left"))
 		if way != 0 and _selected() and not _selected() is Range:
 			get_viewport().set_input_as_handled()
 			sideways.emit(_selected(), way)

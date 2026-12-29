@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/flotsam.gd" id="1_kqqqe"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="2_h5gnp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/adrift_rope.obj" id="3_msjqm"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mheic"]
+radius = 0.38
+
+[node name="Rope" type="Area3D" unique_id=1159681170]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_kqqqe")
+kind = &"rope"
+title = "rope"
+gives = Dictionary[StringName, Vector2i]({
+&"rope": Vector2i(1, 2)
+})
+wide = 0.34
+
+[node name="AdriftRope" type="MeshInstance3D" parent="." unique_id=842194078]
+material_override = ExtResource("2_h5gnp")
+mesh = ExtResource("3_msjqm")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1384956216]
+shape = SubResource("SphereShape3D_mheic")

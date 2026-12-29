@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/ghost.gdshader" id="1_x5n0s"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_x5n0s")
+shader_parameter/pen = Color(1, 0.34, 0.22, 1)
+shader_parameter/nearer = 0.995

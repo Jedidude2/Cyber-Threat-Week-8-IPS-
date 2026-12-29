@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/flotsam.gd" id="1_naruw"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_f0say"]
+[ext_resource type="ArrayMesh" path="res://assets/models/adrift_pallet.obj" id="3_rh5ci"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_404kd"]
+radius = 0.54
+
+[node name="Pallet" type="Area3D" unique_id=892802105]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_naruw")
+kind = &"pallet"
+title = "pallet"
+gives = Dictionary[StringName, Vector2i]({
+&"timber": Vector2i(3, 4)
+})
+sits_at = -0.03
+wide = 0.5
+
+[node name="AdriftPallet" type="MeshInstance3D" parent="." unique_id=1120840528]
+material_override = ExtResource("2_f0say")
+mesh = ExtResource("3_rh5ci")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1586852962]
+shape = SubResource("SphereShape3D_404kd")

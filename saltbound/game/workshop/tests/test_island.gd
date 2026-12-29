@@ -4,6 +4,10 @@ extends "res://workshop/tests/test_kit.gd"
 const ISLE := Vector3(-27, 0, -50)
 
 
+func _init() -> void:
+	peaceful = true
+
+
 func run() -> void:
 	await swim_over()
 	await ashore_everywhere()
@@ -14,7 +18,7 @@ func run() -> void:
 
 
 func swim_over() -> void:
-	await put_on_deck(Vector3(-0.8, 0, -1.6))
+	await put_on_deck(Vector3(-0.7, 0, -0.9))
 	var t := 0
 	var goal := ISLE + Vector3(24, 1, 14) # the spit beside the lagoon
 	key(KEY_W, true)

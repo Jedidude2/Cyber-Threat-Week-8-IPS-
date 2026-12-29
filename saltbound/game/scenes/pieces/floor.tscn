@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/floor_piece.gd" id="1_1e2jv"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_guq3g"]
+[ext_resource type="ArrayMesh" path="res://assets/models/deck_a.obj" id="3_c3ujl"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="4_mm6ql"]
+[ext_resource type="ArrayMesh" path="res://assets/models/deck_rope.obj" id="5_jglj2"]
+[ext_resource type="Material" path="res://materials/barrel_blue.tres" id="6_d8rws"]
+[ext_resource type="ArrayMesh" path="res://assets/models/barrel_blue.obj" id="7_futhe"]
+
+[node name="Floor" type="Node3D" unique_id=1464933230]
+script = ExtResource("1_1e2jv")
+
+[node name="Boards" type="MeshInstance3D" parent="." unique_id=1773553246]
+material_override = ExtResource("2_guq3g")
+mesh = ExtResource("3_c3ujl")
+
+[node name="Lashings" type="MeshInstance3D" parent="." unique_id=502937499]
+material_override = ExtResource("4_mm6ql")
+mesh = ExtResource("5_jglj2")
+
+[node name="DrumFront" type="MeshInstance3D" parent="." unique_id=399548896]
+transform = Transform3D(-4.371139e-08, -1, 0, 0.921061, -4.0260854e-08, 0.38941833, -0.38941833, 1.7022016e-08, 0.921061, 0, -0.395, -0.4)
+material_override = ExtResource("6_d8rws")
+mesh = ExtResource("7_futhe")
+
+[node name="DrumBack" type="MeshInstance3D" parent="." unique_id=694161921]
+transform = Transform3D(-4.371139e-08, -1, 0, 0.921061, -4.0260854e-08, -0.38941833, 0.38941833, -1.7022016e-08, 0.921061, 0, -0.395, 0.4)
+material_override = ExtResource("6_d8rws")
+mesh = ExtResource("7_futhe")

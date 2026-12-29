@@ -4,7 +4,6 @@ extends Node
 ## and the world under the water. Every loop is equally loud to the ear (tools/make_sounds.py sees to that), so the
 ## numbers in _process set the balance.
 
-const FOLDER := "res://assets/audio/"
 const CREAKS := 5
 const ISLAND_SIZE := Vector2(25.0, 20.0) ## roughly how far the beach is from the middle of the island
 
@@ -36,12 +35,12 @@ func _ready() -> void:
 	_creak.max_distance = 30.0
 	add_child(_creak)
 	for i in CREAKS:
-		_creaks.append(load("%screak_%d.ogg" % [FOLDER, i + 1]))
+		_creaks.append(WorldSounds.sound("creak_%d" % (i + 1)))
 	_process(0.0)
 
 
 func _looped(title: String) -> AudioStream:
-	var s: AudioStreamOggVorbis = load(FOLDER + title + ".ogg")
+	var s: AudioStreamOggVorbis = WorldSounds.sound(title)
 	s.loop = true
 	return s
 

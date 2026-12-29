@@ -15,6 +15,7 @@ import make_sounds as m
 WANTED = {  # place: (steady from, steady to, loudest no more than)
     "raft_still": (-42, -34, -30),
     "raft_walking": (-39, -31, -27),
+    "hook": (-39, -30, -26),
     "falling_in": (-36, -24, -21),
     "swimming": (-40, -31, -26),
     "under_water": (-42, -33, -27),

@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/craft_list.gd" id="1_33gsb"]
+[ext_resource type="FontFile" path="res://assets/fonts/marker.woff2" id="2_el6ai"]
+[ext_resource type="Script" path="res://scripts/build_panel.gd" id="3_q0va2"]
+[ext_resource type="Texture2D" path="res://assets/icons/floor.png" id="4_m1vo7"]
+[ext_resource type="Script" path="res://scripts/cost_row.gd" id="5_xcjmj"]
+[ext_resource type="Script" path="res://scripts/sight.gd" id="6_30oot"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p85d7"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 22.0
+content_margin_bottom = 6.0
+bg_color = Color(0.08, 0.16, 0.19, 0.93)
+skew = Vector2(0.06, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.04, 0.05, 0.07, 1)
+
+[node name="CraftList" type="Control" unique_id=910092012]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_33gsb")
+
+[node name="List" type="Control" parent="." unique_id=293938567]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="List" unique_id=600319028]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 126.0
+offset_right = 50.0
+offset_bottom = 126.0
+theme_override_fonts/font = ExtResource("2_el6ai")
+theme_override_font_sizes/font_size = 52
+theme_override_colors/font_color = Color(0.98, 0.72, 0.26, 1)
+theme_override_constants/outline_size = 16
+text = "Make"
+
+[node name="Lines" type="VBoxContainer" parent="List" unique_id=234237184]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 200.0
+offset_right = 804.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Help" type="Label" parent="List" unique_id=1011347723]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 882.0
+offset_right = 54.0
+offset_bottom = 882.0
+theme_override_font_sizes/font_size = 30
+
+[node name="Panel" type="Control" parent="." unique_id=1997508809]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("3_q0va2")
+
+[node name="Box" type="PanelContainer" parent="Panel" unique_id=1530982697]
+layout_mode = 0
+offset_left = -390.0
+offset_top = -150.0
+offset_right = 390.0
+offset_bottom = -38.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p85d7")
+
+[node name="Inside" type="HBoxContainer" parent="Panel/Box" unique_id=478393518]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Picture" type="TextureRect" parent="Panel/Box/Inside" unique_id=2059500847]
+unique_name_in_owner = true
+texture_filter = 4
+custom_minimum_size = Vector2(92, 92)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_m1vo7")
+expand_mode = 1
+
+[node name="Rows" type="VBoxContainer" parent="Panel/Box/Inside" unique_id=1995166322]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = -4
+alignment = 1
+
+[node name="Top" type="HBoxContainer" parent="Panel/Box/Inside/Rows" unique_id=113692806]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Panel/Box/Inside/Rows/Top" unique_id=74455796]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 38
+text = "Floor piece"
+
+[node name="Note" type="Label" parent="Panel/Box/Inside/Rows/Top" unique_id=1187939271]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+theme_override_colors/font_color = Color(0.98, 0.72, 0.26, 1)
+
+[node name="Cost" type="HBoxContainer" parent="Panel/Box/Inside/Rows/Top" unique_id=1981500291]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+script = ExtResource("5_xcjmj")
+picture_size = 42.0
+letters = 32
+
+[node name="Says" type="Label" parent="Panel/Box/Inside/Rows" unique_id=2073608752]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "Makes the raft bigger"
+clip_text = true
+
+[node name="Buttons" type="Label" parent="Panel" unique_id=2018390658]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -640.0
+offset_top = -196.0
+offset_right = 640.0
+offset_bottom = -156.0
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="Ring" type="Control" parent="." unique_id=826968885]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+script = ExtResource("6_30oot")

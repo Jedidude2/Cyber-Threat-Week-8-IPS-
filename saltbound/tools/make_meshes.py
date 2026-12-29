@@ -1,4 +1,5 @@
 """Build the meshes that can't be downloaded: raft parts, container, palms, grass, island, Container Town.
+make_things.py does the rest: tools, things adrift, what you can build, and the shark.
 
 Usage:  python make_meshes.py <output folder> [name ...]
 """
@@ -73,15 +74,15 @@ def deck_rope():
         for side in (-1, 1):
             z = side * (TILE / 2 - TILE / 12)
             for k in (-1, 0, 1):
-                pts = [np.array([x + k * 0.0235, y - 0.079, z + dz]) for y, dz in loop_around(0.079 + r, 0.125 + r)]
-                m.tube(pts, r, 6, 6.0, loop=True)
+                pts = [np.array([x + k * 0.0235, y - 0.079, z + dz]) for y, dz in loop_around(0.079 + r, 0.125 + r, n=2)]
+                m.tube(pts, r, 5, 6.0, loop=True)
     for z in (-0.4, 0.4):  # ropes round the drums below
         for x in (-0.27, 0.27):
             for k in (0, 1):
                 pts = [np.array([x + k * 0.026, -0.395 + 0.258 * math.cos(a), z + 0.258 * math.sin(a)])
-                       for a in np.linspace(0, 2 * math.pi, 20, endpoint=False)]
-                m.tube(pts, r * 1.1, 6, 6.0, loop=True)
-    return m, 60
+                       for a in np.linspace(0, 2 * math.pi, 14, endpoint=False)]
+                m.tube(pts, r * 1.15, 4, 6.0, loop=True)
+    return m, 100
 
 
 def mast():
@@ -96,22 +97,6 @@ def mast():
         plank(part, 0.36, 0.09, 0.07, (0, 0, 0), 0, rng, 0.01)
         m.merge(part, rot("y", a * 90) , rot("y", a * 90) @ np.array([0.04, 0.036, 0.105]))
     return m, 40
-
-
-def mast_rope():
-    m = Mesh()
-    for y in (2.40, 2.424, 2.448, 2.472):  # lashing where the arm crosses
-        m.tube([(0.07 * math.cos(a), y + 0.02 * math.sin(a), 0.03 + 0.085 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 14, endpoint=False)], 0.0105, 6, 6.0, loop=True)
-    for y in (0.13, 0.153, 0.176):
-        m.tube([(0.066 * math.cos(a), y, 0.066 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 14, endpoint=False)], 0.0105, 6, 6.0, loop=True)
-    for x, z in ((-2.12, -2.12), (2.12, -2.12), (2.12, 2.12), (-2.12, 2.12)):  # stays to the raft's corners
-        a, b = np.array([0.02, 2.62, 0.02]), np.array([x, 0.02, z])
-        pts = [a + (b - a) * t + np.array([0, -0.10 * math.sin(math.pi * t), 0]) for t in np.linspace(0, 1, 9)]
-        m.tube(pts, 0.0085, 5, 6.0)
-        m.tube([b + np.array([0.035 * math.cos(q), 0.03, 0.035 * math.sin(q)]) for q in np.linspace(0, 2 * math.pi, 10, endpoint=False)], 0.013, 5, 6.0, loop=True)
-    # loop that holds the lantern
-    m.tube([(0.5, 2.44, 0.05), (0.5, 2.36, 0.05), (0.5, 2.27, 0.05)], 0.006, 5, 6.0)
-    return m, 60
 
 
 def rope_coil():
@@ -486,7 +471,7 @@ def build(job):
     soften = None
     if name in ("deck_a", "deck_b", "deck_c"):
         m, sm = deck("abc".index(name[-1]) + 1)
-    elif name in ("deck_rope", "mast", "mast_rope", "rope_coil", "flag", "container", "fish"):
+    elif name in ("deck_rope", "mast", "rope_coil", "flag", "container", "fish"):
         m, sm = globals()[name]()
     elif name in ("palm_a", "palm_b", "palm_c"):
         k = "abc".index(name[-1])
@@ -507,7 +492,7 @@ def build(job):
     return f"{name}: {tris} tris, {os.path.getsize(os.path.join(out, name + '.obj')) // 1024} KB"
 
 
-ALL = ["deck_a", "deck_b", "deck_c", "deck_rope", "mast", "mast_rope", "rope_coil", "flag", "container", "palm_a", "palm_b", "palm_c",
+ALL = ["deck_a", "deck_b", "deck_c", "deck_rope", "mast", "rope_coil", "flag", "container", "palm_a", "palm_b", "palm_c",
        "crown_a", "crown_b", "palm_young", "grass_a", "grass_b", "island", "town", "town_lights", "fish"]
 
 if __name__ == "__main__":

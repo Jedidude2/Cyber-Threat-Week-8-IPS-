@@ -9,7 +9,10 @@ var controls: PlayerInput
 var sea: Node
 var failed := 0
 var passed := 0
+var peaceful := false ## a test that is not about flotsam, thirst or the shark can leave them out: set this in _init()
 var _held: Array[Key] = []
+var _held_buttons: Array[MouseButton] = []
+var _pulled := {}
 
 
 func _ready() -> void:
@@ -48,6 +51,26 @@ func open_world(held_still := false) -> void:
 	player = world.player
 	ship = world.ship
 	controls = player.controls
+	if peaceful:
+		quiet()
+
+
+## Clears the sea and stops the current, the shark and thirst.
+func quiet() -> void:
+	clear_the_sea()
+	world.drift.process_mode = Node.PROCESS_MODE_DISABLED
+	world.shark.process_mode = Node.PROCESS_MODE_DISABLED
+	world.shark.hide()
+	player.needs.health = 100.0
+	player.needs.water = 100.0
+	player.needs.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+func clear_the_sea() -> void:
+	for f in world.drift.all:
+		if is_instance_valid(f):
+			f.free()
+	world.drift.all.clear()
 
 
 func run() -> void:
@@ -92,6 +115,33 @@ func tap(code: Key) -> void:
 func let_go() -> void:
 	for k in _held.duplicate():
 		key(k, false)
+	for b in _held_buttons.duplicate():
+		mouse(b, false)
+
+
+func mouse(b: MouseButton, down: bool) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = b
+	e.pressed = down
+	Input.parse_input_event(e)
+	if down and not _held_buttons.has(b):
+		_held_buttons.append(b)
+	elif not down:
+		_held_buttons.erase(b)
+
+
+func click(b := MOUSE_BUTTON_LEFT) -> void:
+	mouse(b, true)
+	await ticks(3)
+	mouse(b, false)
+	await ticks(1)
+
+
+## The triggers on a controller. They move like sticks do, in small steps, so send them that way.
+func trigger(axis: JoyAxis, value: float, pad := 0) -> void:
+	for part: float in [0.35, 0.7, 1.0]:
+		stick(axis, lerpf(_pulled.get(axis, 0.0), value, part), pad)
+	_pulled[axis] = value
 
 
 func stick(axis: JoyAxis, value: float, pad := 0) -> void:
@@ -116,7 +166,36 @@ func face(spot: Vector3) -> void:
 	player.yaw = atan2(-d.x, -d.z) - (player.ship.global_rotation.y if player.ship else 0.0)
 
 
-## Puts the player on the deck at a spot measured from the middle of the ship.
+## Turns the player's eyes to a point in the world, from where they stand now.
+func look_at_spot(spot: Vector3) -> void:
+	var d := spot - player.camera.global_position
+	player.yaw = atan2(-d.x, -d.z) - (player.ship.global_rotation.y if player.ship else 0.0)
+	player.pitch = atan2(d.y, Vector2(d.x, d.z).length())
+
+
+## Fills the player's pockets, for tests that are not about collecting.
+func give(goods: Dictionary) -> void:
+	player.pockets.add_all(goods, true)
+
+
+## Swaps the raft for one this many pieces wide and long with the mast near the middle, or for a list of cells.
+## The first four pieces are always there.
+func raft(wide: Variant, long := 0) -> void:
+	var cells: Array[Vector2i] = []
+	if wide is Array:
+		cells.assign(wide)
+	else:
+		for x: int in wide:
+			for y in long:
+				cells.append(Vector2i(x - int(wide) / 2, y - long / 2))
+	var list := []
+	for c in cells:
+		list.append({"x": c.x, "y": c.y, "kind": "floor"})
+	ship.deck.unpack(list)
+	await ticks(3)
+
+
+## Puts the player on the deck at a spot measured from the mast.
 func put_on_deck(at: Vector3, facing := 0.0) -> void:
 	let_go()
 	player.go_home(Transform3D(Basis(Vector3.UP, ship.global_rotation.y + facing), ship.to_global(at + Vector3.UP * 0.05)))

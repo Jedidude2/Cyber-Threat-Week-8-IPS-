@@ -21,13 +21,36 @@ uniform vec3 foam : source_color = vec3(0.90, 0.94, 0.90);
 uniform vec3 ink_colour : source_color = vec3(0.020, 0.055, 0.080);
 uniform vec3 sun_colour : source_color = vec3(1.0, 0.78, 0.45);
 
-// The ship's deck, so waves never poke up through the boards.
+// The ship's deck, so waves never poke up through the boards. scripts/deck.gd draws the picture: one pixel for each floor piece.
 uniform mat4 ship_inverse;
-uniform vec4 ship_size = vec4(0.0); // half width, half length, how far under the deck to hold the water, on or off
+uniform sampler2D ship_cells : filter_nearest, repeat_disable, hint_default_black;
+const float CELL = 1.5; // metres along one side of a piece
+const int CELLS = 32; // pixels across the picture. The mast is in the middle
+const float UNDER = 0.17; // how far below the deck to hold the water
 
 varying vec2 still; // where this bit of water sits when the sea is flat
 varying vec3 spot;
 varying float rise;
+
+// How far outside the deck this spot is, in metres. Nothing at all anywhere on it.
+float off_deck(vec2 p) {
+	vec2 at = p / CELL + float(CELLS / 2);
+	ivec2 here = ivec2(floor(at));
+	if (min(here.x, here.y) < 1 || max(here.x, here.y) > CELLS - 2) {
+		return 9.0;
+	}
+	float nearest = 9.0;
+	for (int x = -1; x <= 1; x++) {
+		for (int y = -1; y <= 1; y++) {
+			ivec2 cell = here + ivec2(x, y);
+			if (texelFetch(ship_cells, cell, 0).r > 0.5) {
+				vec2 out_by = max(abs(at - vec2(cell) - 0.5) - 0.5, 0.0);
+				nearest = min(nearest, length(out_by) * CELL);
+			}
+		}
+	}
+	return nearest;
+}
 
 void vertex() {
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -37,11 +60,9 @@ void vertex() {
 	vec3 m = sea_move(still, far, n);
 	w += m;
 	rise = m.y;
-	if (ship_size.w > 0.5) {
-		vec3 s = (ship_inverse * vec4(w, 1.0)).xyz;
-		float inside = 1.0 - smoothstep(0.0, 0.7, max(abs(s.x) - ship_size.x, abs(s.z) - ship_size.y));
-		float over = max(s.y + ship_size.z, 0.0);
-		w.y -= over * inside;
+	vec3 s = (ship_inverse * vec4(w, 1.0)).xyz;
+	if (s.y > -UNDER) {
+		w.y -= (s.y + UNDER) * (1.0 - smoothstep(0.0, 0.7, off_deck(s.xz)));
 	}
 	spot = w;
 	VERTEX = (VIEW_MATRIX * vec4(w, 1.0)).xyz;

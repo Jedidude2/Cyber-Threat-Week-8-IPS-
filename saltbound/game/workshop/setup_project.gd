@@ -6,7 +6,7 @@ extends SceneTree
 func _init() -> void:
 	var s := {
 		"application/config/name": "Saltbound",
-		"application/config/version": "0.1.0",
+		"application/config/version": "0.2.0",
 		"application/config/description": "A game about living at sea.",
 		"application/run/main_scene": "res://scenes/world.tscn",
 		"application/config/icon": "res://assets/icon.png",
@@ -59,7 +59,14 @@ func _init() -> void:
 	action("jump", [key_event(KEY_SPACE), pad(JOY_BUTTON_A)])
 	action("crouch", [key_event(KEY_C), key_event(KEY_CTRL), pad(JOY_BUTTON_B)])
 	action("interact", [key_event(KEY_E), pad(JOY_BUTTON_X)])
-	action("torch", [key_event(KEY_F), pad(JOY_BUTTON_DPAD_RIGHT)])
+	action("use_tool", [mouse(MOUSE_BUTTON_LEFT), key_event(KEY_F), trigger(JOY_AXIS_TRIGGER_RIGHT)])
+	action("aim", [mouse(MOUSE_BUTTON_RIGHT), key_event(KEY_R), trigger(JOY_AXIS_TRIGGER_LEFT)])
+	action("bag", [key_event(KEY_TAB), key_event(KEY_I), pad(JOY_BUTTON_Y)])
+	action("build", [key_event(KEY_B), pad(JOY_BUTTON_DPAD_UP)])
+	action("next_tool", [mouse(MOUSE_BUTTON_WHEEL_DOWN), key_event(KEY_X), pad(JOY_BUTTON_RIGHT_SHOULDER)])
+	action("last_tool", [mouse(MOUSE_BUTTON_WHEEL_UP), key_event(KEY_Z), pad(JOY_BUTTON_LEFT_SHOULDER)])
+	action("tool_1", [key_event(KEY_1)])
+	action("tool_2", [key_event(KEY_2)])
 	action("pause", [key_event(KEY_ESCAPE), key_event(KEY_P), pad(JOY_BUTTON_START)])
 	# Menus. Godot has no controller button for these two until you choose one. MenuPad does the moving about.
 	action("ui_accept", [menu_key(KEY_ENTER), menu_key(KEY_KP_ENTER), menu_key(KEY_SPACE), pad(JOY_BUTTON_A)])
@@ -84,6 +91,21 @@ func key_event(code: Key) -> InputEvent:
 func menu_key(code: Key) -> InputEvent:
 	var e := InputEventKey.new()
 	e.keycode = code
+	e.device = -1
+	return e
+
+
+func mouse(button: MouseButton) -> InputEvent:
+	var e := InputEventMouseButton.new()
+	e.button_index = button
+	e.device = -1
+	return e
+
+
+func trigger(axis: JoyAxis) -> InputEvent:
+	var e := InputEventJoypadMotion.new()
+	e.axis = axis
+	e.axis_value = 1.0
 	e.device = -1
 	return e
 

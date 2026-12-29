@@ -2,13 +2,19 @@ extends "res://workshop/tests/test_kit.gd"
 ## Standing, walking and jumping on a moving deck.
 
 
+func _init() -> void:
+	peaceful = true
+
+
 func run() -> void:
 	await starts_aboard()
 	for rough: float in [1.0, 2.2]:
 		sea.set("roughness", rough)
-		await stand(rough)
-		await jumps(rough)
-		await laps(rough)
+		await raft(2, 2)
+		await stand()
+		await jumps()
+		await raft(3, 4)
+		await laps()
 
 
 func starts_aboard() -> void:
@@ -22,8 +28,8 @@ func starts_aboard() -> void:
 			lowest > -0.005 and player.ship == ship and absf(on_deck().y) < 0.01, "lowest %.1f cm" % (lowest * 100.0))
 
 
-func stand(rough: float) -> void:
-	await put_on_deck(Vector3(-1.0, 0, 1.2))
+func stand() -> void:
+	await put_on_deck(Vector3(-0.9, 0, 1.0))
 	await seconds(1.0)
 	var first := on_deck()
 	var worst_slide := 0.0
@@ -49,19 +55,19 @@ func stand(rough: float) -> void:
 		highest = maxf(highest, ship.global_position.y)
 		lowest = minf(lowest, ship.global_position.y)
 		lean = maxf(lean, rad_to_deg(ship.global_basis.y.angle_to(Vector3.UP)))
-	print("  sea %.1f: deck moved %.2f m up and down and leaned up to %.1f degrees" % [rough, highest - lowest, lean])
+	print("  sea %.1f: deck moved %.2f m up and down and leaned up to %.1f degrees" % [sea.get("roughness"), highest - lowest, lean])
 	check("stands still on deck", worst_slide < 0.02, "slid %.1f mm in 150 s" % (worst_slide * 1000))
 	check("feet stay on the boards", worst_gap < 0.03, "largest gap %.1f mm" % (worst_gap * 1000))
 	check("never leaves the floor", left_floor == 0, "%d steps in the air" % left_floor)
 	check("no jolts", worst_kick < 0.004, "largest %.2f mm between steps" % (worst_kick * 1000))
 
 
-func jumps(rough: float) -> void:
+func jumps() -> void:
 	var worst := 0.0
 	var landed := 0
 	var top := 0.0
 	for i in 40:
-		await put_on_deck(Vector3(randf_range(-1.6, 1.2), 0, randf_range(0.5, 1.6)))
+		await put_on_deck(Vector3(randf_range(-1.2, 1.2), 0, randf_range(0.7, 1.2))) # clear of the mast, which leans over in rough seas
 		var from := on_deck()
 		key(KEY_SPACE, true)
 		await ticks(2)
@@ -78,9 +84,9 @@ func jumps(rough: float) -> void:
 	check("jumps land where they started", landed == 40 and worst < 0.06, "%d of 40, worst %.0f mm off, %.2f m high" % [landed, worst * 1000, top])
 
 
-func laps(rough: float) -> void:
+func laps() -> void:
 	# Walk round the mast, changing direction, for a while. Never sink, never fall through.
-	await put_on_deck(Vector3(-1.0, 0, 1.4))
+	await put_on_deck(Vector3(-1.0, 0, 1.2))
 	var low := 0.0
 	var bad := 0
 	var far := 0.0
@@ -100,7 +106,7 @@ func laps(rough: float) -> void:
 		low = minf(low, p.y)
 		travelled += Vector2(p.x - before.x, p.z - before.z).length()
 		before = p
-		if player.mode != Player.Mode.WALK or absf(p.x) > 2.6 or absf(p.z) > 2.6:
+		if player.mode != Player.Mode.WALK or absf(p.x) > 3.0 or absf(p.z) > 3.0:
 			bad += 1
 	let_go()
 	check("walks laps of the mast", bad == 0 and low > -0.03 and travelled > 40.0, "%.0f m walked, lowest %.1f mm" % [travelled, low * 1000])

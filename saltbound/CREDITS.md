@@ -63,7 +63,7 @@ The sea comes with a condition. Its [CC BY 3.0 licence](https://creativecommons.
 | Under water | [Kissamos, Crete, underwater](https://archive.org/details/aporee_44450_50539) | alas23/sala | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
 | Water against the raft | [Šlavantai, Lithuania - A boat swaying in the water](https://archive.org/details/aporee_49679_56648) | Marius Paulikas | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
 
-The rest come from the Red Library, which holds film sound effects from the USC Cinema and Sunset Editorial collections. It is shared under the [CC0 licence](https://creativecommons.org/publicdomain/zero/1.0/), which asks for no credit.
+The rest come from the Red Library and the SSE Library, which hold film sound effects from the USC Cinema and Sunset Editorial collections. Both are shared under the [CC0 licence](https://creativecommons.org/publicdomain/zero/1.0/), which asks for no credit.
 
 | Sound | Recording |
 | --- | --- |
@@ -72,9 +72,34 @@ The rest come from the Red Library, which holds film sound effects from the USC 
 | Steps on grass | R10-45 Footsteps in Snow or Outdoor Terrain, in [Footsteps 2](https://archive.org/details/Red_Library_Footsteps_2) |
 | Wading | R10-31 Walking in Water, in [Footsteps 2](https://archive.org/details/Red_Library_Footsteps_2) |
 | Falling in | R23-45 Jumping Into Water, in [Water 2](https://archive.org/details/Red_Library_Water_2) |
-| Small splashes | R23-25 Water Splash, in [Water 2](https://archive.org/details/Red_Library_Water_2) |
+| Small splashes, the hook catching something | R23-25 Water Splash, in [Water 2](https://archive.org/details/Red_Library_Water_2) |
 | Swimming | R23-24 Person Swimming, in [Water 2](https://archive.org/details/Red_Library_Water_2) |
-| The raft creaking | R29-31 Slow Wood Floor Creaks, in [Creaks](https://archive.org/details/Red_Library_Creaks) |
+| The raft creaking, taking things apart | R29-31 Slow Wood Floor Creaks, in [Creaks](https://archive.org/details/Red_Library_Creaks) |
+| Throwing the hook, stabbing with the spear | R26-28 Sword Whooshes, in [Weapons Swords](https://archive.org/details/Red_Library_Weapons_Swords) |
+| Throwing the hook | Whip whoosh, in [SSE Weapons](https://archive.org/details/SSE_Library_WEAPONS) |
+| The rope, when you throw, pull and craft | Boat creaking, in [SSE Boats](https://archive.org/details/SSE_Library_BOATS) |
+| The ring on the hook | R12-59 Saddle and Tack Foley, in [Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1) |
+| The hook landing on wood or catching something | R19-45 Sword or Metal Objects hit Wood, in [Weapons Swords](https://archive.org/details/Red_Library_Weapons_Swords) |
+| Moving water: pulling the rope, a catch, the shark, a bottle filling | R29-23 Rhythmic Movement of Water, in [Water 2](https://archive.org/details/Red_Library_Water_2) |
+| Cloth: throwing, pulling the rope, the chest, getting hurt | R26-10 Shaking Heavy Cloth, in [Foley Props 3](https://archive.org/details/Red_Library_Foley_Props_3) |
+| Canvas: pockets, pulling the rope, crafting, opening the list | R17-26 Canvas Bag, in [Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1) |
+| Opening the list | R19-10 Sheet of Paper Movement and Crumple, in [Foley Props 2](https://archive.org/details/Red_Library_Foley_Props_2) |
+| Pockets, moving through the list | R16-12 Wooden Spoon and Bowl, in [Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1) |
+| Putting things in the chest | R19-09 Putting Objects onto Wooden Table, in [Foley Props 2](https://archive.org/details/Red_Library_Foley_Props_2) |
+| The lid of the chest | R16-38 Drawers Open Shut, in [Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1) |
+| Building | R12-47 Hit or Hammer Wood, in [Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1) |
+| Building, crafting, taking things apart, the hook landing on wood | R22-35 Wood Foley - Hollow Flat Surface, in [Foley Props 4](https://archive.org/details/Red_Library_Foley_Props_4) |
+| Taking things apart, the shark biting | R27-16 Wood Splinters and Creaks, in [Creaks](https://archive.org/details/Red_Library_Creaks) |
+| Drinking, a bottle filling | R25-04 Blow Bubbles with Straw, in [Water 2](https://archive.org/details/Red_Library_Water_2) |
+| Drinking, a bottle filling | R23-22 Water Poured from Bottle, in [Water 1](https://archive.org/details/Red_Library_Water_1) |
+| Getting hurt, hitting the shark | R15-20 Padded Hits, in [Fights](https://archive.org/details/Red_Library_Fights) |
+| Hitting the shark | Shooting person with arrow, in [SSE Weapons](https://archive.org/details/SSE_Library_WEAPONS) |
+| The shark biting, a floor breaking off | R29-30 Breaking Wooden Poles, in [Foley Props 5](https://archive.org/details/Red_Library_Foley_Props_5) |
+| The shark biting | R27-08 Snap and Break Large Stick or Limb, in [Foley Props 4](https://archive.org/details/Red_Library_Foley_Props_4) |
+| The shark biting | R27-09 Sticks or Bones Break, in [Foley Props 4](https://archive.org/details/Red_Library_Foley_Props_4) |
+| A floor breaking off | R22-32 Chop and Smash Wood Objects, in [Foley Props 2](https://archive.org/details/Red_Library_Foley_Props_2) |
+| The shark biting, a floor breaking off, not having enough to craft | R28-55 Thumps on Large Hollow Wooden Surface, in [Impacts](https://archive.org/details/Red_Library_Impacts) |
+| Finishing a goal | Ship's time bells, in [SSE Bells](https://archive.org/details/SSE_Library_BELLS) |
 
 Only the wind and the lantern are made from scratch.
 

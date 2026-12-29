@@ -3,8 +3,13 @@ extends "res://workshop/tests/test_kit.gd"
 ## Run it with ./listen.sh, which measures the recordings. It has to run at normal speed, so it takes a while.
 
 const FOLDER := "user://listen/"
+const OUT_TO_SEA := -1.224 ## facing the way the current goes
 
 var _tape := AudioEffectRecord.new()
+
+
+func _init() -> void:
+	peaceful = true # so that it sounds the same every time
 
 
 func run() -> void:
@@ -14,11 +19,14 @@ func run() -> void:
 	get_node("/root/Settings").call("apply")
 	var part := OS.get_cmdline_user_args()[1] if OS.get_cmdline_user_args().size() > 1 else "all"
 	if part in ["all", "raft"]:
+		await raft(4, 4)
 		await put_on_deck(Vector3(-1.0, 0, 1.4))
 		await seconds(1.0)
 		await record("raft_still", 9.0)
 		await record("raft_walking", 7.0, _pace_the_deck)
-		await put_on_deck(Vector3(0, 0, 1.9), PI)
+		await put_on_deck(Vector3(1.6, 0, 0.9), OUT_TO_SEA)
+		await record("hook", 7.0, _use_the_hook)
+		await put_on_deck(Vector3(0, 0, 2.55), PI)
 		await record("falling_in", 3.0, func() -> void:
 			key(KEY_W, true)
 			await seconds(1.2)
@@ -60,6 +68,22 @@ func record(title: String, long: float, what := Callable()) -> void:
 	_tape.get_recording().save_to_wav(FOLDER + title + ".wav")
 	print("  recorded %s on %s" % [title, player.ground() if player.mode == Player.Mode.WALK else &"water"])
 	await seconds(0.4)
+
+
+## Three things in the water, one throw, and the rope pulled all the way in.
+func _use_the_hook() -> void:
+	for i in 3:
+		var f := world.drift.make([&"plank", &"can", &"rope"][i])
+		f.global_position = player.global_position + Vector3.FORWARD.rotated(Vector3.UP, player.yaw + ship.global_rotation.y) * (7.5 - i * 1.5)
+		f.settle()
+	look_at_spot(world.drift.all[0].global_position)
+	mouse(MOUSE_BUTTON_LEFT, true)
+	await seconds(0.40)
+	mouse(MOUSE_BUTTON_LEFT, false)
+	await seconds(1.5)
+	mouse(MOUSE_BUTTON_LEFT, true)
+	await seconds(3.0)
+	mouse(MOUSE_BUTTON_LEFT, false)
 
 
 func _pace_the_deck() -> void:

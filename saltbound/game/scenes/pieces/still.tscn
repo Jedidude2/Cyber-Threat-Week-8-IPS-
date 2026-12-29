@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/still.gd" id="1_3dajb"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_fq0hu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/still_wood.obj" id="3_xvfp0"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="4_3tp75"]
+[ext_resource type="ArrayMesh" path="res://assets/models/still_rope.obj" id="5_dvijf"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="6_twmsr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/still_basin.obj" id="7_awmha"]
+[ext_resource type="ArrayMesh" path="res://assets/models/still_ribs.obj" id="8_h6028"]
+[ext_resource type="Material" path="res://materials/clear.tres" id="9_rpvyn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/still_cover.obj" id="10_e6p3p"]
+[ext_resource type="Material" path="res://materials/bottle.tres" id="11_73gdk"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bottle.obj" id="12_gaqpn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bottle_cap.obj" id="13_s0rqr"]
+[ext_resource type="Material" path="res://materials/water.tres" id="14_wqrnf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bottle_water.obj" id="15_y4bjr"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="16_avekt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ll577"]
+size = Vector3(0.92, 0.7, 0.86)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ryr1y"]
+size = Vector3(0.44, 0.34, 0.44)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_684xa"]
+size = Vector3(1, 1.16, 0.96)
+
+[node name="Still" type="Node3D" unique_id=27579939]
+script = ExtResource("1_3dajb")
+kind = &"still"
+
+[node name="Frame" type="MeshInstance3D" parent="." unique_id=1087359914]
+material_override = ExtResource("2_fq0hu")
+mesh = ExtResource("3_xvfp0")
+
+[node name="Lashings" type="MeshInstance3D" parent="." unique_id=1683399066]
+material_override = ExtResource("4_3tp75")
+mesh = ExtResource("5_dvijf")
+
+[node name="Basin" type="MeshInstance3D" parent="." unique_id=168555659]
+material_override = ExtResource("6_twmsr")
+mesh = ExtResource("7_awmha")
+
+[node name="Ribs" type="MeshInstance3D" parent="." unique_id=1628423646]
+material_override = ExtResource("6_twmsr")
+mesh = ExtResource("8_h6028")
+
+[node name="Cover" type="MeshInstance3D" parent="." unique_id=1870147262]
+material_override = ExtResource("9_rpvyn")
+cast_shadow = 0
+mesh = ExtResource("10_e6p3p")
+
+[node name="Bottles" type="Node3D" parent="." unique_id=1155937424]
+
+[node name="Bottle1" type="MeshInstance3D" parent="Bottles" unique_id=2121690882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.15, 0.055)
+material_override = ExtResource("11_73gdk")
+cast_shadow = 0
+mesh = ExtResource("12_gaqpn")
+
+[node name="BottleCap1" type="MeshInstance3D" parent="Bottles" unique_id=1138885072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.15, 0.055)
+material_override = ExtResource("6_twmsr")
+cast_shadow = 0
+mesh = ExtResource("13_s0rqr")
+
+[node name="Bottle2" type="MeshInstance3D" parent="Bottles" unique_id=562800773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.055)
+material_override = ExtResource("11_73gdk")
+cast_shadow = 0
+mesh = ExtResource("12_gaqpn")
+
+[node name="BottleCap2" type="MeshInstance3D" parent="Bottles" unique_id=1768335394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.055)
+material_override = ExtResource("6_twmsr")
+cast_shadow = 0
+mesh = ExtResource("13_s0rqr")
+
+[node name="Bottle3" type="MeshInstance3D" parent="Bottles" unique_id=853482082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.15, 0.055)
+material_override = ExtResource("11_73gdk")
+cast_shadow = 0
+mesh = ExtResource("12_gaqpn")
+
+[node name="BottleCap3" type="MeshInstance3D" parent="Bottles" unique_id=1055589489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.15, 0.055)
+material_override = ExtResource("6_twmsr")
+cast_shadow = 0
+mesh = ExtResource("13_s0rqr")
+
+[node name="Water" type="Node3D" parent="." unique_id=356965510]
+
+[node name="BottleWater1" type="MeshInstance3D" parent="Water" unique_id=1709335064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.15, 0.055)
+material_override = ExtResource("14_wqrnf")
+cast_shadow = 0
+mesh = ExtResource("15_y4bjr")
+
+[node name="BottleWater2" type="MeshInstance3D" parent="Water" unique_id=1463218625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.055)
+material_override = ExtResource("14_wqrnf")
+cast_shadow = 0
+mesh = ExtResource("15_y4bjr")
+
+[node name="BottleWater3" type="MeshInstance3D" parent="Water" unique_id=143587823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.15, 0.055)
+material_override = ExtResource("14_wqrnf")
+cast_shadow = 0
+mesh = ExtResource("15_y4bjr")
+
+[node name="Solid" type="Node3D" parent="." unique_id=2055153507]
+
+[node name="Frame" type="CollisionShape3D" parent="Solid" unique_id=1150526617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.29)
+shape = SubResource("BoxShape3D_ll577")
+
+[node name="Cover" type="CollisionShape3D" parent="Solid" unique_id=344991444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, -0.32)
+shape = SubResource("BoxShape3D_ryr1y")
+
+[node name="Use" type="Area3D" parent="." unique_id=1917623995 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("16_avekt")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=586111029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -0.28)
+shape = SubResource("BoxShape3D_684xa")

@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bunk.gd" id="1_6jqip"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_i4vlu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bunk_wood.obj" id="3_07h57"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="4_lt0wr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bunk_cloth.obj" id="5_vslud"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="6_0elnn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ugg1e"]
+size = Vector3(1.42, 0.36, 0.72)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dhfvj"]
+size = Vector3(0.07, 0.56, 0.72)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hu8yo"]
+size = Vector3(1.48, 0.5, 0.78)
+
+[node name="Bunk" type="Node3D" unique_id=1170143366]
+script = ExtResource("1_6jqip")
+kind = &"bunk"
+
+[node name="Frame" type="MeshInstance3D" parent="." unique_id=48160381]
+material_override = ExtResource("2_i4vlu")
+mesh = ExtResource("3_07h57")
+
+[node name="Bedding" type="MeshInstance3D" parent="." unique_id=1263270037]
+material_override = ExtResource("4_lt0wr")
+mesh = ExtResource("5_vslud")
+
+[node name="Solid" type="Node3D" parent="." unique_id=1400048143]
+
+[node name="Bed" type="CollisionShape3D" parent="Solid" unique_id=1492578528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, -0.365)
+shape = SubResource("BoxShape3D_ugg1e")
+
+[node name="Head" type="CollisionShape3D" parent="Solid" unique_id=1284420051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.69, 0.28, -0.365)
+shape = SubResource("BoxShape3D_dhfvj")
+
+[node name="Use" type="Area3D" parent="." unique_id=515175375 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_0elnn")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=378094846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.365)
+shape = SubResource("BoxShape3D_hu8yo")
