@@ -443,18 +443,24 @@ func quitting() -> void:
 	wipe()
 	OS.set_environment("SAVE_TEST", "quit")
 	var out := []
-	var code := OS.execute(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"), "--fixed-fps", "60", "--script", "res://workshop/tests/run.gd", "--", "save"], out, true)
+	var code := OS.execute(OS.get_executable_path(), ["--headless"] + this_game() + ["--fixed-fps", "60", "--script", "res://workshop/tests/run.gd", "--", "save"], out, true)
 	OS.set_environment("SAVE_TEST", "")
 	await reopen()
 	check("quitting from the menu keeps everything", code == 0 and ship.deck.floors.size() == 5 and player.pockets.goods.get(&"rope", 0) == 6 and not str(out).contains("SCRIPT ERROR"),
 		"exit code %d, %d pieces, %d rope" % [code, ship.deck.floors.size(), player.pockets.goods.get(&"rope", 0)])
 
 
+## What to start a second time: this folder, or the exported game if MAIN_PACK says that is what is being tested.
+func this_game() -> Array:
+	var pack := OS.get_environment("MAIN_PACK")
+	return ["--main-pack", pack] if pack != "" else ["--path", ProjectSettings.globalize_path("res://")]
+
+
 ## The game as people start it, with no test in sight: it has to save and carry on by itself.
 func a_plain_start() -> void:
 	wipe()
 	var out := []
-	var plain := ["--headless", "--path", ProjectSettings.globalize_path("res://"), "--fixed-fps", "60", "--quit-after", "3800"]
+	var plain := ["--headless"] + this_game() + ["--fixed-fps", "60", "--quit-after", "3800"]
 	OS.execute(OS.get_executable_path(), plain, out, true)
 	var first := number_in("raft_1.json")
 	OS.execute(OS.get_executable_path(), plain, out, true)
