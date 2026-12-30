@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/clue.gd" id="1_cctb5"]
+[ext_resource type="Material" path="res://materials/boat_wood.tres" id="2_825xp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/post_a.obj" id="3_tgpe5"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="4_f48rp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sawn_board.obj" id="5_j44qh"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="6_ryeyb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sign_arrow.obj" id="7_kyt82"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="8_ubfky"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6c1dh"]
+size = Vector3(0.24, 13, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2dgw0"]
+size = Vector3(1.6, 1.2, 1.2)
+
+[node name="Clue" type="Node3D" unique_id=315904504]
+script = ExtResource("1_cctb5")
+
+[node name="Post" type="MeshInstance3D" parent="." unique_id=2021601926]
+transform = Transform3D(1.0330322, -0.10494336, 0.37622213, 0.038389444, 3.1980507, 0, -0.37599295, 0.03819626, 1.0336618, 0, 2.1, 0)
+material_override = ExtResource("2_825xp")
+mesh = ExtResource("3_tgpe5")
+
+[node name="Turns" type="Node3D" parent="." unique_id=671381327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+
+[node name="Board" type="MeshInstance3D" parent="Turns" unique_id=1109957436]
+transform = Transform3D(0.74954313, 0.034899496, 0, 1.144129e-09, -4.368476e-08, -1.25, -0.026174622, 0.99939084, -5.4639237e-08, 0.12, 0.22, 0.13)
+material_override = ExtResource("4_f48rp")
+mesh = ExtResource("5_j44qh")
+
+[node name="Arrow" type="MeshInstance3D" parent="Turns" unique_id=303681460]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0.14, 0.22, 0.1)
+material_override = ExtResource("6_ryeyb")
+mesh = ExtResource("7_kyt82")
+
+[node name="Old" type="MeshInstance3D" parent="." unique_id=241943102]
+transform = Transform3D(0.6749314, -0.12186935, 0, -3.6224133e-09, -4.338557e-08, -1.1, 0.082871154, 0.99254614, -4.8082526e-08, -0.05, 1.28, 0.12)
+material_override = ExtResource("4_f48rp")
+mesh = ExtResource("5_j44qh")
+
+[node name="Solid" type="StaticBody3D" parent="." unique_id=1472178734]
+
+[node name="Shape" type="CollisionShape3D" parent="Solid" unique_id=1879984225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.4, 0)
+shape = SubResource("BoxShape3D_6c1dh")
+
+[node name="Use" type="Area3D" parent="." unique_id=1875686616 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_ubfky")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=956722880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_2dgw0")

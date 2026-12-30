@@ -242,7 +242,7 @@ func _pick() -> void:
 	elif recipe.goes in [&"hand", &"arms"]:
 		screen.close()
 		player.builder.make(kind)
-	elif player.ship == null or player.ship is Visitor:
+	elif player.ship == null or player.ship is Visitor or player.ship is AdriftBoat:
 		screen.refuse("Stand on your raft to build this")
 	else:
 		player.sounds.play("page", -23.0, 0.05, 0.9)

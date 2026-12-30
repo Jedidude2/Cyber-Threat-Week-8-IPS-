@@ -125,6 +125,52 @@ func trust() -> float:
 	return visits.memory(kind).trust if visits else 0.0
 
 
+## What they ask for one of these.
+func price_of(what: StringName) -> int:
+	return int(stock[what].price)
+
+
+## What they give for something, when it is worth this much to them.
+func fair(pays: int) -> int:
+	return pays
+
+
+## They think better of you, or worse.
+func like_you(by: float) -> void:
+	visits.like(kind, by)
+
+
+## What they would like you to bring next time. Empty if nothing.
+func order() -> Dictionary:
+	return visits.memory(kind).order
+
+
+## Do fish in the live wells on the raft count as well as the ones you carry?
+func counts_the_raft(_who: Player) -> bool:
+	return true
+
+
+## Is this person still near enough to deal with?
+func hears(who: Player) -> bool:
+	return boat.distance_to(who.global_position) <= CALL + 1.5
+
+
+## Who they are and what they do, for the card when there is nothing else to show on it.
+func about() -> Array[String]:
+	return [{&"nola": "Nola, fish buyer", &"jasper": "Jasper, tailor", &"boof": "Boof, scrap dealer"}.get(kind, title()),
+		{&"nola": "Buys fish, dead or alive. Alive is better.", &"jasper": "Sells clothes and cloth. Buys cloth, and anything old and pretty.", &"boof": "Buys scrap and treasure. Sells what is left of other things."}.get(kind, "")]
+
+
+## How long you have, in words. Nothing if they aren't going anywhere.
+func how_long() -> String:
+	return "%s leaves in %s" % [title(), TradePage.time_in_words(left)]
+
+
+## Somebody pressed the back button on the page. True if there is something to go back to.
+func go_back(_who: Player) -> bool:
+	return false
+
+
 ## They have just set out. A new load, and they start at the rail.
 func set_out() -> void:
 	stock = Market.load_up(kind, trust(), Crew.of(self))

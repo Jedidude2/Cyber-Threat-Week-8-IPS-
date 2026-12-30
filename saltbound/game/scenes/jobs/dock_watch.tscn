@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dock_walker.gd" id="1_xc8p4"]
+[ext_resource type="Material" path="res://materials/lantern.tres" id="2_vhqvp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lantern.obj" id="3_2j5uc"]
+[ext_resource type="Material" path="res://materials/lantern_glass.tres" id="4_byoyb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lantern_glass.obj" id="5_y52wm"]
+
+[node name="DockWatch" type="Node3D" unique_id=717488124]
+script = ExtResource("1_xc8p4")
+stride = 1.2
+look = {
+"body": &"a",
+"hair": Color(0.32, 0.3, 0.28, 1),
+"leather": Color(0.2, 0.17, 0.15, 1),
+"shirt": Color(0.13, 0.17, 0.27, 1),
+"skin": Color(0.6, 0.4, 0.29, 1),
+"trousers": Color(0.13, 0.15, 0.2, 1)
+}
+worn = {
+&"body": &"work_shirt",
+&"feet": &"boots",
+&"head": &"cap",
+&"legs": &"work_trousers"
+}
+
+[node name="Lamp" type="Node3D" parent="." unique_id=1813547383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.78, -0.24)
+
+[node name="Iron" type="MeshInstance3D" parent="Lamp" unique_id=576800480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
+material_override = ExtResource("2_vhqvp")
+mesh = ExtResource("3_2j5uc")
+
+[node name="Glass" type="MeshInstance3D" parent="Lamp" unique_id=224381098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
+material_override = ExtResource("4_byoyb")
+mesh = ExtResource("5_y52wm")
+
+[node name="Light" type="OmniLight3D" parent="Lamp" unique_id=917729465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -0.12)
+light_color = Color(1, 0.8, 0.52, 1)
+light_energy = 1.5
+omni_range = 8.0

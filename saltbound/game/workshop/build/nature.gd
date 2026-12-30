@@ -450,6 +450,7 @@ static func birds(b: SceneTree) -> void:
 		perches.append(on_top(faces, Vector2(-16.5, 8.5) + Vector2.from_angle(i * 2.4) * (1.6 + 2.6 * fposmod(i * 0.618, 1.0))))
 	home.set("rock_perches", moved(perches, ROCKS))
 	home.set("bar_perches", moved(threes_in(read("sandbar_things").perches), SANDBAR))
+	home.set("arch_perches", load("res://workshop/build/sites.gd").arch_perches())
 	b.pack(home, "res://scenes/animals/birds.tscn")
 
 

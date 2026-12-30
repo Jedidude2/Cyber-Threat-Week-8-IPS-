@@ -38,6 +38,7 @@ const TOGETHER_HELPS := 0.45 ## and then hunters are only this bold
 const SMELLS_FROM := 120.0 ## metres
 const AWAKE_WITHIN := 42.0 ## animals of the reef sleep while everybody is further off than this
 const CHANCE := 0.045 ## each second, that a hunter comes once everything suits it
+const TOWN_CALM := 100.0 ## metres from the hull and the pontoons of Container Town. Nothing hunts there
 
 const TRUST_FOR_FRIEND := 0.6 ## of 1. From here on the raft's shark leaves the raft alone and follows you
 const TRUST_FOR_A_MEAL := 0.22
@@ -48,6 +49,7 @@ var trust := 0.0 ## what the raft's shark thinks of you, 0 to 1
 var meals := 0 ## how many fish it has had from you
 var said: Array[String] = [] ## what has been explained
 var asleep := false ## nothing comes by itself. For tests
+var kept_for: Node = null ## a named animal is about, see named_beast.gd. Everything smaller keeps away from it
 
 var _claims := {} # who: [the animal, until when]
 var _clock := 0.0
@@ -197,6 +199,8 @@ func _fish_vanish() -> void:
 
 
 func _who_comes() -> void:
+	if is_instance_valid(kept_for):
+		return
 	var played: float = (get_parent() as World).shark.clock if get_parent() is World else 9999.0
 	for s: Node3D in get_tree().get_nodes_in_group(&"hunters"):
 		if not s.call(&"is_away") or played < float(KINDS[s.get(&"kind")].after) or _clock < _wake.get(s, 0.0):
@@ -209,7 +213,7 @@ func _who_comes() -> void:
 
 ## Is this the place and the hour for it?
 func suits(kind: StringName, who: Player) -> bool:
-	if who.mode != Player.Mode.SWIM or who.needs.health <= 0.0:
+	if who.mode != Player.Mode.SWIM or who.needs.health <= 0.0 or is_town_water(who.global_position):
 		return false
 	var hour := Weather.hour
 	var here := who.global_position
@@ -248,6 +252,22 @@ func smelled(who: Node, strength: float) -> void:
 func smell(where: Vector3, strength: float) -> void:
 	for s: Node in get_tree().get_nodes_in_group(&"sharks"):
 		s.call(&"smell", where, strength)
+
+
+## The sea belongs to this one for now. Whatever else hunts about here goes, and so does the raft's own shark.
+func leave_it_to(beast: Node) -> void:
+	kept_for = beast
+	for s: Node in get_tree().get_nodes_in_group(&"sharks"):
+		if s != beast and s.has_method(&"leave"):
+			s.call(&"leave", 60.0)
+
+
+## The calm water round Container Town: this close to the long line of its hull. It lies turned by 24 degrees, 230 m long.
+static func is_town_water(at: Vector3, spare := 0.0) -> bool:
+	var middle: Vector2 = Places.ALL[&"town"].at
+	var half := Vector2.from_angle(deg_to_rad(-24.0)) * 115.0
+	var p := Vector2(at.x, at.z)
+	return Geometry2D.get_closest_point_to_segment(p, middle - half, middle + half).distance_to(p) < TOWN_CALM + 28.0 + spare
 
 
 func ground_at(p: Vector3) -> float:

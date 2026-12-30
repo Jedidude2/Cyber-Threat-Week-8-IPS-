@@ -111,6 +111,169 @@ vec3 sky_air(vec3 d, float soft, float px) {
 	return c;
 }
 
+// ---------------------------------------------------------------- a storm
+
+const float TALLER = 6.5; // how many times higher than its underside the cloud of a storm stands
+
+float sky_one(float x) {
+	return fract(sin(x * 12.9898) * 43758.5453);
+}
+
+// A line with corners in it: how far to the side it is at this height.
+float sky_crook(float h, float seed) {
+	float a = h * 19.0 + seed * 40.0, b = h * 67.0 + seed * 90.0;
+	float i = floor(a), j = floor(b);
+	return (mix(sky_one(i), sky_one(i + 1.0), a - i) - 0.5) * 0.085 + (mix(sky_one(j), sky_one(j + 1.0), b - j) - 0.5) * 0.024;
+}
+
+// A bolt with its branches. x is its white core, y the ink along the edge and z the glow round it. The whole part of bolt.z
+// says how close it is, 0 to 8. One in three stays behind the cloud: then there is only the glow.
+vec3 sky_bolt(vec3 d, float px) {
+	float seed = fract(bolt.z);
+	float big = mix(0.55, 1.7, floor(bolt.z) / 8.0);
+	float x = atan(d.x, -d.z) - bolt.x;
+	x = (x - TAU * round(x / TAU)) / big;
+	float h = d.y / big;
+	const float top = 0.30;
+	float lean = (seed - 0.5) * 0.7;
+	float way = sky_crook(h, seed) + (h - 0.12) * lean;
+	float glow = exp(-abs(x - way) * 9.0) * (1.0 - smoothstep(top, top * 2.2, h));
+	if (fract(seed * 7.0) < 0.34) {
+		return vec3(0.0, 0.0, glow * 1.6 * smoothstep(0.05, 0.25, h));
+	}
+	float thick = 0.0024 + px / big * 0.9;
+	float wide = thick * (0.65 + 1.1 * h / top);
+	float off = abs(x - way);
+	float there = 1.0 - smoothstep(top * 0.9, top, h);
+	float core = (1.0 - smoothstep(wide * 0.6, wide, off)) * there;
+	float ink = (1.0 - smoothstep(wide * 2.0, wide * 2.7, off)) * there;
+	for (int i = 0; i < 4; i++) {
+		float n = float(i);
+		float from = top * (0.90 - 0.20 * n);
+		float gone = from - h;
+		float long = top * (0.22 + 0.30 * sky_one(seed * 50.0 + n));
+		if (gone > 0.0 && gone < long && h > 0.0) {
+			float to = (sky_one(seed * 31.0 + n * 7.0) > 0.5 ? 1.0 : -1.0) * (0.45 + 0.9 * sky_one(seed * 11.0 + n * 3.0));
+			float at = sky_crook(from, seed) + (from - 0.12) * lean + gone * to + (sky_crook(h, seed + n + 1.7) - sky_crook(from, seed + n + 1.7)) * 0.8;
+			float w = thick * mix(0.80, 0.25, gone / long);
+			off = abs(x - at);
+			core = max(core, 1.0 - smoothstep(w * 0.6, w, off));
+			ink = max(ink, 1.0 - smoothstep(w * 2.0, w * 2.7, off));
+		}
+	}
+	return vec3(core, ink * (1.0 - core), glow);
+}
+
+// The cloud of a storm over the sky c. It has an edge that comes over you, a face that stands above that edge like a wall,
+// and a black underside that ends in rags above the horizon. A pale band of light is left there, with curtains of rain across it.
+// scripts/weather.gd sends "wall" and "storm_at": which way its near edge lies, and how far off that and the far edge are,
+// counted in how high the underside hangs.
+vec3 sky_storm(vec3 d, vec3 c, float soft, float px) {
+	float up = max(d.y, 0.0);
+	bool drawn = soft < 1.0; // the sea only mirrors the big shapes
+	float a = dot(d.xz, storm_at.xy);
+	float near = wall.y > 0.0 ? wall.y / max(wall.x, 0.004) : wall.y; // it rises out of the horizon, and sinks into it when it goes
+	float front = (a - near * up) / sqrt(1.0 + near * near); // the sine of how far you look in under its near edge
+	float back = (wall.z * up - a) / sqrt(1.0 + wall.z * wall.z); // and how far you are from its far edge
+	float w = drawn ? 0.010 : 0.05;
+	float turned = drawn ? atan(d.x, -d.z) / TAU : 0.0;
+
+	float coming = smoothstep(0.0, 1.2, near);
+	vec3 soot = cloud_dark * mix(1.0, 0.30, coming);
+	float ash = dot(soot, vec3(0.30, 0.55, 0.15));
+	soot = mix(soot, ash * vec3(0.62, 1.02, 1.12), 0.6 * coming);
+
+	// its face, with towers on it that still stand in the light
+	if (near > 0.0 && front < 0.10) {
+		float head = (a * TALLER - near * up) / sqrt(TALLER * TALLER + near * near);
+		vec3 puff = vec3(0.6, 0.5, 1.0);
+		vec3 bulk = vec3(1.0, 0.5, 1.0);
+		if (drawn && head > -0.2) {
+			puff = textureLod(clouds_fair, vec2(turned * 2.0 + cloud_turn.z, clamp(0.93 - up * 1.1, 0.2, 0.95)), 0.0).rgb;
+			bulk = textureLod(clouds_storm, vec2(turned * 2.0 + cloud_turn.z, 0.10 + 0.78 * abs(fract(up * 0.62 + 0.02) * 2.0 - 1.0)), 0.5).rgb;
+		}
+		float inside = head + (puff.r - 0.62) * 0.20;
+		float tall = clamp(-front / max(head - front, 0.05), 0.0, 1.0); // 0 at the black shelf and 1 at the top
+		float heap = smoothstep(0.55, 0.75, puff.r) * smoothstep(0.25, 0.8, tall);
+		float tones = clamp(mix(bulk.g, puff.g, heap) * 1.35 - 0.20, 0.0, 0.999);
+		tones = mix(floor(tones * 5.0) / 5.0, tones, 0.3);
+		vec3 face = mix(soot * 0.75, mix(soot * 2.6, cloud_dark, 0.25), tones);
+		face = mix(face, mix(soot * 2.0, cloud_lit, tones * tones), smoothstep(0.55, 1.05, tall + heap * 0.18) * 0.85);
+		// the shelf is a roll of cloud, in layers that hang out one under the other
+		float layer = clamp(-front * 9.0 + (bulk.g - 0.5) * 0.6, 0.0, 1.0);
+		face = mix(soot * mix(0.22, 0.95, floor(layer * 4.0) / 4.0), face, smoothstep(0.50, 1.0, layer));
+		face = mix(face, face * 0.35, (1.0 - mix(bulk.b, puff.b, heap)) * 0.75);
+		face *= 1.0 - 0.8 * (1.0 - smoothstep(0.0, w * 1.6, inside)) * float(drawn); // a pen line along its top
+		c = mix(c, face, smoothstep(-w, w, inside));
+	}
+
+	// the underside, laid out flat over your head, with scud flying past below it
+	float rough = 0.5;
+	float scud = 0.0;
+	float rags = 0.5;
+	if (drawn) {
+		float low = up + 0.12;
+		vec2 q = d.xz / low;
+		float lod = clamp(log2(260.0 * px / (low * low)), 0.0, 5.0);
+		vec2 at = q * 0.085 + wind.zw * 0.00022;
+		rough = textureLod(clouds_storm, vec2(at.x, 0.10 + 0.78 * abs(fract(at.y * 2.0) * 2.0 - 1.0)), lod).g;
+		at = q * 0.16 + wind.zw * 0.0011;
+		scud = smoothstep(0.55, 0.95, textureLod(clouds_fair, vec2(at.y, 0.30 + 0.60 * abs(fract(at.x * 2.0) * 2.0 - 1.0)), lod + 0.5).r);
+		rags = textureLod(clouds_storm, vec2(turned * 4.0 + dot(wind.zw, vec2(0.00005)), 0.44 + up * 0.25), 0.5).g;
+	}
+	float torn = (rags - 0.5) * 0.12 * clamp(2.0 / max(abs(near), 0.1), near > 0.0 ? 0.12 : 0.55, 1.0);
+	float covered = smoothstep(-w, w, front + torn) * smoothstep(-w, w, back + torn);
+	if (covered > 0.0) {
+		float tones = clamp((rough - 0.24) * 1.75, 0.0, 0.999);
+		tones = mix(floor(tones * 5.0) / 5.0, tones, 0.30);
+		vec3 roof = mix(soot, cloud_lit, tones * mix(0.62, 0.20, coming));
+		// behind its lip the cloud hangs down in long rolls, with green light between them
+		float passing = smoothstep(-4.0, -0.5, wall.y) * (1.0 - smoothstep(0.8, 2.5, wall.y)) * smoothstep(0.01, 0.06, front);
+		float rolls = 0.5 + 0.5 * sin(front * 19.0 + (rough - 0.5) * 9.0 + (rags - 0.5) * 2.0);
+		rolls = clamp(rolls * 0.75 + (tones - 0.35) * 0.7, 0.0, 0.999);
+		rolls = mix(floor(rolls * 4.0) / 4.0, rolls, 0.35);
+		roof = mix(roof, mix(soot * 0.35, cloud_lit * vec3(0.34, 0.52, 0.40), rolls * rolls), passing * 0.9);
+		roof = mix(roof, soot * 0.55, scud * 0.75);
+		roof *= mix(0.40, 1.0, smoothstep(0.0, 0.07, min(front, back)));
+
+		// the light that is left low down, and how high it reaches
+		float lee = smoothstep(-0.25, 0.80, -a);
+		float hang = mix(mix(0.060, 0.012, lee), clamp(0.60 * max(a, 0.0) / max(near, 0.3), 0.03, 0.17), coming);
+		hang *= 0.30 + 1.4 * rags;
+		float light = mix(0.22 + 0.78 * lee, 1.0, coming);
+		vec3 pale = mix(sky_low, dot(sky_low, vec3(0.30, 0.59, 0.11)) * vec3(1.05, 1.05, 0.58), 0.65 * coming); // the light comes through a lot of rain
+		vec3 band = mix(sky_haze * 0.45, pale, light * exp(-up * 3.0));
+		float open = 1.0 - smoothstep(hang - w * 1.2, hang + w * 1.2, up);
+		roof *= mix(1.0, 0.35, (1.0 - smoothstep(0.0, 0.05, up - hang)) * float(drawn)); // blackest where the rags hang
+		vec3 lid = mix(roof, band, open); // not "below": sky.gdshader has a uniform of that name, and the full version would take that one
+
+		c = mix(c, lid, covered);
+	}
+
+	// curtains of rain, all round once it is over you. They slant the way the wind goes
+	float under = max(covered, (1.0 - smoothstep(-1.5, 0.5, wall.y)) * step(0.5, wall.z));
+	if (under > 0.0 && up < 0.32) {
+		float lee = smoothstep(-0.25, 0.80, -a) * (1.0 - coming);
+		float lean = dot(wind.xy, normalize(vec2(-d.z, d.x) + vec2(0.0001))) * mix(0.022, 0.011, lee);
+		float curtain = 0.30;
+		if (drawn) {
+			float across = turned + up * lean;
+			float broad = textureLod(clouds_storm, vec2(across * 3.0 + TIME * 0.0009, 0.62), 2.0).g;
+			float fine = textureLod(clouds_storm, vec2(across * 17.0 + TIME * 0.003, 0.30 + up * 0.04), 1.0).g;
+			curtain = smoothstep(0.44, 0.62, broad + (fine - 0.5) * 0.30);
+			curtain = mix(curtain, floor(curtain * 4.0) / 3.0, 0.5);
+		}
+		curtain *= (1.0 - smoothstep(0.04, 0.30, up)) * under * mix(0.86, 0.50, lee);
+		c = mix(c, mix(soot * 1.5, sky_haze * mix(0.30, 0.75, lee), 0.40 + 0.3 * lee), clamp(curtain, 0.0, 1.0));
+	}
+	if (bolt.y > 0.01) {
+		float x = atan(d.x, -d.z) - bolt.x;
+		x -= TAU * round(x / TAU);
+		c += vec3(0.42, 0.50, 0.66) * bolt.y * exp(-2.2 * length(vec2(x, (up - 0.22) * 1.6))) * (0.20 + 1.1 * rough * rough) * (0.5 + 0.5 * covered); // the cloud lights up from inside
+	}
+	return c;
+}
+
 // The sky at this hour. soft is how blurred to paint it, and px the size of a pixel in radians.
 vec3 sky_now(vec3 d, float soft, float px) {
 	float up = clamp(d.y, 0.0, 1.0);
@@ -120,7 +283,12 @@ vec3 sky_now(vec3 d, float soft, float px) {
 	float tone = 0.0;
 	float line = 1.0;
 	float thick = 0.0;
-	if (cloud_grow.x > 0.001) {
+	float hidden = 0.0; // by the cloud of a storm, right through. Then nothing behind it needs painting
+	if (wall.x > 0.001 && wall.y < 0.0) {
+		float a = dot(d.xz, storm_at.xy);
+		hidden = min((a - wall.y * up) / sqrt(1.0 + wall.y * wall.y), (wall.z * up - a) / sqrt(1.0 + wall.z * wall.z));
+	}
+	if (cloud_grow.x > 0.001 && hidden < 0.12) {
 		vec3 t = textureLod(clouds_evening, sky_spot(d, cloud_turn.x), soft).rgb;
 		float edge = 1.03 - 0.53 * cloud_grow.x;
 		t.r -= (1.0 - cloud_grow.x) * (1.0 - t.g) * 0.75; // a wide bank breaks up where it is thinnest first
@@ -130,7 +298,7 @@ vec3 sky_now(vec3 d, float soft, float px) {
 		line = mix(1.0, t.b, smoothstep(edge - 0.42, edge - 0.1, t.r));
 		thick = t.r - edge;
 	}
-	if (cloud_grow.y > 0.001) {
+	if (cloud_grow.y > 0.001 && hidden < 0.12) {
 		vec3 t = textureLod(clouds_fair, sky_spot(d, cloud_turn.y), soft).rgb;
 		float edge = 1.03 - 0.53 * cloud_grow.y;
 		float a = smoothstep(edge - w, edge + w, t.r);
@@ -176,13 +344,14 @@ vec3 sky_now(vec3 d, float soft, float px) {
 	cloud = mix(cloud, mix(sky_low, sky_glow.rgb, warm * 0.5), 0.55 * (1.0 - smoothstep(0.0, 0.20, up)));
 	c = mix(c, cloud, cover);
 	c = mix(c, min(cloud_dark * 0.42, c * 0.6), (1.0 - line) * 0.62);
-	if (soft < 1.0 && bolt.y > 0.01) { // a bolt, drawn in one crooked line
-		float turned = atan(d.x, -d.z) - bolt.x;
-		turned -= TAU * round(turned / TAU);
-		float crook = 0.020 * sin(up * 47.0 + bolt.z * 9.0) + 0.012 * sin(up * 121.0 + bolt.z * 23.0) + 0.05 * (up - 0.1) * sin(bolt.z * 5.0);
-		float thick = 0.0016 + 0.0022 * up + px;
-		float strike = (1.0 - smoothstep(thick * 0.6, thick, abs(turned - crook))) * step(up, 0.24);
-		c = mix(c, vec3(1.0, 1.0, 1.0), strike * smoothstep(0.15, 0.4, bolt.y));
+	if (wall.x > 0.001) {
+		c = sky_storm(d, c, soft, px);
+	}
+	if (soft < 1.0 && bolt.y > 0.01) {
+		vec3 strike = sky_bolt(d, px);
+		c += vec3(0.30, 0.36, 0.52) * strike.z * bolt.y;
+		c = mix(c, vec3(0.004, 0.006, 0.016), strike.y * smoothstep(0.10, 0.30, bolt.y) * 0.9);
+		c = mix(c, vec3(1.05, 1.06, 1.10), strike.x * smoothstep(0.06, 0.25, bolt.y));
 	}
 	if (bolt.w > 0.004) { // a rainbow, in flat bands, opposite the sun
 		float from = acos(clamp(-dot(d, sun_at), -1.0, 1.0));

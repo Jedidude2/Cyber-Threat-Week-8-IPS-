@@ -139,7 +139,7 @@ func on_the_bottom() -> void:
 	print("heavy things")
 	await swim_at(OPEN + Vector3(0, -1.4, 0))
 	await seconds(5.0)
-	var all := heavies()
+	var all := heavies().filter(func(h: Heavy) -> bool: return Places.far_from(&"town", h.global_position.x, h.global_position.z) > 150.0) # two more lie in the harbour
 	var where := ""
 	for h in all:
 		where += "%s %.1f%s  " % [h.kind, h.global_position.y, "" if h.resting else " moving"]

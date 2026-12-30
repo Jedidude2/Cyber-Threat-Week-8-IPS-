@@ -22,6 +22,8 @@ var open := false
 var tab := 0
 var at := 0 ## the one you are looking at, on this tab
 
+const ORDER: Array[String] = ["Fish", "Treasure", "To do", "Chart", "Orders", "Maps", "Drawings"]
+
 var _tabs: Array[Dictionary] = [{"title": "Fish", "page": null}, {"title": "Treasure", "page": null}]
 var _slide := 0.0
 var _flip := 1.0 # a page on its way over, 0 to 1
@@ -60,9 +62,19 @@ func _ready() -> void:
 	_fit()
 
 
-## Adds a tab with a page of your own after the ones that are there.
+static func _rank(title: String) -> int:
+	var i := ORDER.find(title)
+	return i if i >= 0 else ORDER.size()
+
+
+## Adds a tab with a page of your own. They stand in the same order for both players, whoever came first.
 func add_page(title: String, page: Control) -> void:
+	var here: String = _tabs[tab].title
 	_tabs.append({"title": title, "page": page})
+	_tabs.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _rank(a.title) < _rank(b.title))
+	for i in _tabs.size():
+		if _tabs[i].title == here:
+			tab = i
 	page.position = -PAGE * 0.5
 	page.size = PAGE
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -123,9 +135,12 @@ func close() -> void:
 
 func _read_buttons(delta: float) -> void:
 	var c := player.controls
-	var next := int(c.take(&"jump", 0.3, true) or c.take(&"use_tool", 0.3, true) or c.take(&"interact", 0.3, true))
-	if InputMap.has_action(&"page_next"):
-		next += int(c.take(&"page_next", 0.3, true)) - int(c.take(&"page_last", 0.3, true))
+	var here: Control = _tabs[tab].page
+	var keeps: bool = here != null and here.has_method(&"wants_drop") and here.call(&"wants_drop") # on a controller that is the same button as interact
+	var next := int(c.take(&"jump", 0.3, true) or c.take(&"use_tool", 0.3, true) or (not keeps and c.take(&"interact", 0.3, true)))
+	if InputMap.has_action(&"page_next"): # E is this one as well, and one press is one page
+		var by := int(c.take(&"page_next", 0.3, true)) - int(c.take(&"page_last", 0.3, true))
+		next = by if by != 0 else next
 	if next != 0:
 		_turn_to(posmod(tab + next, _tabs.size()), next)
 		return

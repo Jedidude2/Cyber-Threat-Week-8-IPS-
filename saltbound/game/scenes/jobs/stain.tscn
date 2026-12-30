@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/slick.tres" id="1_cslvv"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/slick.res" id="2_w11yo"]
+[ext_resource type="Script" path="res://scripts/slick.gd" id="3_kswb1"]
+
+[node name="Stain" type="MeshInstance3D" unique_id=1889807821]
+material_override = ExtResource("1_cslvv")
+cast_shadow = 0
+custom_aabb = AABB(-0.6, -2, -0.6, 1.2, 4, 1.2)
+mesh = ExtResource("2_w11yo")
+script = ExtResource("3_kswb1")
+wide = 0.7
+colour = Color(0.12, 0.09, 0.07, 0.8)
+flat = true

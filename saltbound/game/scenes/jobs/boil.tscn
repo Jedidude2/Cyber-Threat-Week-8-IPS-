@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/boil.gd" id="1_feseu"]
+[ext_resource type="QuadMesh" path="res://scenes/bits/air_bubble.res" id="2_whkoy"]
+[ext_resource type="Material" path="res://materials/froth.tres" id="3_vtdh7"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/beast_wake.res" id="4_ewllo"]
+
+[node name="Boil" type="Node3D" unique_id=2094986516]
+script = ExtResource("1_feseu")
+
+[node name="Bubbles" type="CPUParticles3D" parent="." unique_id=970873802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.4, 0)
+emitting = false
+amount = 70
+lifetime = 1.4
+mesh = ExtResource("2_whkoy")
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 1, 0)
+spread = 14.0
+gravity = Vector3(0, 1.4, 0)
+initial_velocity_min = 1.2
+initial_velocity_max = 2.4
+scale_amount_min = 0.5
+scale_amount_max = 1.8
+
+[node name="Froth" type="MeshInstance3D" parent="." unique_id=692838600]
+material_override = ExtResource("3_vtdh7")
+cast_shadow = 0
+mesh = ExtResource("4_ewllo")

@@ -1,6 +1,7 @@
 extends "res://workshop/tests/test_kit.gd"
 ## Does the picture stop for a blink the first time something new is drawn? Needs a real picture, so run it by name:
 ##   ./test.sh hitch
+## PART=near  is the raft and the home island only, PART=far  the town, its people, the jobs, the places further out and a storm.
 
 const BOW := Vector2i(0, -2)
 
@@ -18,8 +19,92 @@ func run() -> void:
 	_made = paint_made()
 	var at_the_start := paint_made()
 	print("  ready to play after %.0f s, with %d kinds of paint" % [Time.get_ticks_msec() / 1000.0, at_the_start])
+	var part := OS.get_environment("PART")
+	if part != "far":
+		await near_home()
+	if part != "near":
+		await further_out()
+	print("  pictures took %.0f ms at the end" % (worst[-1][2] as float))
+	worst.sort_custom(func(a: Array, b: Array) -> bool: return a[1] > b[1])
+	for w in worst.slice(0, 14):
+		print("  %5.0f ms, usually %3.0f   %s" % [w[1], w[2], w[0]])
+	var slow := worst.filter(func(w: Array) -> bool: return w[1] > w[2] * 2.5 + 40.0)
+	var late := paint_made() - at_the_start
+	check("every kind of paint was made ready before play started", at_the_start > 0 and late == 0, "%d at the start, %d after" % [at_the_start, late])
+	check("nothing makes the picture stop the first time it shows", slow.is_empty(), "%d things do" % slow.size())
+
+
+## The town with everything that can grow there, the people, a job of each kind, the places further out and a storm.
+func further_out() -> void:
+	var town := TownPlace.of(world)
+	var at_town := func(x: float, y: float, z: float, turn: float) -> Transform3D: return town.global_transform * Transform3D(Basis(Vector3.UP, deg_to_rad(turn)), Vector3(x, y, z))
+	for n in (town.get("grows") as Node3D).get_children():
+		get_tree().get_first_node_in_group(&"town").call("grow", StringName(String(n.name).to_snake_case()))
+	for hour: float in [11.0, 21.5]:
+		var when := "by day" if hour < 18.0 else "at night"
+		Weather.hour = hour
+		await stand("the way in to the town " + when, at_town.call(-40.0, 0.2, 110.0, 0.0))
+		await stand("the market " + when, at_town.call(-58.0, 0.95, 20.5, -62.0))
+		await stand("Nan " + when, at_town.call(-50.6, 0.95, 20.4, -28.0))
+		await stand("the yard " + when, at_town.call(-58.0, 8.8, -1.2, 55.0))
+		await stand("the Stacks " + when, at_town.call(10.0, 14.0, 4.4, 100.0))
+		await stand("the bridge " + when, at_town.call(-92.6, 24.4, 1.2, 52.0))
+		await stand("the Hold " + when, at_town.call(-4.4, 0.95, -3.2, 35.0))
+		await stand("the reef of the town " + when, at_town.call(-40.0, -3.0, 70.0, 0.0))
+	Weather.hour = 11.0
+	await stand("the job board", at_town.call(-55.4, 0.95, 18.6, 0.0))
+	await look("reading it", func() -> void: key(KEY_E, true), 8)
+	key(KEY_E, false)
+	await seconds(0.5)
+	await look("and putting it away", func() -> void: key(KEY_C, true), 4)
+	key(KEY_C, false)
+	var sites := Sites.of(world)
+	for one in [[&"light", "Lens"], [&"plane", "Cabin"], [&"pump", "PumpWork"], [&"arch", ""], [&"vanishing", ""]]:
+		var middle: Vector2 = Places.ALL[one[0]].at
+		var there := sites.spot(one[0], one[1]).origin if one[1] != "" else Vector3(middle.x + 3.0, 0.6, middle.y + 3.0)
+		await stand("the %s from the sea" % one[0], Transform3D(Basis.IDENTITY, Vector3(middle.x, 0.0, middle.y + 26.0)))
+		await stand("the %s close by" % one[0], Transform3D(Basis.IDENTITY, there + Vector3(0.5, 0.2, 0.9)))
+		await stand("the %s under water" % one[0], Transform3D(Basis.IDENTITY, Vector3(middle.x, -4.0, middle.y + 9.0)))
+	var jobs := Jobs.of(world)
+	player.go_home(world.home_spot())
+	await seconds(1.0)
+	for kind: StringName in Jobs.KINDS:
+		await look("a job: %s" % kind, func() -> void: jobs.call("_put_on", jobs.make(kind, &"", 7)), 5)
+		var mark := jobs.mark()
+		if mark.is_finite():
+			player.go_home(Transform3D(Basis.IDENTITY, Vector3(mark.x, maxf(mark.y, 0.0) + 0.3, mark.z + 6.0)))
+			await seconds(2.0)
+			await look("where it is: %s" % kind, func() -> void: pass, 5)
+			player.go_home(world.home_spot())
+			await seconds(0.3)
+		await look("being paid for it", func() -> void: jobs.finish(player), 6)
+		await seconds(1.0)
+	Weather.bring_storm(30.0, 160.0)
+	await look("a storm coming up", func() -> void: pass, 6)
+	await seconds(31.0)
+	await look("being in it", func() -> void: pass, 6)
+	for i in 5:
+		await seconds(6.0)
+		await look("and still in it, %d" % i, func() -> void: pass, 6)
+
+
+## On a spot of their own choice, which is measured like a visit.
+func stand(what: String, where: Transform3D) -> void:
+	player.go_home(where)
+	player.pitch = 0.0
+	var longest := 0.0
+	for i in 8:
+		longest = maxf(longest, await _picture())
+	var usual: Array[float] = []
+	for i in 5:
+		usual.append(await _picture())
+	usual.sort()
+	_note(what, longest, usual[2])
+
+
+func near_home() -> void:
 	clear_the_sea()
-	for heavy: String in ["HomeIsland", "ContainerTown"]: # these are drawn from the start, and take most of the time
+	for heavy: String in ["HomeIsland", "TownPlace"]: # these are drawn from the start, and take most of the time
 		(world.get_node(heavy) as Node3D).hide()
 	world.drift.process_mode = Node.PROCESS_MODE_DISABLED
 	var deck := ship.deck
@@ -70,7 +155,7 @@ func run() -> void:
 	player.hands.hold(&"spear")
 	await look("away from the lantern", func() -> void: player.global_position = ship.to_global(Vector3(34.0, -1.2, 0.0)), 12)
 	await look("and back in its light", func() -> void: player.go_home(Transform3D(Basis.IDENTITY, ship.to_global(Vector3(1.0, 0.1, 1.0)))), 12)
-	for heavy: String in ["HomeIsland", "ContainerTown"]:
+	for heavy: String in ["HomeIsland", "TownPlace"]:
 		(world.get_node(heavy) as Node3D).show()
 	await visit("the water's edge", Vector3(-15.0, 0.0, -28.5), 0.6)
 	await visit("the palms", Vector3(-30.0, 0.0, -44.0), 1.4)
@@ -78,19 +163,11 @@ func run() -> void:
 	player.hands.hold(&"hook")
 	await visit("the hook in your hand, ashore", Vector3(-24.0, 0.0, -44.0), 2.4)
 	await visit("the beach again", Vector3(-15.0, 0.0, -28.5), 3.6)
-	for heavy: String in ["HomeIsland", "ContainerTown"]:
+	for heavy: String in ["HomeIsland", "TownPlace"]:
 		(world.get_node(heavy) as Node3D).hide()
 	for less: float in [0.85, 0.7, 0.55]:
 		await look("drawing it at %.2f" % less, func() -> void: get_viewport().scaling_3d_scale = less)
 	await look("less smooth edges", func() -> void: get_viewport().msaa_3d = Viewport.MSAA_2X)
-	print("  pictures took %.0f ms at the end" % (worst[-1][2] as float))
-	worst.sort_custom(func(a: Array, b: Array) -> bool: return a[1] > b[1])
-	for w in worst.slice(0, 14):
-		print("  %5.0f ms, usually %3.0f   %s" % [w[1], w[2], w[0]])
-	var slow := worst.filter(func(w: Array) -> bool: return w[1] > w[2] * 2.5 + 40.0)
-	var late := paint_made() - at_the_start
-	check("every kind of paint was made ready before play started", at_the_start > 0 and late == 0, "%d at the start, %d after" % [at_the_start, late])
-	check("nothing makes the picture stop the first time it shows", slow.is_empty(), "%d things do" % slow.size())
 
 
 ## How many kinds of paint the graphics driver has made ready so far. test.sh tells it where to leave a file for each.

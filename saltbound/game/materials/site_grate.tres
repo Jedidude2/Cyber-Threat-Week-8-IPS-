@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/site_grate.gdshader" id="1_nfg6q"]
+[ext_resource type="Texture2D" path="res://assets/textures/wreck_growth.webp" id="2_88ul5"]
+[ext_resource type="Texture2D" path="res://assets/textures/sea.png" id="3_j4ubw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_nfg6q")
+shader_parameter/strokes = ExtResource("3_j4ubw")
+shader_parameter/growth = ExtResource("2_88ul5")
+shader_parameter/lamp_colour = Color(1, 0.72, 0.36, 1)
+shader_parameter/lamp_strength = 1.0
+shader_parameter/power = 0.0
+shader_parameter/opened = 0.0
+shader_parameter/darkest = 0.045
+shader_parameter/murk_depth = 0.055
+shader_parameter/mesh = Vector2(0.045, 0.12)
+shader_parameter/open = 0.62

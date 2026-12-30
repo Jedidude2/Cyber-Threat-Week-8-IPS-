@@ -5,6 +5,7 @@ extends Node3D
 ## About one every ten minutes of play, never the same twice running, never in a squall, in the middle of a shark attack or
 ## while somebody sleeps, and never two at once. Get it with  Visits.of(node).
 
+const TOWN_WATER := 200.0 ## metres from the town, and trading boats keep out of it
 const KEPT_AS := "traders"
 const FIRST := Vector2(560.0, 640.0) ## seconds until the first one
 const NEXT := Vector2(480.0, 720.0) ## and between one leaving and the next setting out
@@ -100,6 +101,10 @@ func is_good_time() -> bool:
 	var raid := world.get_node_or_null(^"Raid") as Raid
 	if raid and raid.stage != Raid.Stage.QUIET: # one boat at a time
 		return false
+	if not get_tree().get_nodes_in_group(&"adrift_boats").is_empty(): # a job has a boat of its own out there
+		return false
+	if Places.far_from(&"town", world.ship.global_position.x, world.ship.global_position.z) < TOWN_WATER: # people trade ashore there
+		return false
 	if world.shark and world.shark.state != Shark.State.AWAY and world.shark.state != Shark.State.CIRCLE:
 		return false
 	for who in world.players:
@@ -109,7 +114,7 @@ func is_good_time() -> bool:
 
 
 static func is_foul() -> bool:
-	return Weather.rain > 0.35 or Weather.squall_near > 0.4 or Sea.roughness > ROUGH
+	return Weather.is_foul() or Sea.roughness > ROUGH
 
 
 ## Never the same one twice running. The first is somebody who wants what you have: fish go to Nola, scrap to Boof.
@@ -201,7 +206,8 @@ func fish_for(o: Dictionary, who: Player) -> Array[Dictionary]:
 
 ## Every fish this person could hand over now: in their arms, in the live wells on the raft, and on their string.
 ## Each is {"kind", "kilos", "alive", "take"}, and calling "take" takes it away. If you take several, start at the end.
-func fish_of(who: Player) -> Array[Dictionary]:
+## raft_too: false leaves out the ones on the raft, because it is too far off.
+func fish_of(who: Player, raft_too := true) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var held := who.carrying
 	if is_instance_valid(held) and held.get(&"meat") is Dictionary: # a big one in both arms, alive or not
@@ -209,7 +215,7 @@ func fish_of(who: Player) -> Array[Dictionary]:
 		_note(out, held.get(&"fish") if alive else held.get(&"meat"), alive, _let_go_of.bind(who))
 	elif is_instance_valid(held) and held.has_method(&"take_fish") and held.get(&"fish") is Dictionary:
 		_note(out, held.get(&"fish"), true, Callable(held, &"take_fish"))
-	if on_the_way == null or not on_the_way.boat.off_beach:
+	if raft_too and (on_the_way == null or not on_the_way.boat.off_beach):
 		for t in world.ship.deck.things():
 			if t.has_method(&"take_fish") and t.get(&"fish") is Array:
 				var some: Array = t.get(&"fish")

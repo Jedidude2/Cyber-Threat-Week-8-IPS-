@@ -7,7 +7,13 @@ const SHALLOW := 0.6 ## metres. In less water than this nothing bites
 const NEEDS: Dictionary[StringName, float] = {&"coral_trout": 1.6, &"red_emperor": 4.0, &"trevally": 2.0, &"barracuda": 2.0, &"mahi_mahi": 6.0, &"maori_wrasse": 2.5} ## metres of water
 const LAGOON := Vector2(-13, -33) ## the shallows at home
 const RARE: Array[float] = [1.0, 0.45, 0.17, 0.05] ## how likely, for each step of "rare"
-const BITES_AT: Array[StringName] = [&"raw_fish", &"crab_meat"] ## what goes on a hook, best first
+const BITES_AT: Array[StringName] = [&"raw_fish", &"crab_meat", &"bait"] ## what goes on a hook. The last one is too good to go on by itself
+const SPICED := 180.0 ## seconds that Nan's bait works on the water round it
+const SPICED_WIDE := 40.0 ## and how far, in metres
+
+static var wanted := {} ## a fish that somebody has ordered: {"kind", "at", "wide"}. It bites far better there. See job_catch.gd
+static var _spice_at := Vector3.INF
+static var _spice_until := 0.0 # in seconds of the game
 
 
 ## Seconds until something is interested.
@@ -38,19 +44,32 @@ static func likely(kind: StringName, at: Vector3, water: float, bait: StringName
 	var here := 0.0
 	for place: StringName in one.lives:
 		here = maxf(here, close_to(place, at))
-	var often := pow(RARE[one.rare], 1.0 - 0.45 * shoal)
+	var often := pow(RARE[one.rare], (1.0 - 0.45 * shoal) * (0.4 if is_spiced(at) else 1.0))
 	var need: float = NEEDS.get(kind, SHALLOW)
 	var room := smoothstep(need * 0.75, need, water) if need > SHALLOW else lerpf(1.0, 0.5, smoothstep(4.0, 9.0, water))
 	var likes := 1.0
 	if small:
-		likes = {&"raw_fish": 0.40, &"crab_meat": 1.15}.get(bait, 1.3) * (1.0 - clampf(moving / 0.8, 0.0, 0.9))
+		likes = {&"raw_fish": 0.40, &"crab_meat": 1.15, &"bait": 1.6}.get(bait, 1.3) * (1.0 - clampf(moving / 0.8, 0.0, 0.9))
 	else:
-		likes = {&"raw_fish": 1.6, &"crab_meat": 1.0}.get(bait, 0.25)
+		likes = {&"raw_fish": 1.6, &"crab_meat": 1.0, &"bait": 1.9}.get(bait, 0.25)
 		if kind == &"maori_wrasse":
 			likes *= 3.0 if bait == &"crab_meat" else 0.6
 		elif kind in [&"trevally", &"barracuda", &"mahi_mahi"]:
 			likes *= 1.0 + 1.6 * clampf(moving, 0.0, 1.5) # they chase what swims
-	return maxf(here, 0.004) * often * room * likes * awake(one.when, hour)
+	var chance := maxf(here, 0.004) * often * room * likes * awake(one.when, hour)
+	if not wanted.is_empty() and wanted.kind == kind and Vector2(at.x - wanted.at.x, at.z - wanted.at.z).length() < float(wanted.wide):
+		chance = maxf(chance, 0.0) + 2.2
+	return chance
+
+
+## Some of Nan's bait has gone into the water here. Rarer fish come for a while, whatever is on the hook after that.
+static func spice(at: Vector3) -> void:
+	_spice_at = at
+	_spice_until = Engine.get_physics_frames() / 60.0 + SPICED
+
+
+static func is_spiced(at: Vector3) -> bool:
+	return at.distance_to(_spice_at) < SPICED_WIDE and Engine.get_physics_frames() / 60.0 < _spice_until
 
 
 ## 1 in the middle of one of the places a fish lives, and 0 well away from it.

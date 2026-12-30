@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cargo.gd" id="1_ge2nq"]
+[ext_resource type="Material" path="res://materials/barrel_steel.tres" id="2_8idxl"]
+[ext_resource type="ArrayMesh" path="res://assets/models/barrel_steel.obj" id="3_7454d"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="4_op18j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0vvgh"]
+size = Vector3(0.62, 0.62, 0.92)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2oepi"]
+radius = 1.01
+
+[node name="CargoDrum" type="RigidBody3D" unique_id=926652708]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_ge2nq")
+heavy = true
+inside = "scrap"
+rattle = &"knock"
+kind = &"cargo_drum"
+title = "steel drum"
+size = Vector3(0.62, 0.62, 0.92)
+density = 0.65
+slows = 0.58
+
+[node name="BarrelSteel" type="MeshInstance3D" parent="." unique_id=79672252]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.46)
+material_override = ExtResource("2_8idxl")
+mesh = ExtResource("3_7454d")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=51565247]
+shape = SubResource("BoxShape3D_0vvgh")
+
+[node name="Use" type="Area3D" parent="." unique_id=1351108298 node_paths=PackedStringArray("of")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_op18j")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=855364494]
+shape = SubResource("SphereShape3D_2oepi")

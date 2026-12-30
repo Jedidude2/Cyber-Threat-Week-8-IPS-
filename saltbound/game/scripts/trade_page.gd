@@ -53,7 +53,7 @@ func _on_money(_now: int, by: int) -> void:
 func _process(delta: float) -> void:
 	if screen == null or not screen.open or screen.page() != self:
 		return
-	if not is_instance_valid(trader) or not trader.is_open() or trader.boat.distance_to(player.global_position) > Trader.CALL + 1.5:
+	if not is_instance_valid(trader) or not trader.is_open() or not trader.hears(player):
 		screen.close() # they have gone, or the sea took you away
 		return
 	_quiet -= delta
@@ -77,15 +77,15 @@ func _what_you_have() -> Array[Dictionary]:
 	var trust := trader.trust()
 	var held := player.carrying
 	if is_instance_valid(held) and held.get(&"what") != null and Treasures.ALL.has(held.get(&"what")):
-		var pays := Market.gives_treasure(kind, held.get(&"what"), trust)
+		var pays := trader.fair(Market.gives_treasure(kind, held.get(&"what"), trust))
 		if pays > 0:
 			out.append({"sort": &"treasure", "kind": held.get(&"what"), "n": 1, "price": pays, "from": held})
-	for f in trader.visits.fish_of(player):
-		var pays := Market.gives_fish(kind, f.kind, f.kilos, f.alive, trust)
+	for f in trader.visits.fish_of(player, trader.counts_the_raft(player)):
+		var pays := trader.fair(Market.gives_fish(kind, f.kind, f.kilos, f.alive, trust))
 		if pays > 0:
 			out.append({"sort": &"live" if f.alive else &"dead", "kind": f.kind, "n": 1, "price": pays, "kilos": f.kilos, "take": f.take})
 	for one: StringName in Catalogue.GOODS:
-		var pays := Market.gives(kind, one, trust)
+		var pays := trader.fair(Market.gives(kind, one, trust))
 		var n := player.pockets.have(one) if pays > 0 else 0
 		if n > 0:
 			out.append({"sort": &"goods", "kind": one, "n": n, "price": pays})
@@ -94,12 +94,12 @@ func _what_you_have() -> Array[Dictionary]:
 
 func _what_they_have() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	var o: Dictionary = trader.visits.memory(trader.kind).order
+	var o := trader.order()
 	if not o.is_empty():
 		out.append({"sort": &"order", "kind": StringName(o.get("fish", o.get("goods", &""))), "n": int(o.n), "price": int(o.pays), "order": o})
 	for kind in trader.stock:
 		if trader.stock[kind].n > 0:
-			out.append({"sort": &"special" if Market.SPECIALS.has(kind) else &"goods", "kind": kind, "n": int(trader.stock[kind].n), "price": int(trader.stock[kind].price), "scarce": trader.stock[kind].scarce})
+			out.append({"sort": &"special" if Market.SPECIALS.has(kind) else &"goods", "kind": kind, "n": int(trader.stock[kind].n), "price": trader.price_of(kind), "scarce": trader.stock[kind].scarce})
 	return out
 
 
@@ -205,10 +205,17 @@ func moved() -> void:
 
 func words() -> String:
 	var c := player.controls
-	return "%s leaves in %s      [%s]  close" % [trader.title(), _time(trader.left), c.button_name(&"bag")] if is_instance_valid(trader) else ""
+	if not is_instance_valid(trader):
+		return ""
+	var long := trader.how_long()
+	return "%s      [%s]  close" % [long, c.button_name(&"bag")] if long != "" else "[%s]  back      [%s]  close" % [c.button_name(&"crouch"), c.button_name(&"bag")]
 
 
-static func _time(seconds: float) -> String:
+func back() -> bool:
+	return is_instance_valid(trader) and trader.go_back(player)
+
+
+static func time_in_words(seconds: float) -> String:
 	return "a moment" if seconds < 20.0 else ("%d seconds" % (int(seconds / 10.0) * 10) if seconds < 100.0 else "%d minutes" % roundi(seconds / 60.0))
 
 
@@ -221,8 +228,7 @@ func _slot() -> Dictionary:
 func _tell() -> Dictionary:
 	var one := _slot()
 	if one.is_empty():
-		return {"title": "%s, %s" % [trader.title(), {&"nola": "fish buyer", &"jasper": "tailor", &"boof": "scrap dealer"}.get(trader.kind, "trader")],
-			"says": {&"nola": "Buys fish, dead or alive. Alive is better.", &"jasper": "Sells clothes and cloth. Buys cloth, and anything old and pretty.", &"boof": "Buys scrap and treasure. Sells what is left of other things."}.get(trader.kind, ""), "small": 25}
+		return {"title": trader.about()[0], "says": trader.about()[1], "small": 25}
 	var selling := on == mine
 	var sell_words := "Sell it for $%d" % one.price
 	match one.sort:
@@ -231,6 +237,11 @@ func _tell() -> Dictionary:
 			return {"picture": _picture_of_treasure(one.kind), "title": Market.name_of(one.kind), "warn" if asked else "note": "Are you sure? There is only one" if asked else "Treasure, in your hands",
 				"says": "It would look good in a cabinet at home, too.", "acts": [[&"main", screen.button(&"main"), "Yes, sell it for $%d" % one.price if asked else sell_words]], "small": 25}
 		&"live", &"dead":
+			var worth := _on_the_note(one)
+			if worth > 0:
+				var asked: bool = _sure == one.kind
+				return {"kind": one.kind, "title": Market.name_of(one.kind), "warn": "Are you sure? Your note pays $%d for this" % worth, "says": "%s, alive. It is the one on your note." % Species.in_words(one.kilos),
+					"acts": [[&"main", screen.button(&"main"), "Yes, sell it for $%d" % one.price if asked else sell_words]], "small": 25}
 			return {"kind": one.kind, "title": Market.name_of(one.kind), "note": "%s, %s" % [Species.in_words(one.kilos), "alive" if one.sort == &"live" else "on your string"],
 				"says": "Worth half as much again because it is alive." if one.sort == &"live" else "Alive it would be worth half as much again.", "acts": [[&"main", screen.button(&"main"), sell_words]], "small": 25}
 		&"order":
@@ -304,6 +315,15 @@ func press(which: StringName) -> void:
 	refresh()
 
 
+## What the job you are on pays for this very fish. 0 if nobody asked for it.
+func _on_the_note(one: Dictionary) -> int:
+	var jobs := Jobs.of(self)
+	if jobs == null or jobs.current == null or one.sort != &"live":
+		return 0
+	var note := jobs.current.offer
+	return int(note.pays) if str(note.get("kind", "")) == "catch" and str(note.get("what", "")) == String(one.kind) else 0
+
+
 func _sell(one: Dictionary, n: int) -> void:
 	var crew := Crew.of(self)
 	var pay: int = one.price * n
@@ -319,6 +339,11 @@ func _sell(one: Dictionary, n: int) -> void:
 			if thing:
 				thing.queue_free()
 		&"live", &"dead":
+			if _on_the_note(one) > 0 and _sure != one.kind:
+				_sure = one.kind
+				screen.sound("page", -18.0, "page")
+				return
+			_sure = &""
 			var got: Dictionary = one.take.call()
 			if got.is_empty(): # somebody else was quicker
 				return
@@ -348,7 +373,7 @@ func _buy(one: Dictionary, n: int) -> void:
 		on.refuse(on.at)
 		screen.refuse("Your bag is full")
 		return
-	if one.kind == &"spear_gun" and player.hands.has(&"spear_gun"):
+	if one.sort == &"special" and Market.SPECIALS[one.kind].get("tool", false) and player.hands.has(one.kind):
 		screen.refuse("You already have one")
 		return
 	if one.kind == &"cold_drink" and player.needs.water > 96.0:
@@ -369,9 +394,13 @@ func _buy(one: Dictionary, n: int) -> void:
 			screen.say("Now you know how to make a head torch", 4.0)
 		&"idea":
 			_give_idea()
-		&"spear_gun":
-			player.hands.give(&"spear_gun")
-			screen.say("It is in your hands", 3.0)
+		&"whisper":
+			_give_whisper()
+		&"odd_box":
+			_open_box()
+		&"spear_gun", &"axe", &"spade", &"rod":
+			player.hands.give(one.kind)
+			screen.say("It is with your tools now" if player.hands.sheathed else "It is in your hands", 3.0)
 		_:
 			player.pockets.add(one.kind, n)
 			_remark(&"sold")
@@ -411,11 +440,29 @@ func _give_idea() -> void:
 	trader.tell(player, idea, 11.0)
 
 
+## Where an old treasure lies that nobody has brought up yet.
+func _give_whisper() -> void:
+	var some := Gossip.all(self, trader.kind).filter(func(one: Dictionary) -> bool: return (one.id as String).begins_with("treasure "))
+	var words_now: String = some.pick_random().words if not some.is_empty() else "There's nothing left out there that I know of. That one's on me. Well, it's on you."
+	if some.is_empty():
+		trader.stock[&"whisper"].n = 0
+	screen.close()
+	trader.tell(player, words_now, 11.0)
+
+
+## Nobody knows what is in it. That is the whole point.
+func _open_box() -> void:
+	var inside := Market.what_is_in_the_box()
+	player.pockets.add_or_drop(inside.goods)
+	player.sounds.play("chest", -12.0)
+	screen.say(inside.words, 5.0)
+
+
 func _deal(money: int) -> void:
 	screen.sound("coins", -11.0, "stow", randf_range(0.95, 1.08))
 	player.controls.rumble(0.12, 0.25, 0.07)
 	on.nudge(on.at)
-	trader.visits.like(trader.kind, clampf(money / 2600.0, 0.003, 0.05))
+	trader.like_you(clampf(money / 2600.0, 0.003, 0.05))
 
 
 func _remark(sort: StringName, now := false) -> void:

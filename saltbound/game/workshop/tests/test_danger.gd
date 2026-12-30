@@ -274,7 +274,7 @@ func shark_remembers() -> void:
 			FishString.of(player).drop_one()
 		else:
 			await tap(KEY_E)
-		for k in 60 * 25:
+		for k in 60 * 45: # it may be a long way off when the fish goes in
 			stay_at(spot)
 			await get_tree().physics_frame
 			if meals[0] > before:

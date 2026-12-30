@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/town_steel.gdshader" id="1_gicwe"]
+[ext_resource type="Texture2D" path="res://assets/textures/wreck_steel.webp" id="2_ecw2p"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_gicwe")
+shader_parameter/steel = ExtResource("2_ecw2p")

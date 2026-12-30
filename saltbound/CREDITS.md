@@ -113,6 +113,19 @@ The sea comes with a condition. Its [CC BY 3.0 licence](https://creativecommons.
 | Frying, pouring metal, cooling hot iron | [Frying Pan 01](https://archive.org/details/frying-pan-01) | Bret Bernhoft | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
 | A trader's boat | [Diesel boat, Poland](https://archive.org/details/aporee_58944_67644) | Maciej Janasik | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
 | A trader's radio | [Hawaiian waltz medley](https://archive.org/details/loc-jukebox-11821-hawaiian-waltz-medley) | David Kaili and Pale Lua, 1914 | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| The sea in a storm | [North Sea storm, Slaughden](https://archive.org/details/aporee_65330_75450) | David Pitt | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| The sea in a storm | [Big waves, Île d'Yeu](https://archive.org/details/aporee_69555_80980) | amelie | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| Thunder, near and far | [Electrical storm just off the coast, Western Australia](https://archive.org/details/aporee_38617_44131) | Sam Murray | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| Thunder right above you | [Thunder over Chuncheon Lake](https://archive.org/details/aporee_50981_58164) | abyssence | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| Thunder far off | [Thunder from my window, Oulu](https://archive.org/details/aporee_50040_57225) | dthundr | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| Thunder far off | [Continuous thunder, Poznan](https://archive.org/details/aporee_10272_16622) | maciej janasik | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| The town at night | [Port at night, carillons of boats, Ploumanach](https://archive.org/details/aporee_34708_39904) | Yponomeutaneko ! | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| The market by day and by night | [Food market, Juvisy-sur-Orge](https://archive.org/details/aporee_41177_46990) | Benjamin Trimoreau | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| The market by day | [Food market, Barcelona](https://archive.org/details/aporee_21584_25098) | Carlos Santos | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| Thunder right above you | [Thunderstorm, Lisbon](https://archive.org/details/aporee_24875_28859) | Zepelim | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| A flare breaking open | [New Year fireworks, Malvern](https://archive.org/details/aporee_52768_60287) | david.j.pitt | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| An accordion far off in the town | [Over the Waves](https://archive.org/details/loc-jukebox-13857-over-the-waves) | Pietro Deiro, accordion (Juventino Rosas) | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| The cat of the docks | [Jorge the Cat Meowing](https://archive.org/details/JorgeTheCatMeowing) | not named | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 The rest come from the Red Library and the SSE Library, which hold film sound effects from the USC Cinema and Sunset Editorial collections. Both are shared under the [CC0 licence](https://creativecommons.org/publicdomain/zero/1.0/), which asks for no credit.
 
@@ -255,6 +268,46 @@ The rest come from the Red Library and the SSE Library, which hold film sound ef
 | A trader's boat | R05-51 Large Boat Motor Idling, in [Boats](https://archive.org/details/Red_Library_Boats) |
 | Coins | Coin return from pay telephone, in [SSE Communications](https://archive.org/details/SSE_Library_COMMUNICATIONS) |
 | Frogs | R01-47 Frog Ribbets, in [Animals Misc](https://archive.org/details/Red_Library_Animals_Misc) |
+| The wind of a storm | Jim Cook's wind, bluster, prairie wind, in [SSE Wind](https://archive.org/details/SSE_Library_WIND) |
+| The wind of a storm | Whistling wind, good rumble, in [SSE Wind](https://archive.org/details/SSE_Library_WIND) |
+| The wind of a storm crying in the ropes | Cold Arctic wind, in [SSE Wind](https://archive.org/details/SSE_Library_WIND) |
+| The sea in a storm | R25-03 Four Big Ocean Waves, in [Water 2](https://archive.org/details/Red_Library_Water_2) |
+| Heavy rain on a deck | Rain on a flat roof, in [SSE Rain](https://archive.org/details/SSE_Library_RAIN) |
+| Heavy rain on a deck | Rain on kitchen roof, in [SSE Rain](https://archive.org/details/SSE_Library_RAIN) |
+| Heavy rain on a deck | R23-32 Rain Downpour, in [Nature Rain](https://archive.org/details/Red_Library_Nature_Rain) |
+| Bell buoys | Bell buoy, in [SSE Bells](https://archive.org/details/SSE_Library_BELLS) |
+| An outboard motor | R05-44 Speed Boat, in [Boats](https://archive.org/details/Red_Library_Boats) |
+| A hull bumping, mooring up | R23-43 Water Against Wood, in [Water 2](https://archive.org/details/Red_Library_Water_2) |
+| A hull bumping | R23-36 Water Against Wooden Boat, in [Water 2](https://archive.org/details/Red_Library_Water_2) |
+| Mooring up | Boat creaking, moving against dock, in [SSE Boats](https://archive.org/details/SSE_Library_BOATS) |
+| Steps on the roof of a container | R11-41 Walking Up Metal Stairs, in [Footsteps 4](https://archive.org/details/Red_Library_Footsteps_4) |
+| Steps on rock and concrete | R10-50 Footsteps On Hard Stone, in [Footsteps 2](https://archive.org/details/Red_Library_Footsteps_2) |
+| Steps on the roof of a container | Man falling on car hood, foley, in [SSE Metal](https://archive.org/details/SSE_Library_METAL) |
+| A spanner, the lid of a kettle | Misc metal hitting metal, good tone, bad, in [SSE Metal](https://archive.org/details/SSE_Library_METAL) |
+| A crate sliding on deck | R18-33 Drag Wood Box on Wood Floor, in [Foley Props 2](https://archive.org/details/Red_Library_Foley_Props_2) |
+| A flare going up | Flare whoosh, in [SSE Fire](https://archive.org/details/SSE_Library_FIRE) |
+| Pumping a boat out by hand, water coming in | R13-57 Heavy Water Gurgles, in [Water 1](https://archive.org/details/Red_Library_Water_1) |
+| A crate breaking | R27-13 Creak Open and Boxes Fall, in [Foley Props 5](https://archive.org/details/Red_Library_Foley_Props_5) |
+| A crate breaking | R25-09 Big Sustained Crash - Wood and Metal, in [Crashes](https://archive.org/details/Red_Library_Crashes) |
+| A flare burning | Fuse burning, in [SSE Fire](https://archive.org/details/SSE_Library_FIRE) |
+| Drawing on a chart | R09-64 Pen or Tape Scratches, in [Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1) |
+| Somebody running | R11-08 Running on a Tile or Wooden Floor, in [Footsteps 3](https://archive.org/details/Red_Library_Footsteps_3) |
+| Locker doors | Shaking prison cell door, or other metal, in [SSE Doors](https://archive.org/details/SSE_Library_DOORS) |
+| Coins in a bag | R27-31 Bag of Treasure Moves or Spills, in [Foley Props 5](https://archive.org/details/Red_Library_Foley_Props_5) |
+| Coins in a bag | R15-81 Metal Clanking Coins, in [Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1) |
+| Notes on the board | R17-42 Paper Rattling, in [Foley Props 2](https://archive.org/details/Red_Library_Foley_Props_2) |
+| The goods lift | Crane, or other construction equipment, idle, in [SSE Machines](https://archive.org/details/SSE_Library_MACHINES) |
+| Steam | Large burst of steam, in [SSE Water](https://archive.org/details/SSE_Library_WATER) |
+| Big sparks | Huge hissing electric sparks nearby, in [SSE Electricity](https://archive.org/details/SSE_Library_ELECTRICITY) |
+| A fire that smokes | R09-68 Slightly Muffled Fire, in [Fire](https://archive.org/details/Red_Library_Fire) |
+| A fire that smokes | Fire burning with rumble, without crackle, in [SSE Fire](https://archive.org/details/SSE_Library_FIRE) |
+| Putting a fire out | R30-16 Gas Flame Hisses and Sputters, in [Air Industry](https://archive.org/details/Red_Library_Air_Industry) |
+| Water coming in | R27-10 Water Pours into Tub, in [Water 2](https://archive.org/details/Red_Library_Water_2) |
+| The fog horn | Fog horn with echo, in [SSE Horns](https://archive.org/details/SSE_Library_HORNS) |
+| The whistle of the town | R21-45 High-Pitched Whistle, in [Bells Horns Whistles](https://archive.org/details/Red_Library_Bells_Horns_Whistles) |
+| The bell of the goods lift | R04-62 Shop Bell, in [Bells Horns Whistles](https://archive.org/details/Red_Library_Bells_Horns_Whistles) |
+| A crowd cheering | R15-74 Crowd Shouting and Clapping, in [Ambience 2](https://archive.org/details/Red_Library_Ambience_2) |
+| Static and calls on the radio | Small transistor radio scanning the dial, in [SSE Communications](https://archive.org/details/SSE_Library_COMMUNICATIONS) |
 
 Only the wind and the lantern are made from scratch.
 
@@ -264,6 +317,10 @@ Only the wind and the lantern are made from scratch.
 | --- | --- |
 | [Barlow Condensed](https://github.com/jpt/barlow) | SIL Open Font License 1.1, in `game/assets/fonts/label-licence.txt` |
 | [Permanent Marker](https://fonts.google.com/specimen/Permanent+Marker) | Apache 2.0, in `game/assets/fonts/marker-licence.txt` |
+| [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand), Nan's notes | SIL Open Font License 1.1, in `game/assets/fonts/hand_nan-licence.txt` |
+| [Caveat](https://fonts.google.com/specimen/Caveat), Pip's notes and the names on the chart | SIL Open Font License 1.1, in `game/assets/fonts/hand_pip-licence.txt` |
+| [Homemade Apple](https://fonts.google.com/specimen/Homemade+Apple), Ines Marrow's notes | Apache 2.0, in `game/assets/fonts/hand_marrow-licence.txt` |
+| [Reenie Beanie](https://fonts.google.com/specimen/Reenie+Beanie), the letters of the voice on the radio | SIL Open Font License 1.1, in `game/assets/fonts/hand_cutter-licence.txt` |
 
 ## Engine
 

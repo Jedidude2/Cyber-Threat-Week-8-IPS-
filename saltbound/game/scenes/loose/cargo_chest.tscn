@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cargo.gd" id="1_fxv50"]
+[ext_resource type="Material" path="res://materials/chest.tres" id="2_5bkvw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/chest_box.obj" id="3_oleln"]
+[ext_resource type="ArrayMesh" path="res://assets/models/chest_lid.obj" id="4_t2nf6"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="5_hafs4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ukvkd"]
+size = Vector3(0.74, 0.5, 0.5)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_djsnh"]
+radius = 0.92
+
+[node name="CargoChest" type="RigidBody3D" unique_id=1364128280]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_fxv50")
+heavy = true
+inside = "somebody's whole life"
+rattle = &"knock"
+kind = &"cargo_chest"
+title = "sea chest"
+size = Vector3(0.74, 0.5, 0.5)
+density = 0.7
+slows = 0.55
+
+[node name="ChestBox" type="MeshInstance3D" parent="." unique_id=1591644492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+material_override = ExtResource("2_5bkvw")
+mesh = ExtResource("3_oleln")
+
+[node name="ChestLid" type="MeshInstance3D" parent="." unique_id=489702072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+material_override = ExtResource("2_5bkvw")
+mesh = ExtResource("4_t2nf6")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1013205086]
+shape = SubResource("BoxShape3D_ukvkd")
+
+[node name="Use" type="Area3D" parent="." unique_id=1294935438 node_paths=PackedStringArray("of")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hafs4")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=1047429013]
+shape = SubResource("SphereShape3D_djsnh")

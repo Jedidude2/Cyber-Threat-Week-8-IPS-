@@ -65,14 +65,18 @@ static func _place(from: Array, reach: float) -> Transform3D:
 func pack() -> Dictionary:
 	var out := []
 	for thing in all():
+		if thing is WaterFilter: # supply_run.gd saves that one
+			continue
 		var at := thing.global_transform
 		if thing.state == Carried.State.HELD: # it is saved lying at the feet of whoever has it
 			at = Transform3D(Basis(Vector3.UP, at.basis.get_euler().y), thing.holder.global_position + Vector3.UP * 0.4)
-			if thing.holder.ship and not thing.holder.ship is Plot:
+			if thing.holder.ship and not thing.holder.ship is Plot and not thing.holder.ship is AdriftBoat:
 				out.append({"kind": String(thing.kind), "aboard": true, "at": _numbers(thing.holder.ship.global_transform.affine_inverse() * at), "holds": thing.pack()})
 				continue
-		if thing.aboard and not thing.get_parent() is Plot: # on the floor of a house it is saved by where it is in the world
+		if thing.aboard and not thing.get_parent() is Plot and not thing.aboard is AdriftBoat: # on the floor of a house or in somebody's boat it is saved by where it is in the world
 			out.append({"kind": String(thing.kind), "aboard": true, "at": _numbers(thing.transform), "holds": thing.pack()})
+			if thing.lashed:
+				out[-1].lashed = true
 		else:
 			out.append({"kind": String(thing.kind), "at": _numbers(at), "holds": thing.pack()})
 	return {"things": out}
@@ -93,5 +97,7 @@ func unpack(d: Dictionary) -> void:
 			var thing := drop(StringName(kind), ship.global_transform * at, Vector3.ZERO, Saves.part(one, "holds"))
 			if ship.deck.covers(at.origin, 0.1):
 				thing.settle_on(ship)
+				if Saves.yes(one, "lashed") and StormDeck.of(self):
+					StormDeck.of(self).tie_again(thing)
 		else:
 			drop(StringName(kind), at, Vector3.ZERO, Saves.part(one, "holds"))

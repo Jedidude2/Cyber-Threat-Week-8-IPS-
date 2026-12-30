@@ -33,6 +33,7 @@ const float UNDER = 0.17; // how far below the deck to hold the water
 varying vec2 still; // where this bit of water sits when the sea is flat
 varying vec3 spot;
 varying float rise;
+varying vec2 shelter; // how much of the waves reaches it, and how close to land it is. Worked out here once for many pixels
 varying vec3 painted; // the water's own colour, for a lamp to shine on
 varying vec3 ruffled; // which way it faces, small waves and all
 
@@ -60,8 +61,9 @@ void vertex() {
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	still = w.xz;
 	float far = distance(w, CAMERA_POSITION_WORLD);
+	shelter = vec2(sea_calm(still), sea_beach(still));
 	vec3 n;
-	vec3 m = sea_move(still, far, n);
+	vec3 m = sea_move_in(still, far, shelter.x, n);
 	w += m;
 	rise = m.y;
 	vec3 s = (ship_inverse * vec4(w, 1.0)).xyz;
@@ -121,7 +123,7 @@ vec2 rain_rings(vec2 p, float wet, float far, float px) {
 		float w = 0.022 + px * per * 0.7;
 		float size = age * (0.10 + 0.14 * pick.x);
 		float arc = smoothstep(-0.75, -0.25, sin(atan(to.y, to.x) + pick.y * 20.0));
-		float on = step(pick.z, wet * 0.75) * (1.0 - age) * arc;
+		float on = step(pick.z, wet * 0.75) * (1.0 - age) * arc * mix(1.0, 0.6 * 0.022 / w, foul.x); // in a storm the waves matter more
 		both.x += on * (1.0 - smoothstep(0.0, w, abs(r - size)));
 		both.y += on * (1.0 - smoothstep(0.0, w, abs(r - size + w * 1.5)));
 	}
@@ -156,9 +158,11 @@ void fragment() {
 	vec2 p = lost ? vec2(0.0) : still;
 	vec3 to_eye = lost ? vec3(0.0, 0.001, 1.0) : normalize(CAMERA_POSITION_WORLD - spot);
 	float lift = lost ? 0.0 : rise;
+	float calm = lost ? 1.0 : clamp(shelter.x, 0.0, 1.0);
+	float beach = lost ? 0.0 : clamp(shelter.y, 0.0, 1.0); // thinner lines out at sea
 
 	vec3 n;
-	sea_move(p, far * 0.7, n);
+	sea_move_in(p, far * 0.7, calm, n);
 	vec3 marks = pen(p, far);
 	float facing = clamp(dot(n, to_eye), 0.0, 1.0);
 	float wob = marks.b - 0.5;
@@ -188,19 +192,31 @@ void fragment() {
 		// Gusts run over it as darker, ruffled patches, and rain takes the shine off it.
 		float puff = gust(p) * (1.0 - smoothstep(150.0, 700.0, far));
 		float wet = rain_at(p);
-		float tone = 0.40 + lift * 0.24 + wob * 0.75 - dot(n.xz, -sun_direction.xz) * 0.9 - 0.15 * puff;
+		vec2 from = mix(-sun_direction.xz, storm_at.xy, foul.x); // in a storm the light comes in under the far edge of the cloud
+		float tone = 0.40 + lift * mix(0.24, 0.08, foul.y) + wob * 0.75 - dot(n.xz, from) * mix(0.9, 1.5, foul.x) - 0.15 * puff;
 		tone = ink_steps(clamp(tone, 0.0, 0.999), 5.0);
 		vec3 pen_ink = paint_in(ink_colour) * day;
 		c = tone < 0.5 ? mix(paint_in(deep), paint_in(middle), tone * 2.0) : mix(paint_in(middle), paint_in(light_water), tone * 2.0 - 1.0);
 		c *= sea_tint;
 		float shoal = 1.0 - smoothstep(0.2, 5.5, max(down, through * 0.16) + wob * 1.5);
 		c = mix(c, paint_in(shallow) * sea_shoal * (0.74 + 0.42 * tone), ink_steps(clamp(shoal, 0.0, 0.999), 5.0));
+		c *= 1.0 + 1.5 * foul.x * smoothstep(0.50, 0.95, tone); // one flank of a wave has all the light there is
 		painted = c;
 		c *= day;
+		float steep = length(n.xz);
+		if (foul.y > 0.02) {
+			// what light there is comes through the thin top of a wave, and that glows green
+			float thin = smoothstep(0.30, 1.0, lift / mix(0.9, 2.5, foul.y) + wob * 0.55) * smoothstep(0.10, 0.34, steep);
+			thin = ink_steps(clamp(thin, 0.0, 0.999), 4.0) * foul.y * (1.0 - smoothstep(90.0, 260.0, far));
+			c += (light_above * 0.9 + sky_low * 0.30) * vec3(0.045, 0.52, 0.34) * thin;
+		}
 
 		// sky in the water, stronger towards the horizon
 		vec3 r = reflect(-to_eye, normalize(n + vec3(wob * 0.5, 0.0, wob * 0.3) * (1.0 + 0.8 * puff)));
 		r.y = abs(r.y);
+		if (foul.y > 0.02) { // a rough sea throws back the black of the cloud, and only its flanks the light under it
+			r = normalize(r + vec3(0.0, 0.24 * foul.y * (0.4 + 0.6 * smoothstep(10.0, 90.0, far)), 0.0));
+		}
 		vec3 above = vec3(0.0);
 		if (cloud_grow.w < 0.995) {
 			above = sky_now(r, 5.5, 1.0);
@@ -218,18 +234,34 @@ void fragment() {
 		c = mix(c, sea_glint.rgb, glint * 0.85);
 
 		// pen strokes, then white water
-		float calm = sea_calm(p);
 		c = mix(c, pen_ink, marks.g * min(mix(0.45, 0.80, calm) + 0.25 * puff, 1.0) * (1.0 - glint) * (1.0 - 0.6 * shoal));
 		float white = marks.r * mix(0.30, 1.0, smoothstep(-0.25, 0.45, lift)) * mix(0.45, 1.0, calm);
+		if (foul.y > 0.02) {
+			// foam, torn into long streaks along the wind, and white where a crest breaks
+			vec2 along = normalize(wind.xy + vec2(0.0001));
+			vec2 s = vec2(dot(p - wind.zw * 0.16, along), dot(p, vec2(-along.y, along.x)));
+			// so far drawn out that the graphics card would look at it sixteen times over, so say how blurred it has to be
+			float grain = log2(max(sqrt(length(dFdx(p)) * length(dFdy(p))), 0.0001) * 1024.0);
+			vec3 torn = textureLod(strokes, s * vec2(0.0058, 0.105) + vec2(0.0, 0.011 * sin(s.x * 0.21)), clamp(grain - 5.0, 0.0, 7.0)).rgb;
+			vec3 frayed = textureLod(strokes, s * vec2(0.026, 0.33) + vec2(0.37, 0.61), clamp(grain - 3.2, 0.0, 7.0)).rgb;
+			float streak = smoothstep(0.42, 0.62, torn.r * 0.62 + frayed.r * 0.42 + (torn.b - 0.5) * 0.7 + lift * 0.030);
+			white = max(white * mix(1.0, 0.55, foul.y), streak * 0.80 * foul.y);
+			float top = lift + (torn.b - 0.5) * 1.7 + (frayed.b - 0.5) * 1.5 + steep * 1.2;
+			float edge = mix(1.7, 1.18, foul.y);
+			float soft = clamp(fwidth(top), 0.05, 0.5);
+			float broken = smoothstep(edge - soft, edge + soft, top) * smoothstep(0.35, 0.8, foul.y);
+			c = mix(c, pen_ink, (smoothstep(edge - 0.32 - soft, edge - 0.20 + soft, top) - broken) * 0.55 * smoothstep(0.35, 0.8, foul.y));
+			white = max(white, broken * mix(0.72, 1.0, step(0.40, frayed.b)));
+		}
 		if (wet > 0.01) {
 			// the shine goes, and further off the rings run together into a hiss
-			c = mix(c, light_above * vec3(0.55, 0.66, 0.68), wet * (0.22 + 0.25 * smoothstep(10.0, 60.0, far)));
+			c = mix(c, light_above * vec3(0.55, 0.66, 0.68), wet * (0.22 + 0.25 * smoothstep(10.0, 60.0, far)) * (1.0 - 0.85 * foul.x));
 			float px = max(length(dFdx(p)), length(dFdy(p)));
-			vec2 rings = rain_rings(p, wet, far, min(px, 0.2));
+			vec2 rings = far < 17.0 ? rain_rings(p, wet, far, min(px, 0.2)) : vec2(0.0); // there are none further off
 			c = mix(c, pen_ink, rings.y * 0.35);
 			white = max(white * (1.0 - 0.5 * wet), rings.x * 0.62);
 			float hiss = textureLod(strokes, p * vec2(0.31, 0.37) + floor(TIME * 11.0) * vec2(0.37, 0.61), clamp(log2(px * 320.0), 0.0, 6.0)).r;
-			white = max(white, smoothstep(0.35, 0.8, hiss) * wet * 0.5 * smoothstep(5.0, 16.0, far) * (1.0 - smoothstep(70.0, 220.0, far)));
+			white = max(white, smoothstep(0.35, 0.8, hiss) * wet * 0.5 * (1.0 - 0.72 * foul.x) * smoothstep(5.0, 16.0, far) * (1.0 - smoothstep(70.0, 220.0, far)));
 		}
 
 		// White water where the sea meets something. Work out how far off the edge is along the surface,
@@ -240,7 +272,6 @@ void fragment() {
 		vec2 fall = abs(area) > 1e-9 ? vec2(dx * py.y - dy * px.y, dy * px.x - dx * py.x) / area : vec2(1.0);
 		float shore = down / clamp(length(fall), 0.10, 1.2);
 		shore = sound(shore) ? shore : 50.0;
-		float beach = sea_beach(p); // thinner lines out at sea
 		float lap = mix(0.10, 0.30, beach) + mix(0.03, 0.14, beach) * sin(TIME * 1.1 + p.x * 0.6 + p.y * 0.4) + wob * mix(0.16, 0.55, beach);
 		float soft = clamp(fwidth(shore), 0.02, 0.25);
 		float rim = 1.0 - smoothstep(lap - soft, lap + soft, shore);
@@ -251,7 +282,7 @@ void fragment() {
 		close *= smoothstep(0.55, 0.95, min(distance(p, swimmers.xy), distance(p, swimmers.zw))); // a swimmer's chest is no beach
 		c = mix(c, pen_ink, outline * close);
 		white = max(white, max(rim, second * 0.85) * close);
-		c = mix(c, paint_in(foam) * day, clamp(white, 0.0, 1.0));
+		c = mix(c, paint_in(foam) * day * (1.0 + 1.9 * foul.y * (1.0 - 0.5 * night.x)), clamp(white, 0.0, 1.0));
 		if (night.y > 0.01) {
 			// the shore break lights up each time it runs in, and so does the water round anything that drifts
 			float surf = max(rim, second * 0.8) * close * mix(0.75, 0.35 + 0.75 * smoothstep(-0.5, 0.9, sin(TIME * 1.1 + p.x * 0.6 + p.y * 0.4)), beach);
@@ -273,8 +304,9 @@ void fragment() {
 
 		// distance
 		float raining = rain_at(CAMERA_POSITION_WORLD.xz);
-		float air = 1.0 - exp(-far * (0.0009 + 0.0060 * raining));
-		above = mix(above, sky_haze, raining);
+		float air = 1.0 - exp(-far * (0.0009 * (1.0 - 0.6 * wall.w * (1.0 - raining)) + 0.0060 * raining * (1.0 - 0.75 * foul.x) + foul.z));
+		above = mix(above, sky_haze, raining * (1.0 - 0.75 * foul.x));
+		above = mix(above, sky_haze * 0.34 + above * 0.3, foul.x); // dark to the very edge, so that it stands out against the light behind it
 #ifdef SCREEN_COLOURS
 		vec3 soft_haze = paint_in(on_screen(c * (1.0 - air)) + on_screen(sky_haze * air)); // the way evenings have always looked here
 		c = mix(mix(c, above, air), soft_haze, flat_light);

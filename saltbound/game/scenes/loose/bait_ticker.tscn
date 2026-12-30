@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beast_bait.gd" id="1_81af6"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="2_fig0x"]
+[ext_resource type="ArrayMesh" path="res://assets/models/float_cork.obj" id="3_pf8py"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="4_nm54h"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="5_yeige"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="6_1dabp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ticker_clock.obj" id="7_ab77d"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ticker_lid.obj" id="8_70q27"]
+[ext_resource type="Material" path="res://materials/lantern_glass.tres" id="9_fro4v"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ticker_jar.obj" id="10_jx4j5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c8qi5"]
+size = Vector3(0.34, 0.24, 0.34)
+
+[sub_resource type="MultiMesh" id="MultiMesh_yxlll"]
+mesh = ExtResource("5_yeige")
+
+[node name="BaitTicker" type="RigidBody3D" unique_id=2088413026]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_81af6")
+what = &"ticker"
+hangs = 1.2
+kind = &"bait_ticker"
+title = "ticker"
+size = Vector3(0.34, 0.24, 0.34)
+density = 0.35
+slows = 0.1
+swims = true
+precious = true
+hookable = true
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1310815191]
+shape = SubResource("BoxShape3D_c8qi5")
+
+[node name="Float" type="MeshInstance3D" parent="." unique_id=1773197083]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+material_override = ExtResource("2_fig0x")
+mesh = ExtResource("3_pf8py")
+
+[node name="Line" type="MultiMeshInstance3D" parent="." unique_id=817135196]
+material_override = ExtResource("4_nm54h")
+multimesh = SubResource("MultiMesh_yxlll")
+script = ExtResource("6_1dabp")
+
+[node name="Hang" type="Node3D" parent="." unique_id=1472219407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+
+[node name="Clock" type="MeshInstance3D" parent="Hang" unique_id=1306924774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.175, 0)
+material_override = ExtResource("2_fig0x")
+mesh = ExtResource("7_ab77d")
+
+[node name="Lid" type="MeshInstance3D" parent="Hang" unique_id=1650584625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+material_override = ExtResource("2_fig0x")
+mesh = ExtResource("8_70q27")
+
+[node name="Jar" type="MeshInstance3D" parent="Hang" unique_id=252789214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+material_override = ExtResource("9_fro4v")
+cast_shadow = 0
+mesh = ExtResource("10_jx4j5")

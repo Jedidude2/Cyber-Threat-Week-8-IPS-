@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/glass.gdshader" id="1_l0roq"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_l0roq")
+shader_parameter/burn = 1.0
+shader_parameter/flame = Color(1, 0.72, 0.32, 1)
+shader_parameter/cold = Color(0.3, 0.36, 0.36, 1)

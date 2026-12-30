@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/sea_lid.gdshader" id="1_cm40p"]
+
+[resource]
+render_priority = -60
+shader = ExtResource("1_cm40p")

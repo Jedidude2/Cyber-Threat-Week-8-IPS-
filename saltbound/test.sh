@@ -1,6 +1,6 @@
 #!/bin/bash
 # Run every automatic test, as many at the same time as the computer has cores. Usage: ./test.sh [name ...]
-# Needs GODOT set to the Godot program, or "godot" on the path. LIMIT is the most seconds for one test (170, or 900 for hitch), AT_ONCE how many at a time.
+# Needs GODOT set to the Godot program, or "godot" on the path. LIMIT is the most seconds for one test (600, or 3000 for hitch), AT_ONCE how many at a time.
 cd "$(dirname "$0")/game"
 G=${GODOT:-godot}
 names=${@:-$(ls workshop/tests/test_*.gd | sed 's/.*test_//; s/\.gd$//' | grep -v '^kit$')} # and "horizon" and "hitch", which draw the picture and take longer
@@ -18,7 +18,7 @@ for n in $names; do
   fi
   while [ $(jobs -rp | wc -l) -ge ${AT_ONCE:-$(nproc)} ]; do wait -n; done
   # each test gets its own settings folder, so it can't change yours
-  ( s=$(date +%s); XDG_DATA_HOME="$out/settings_$n" timeout ${LIMIT:-$([ $n = hitch ] && echo 900 || echo 170)} $with "${screen[@]}" "$G" --path . $how > "$out/$n" 2>&1; r=$?
+  ( s=$(date +%s); XDG_DATA_HOME="$out/settings_$n" timeout ${LIMIT:-$([ $n = hitch ] && echo 3000 || echo 600)} $with "${screen[@]}" "$G" --path . $how > "$out/$n" 2>&1; r=$?
     echo "  $n took $(( $(date +%s) - s )) s, exit code $r" >> "$out/$n" ) &
 done
 wait

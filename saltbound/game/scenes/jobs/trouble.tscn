@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/trouble.gd" id="1_r0itd"]
+[ext_resource type="SphereMesh" path="res://scenes/bits/drip.res" id="2_lxluf"]
+[ext_resource type="QuadMesh" path="res://scenes/bits/fumes.res" id="3_rgfji"]
+[ext_resource type="QuadMesh" path="res://scenes/bits/steam.res" id="4_50dai"]
+[ext_resource type="BoxMesh" path="res://scenes/bits/spark.res" id="5_up73x"]
+[ext_resource type="QuadMesh" path="res://scenes/bits/fly.res" id="6_0f4o3"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="7_adx83"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/wrap.res" id="8_i5bb4"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="9_nes4t"]
+
+[sub_resource type="Curve" id="Curve_ibwv5"]
+_data = [Vector2(0, 0.25), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_1lubu"]
+_data = [Vector2(0, 0.25), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_vvhgi"]
+_data = [Vector2(0, 0.25), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d16yq"]
+
+[node name="Trouble" type="Node3D" unique_id=1607185112]
+script = ExtResource("1_r0itd")
+
+[node name="Drip" type="CPUParticles3D" parent="." unique_id=1885841995]
+cast_shadow = 0
+emitting = false
+amount = 7
+lifetime = 0.55
+mesh = ExtResource("2_lxluf")
+emission_shape = 3
+emission_box_extents = Vector3(0.2, 0.01, 0.2)
+direction = Vector3(0, -1, 0)
+spread = 4.0
+initial_velocity_max = 0.2
+
+[node name="Smoke" type="CPUParticles3D" parent="." unique_id=1674241990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+cast_shadow = 0
+emitting = false
+amount = 16
+lifetime = 3.0
+mesh = ExtResource("3_rgfji")
+emission_shape = 1
+emission_sphere_radius = 0.05
+direction = Vector3(0, 1, 0)
+spread = 14.0
+gravity = Vector3(0.1, 0.25, 0.04)
+initial_velocity_min = 0.56
+initial_velocity_max = 0.8
+angle_max = 360.0
+scale_amount_min = 0.25
+scale_amount_max = 0.6
+scale_amount_curve = SubResource("Curve_ibwv5")
+
+[node name="Steam" type="CPUParticles3D" parent="." unique_id=558543374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+cast_shadow = 0
+emitting = false
+amount = 10
+lifetime = 1.3
+one_shot = true
+explosiveness = 0.6
+mesh = ExtResource("4_50dai")
+emission_shape = 1
+emission_sphere_radius = 0.05
+direction = Vector3(0, 1, 0)
+spread = 14.0
+gravity = Vector3(0.1, 0.25, 0.04)
+initial_velocity_min = 0.77
+initial_velocity_max = 1.1
+angle_max = 360.0
+scale_amount_min = 0.25
+scale_amount_max = 0.55
+scale_amount_curve = SubResource("Curve_1lubu")
+
+[node name="Embers" type="CPUParticles3D" parent="." unique_id=1382381644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+cast_shadow = 0
+emitting = false
+amount = 7
+lifetime = 1.1
+mesh = ExtResource("5_up73x")
+emission_shape = 1
+emission_sphere_radius = 0.05
+direction = Vector3(0, 1, 0)
+spread = 14.0
+gravity = Vector3(0.1, 0.25, 0.04)
+initial_velocity_min = 0.63
+initial_velocity_max = 0.9
+angle_max = 360.0
+scale_amount_min = 0.5
+scale_amount_curve = SubResource("Curve_vvhgi")
+
+[node name="Flies" type="CPUParticles3D" parent="." unique_id=146129228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+cast_shadow = 0
+emitting = false
+amount = 16
+lifetime = 2.2
+local_coords = true
+mesh = ExtResource("6_0f4o3")
+emission_shape = 1
+emission_sphere_radius = 0.42
+direction = Vector3(1, 0.3, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 0.9
+radial_accel_min = -3.0
+radial_accel_max = -1.0
+tangential_accel_min = -2.5
+tangential_accel_max = 2.5
+
+[node name="Wrap" type="Node3D" parent="." unique_id=1661406932]
+
+[node name="Cloth" type="MeshInstance3D" parent="Wrap" unique_id=1379520103]
+material_override = ExtResource("7_adx83")
+mesh = ExtResource("8_i5bb4")
+
+[node name="Use" type="Area3D" parent="." unique_id=1939564898 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("9_nes4t")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=1762103434]
+shape = SubResource("BoxShape3D_d16yq")

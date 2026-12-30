@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/trophy.gd" id="1_23kfk"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="2_gklbj"]
+[ext_resource type="ArrayMesh" path="res://assets/models/barracuda_jaw.obj" id="3_uu8ep"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spoon_bent.obj" id="4_oklnq"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="5_xnder"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jaocd"]
+size = Vector3(0.18, 0.14, 0.26)
+
+[sub_resource type="QuadMesh" id="QuadMesh_2cp7e"]
+size = Vector2(2, 2)
+
+[node name="TrophyJaw" type="RigidBody3D" unique_id=2140909513]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_23kfk")
+what = &"jaw"
+held = Vector3(0.17, -0.19, -0.46)
+face = Vector3(0, 150, 0)
+close = Vector3(0, -0.05, -0.42)
+under = 0.06
+kind = &"trophy_jaw"
+size = Vector3(0.18, 0.14, 0.26)
+density = 0.8
+slows = 0.08
+swims = true
+precious = true
+
+[node name="Look" type="Node3D" parent="." unique_id=297160644]
+
+[node name="BarracudaJaw" type="MeshInstance3D" parent="Look" unique_id=218907562]
+material_override = ExtResource("2_gklbj")
+mesh = ExtResource("3_uu8ep")
+
+[node name="SpoonBent" type="MeshInstance3D" parent="Look" unique_id=422319695]
+transform = Transform3D(0.7517541, 0.26945925, 0.04751295, 0, 0.13891858, -0.7878462, -0.2736161, 0.74033326, 0.13054077, 0.062, -0.1, 0.09)
+material_override = ExtResource("2_gklbj")
+mesh = ExtResource("4_oklnq")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1016688057]
+shape = SubResource("BoxShape3D_jaocd")
+
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=1321158463]
+transform = Transform3D(0.90000004, 0, 0, 0, 0.90000004, 0, 0, 0, 0.90000004, 0, 0.056, 0)
+material_override = ExtResource("5_xnder")
+cast_shadow = 0
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+mesh = SubResource("QuadMesh_2cp7e")

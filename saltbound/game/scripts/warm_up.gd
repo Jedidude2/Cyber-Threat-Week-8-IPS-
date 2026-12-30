@@ -10,7 +10,7 @@ extends Node3D
 ## that for a while may start without the rest.
 ## ./test.sh hitch  shows whether anything was forgotten.
 
-const FOLDERS: Array[String] = ["pieces", "adrift", "house", "catch", "loose", "treasure"] ## everything in these is drawn once
+const FOLDERS: Array[String] = ["pieces", "adrift", "house", "catch", "loose", "treasure", "jobs"] ## everything in these is drawn once
 const PICTURES := 2 ## how many pictures to draw it in, each way
 const LOT := 6 ## how many things to draw in the first lot
 const QUICK := 110 ## milliseconds longer than with nothing new. After a quicker lot than this, the next one is twice as big
@@ -187,11 +187,14 @@ func _copy(from: Node) -> void:
 			for home: Node3D in [_lit, _unlit]:
 				var other := n.duplicate(0) as GeometryInstance3D # without its script
 				other.visible = true
+				if other is Label3D and (other as Label3D).text.strip_edges() == "":
+					(other as Label3D).text = "Aa" # a name that nobody has yet. Without a letter in it nothing is drawn
 				_put(other, home)
 
 
 func _had_other(n: GeometryInstance3D) -> bool:
-	var kind := [n.get_class(), n.material_override, n.get(&"mesh"), n.get(&"draw_pass_1"), n.get(&"texture"), n.get(&"billboard"), n.get(&"shaded"), n.get(&"alpha_cut"), n.get(&"no_depth_test")]
+	var kind := [n.get_class(), n.material_override, n.get(&"mesh"), n.get(&"draw_pass_1"), n.get(&"texture"), n.get(&"billboard"), n.get(&"shaded"), n.get(&"alpha_cut"), n.get(&"no_depth_test"),
+		n.get(&"double_sided"), n.get(&"fixed_size"), n.get(&"transparent"), n.get(&"texture_filter"), n.get(&"alpha_antialiasing_mode")]
 	if _seen.has(kind):
 		return true
 	_seen[kind] = true

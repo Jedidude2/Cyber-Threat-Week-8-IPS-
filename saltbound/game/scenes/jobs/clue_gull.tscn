@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/guide_gull.gd" id="1_1k58i"]
+[ext_resource type="Script" path="res://scripts/floater.gd" id="2_0go5b"]
+[ext_resource type="Material" path="res://materials/buoy.tres" id="3_1vui0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/buoy.obj" id="4_dwyd7"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="5_db086"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/gull.res" id="6_jr60i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s71ml"]
+size = Vector3(1.3, 2, 1.3)
+
+[sub_resource type="MultiMesh" id="MultiMesh_wpfmo"]
+transform_format = 1
+use_colors = true
+use_custom_data = true
+instance_count = 1
+mesh = ExtResource("6_jr60i")
+buffer = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[node name="Clue" type="Node3D" unique_id=452640226]
+script = ExtResource("1_1k58i")
+kind = &"gull"
+
+[node name="Buoy" type="Node3D" parent="." unique_id=1251840855]
+script = ExtResource("2_0go5b")
+drift = 0.12
+spin = 0.0
+
+[node name="Look" type="MeshInstance3D" parent="Buoy" unique_id=808590196]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 0, 0)
+material_override = ExtResource("3_1vui0")
+mesh = ExtResource("4_dwyd7")
+
+[node name="Perch" type="Node3D" parent="Buoy" unique_id=296429171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 1.56, 0)
+
+[node name="Use" type="Area3D" parent="Buoy" unique_id=1076969127 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_db086")
+of = NodePath("../..")
+
+[node name="Shape" type="CollisionShape3D" parent="Buoy/Use" unique_id=1889429102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_s71ml")
+
+[node name="Bird" type="MultiMeshInstance3D" parent="." unique_id=751098968]
+custom_aabb = AABB(-2000, -50, -2000, 4000, 200, 4000)
+multimesh = SubResource("MultiMesh_wpfmo")

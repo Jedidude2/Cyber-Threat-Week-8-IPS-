@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/surface.gdshader" id="1_b50ur"]
+[ext_resource type="Texture2D" path="res://assets/textures/scuffed.webp" id="2_1a4am"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_b50ur")
+shader_parameter/picture = ExtResource("2_1a4am")
+shader_parameter/tint = Color(0.16, 0.4, 0.44, 1)
+shader_parameter/texture_scale = 1.0
+shader_parameter/hatching = 0.0
+shader_parameter/hatch_gap = 0.035
+shader_parameter/shine = 0.3

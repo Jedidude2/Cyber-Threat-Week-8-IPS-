@@ -226,6 +226,12 @@ static func cabinet(b: SceneTree) -> void:
 		if not left:
 			knob.scale.z = -1.0
 		leaf.add_child(knob)
+	var harbour := branch(n, "Harbour", Vector3(0, 1.900, FRONT + 0.020))
+	harbour.add_child(b.shown("medal", "gold", "Disc"))
+	harbour.add_child(b.shown("medal_ribbon", "fabric", "Ribbon"))
+	harbour.scale = Vector3.ONE * 2.0
+	harbour.rotation_degrees = Vector3(90, 0, 0)
+	harbour.visible = false
 	var coins := branch(n, "Coins", Vector3(0.06, 1.257, -0.47))
 	coins.add_child(b.shown("bowl", "cabinet_wood", "Bowl"))
 	var heap: MeshInstance3D = b.shown("coin_heap", "gold", "Heap")
@@ -248,6 +254,22 @@ static func cabinet(b: SceneTree) -> void:
 		ring.add_child(b.shown("gold_ring", "gold", "Band"))
 		ring.add_child(b.shown("ring_stone", "scuffed", "Stone"))
 		ring.rotation_degrees.y = i * 40.0
+	var top := branch(n, "Top") # what is left of the animals with a name, see trophy.gd
+	var iron := branch(top, "Harpoon", Vector3(-0.02, 2.075, -0.60))
+	iron.add_child(b.shown("old_harpoon", "scuffed", "Iron"))
+	iron.rotation_degrees = Vector3(0, 82, 8)
+	var jaw := branch(top, "Jaw", Vector3(0.36, 2.085, -0.42))
+	jaw.add_child(b.shown("barracuda_jaw", "scuffed", "Bone"))
+	jaw.rotation_degrees = Vector3(4, 24, 0)
+	var spoon: MeshInstance3D = b.shown("spoon_bent", "scuffed", "Spoon")
+	spoon.position = Vector3(0.062, -0.05, 0.10)
+	spoon.rotation_degrees = Vector3(20, 20, 0)
+	jaw.add_child(spoon)
+	var tag := branch(top, "Tag", Vector3(-0.40, 2.055, -0.40))
+	tag.add_child(b.shown("number_tag", "scuffed", "Disc"))
+	tag.rotation_degrees = Vector3(68, 12, 0)
+	for one: Node3D in top.get_children():
+		one.visible = false
 	var cards := branch(n, "Cards")
 	var paper := PlaneMesh.new()
 	paper.orientation = PlaneMesh.FACE_Z
@@ -283,7 +305,7 @@ static func cabinet(b: SceneTree) -> void:
 	var solid := Pieces.start("Solid")
 	n.add_child(solid)
 	solid.add_child(b.box_shape("Box", Vector3(1.36, 2.0, 0.47), Vector3(0, 1.0, -0.505)))
-	n.add_child(Pieces.use_spot(b, n, Vector3(1.38, 2.0, 0.50), Vector3(0, 1.0, -0.500)))
+	n.add_child(Pieces.use_spot(b, n, Vector3(1.38, 2.3, 0.50), Vector3(0, 1.15, -0.500))) # up to what stands on top
 	b.pack(n, "res://scenes/pieces/cabinet.tscn")
 
 

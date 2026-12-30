@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/town_stuff.gdshader" id="1_p06yy"]
+[ext_resource type="Texture2D" path="res://assets/textures/scuffed.webp" id="2_sutb1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_p06yy")
+shader_parameter/picture = ExtResource("2_sutb1")
+shader_parameter/thin = 0.0

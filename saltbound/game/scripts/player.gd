@@ -55,6 +55,7 @@ const GROUND := 16 ## the layer for the land and the sea bed, without rocks, tre
 
 var hud: Hud = null ## your own screen
 var carrying: Carried = null ## something big that you have in your arms or on your shoulder
+var helping: Carried = null ## what they have the other end of, while somebody else carries it. See cargo.gd
 var holding_on: Node = null ## something aboard that you have hold of: the tiller, the winch, a boom. See take_hold()
 var own_layer := 0 ## the picture layer that only you see, for your hands and the marks on your own screen
 var body_layer := 0 ## the picture layer of your body, which everyone sees but you
@@ -64,6 +65,7 @@ var ship: Ship = null ## the ship you are aboard, if any
 var yaw := 0.0 ## which way you face. Measured from the ship's bow while you are aboard
 var pitch := 0.0
 var crouching := false
+var kept_down := false ## you stay down without the button, for as long as a job says so
 var depth := 0.0 ## how far your feet are below the water. Negative when you are above it
 var eyes_under := false
 var effort := 0.0 ## how hard you are swimming: 0 is hanging still, 1 is swimming, 2 is flat out
@@ -203,7 +205,7 @@ func _lean_into_it(turned: float, delta: float) -> void:
 # ---------------------------------------------------------------- every physics step: moving
 
 func _physics_process(delta: float) -> void:
-	if holding_on and (mode != Mode.WALK or ship == null or carrying or builder.active or not is_instance_valid(holding_on)):
+	if holding_on and (not is_instance_valid(holding_on) or mode != Mode.WALK or (ship == null and not holding_on.has_method(&"works_ashore")) or carrying or builder.active):
 		let_go()
 	depth = Sea.height_at(global_position.x, global_position.z) - global_position.y
 	_flat_before = flat
@@ -245,8 +247,8 @@ func _walk(delta: float) -> void:
 	var speed := crouch_speed if crouching else (sprint_speed if sprinting else walk_speed)
 	var wading := 0.0 if ship else clampf((depth - 0.3) / 0.9, 0.0, 1.0) # the sea can stand higher than the boards of a big ship
 	speed *= lerpf(1.0, 0.45, wading) * needs.pace() * outfit.walk_pace() # wading is slow, and so are you when parched
-	if carrying:
-		speed *= 1.0 - carrying.slows
+	if carrying or helping:
+		speed *= 1.0 - (carrying if carrying else helping).slows
 	var want := _facing() * Vector3(push.x, 0.0, -push.y) * speed
 
 	var flat := Vector3(velocity.x, 0.0, velocity.z)
@@ -313,8 +315,8 @@ func _swim(delta: float) -> void:
 	var hard := _swims_hard(push, rising or sinking)
 	effort = lerpf(effort, want.length() * (2.0 if hard else 1.0), 1.0 - exp(-6.0 * delta))
 	var speed := (fast_swim_speed if hard else swim_speed) * needs.pace() * outfit.swim_pace()
-	if carrying:
-		speed *= 1.0 - carrying.slows
+	if carrying or helping:
+		speed *= 1.0 - (carrying if carrying else helping).slows
 
 	# You move in strokes: a pull that pushes you on, and then a glide. The sea keeps a good part of your speed.
 	stroke += delta * lerpf(0.55, 1.15, clampf(effort - 1.0, 0.0, 1.0)) * clampf(effort, 0.0, 1.0)
@@ -645,7 +647,7 @@ func _choose_crouch() -> void:
 		want = _crouch_locked
 	else:
 		_crouch_locked = _crouch_locked and not _has_room(global_position, STAND_HEIGHT)
-		want = controls.held(&"crouch") or _crouch_locked
+		want = controls.held(&"crouch") or _crouch_locked or kept_down
 	if want != crouching and (want or _has_room(global_position, STAND_HEIGHT)):
 		_stand_up_shape(not want)
 
@@ -686,6 +688,9 @@ func ground() -> StringName:
 		return &"wood"
 	if depth > 0.05:
 		return &"water"
+	var solid := Footing.under(self)
+	if solid != &"":
+		return solid
 	if global_position.distance_to(Vector3(150.0, 0.0, -78.0)) < 50.0: # nothing but the freighter stands out of the sea there
 		return &"metal"
 	return &"grass" if depth < -1.75 else &"sand"
@@ -758,11 +763,14 @@ func _look_for_things() -> void:
 	var rod := hands.tool_named(&"rod") as RodTool
 	if rod and rod.can_lift(self) and holding_on == null: # a beaten fish won't lie there long, so it comes before whatever stands in the way
 		found = rod.spot
+	if found and carrying and carrying.has_method(&"comes_first") and carrying.call(&"comes_first", self, found): # the end of a tow line, with a mast in the way
+		found = null
 	if found != _target:
 		_target = found
 		looking_at.emit(found)
 	if _target and is_instance_valid(_target) and controls.take(&"interact"):
-		_target.call(&"use", self)
+		if not StormDeck.press(self, _target): # big things on a raft are tied down by holding the button, so a press waits to see
+			_target.call(&"use", self)
 
 
 ## Rattles your view. 1 is a hard knock.

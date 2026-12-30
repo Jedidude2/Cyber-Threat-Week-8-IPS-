@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/sketch_paper.gdshader" id="1_edist"]
+[ext_resource type="Texture2D" path="res://assets/textures/sea.png" id="2_0b77v"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_edist")
+shader_parameter/strokes = ExtResource("2_0b77v")
+shader_parameter/drawn = 0.0

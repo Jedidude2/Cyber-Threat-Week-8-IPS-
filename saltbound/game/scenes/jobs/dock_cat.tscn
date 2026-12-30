@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dock_cat.gd" id="1_1mic6"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="2_ks45e"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cat_body.obj" id="3_0s3s4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cat_leg.obj" id="4_3kjoq"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cat_tail.obj" id="5_cankl"]
+
+[node name="DockCat" type="Node3D" unique_id=1057908025]
+script = ExtResource("1_1mic6")
+
+[node name="Body" type="Node3D" parent="." unique_id=1155562262]
+
+[node name="Fur" type="MeshInstance3D" parent="Body" unique_id=11809928]
+material_override = ExtResource("2_ks45e")
+mesh = ExtResource("3_0s3s4")
+
+[node name="Leg0" type="MeshInstance3D" parent="Body" unique_id=941149790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.182, -0.105)
+material_override = ExtResource("2_ks45e")
+mesh = ExtResource("4_3kjoq")
+
+[node name="Leg1" type="MeshInstance3D" parent="Body" unique_id=1096066221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.182, -0.105)
+material_override = ExtResource("2_ks45e")
+mesh = ExtResource("4_3kjoq")
+
+[node name="Leg2" type="MeshInstance3D" parent="Body" unique_id=1046903356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.182, 0.115)
+material_override = ExtResource("2_ks45e")
+mesh = ExtResource("4_3kjoq")
+
+[node name="Leg3" type="MeshInstance3D" parent="Body" unique_id=1496476613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.182, 0.115)
+material_override = ExtResource("2_ks45e")
+mesh = ExtResource("4_3kjoq")
+
+[node name="Tail" type="MeshInstance3D" parent="Body" unique_id=590505477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.222, 0.15)
+material_override = ExtResource("2_ks45e")
+mesh = ExtResource("5_cankl")

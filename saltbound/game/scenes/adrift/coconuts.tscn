@@ -7,7 +7,7 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_6fxl4"]
 radius = 0.44
 
-[node name="Coconuts" type="Area3D" unique_id=1376706255]
+[node name="Coconuts" type="Area3D" unique_id=1751190344]
 collision_layer = 8
 collision_mask = 0
 monitoring = false
@@ -18,20 +18,20 @@ gives = Dictionary[StringName, Vector2i]({
 &"coconut": Vector2i(2, 3)
 })
 
-[node name="CoconutHusk" type="MeshInstance3D" parent="." unique_id=798680803]
+[node name="CoconutHusk" type="MeshInstance3D" parent="." unique_id=1688742297]
 transform = Transform3D(0.9396926, -0.34202012, 0, 0.34202012, 0.9396926, 0, 0, 0, 1, 0, -0.01, 0)
 material_override = ExtResource("2_x8erk")
 mesh = ExtResource("3_17d6m")
 
-[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="." unique_id=427568492]
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="." unique_id=2010727728]
 transform = Transform3D(0.34202015, 0.3213938, 0.8830222, 0, 0.9396926, -0.34202012, -0.9396926, 0.11697777, 0.32139382, 0.24, -0.02, 0.1)
 material_override = ExtResource("2_x8erk")
 mesh = ExtResource("3_17d6m")
 
-[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="." unique_id=1073023998]
+[node name="@MeshInstance3D@6" type="MeshInstance3D" parent="." unique_id=164821027]
 transform = Transform3D(-0.4924039, 0.4131759, 0.76604444, 0.6427876, 0.76604444, 0, -0.58682406, 0.49240384, -0.64278764, -0.1, -0.02, 0.27)
 material_override = ExtResource("2_x8erk")
 mesh = ExtResource("3_17d6m")
 
-[node name="Shape" type="CollisionShape3D" parent="." unique_id=1955189945]
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=471501501]
 shape = SubResource("SphereShape3D_6fxl4")

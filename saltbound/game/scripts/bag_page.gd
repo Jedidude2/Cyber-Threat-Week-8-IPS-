@@ -10,6 +10,7 @@ var player: Player
 var grids: Array[SlotGrid] = [] ## every grid you can go to
 var on: SlotGrid ## the one you are on
 var card: BagCard
+var broad := false ## it wants most of a whole screen to itself, and not only the left side. See lay_out()
 
 
 ## It has come up.
@@ -23,6 +24,11 @@ func enter() -> void:
 ## Another page, or the whole screen has closed. Put things back where they were.
 func leave() -> void:
 	pass
+
+
+## A page may say where it wants to lie on a screen this big, in the units it is laid out in. Nothing means the usual place.
+func sheet_for(_room: Vector2, _low: bool) -> Rect2:
+	return Rect2()
 
 
 ## Puts everything in its place. "space" is how big the page is, and "low" is true on a screen that is long and low.

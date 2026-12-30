@@ -212,7 +212,7 @@ func _bait_now() -> StringName:
 	if wants != &"best" and player.pockets.have(wants) > 0:
 		return wants
 	for kind in Bites.BITES_AT:
-		if player.pockets.have(kind) > 0:
+		if kind != &"bait" and player.pockets.have(kind) > 0: # Nan's is too good to waste, so you have to choose it
 			return kind
 	return &""
 
@@ -307,6 +307,8 @@ func _fly(delta: float) -> void:
 
 func _splash_down() -> void:
 	state = State.WAITING
+	if bait == &"bait":
+		Bites.spice(_at)
 	_since = 0.0
 	_speed = Vector3.ZERO
 	_far = Vector2(_at.x - _tip.x, _at.z - _tip.z).length()
@@ -876,7 +878,7 @@ func _place_the_float(here: Vector3, hangs: bool) -> void:
 	bob.global_transform = Transform3D(Basis(side, up, side.cross(up)).scaled(Vector3.ONE * size), at - up * (0.155 if hangs else 0.0) * size)
 	var on := _bait_now() if hangs else bait
 	(bob.get_node(^"BaitFish") as Node3D).visible = on == &"raw_fish"
-	(bob.get_node(^"BaitCrab") as Node3D).visible = on == &"crab_meat"
+	(bob.get_node(^"BaitCrab") as Node3D).visible = on in [&"crab_meat", &"bait"]
 	for part: String in ["Hook", "Snood"]:
 		(bob.get_node(NodePath(part)) as Node3D).visible = fight == null
 

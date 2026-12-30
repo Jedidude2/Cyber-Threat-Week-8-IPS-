@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/wake.gdshader" id="1_7o6s1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7o6s1")
+shader_parameter/amount = 1.0
+shader_parameter/churn = 0.0
+shader_parameter/foam = Color(0.9, 0.94, 0.9, 1)

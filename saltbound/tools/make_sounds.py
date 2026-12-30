@@ -76,14 +76,14 @@ def fetch(folder, name):
         if f.startswith(item + ".") or (title and f == plain(title)):
             return os.path.join(folder, f)
     if title is None:
-        listing = subprocess.run(["curl", "-sSf", "-L", "https://archive.org/metadata/%s/files" % item], capture_output=True, text=True, check=True)
+        listing = subprocess.run(["curl", "-sSf", "-L", "-A", "asset-fetch/1.0", "https://archive.org/metadata/%s/files" % item], capture_output=True, text=True, check=True)
         import json
         names = [f["name"] for f in json.loads(listing.stdout)["result"]]
         title = next(n for end in (".flac", ".mp3") for n in names if n.lower().endswith(end))
         path = os.path.join(folder, item + os.path.splitext(title)[1].lower())
     else:
         path = os.path.join(folder, plain(title))
-    subprocess.run(["curl", "-sSf", "-L", "--retry", "3", "-o", path, "https://archive.org/download/%s/%s" % (item, urllib.parse.quote(title))], check=True)
+    subprocess.run(["curl", "-sSf", "-L", "-A", "asset-fetch/1.0", "--retry", "3", "-o", path, "https://archive.org/download/%s/%s" % (item, urllib.parse.quote(title))], check=True)
     return path
 
 
@@ -402,7 +402,8 @@ def main():
     """A family gives back {name: versions}: a list is numbered from 1, a dictionary has names, anything else is a loop."""
     recordings, folder, wanted = sys.argv[1], sys.argv[2], sys.argv[3:]
     import more_sounds # the sounds of the later stages, which are cut with the tools in this file
-    families = {**FAMILIES, **more_sounds.FAMILIES}
+    import town_sounds
+    families, quality = {**FAMILIES, **more_sounds.FAMILIES, **town_sounds.FAMILIES}, {**more_sounds.QUALITY, **town_sounds.QUALITY}
     for f in (recordings, folder):
         os.makedirs(f, exist_ok=True)
     for family in wanted or families:
@@ -412,7 +413,7 @@ def main():
                 if re.fullmatch(re.escape(kind) + r"(_\d+)?\.ogg", old):
                     os.remove(os.path.join(folder, old))
             for end, x in named.items():
-                print(save(folder, kind + end, x, end == "", more_sounds.QUALITY.get(kind, 4 if end == "" or family == "lantern" else 5)))
+                print(save(folder, kind + end, x, end == "", quality.get(kind, 4 if end == "" or family == "lantern" else 5)))
 
 
 if __name__ == "__main__":

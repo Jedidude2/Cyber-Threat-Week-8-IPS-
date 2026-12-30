@@ -11,8 +11,10 @@ const LIST: Array[StringName] = [
 	&"hook", &"gather", &"still", &"drink", &"spear", &"floor", &"shark", &"mend", # staying alive
 	&"axe", &"fell", &"rod", &"fish", &"grill", &"cook", &"locker", &"bunk", &"net", &"guard", &"raft_16", # a raft worth living on
 	&"trade", &"paddle", &"travel", &"reef", &"spear_fish", &"loom", &"wear", &"workbench", &"furnace", &"metal", # further out
-	&"wreck", &"power", &"tiller", &"sail", &"ashore", &"sleep", &"tank", &"pond", &"find", &"cabinet", &"raft_25", # a home
-	&"all_fish", &"all_finds"]
+	&"wreck", &"power", &"tiller", &"sail",
+	&"voyage", &"first_job", &"bridge", &"supply", # the town
+	&"ashore", &"sleep", &"tank", &"pond", &"find", &"cabinet", &"raft_25", # a home
+	&"all_jobs", &"all_fish", &"all_finds"]
 const TITLES: Dictionary[StringName, String] = {
 	&"hook": "Pull something in with the hook", &"gather": "Gather enough for a water still", &"still": "Make a water still", &"drink": "Drink from it",
 	&"spear": "Make a spear", &"floor": "Make the raft bigger", &"shark": "Drive the shark off", &"mend": "Mend a chewed floor piece",
@@ -20,9 +22,11 @@ const TITLES: Dictionary[StringName, String] = {
 	&"locker": "Make a locker", &"bunk": "Make a bunk", &"net": "Make a catch net", &"guard": "Hang an edge guard", &"raft_16": "A raft of 16 pieces",
 	&"trade": "Trade with a passing boat", &"paddle": "Make a paddle", &"travel": "Take the raft somewhere new", &"reef": "Dive at the reef garden", &"spear_fish": "Spear a fish",
 	&"loom": "Make a loom", &"wear": "Put on something new", &"workbench": "Make a workbench", &"furnace": "Make a furnace", &"metal": "Pour a metal bar",
-	&"wreck": "Swim into the wreck", &"power": "Bring the wreck to life", &"tiller": "Steer with a tiller", &"sail": "Raise a sail", &"ashore": "Build on land", &"sleep": "Put a bunk ashore",
+	&"wreck": "Swim into the wreck", &"power": "Bring the wreck to life", &"tiller": "Steer with a tiller", &"sail": "Raise a sail",
+	&"voyage": "Sail to Container Town", &"first_job": "Do a job from the board", &"bridge": "Be let up to the bridge", &"supply": "Bring in the water filter",
+	&"ashore": "Build on land", &"sleep": "Put a bunk ashore",
 	&"tank": "A living fish in a tank", &"pond": "A big one in the pond", &"find": "Find a treasure", &"cabinet": "Show treasure in a cabinet", &"raft_25": "A raft of 25 pieces",
-	&"all_fish": "Every kind of fish", &"all_finds": "Every treasure"}
+	&"all_jobs": "Every kind of job", &"all_fish": "Every kind of fish", &"all_finds": "Every treasure"}
 ## Goals that are about making one thing. They wait until that recipe is in the list.
 const MAKES: Dictionary[StringName, StringName] = {
 	&"still": &"still", &"gather": &"still", &"drink": &"still", &"spear": &"spear", &"floor": &"floor", &"axe": &"axe", &"fell": &"axe", &"rod": &"rod", &"fish": &"rod",
@@ -79,6 +83,11 @@ static func tell(who: Player, what: StringName) -> void:
 		who.goals._count(what)
 
 
+## Has this happened to them before? It is remembered with the game, like everything that tell() counts.
+func has_seen(what: StringName) -> bool:
+	return _seen.has(what)
+
+
 func is_done(id: StringName) -> bool:
 	return _done.has(id)
 
@@ -109,6 +118,8 @@ func _look() -> void:
 		_page = TodoPage.new()
 		_page.goals = self
 		LogBook.of(player).add_page("To do", _page)
+	if _show_job():
+		return
 	for id in LIST:
 		if _done.has(id):
 			if id == which and not ticked: # your mate has just done it
@@ -124,6 +135,22 @@ func _look() -> void:
 			_show(id)
 			return
 	_show(&"home")
+
+
+## While a job is on, what it says comes first: what to do on the first line, and how on the second.
+func _show_job() -> bool:
+	var jobs := Jobs.of(self)
+	var lines := jobs.words(player).split("\n", true, 1) if jobs else PackedStringArray()
+	if lines.is_empty() or lines[0] == "":
+		return false
+	var more := lines[1] if lines.size() > 1 else ""
+	if which != &"job" or ticked or now != lines[0] or how != more:
+		which = &"job"
+		ticked = false
+		now = lines[0]
+		how = more
+		changed.emit()
+	return true
 
 
 func _tick() -> void:
@@ -148,6 +175,7 @@ func _show(id: StringName) -> void:
 
 func _is_done(id: StringName) -> bool:
 	var crew := Crew.of(self)
+	var town := Town.of(self)
 	match id:
 		&"hook": return _seen.has(&"hauled_in")
 		&"gather": return player.pockets.can_pay(_cost(&"still")) or _stands(&"still")
@@ -170,6 +198,11 @@ func _is_done(id: StringName) -> bool:
 		&"wear": return player.outfit.worn.values().any(func(k: StringName) -> bool: return not Outfit.START.values().has(k))
 		&"metal": return player.pockets.have(&"metal") > 0
 		&"power": return _seen.has(&"power")
+		&"voyage": return town != null and town.seen
+		&"first_job": return town != null and town.jobs_done > 0
+		&"bridge": return town != null and town.jobs_done >= Town.TO_THE_BRIDGE
+		&"supply": return town != null and (town.berth or town.sold_out)
+		&"all_jobs": return _kinds_of_job() >= Town.GROWS.size()
 		&"ashore": return not _houses().is_empty()
 		&"sleep": return _houses().any(func(d: Deck) -> bool: return d.things().any(func(t: Thing) -> bool: return t.kind == &"bunk"))
 		&"tank": return _seen.has(&"tank")
@@ -194,6 +227,8 @@ func _matters(id: StringName) -> bool:
 			var visits := Visits.of(self)
 			return visits != null and visits.on_the_way != null
 		&"wreck", &"power": return get_tree().has_group(&"wreck")
+		&"voyage", &"first_job", &"bridge", &"all_jobs": return get_tree().has_group(&"town_place")
+		&"supply": return get_tree().has_group(&"town_place") and get_tree().has_group(&"supply_run")
 		&"pond": return get_tree().has_group(&"pond")
 		&"find": return get_tree().has_group(&"treasure_hunt")
 	return true
@@ -283,6 +318,19 @@ func _word_it(id: StringName) -> Array[String]:
 			if crew and not crew.knows(id):
 				return ["Find the plans for " + what, "Sailors left them somewhere in the wreck"]
 			return ["Make " + what, _make(id, "then choose where it goes")]
+		&"voyage":
+			return ["Sail to Container Town", "%s. Pack water, and follow the bell buoys in" % _way_to(&"town") if not _is_at(&"town") else "Here it is"]
+		&"first_job":
+			var ropes := Mooring.of(self)
+			if ropes and ropes.state == Mooring.State.FREE and player.ship and not player.ship is Plot and _is_at(&"town"): # they are only just coming in
+				return ["Do a job for the town", "Tie up under the big sign for visitors, then read the board"]
+			return ["Do a job for the town", _in_town("Three notes hang on the board on the pontoon. Take one by day")]
+		&"bridge":
+			return ["Do another job for the town", _in_town("%d of %d. Then the harbour boss will see you" % [Town.of(self).jobs_done, Town.TO_THE_BRIDGE])]
+		&"supply":
+			return ["See Marrow, the harbour boss", _in_town("Up on the bridge of the ship. Something is wrong with the water")]
+		&"all_jobs":
+			return ["Do every kind of job once", _in_town("%d of %d kinds so far" % [_kinds_of_job(), Town.GROWS.size()])]
 		&"ashore":
 			return ["Build on the home island", "Stand on land and press %s. A floor on posts comes first" % press.call(&"build")]
 		&"sleep":
@@ -341,7 +389,7 @@ var _ship: Ship = null
 
 
 func _deck() -> Deck:
-	if player.ship and not player.ship is Visitor and not player.ship is Plot: # a trader's boat is not your raft
+	if player.ship and not player.ship is Visitor and not player.ship is AdriftBoat and not player.ship is Plot: # a trader's boat is not your raft
 		_ship = player.ship
 	if _ship == null:
 		_ship = Drift.of(player).ship
@@ -373,12 +421,24 @@ func _is_at(place: StringName) -> bool:
 func _way_to(place: StringName) -> String:
 	var off: Vector2 = Places.ALL[place].at - Vector2(player.global_position.x, player.global_position.z)
 	var far := maxf(off.length() - float(Places.ALL[place].wide), 0.0)
-	if far < 1.0:
+	if far < 1.0 and place != &"town":
 		return "You are there. Take a breath and go down"
-	var look := -player.global_basis.z
+	far = maxf(far, 1.0)
+	var look := -player.camera.global_basis.z # the way you look. The body itself never turns
 	var turn := wrapf(Vector2(look.x, look.z).angle_to(off), -PI, PI)
 	var side := "straight ahead" if absf(turn) < 0.35 else ("behind you" if absf(turn) > 2.5 else ("to your right" if turn > 0.0 else "to your left"))
 	return "%d m off, %s" % [int(ceilf(far / 10.0)) * 10, side]
+
+
+## What to do once you are in Container Town, or else which way it is.
+func _in_town(there: String) -> String:
+	return there if _is_at(&"town") else "Container Town is " + _way_to(&"town")
+
+
+## How many of the nine kinds of job this crew has done. Each kind has its own thing in the town that is there afterwards.
+func _kinds_of_job() -> int:
+	var town := Town.of(self)
+	return Town.GROWS.keys().filter(func(kind: StringName) -> bool: return town.grown.has(Town.GROWS[kind][0])).size() if town else 0
 
 
 func _any(right: Callable) -> bool:

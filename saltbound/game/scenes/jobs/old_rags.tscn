@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/old_rags.gd" id="1_fyvth"]
+[ext_resource type="Material" path="res://materials/old_rags.tres" id="2_os6ab"]
+[ext_resource type="ArrayMesh" path="res://assets/models/old_rags.obj" id="3_vjdym"]
+[ext_resource type="Material" path="res://materials/wake_rags.tres" id="4_675ha"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/beast_wake.res" id="5_i6ujt"]
+[ext_resource type="Material" path="res://materials/old_rags_worn.tres" id="6_v4t4p"]
+[ext_resource type="ArrayMesh" path="res://assets/models/old_rags_worn.obj" id="7_75mxb"]
+
+[node name="OldRags" type="Node3D" unique_id=49113255]
+script = ExtResource("1_fyvth")
+called = "Old Rags"
+rides = 0.44
+fin_top = 0.86
+handle = Vector3(0.16, 0.56, 0.22)
+mouth = Vector3(0, -0.1385, -2.0243)
+nose_at = -2.3408
+tail_at = 2.9792
+thick = 0.5
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=396876647]
+material_override = ExtResource("2_os6ab")
+cast_shadow = 0
+custom_aabb = AABB(-2.0554, -1.732, -3.4091, 4.1107, 3.6763, 7.4523)
+mesh = ExtResource("3_vjdym")
+
+[node name="Wake" type="MeshInstance3D" parent="." unique_id=1534659481]
+transform = Transform3D(1.4, 0, 0, 0, 1, 0, 0, 0, 1.4, 0, 0, -0.42)
+material_override = ExtResource("4_675ha")
+cast_shadow = 0
+mesh = ExtResource("5_i6ujt")
+
+[node name="WornIron" type="MeshInstance3D" parent="." unique_id=329393356]
+material_override = ExtResource("6_v4t4p")
+cast_shadow = 0
+custom_aabb = AABB(-1.2, -1, -2.6, 2.4, 2.6, 5.4)
+mesh = ExtResource("7_75mxb")

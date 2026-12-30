@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hunt_sign.gd" id="1_i4fu6"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="2_1omf0"]
+[ext_resource type="Material" path="res://materials/stingray.tres" id="3_ulaf4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/stingray.obj" id="4_3koi8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yn4ml"]
+size = Vector3(1, 0.6, 1)
+
+[node name="SignRay" type="Node3D" unique_id=1468347690]
+script = ExtResource("1_i4fu6")
+title = "ray"
+floats = false
+draft = 0.0
+
+[node name="Use" type="Area3D" parent="." unique_id=996225687 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_1omf0")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=736949282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("BoxShape3D_yn4ml")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1819392516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+material_override = ExtResource("3_ulaf4")
+cast_shadow = 0
+custom_aabb = AABB(-0.758, -0.3846, -0.783, 1.516, 0.84110004, 2.52)
+mesh = ExtResource("4_3koi8")

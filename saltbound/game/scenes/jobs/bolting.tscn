@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bolting.gd" id="1_om5k1"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="2_64ig2"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/bracket_look_steel.res" id="3_yuwxm"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/bolt_look_steel.res" id="4_tfiv3"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/spanner_look_steel.res" id="5_s365t"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i47h8"]
+size = Vector3(0.72, 0.46, 0.34)
+
+[node name="Bolting" type="Area3D" unique_id=1047907039]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_om5k1")
+
+[node name="UseShape" type="CollisionShape3D" parent="." unique_id=97758744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
+shape = SubResource("BoxShape3D_i47h8")
+
+[node name="Part" type="Node3D" parent="." unique_id=701027203]
+
+[node name="LookSteel" type="MeshInstance3D" parent="Part" unique_id=534344356]
+material_override = ExtResource("2_64ig2")
+visibility_range_end = 90.0
+mesh = ExtResource("3_yuwxm")
+
+[node name="Bolt1" type="Node3D" parent="Part" unique_id=120536114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0, 0.085)
+
+[node name="LookSteel" type="MeshInstance3D" parent="Part/Bolt1" unique_id=2126500385]
+material_override = ExtResource("2_64ig2")
+visibility_range_end = 90.0
+mesh = ExtResource("4_tfiv3")
+
+[node name="Bolt2" type="Node3D" parent="Part" unique_id=1063115424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0, 0.085)
+
+[node name="LookSteel" type="MeshInstance3D" parent="Part/Bolt2" unique_id=1679281767]
+material_override = ExtResource("2_64ig2")
+visibility_range_end = 90.0
+mesh = ExtResource("4_tfiv3")
+
+[node name="Spanner" type="Node3D" parent="." unique_id=1267901809]
+
+[node name="LookSteel" type="MeshInstance3D" parent="Spanner" unique_id=1378757279]
+material_override = ExtResource("2_64ig2")
+visibility_range_end = 90.0
+mesh = ExtResource("5_s365t")

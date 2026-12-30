@@ -18,9 +18,30 @@ const WAVES := [
 	[3.7, 0.020, 6.0, 3.3],
 	[2.6, 0.012, -64.0, 1.2],
 ]
+## What each of them turns into in a storm: length, height, direction. The two shortest die down and two long ones rise in their place.
+const STORM := [
+	[38.0, 0.74, 12.0],
+	[27.0, 0.42, -24.0],
+	[17.0, 0.25, 33.0],
+	[11.0, 0.145, -11.0],
+	[7.3, 0.080, 47.0],
+	[5.1, 0.045, -41.0],
+	[62.0, 0.88, 20.0],
+	[46.0, 0.56, -7.0],
+]
+const TURNS_AT := 0.12 ## the swell at which the two shortest are gone and the long ones begin
+const ROOM := 8 ## places with calm water round them that the shader has room for
 
 ## 0 is flat calm, 1 is a fair breeze, 2 is rough.
 var roughness := 1.0
+
+## How far the long steep waves of a storm have built up, 0 to 1. weather.gd sets it.
+var swell := 0.0:
+	set(to):
+		to = clampf(to, 0.0, 1.0)
+		if to != swell:
+			swell = to
+			_shape()
 
 var time := 0.0
 
@@ -32,30 +53,26 @@ var _dir_x := PackedFloat64Array()
 var _dir_z := PackedFloat64Array()
 var _height := PackedFloat64Array()
 var _phase := PackedFloat64Array()
-# Calm water round four of the places in places.gd: the middle, where it is calmest, where open sea starts, and what is left of the waves.
+# Calm water round some of the places in places.gd: the middle, where it is calmest, where open sea starts, and what is left of the waves.
 var _calm_x := PackedFloat64Array()
 var _calm_z := PackedFloat64Array()
 var _calm_from := PackedFloat64Array()
 var _calm_to := PackedFloat64Array()
 var _calm_least := PackedFloat64Array()
+var _told_shelters := false
 
 
 func _init() -> void:
 	process_physics_priority = -1000 # before everything that floats
 	process_priority = -1000
 	process_mode = Node.PROCESS_MODE_PAUSABLE
-	for w: Array in WAVES:
-		var k: float = TAU / w[0]
-		var a := deg_to_rad(w[2])
-		_dir_x.append(cos(a))
-		_dir_z.append(sin(a))
-		_kx.append(cos(a) * k)
-		_kz.append(sin(a) * k)
-		_speed.append(sqrt(GRAVITY * k))
-		_height.append(w[1])
-		_start.append(w[3])
-		_phase.append(w[3])
-	for id: StringName in Where.SHELTERS:
+	for some: PackedFloat64Array in [_kx, _kz, _speed, _start, _dir_x, _dir_z, _height, _phase]:
+		some.resize(WAVES.size())
+	for i in WAVES.size():
+		_start[i] = WAVES[i][3]
+		_phase[i] = WAVES[i][3]
+	_shape()
+	for id: StringName in Where.SHELTERS.slice(0, ROOM):
 		var place: Dictionary = Where.ALL[id]
 		_calm_x.append((place.at as Vector2).x)
 		_calm_z.append((place.at as Vector2).y)
@@ -66,6 +83,50 @@ func _init() -> void:
 
 func _ready() -> void:
 	_send_to_shaders(time)
+
+
+## Something big keeps the waves off the water beside it, such as a barge. "waves" is how much of them is left there. There is only
+## one of these at a time, after the places in places.gd, and  no_lee()  takes it away again.
+func lee(at: Vector2, calm := 14.0, open := 46.0, waves := 0.5) -> void:
+	no_lee()
+	_calm_x.append(at.x)
+	_calm_z.append(at.y)
+	_calm_from.append(calm)
+	_calm_to.append(open)
+	_calm_least.append(waves)
+	_told_shelters = false
+
+
+func no_lee() -> void:
+	for some: PackedFloat64Array in [_calm_x, _calm_z, _calm_from, _calm_to, _calm_least]:
+		if some.size() > Where.SHELTERS.size():
+			some.resize(Where.SHELTERS.size())
+	_told_shelters = false
+
+
+## Works out the waves for this much swell.
+func _shape() -> void:
+	for i in WAVES.size():
+		var fair: Array = WAVES[i]
+		var storm: Array = STORM[i]
+		if fair[0] == storm[0]:
+			_make_wave(i, fair[0], lerpf(fair[1], storm[1], swell), fair[2])
+		elif swell < TURNS_AT: # it changes its length while there is nothing of it to be seen
+			_make_wave(i, fair[0], fair[1] * (1.0 - swell / TURNS_AT), fair[2])
+		else:
+			_make_wave(i, storm[0], storm[1] * (swell - TURNS_AT) / (1.0 - TURNS_AT), storm[2])
+
+
+func _make_wave(i: int, long: float, high: float, way: float) -> void:
+	var k := TAU / long
+	var a := deg_to_rad(way)
+	_dir_x[i] = cos(a)
+	_dir_z[i] = sin(a)
+	_kx[i] = cos(a) * k
+	_kz[i] = sin(a) * k
+	_speed[i] = sqrt(GRAVITY * k)
+	_height[i] = high
+	_phase[i] = fposmod(_start[i] - _speed[i] * time, TAU)
 
 
 func _physics_process(delta: float) -> void:
@@ -99,7 +160,7 @@ func height_at(x: float, z: float) -> float:
 	var px := x
 	var pz := z
 	var calm := calm_at(x, z) # it hardly changes in the half metre that the water is pushed
-	for pass_number in 3:
+	for pass_number in (3 if swell < 0.3 else 4):
 		var mx := 0.0
 		var mz := 0.0
 		for i in _kx.size():
@@ -112,6 +173,15 @@ func height_at(x: float, z: float) -> float:
 	for i in _kx.size():
 		y += cos(_kx[i] * px + _kz[i] * pz + _phase[i]) * _height[i]
 	return y * calm_at(px, pz)
+
+
+## How fast the water itself goes to and fro up there as the waves pass, in metres a second, x and z.
+func flow_at(x: float, z: float) -> Vector2:
+	var out := Vector2.ZERO
+	for i in _kx.size():
+		var fast := cos(_kx[i] * x + _kz[i] * z + _phase[i]) * _height[i] * _speed[i]
+		out += Vector2(_dir_x[i], _dir_z[i]) * fast
+	return out * calm_at(x, z)
 
 
 ## Which way the surface faces. Good for tilting small floating things.
@@ -127,8 +197,15 @@ func _send_to_shaders(at_time: float) -> void:
 		a.append(Vector4(_kx[i], _kz[i], _height[i] * roughness, fposmod(_start[i] - _speed[i] * at_time, TAU)))
 	RenderingServer.global_shader_parameter_set(&"sea_waves_a", Projection(a[0], a[1], a[2], a[3]))
 	RenderingServer.global_shader_parameter_set(&"sea_waves_b", Projection(a[4], a[5], a[6], a[7]))
-	var calm: Array[Vector4] = []
-	for i in 4:
-		calm.append(Vector4(_calm_x[i], _calm_z[i], _calm_from[i], _calm_to[i]))
-	RenderingServer.global_shader_parameter_set(&"sea_shelters", Projection(calm[0], calm[1], calm[2], calm[3]))
-	RenderingServer.global_shader_parameter_set(&"sea_shelter_least", Vector4(_calm_least[0], _calm_least[1], _calm_least[2], _calm_least[3]))
+	if not _told_shelters: # they hardly ever change
+		_told_shelters = true
+		var calm: Array[Vector4] = []
+		var least: Array[float] = []
+		for i in ROOM:
+			var is_one := i < _calm_x.size()
+			calm.append(Vector4(_calm_x[i], _calm_z[i], _calm_from[i], _calm_to[i]) if is_one else Vector4(1.0e6, 1.0e6, 1.0, 2.0))
+			least.append(_calm_least[i] if is_one else 1.0)
+		RenderingServer.global_shader_parameter_set(&"sea_shelters", Projection(calm[0], calm[1], calm[2], calm[3]))
+		RenderingServer.global_shader_parameter_set(&"sea_shelters_b", Projection(calm[4], calm[5], calm[6], calm[7]))
+		RenderingServer.global_shader_parameter_set(&"sea_shelter_least", Vector4(least[0], least[1], least[2], least[3]))
+		RenderingServer.global_shader_parameter_set(&"sea_shelter_least_b", Vector4(least[4], least[5], least[6], least[7]))

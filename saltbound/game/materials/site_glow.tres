@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/site_glow.gdshader" id="1_hc2hq"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_hc2hq")
+shader_parameter/power = 1.0
+shader_parameter/lamp_colour = Color(1, 0.74, 0.36, 1)
+shader_parameter/size = 0.9
+shader_parameter/grows = 0.022

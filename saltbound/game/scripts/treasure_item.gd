@@ -41,16 +41,24 @@ func taken(who: Player) -> void:
 	super(who)
 	if _glint:
 		_glint.hide()
-	var crew := Crew.of(who)
-	var first := crew != null and not crew.treasure.has(what)
+	var first := is_new(who)
 	_start_look(LOOK_FOR if first else 0.45)
 	if first:
-		crew.found(what, who)
 		who.sounds.play("new_catch", -14.0)
 		who.controls.rumble(0.25, 0.35, 0.3)
-		var card := who.hud.get_node_or_null(^"FindCard") if who.hud else null
-		if card:
-			card.call(&"show_treasure", what)
+		show_it(who, who.hud.get_node_or_null(^"FindCard") if who.hud else null)
+
+
+## Has nobody of the crew ever had it in their hands?
+func is_new(who: Player) -> bool:
+	return Crew.of(who) != null and not Crew.of(who).treasure.has(what)
+
+
+## The first time: write it down, and a card for whoever found it.
+func show_it(who: Player, card: Node) -> void:
+	Crew.of(who).found(what, who)
+	if card:
+		card.call(&"show_treasure", what)
 
 
 func let_go(at: Transform3D, speed: Vector3) -> void:

@@ -6,7 +6,8 @@ extends RefCounted
 ## until "done" is true, or feel_all() to have it at once. Then way() finds a route that keeps well clear of land.
 
 const CELL := 6.0 ## metres
-const HALF := 66 ## cells from the middle of the world to the edge of the map
+const FROM := Vector2i(-58, -137) ## the first cell. The map reaches a little beyond the end of the sea, see places.gd
+const SIZE := Vector2i(160, 194) ## and this many cells from there
 const DEEP := 2.0 ## how much water a boat wants under its waterline, in metres
 const SOLID := 1 | 16 ## rocks, trees and wreckage, and the land and sea bed
 const KEEP_OFF := 2.3 ## cells between a route and anything that is too shallow
@@ -23,8 +24,8 @@ var _box := PhysicsShapeQueryParameters3D.new()
 
 
 func _init() -> void:
-	_shallow.resize(HALF * HALF * 4)
-	_grid.region = Rect2i(-HALF, -HALF, HALF * 2, HALF * 2)
+	_shallow.resize(SIZE.x * SIZE.y)
+	_grid.region = Rect2i(FROM, SIZE)
 	_grid.cell_size = Vector2(CELL, CELL)
 	_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	_grid.update()
@@ -41,12 +42,12 @@ func feel_all(space: PhysicsDirectSpaceState3D) -> void:
 		feel(space, 2000)
 
 
-func feel(space: PhysicsDirectSpaceState3D, cells := 12) -> void:
+func feel(space: PhysicsDirectSpaceState3D, cells := 18) -> void:
 	if done:
 		return
 	for i in cells:
 		if _next < _shallow.size():
-			var cell := Vector2i(_next % (HALF * 2) - HALF, _next / (HALF * 2) - HALF)
+			var cell := FROM + Vector2i(_next % SIZE.x, _next / SIZE.x)
 			if _is_shallow(space, _centre(cell)):
 				_shallow[_next] = 1
 				_found.append(cell)
@@ -87,6 +88,27 @@ static func _centre(cell: Vector2i) -> Vector2:
 	return (Vector2(cell) + Vector2(0.5, 0.5)) * CELL
 
 
+## What the map covers, in metres, less a little at the edge.
+static func area() -> Rect2:
+	return Rect2(Vector2(FROM) * CELL, Vector2(SIZE) * CELL).grow(-CELL * 3.0)
+
+
+## Somebody from off the map comes onto it here, on their way to a point that is on it.
+static func way_in(from: Vector2, to: Vector2) -> Vector2:
+	var all := area()
+	if all.has_point(from) or not all.has_point(to):
+		return from
+	var out := 0.0
+	var in_ := 1.0
+	for i in 12:
+		var t := (out + in_) / 2.0
+		if all.has_point(from.lerp(to, t)):
+			in_ = t
+		else:
+			out = t
+	return from.lerp(to, in_)
+
+
 static func _cell(at: Vector2) -> Vector2i:
 	return Vector2i((at / CELL).floor())
 
@@ -109,9 +131,9 @@ func open_line(from: Vector2, to: Vector2) -> float:
 ## A route from one point to another, with a point about every two metres. "round" is somewhere to keep "clear" metres away
 ## from, such as the raft. Empty if there is no way through.
 func way(from: Vector2, to: Vector2, round := Vector2.INF, clear := 0.0) -> PackedVector2Array:
-	var limit := (HALF - 2) * CELL
-	var a := _nearest_open(from.clamp(Vector2(-limit, -limit), Vector2(limit, limit)))
-	var b := _nearest_open(to.clamp(Vector2(-limit, -limit), Vector2(limit, limit)))
+	var all := area()
+	var a := _nearest_open(from.clamp(all.position, all.end))
+	var b := _nearest_open(to.clamp(all.position, all.end))
 	var shut: Array[Vector2i] = []
 	if clear > 0.0:
 		var r := ceili(clear / CELL)

@@ -26,6 +26,9 @@ global uniform vec4 cloud_turn; // how far round each has drifted. The last one 
 global uniform vec4 storm_at; // which way the squall is, how high its cloud stands, and how narrow it is
 global uniform vec4 bolt; // lightning: which way, how bright and which shape. Then how much of a rainbow there is
 global uniform vec4 squall; // where the rain is falling: the middle, how far it reaches, and how hard
+global uniform vec4 foul; // a storm: how hard it is, how far its swell has built up, how much thicker the air is, and the strange light before it
+
+global uniform vec4 wall; // the cloud of a storm: how much of it is there, how far it has covered the sky, how high it stands before that, and how clean the air is after it
 
 global uniform vec3 sky_haze; // the far distance
 

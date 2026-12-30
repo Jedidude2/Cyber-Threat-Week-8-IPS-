@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/site_red_rock.tres" id="1_rgkdw"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/arch_out_rock_red.res" id="2_8p5kx"]
+[ext_resource type="Shape3D" path="res://scenes/sites/arch_solid_solid.res" id="3_xw25i"]
+[ext_resource type="Script" path="res://scripts/site_thing.gd" id="4_t0ky6"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="5_q7fb1"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/kit_box_look_steel.res" id="6_nf1fy"]
+[ext_resource type="Material" path="res://materials/surf.tres" id="7_0m8ia"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/arch_foam.res" id="8_m85cu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r32v3"]
+size = Vector3(0.62, 0.42, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y1vv2"]
+size = Vector3(0.52, 0.3, 0.3)
+
+[node name="Arch" type="Node3D" unique_id=982486622]
+metadata/site = "arch"
+
+[node name="OutRockRed" type="MeshInstance3D" parent="." unique_id=673267028]
+material_override = ExtResource("1_rgkdw")
+mesh = ExtResource("2_8p5kx")
+
+[node name="Solid" type="StaticBody3D" parent="." unique_id=1158960374]
+collision_mask = 0
+metadata/site = &"arch"
+
+[node name="SolidSheet" type="CollisionShape3D" parent="Solid" unique_id=685480004]
+shape = ExtResource("3_xw25i")
+
+[node name="Marks" type="Node3D" parent="." unique_id=1361624972]
+
+[node name="Ledge" type="Marker3D" parent="Marks" unique_id=2108919085]
+transform = Transform3D(0.2873488, 0, 0.957826, 0, 1, 0, -0.957826, 0, 0.2873488, -10, 1.25, 3.6)
+
+[node name="Chest" type="Marker3D" parent="Marks" unique_id=276251369]
+transform = Transform3D(0.09949976, 0, 0.9950376, 0, 1, 0, -0.9950376, 0, 0.09949976, -11.4, 1.27, 3.4)
+
+[node name="Bottles" type="Marker3D" parent="Marks" unique_id=141087036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 9.6, 2)
+
+[node name="Middle" type="Marker3D" parent="Marks" unique_id=1505803516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="ChestBox" type="Area3D" parent="." unique_id=1953835319]
+transform = Transform3D(0.09949976, 0, 0.9950376, 0, 1, 0, -0.9950376, 0, 0.09949976, -11.4, 1.43, 3.4)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_t0ky6")
+what = "smugglers' box"
+goods = {
+&"cloth": 2,
+&"glass": 3,
+&"rope": 3
+}
+says = PackedStringArray()
+
+[node name="UseShape" type="CollisionShape3D" parent="ChestBox" unique_id=465343749]
+shape = SubResource("BoxShape3D_r32v3")
+
+[node name="Look" type="Node3D" parent="ChestBox" unique_id=878272419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+
+[node name="LookSteel" type="MeshInstance3D" parent="ChestBox/Look" unique_id=1687158898]
+material_override = ExtResource("5_q7fb1")
+visibility_range_end = 90.0
+mesh = ExtResource("6_nf1fy")
+
+[node name="Stop" type="StaticBody3D" parent="ChestBox" unique_id=1941446216]
+
+[node name="Box" type="CollisionShape3D" parent="ChestBox/Stop" unique_id=1739194098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
+shape = SubResource("BoxShape3D_y1vv2")
+
+[node name="Foam" type="MeshInstance3D" parent="." unique_id=388326279]
+material_override = ExtResource("7_0m8ia")
+cast_shadow = 0
+extra_cull_margin = 4.0
+visibility_range_end = 170.0
+mesh = ExtResource("8_m85cu")

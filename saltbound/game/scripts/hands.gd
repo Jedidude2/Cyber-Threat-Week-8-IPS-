@@ -41,6 +41,13 @@ const STROKE: Array[Array] = [
 @onready var hook: HookTool = $Hook
 @onready var spear: SpearTool = $Spear
 
+var sheathed := false: ## weapons stay sheathed in town, so no tool can be drawn there. See town_law.gd
+	set(on):
+		if on and not sheathed:
+			drop_everything()
+		sheathed = on
+var tried := 0 ## how often they tried to all the same
+
 var tools: Array[StringName] = [&"hook"]
 var holding := &"hook"
 
@@ -154,6 +161,8 @@ func _wanted() -> StringName:
 		return &"nothing"
 	if player.first_aid.busy > 0.0:
 		return &"bandage"
+	if sheathed:
+		return &"nothing"
 	if player.mode == Player.Mode.SWIM and not _can_work():
 		return &"swim"
 	return &"hammer" if player.builder.active else holding
@@ -173,6 +182,9 @@ func _physics_process(delta: float) -> void:
 		elif c.take(&"aim", 0.2):
 			player.put_down()
 		return
+	if sheathed:
+		tried += int(c.take(&"use_tool", 0.2)) + int(c.take(&"next_tool")) + int(c.take(&"last_tool"))
+		return
 	if player.builder.active or not _can_work():
 		drop_everything()
 	if player.builder.active or player.holding_on:
@@ -189,7 +201,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	var out := _shown == _wanted() and not player.controls.asleep and player.mode != Player.Mode.DOWN
+	var out := _shown == _wanted() and _shown != &"nothing" and not player.controls.asleep and player.mode != Player.Mode.DOWN
 	_up = move_toward(_up, 1.0 if out else 0.0, delta * (9.0 if player.mode == Player.Mode.CLIMB else 5.0))
 	if _up <= 0.0 and _shown != _wanted():
 		_show(_wanted())

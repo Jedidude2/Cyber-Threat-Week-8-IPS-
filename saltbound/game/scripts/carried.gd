@@ -24,6 +24,8 @@ const STILL_FOR := 0.35 ## seconds it has to lie still on a ship before it count
 var state := State.LOOSE
 var holder: Player = null
 var aboard: Ship = null
+var lashed := false ## tied down with a rope, so it stays put in a storm. storm_deck.gd ties and unties it
+var lash: Lash = null ## the rope you see then
 
 var _heights := PackedFloat32Array() # of the sea at each end
 var _tick := 0
@@ -137,9 +139,17 @@ func settle_on(ship: Ship) -> void:
 	reset_physics_interpolation()
 
 
+func leave_ship() -> void:
+	_leave_ship()
+
+
 func _leave_ship() -> void:
 	if aboard == null:
 		return
+	lashed = false
+	if is_instance_valid(lash):
+		lash.queue_free()
+	lash = null
 	if aboard.deck.changed.is_connected(_check_deck):
 		aboard.deck.changed.disconnect(_check_deck)
 	aboard = null

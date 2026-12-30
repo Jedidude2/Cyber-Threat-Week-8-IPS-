@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cargo.gd" id="1_ug7an"]
+[ext_resource type="Material" path="res://materials/crate_wood.tres" id="2_2wd1u"]
+[ext_resource type="ArrayMesh" path="res://assets/models/crate_wood.obj" id="3_8crob"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="4_6yho0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yeiou"]
+size = Vector3(0.4, 0.35, 0.86)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mf7lw"]
+radius = 0.98
+
+[node name="CargoCups" type="RigidBody3D" unique_id=566798714]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_ug7an")
+fragile = true
+inside = "tea cups"
+rattle = &"glass_rattle"
+kind = &"cargo_cups"
+title = "crate of tea cups"
+size = Vector3(0.4, 0.35, 0.86)
+density = 0.4
+slows = 0.16
+
+[node name="CrateWood" type="MeshInstance3D" parent="." unique_id=1800767702]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, -0.175, 0)
+material_override = ExtResource("2_2wd1u")
+mesh = ExtResource("3_8crob")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=890070434]
+shape = SubResource("BoxShape3D_yeiou")
+
+[node name="Use" type="Area3D" parent="." unique_id=1632709740 node_paths=PackedStringArray("of")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_6yho0")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=652897862]
+shape = SubResource("SphereShape3D_mf7lw")

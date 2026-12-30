@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/oil_film.gdshader" id="1_vq07x"]
+[ext_resource type="Texture2D" path="res://assets/textures/sea.png" id="2_67es1"]
+
+[resource]
+render_priority = 3
+shader = ExtResource("1_vq07x")
+shader_parameter/strokes = ExtResource("2_67es1")

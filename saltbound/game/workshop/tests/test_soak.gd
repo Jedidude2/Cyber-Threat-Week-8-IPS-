@@ -1,8 +1,9 @@
 extends "res://workshop/tests/test_kit.gd"
 ## Somebody without a plan presses everything at once, in one place after the other: on a full raft, on every island, under
-## water, inside the wreck, on a trader's deck, and then the same with a mate on a controller. Nothing may break, nobody may
-## fall out of the world, and afterwards they can still walk.
+## water, inside the wreck, on a trader's deck, all over the town, at the places further out and in a storm, and then the same
+## with a mate on a controller. Nothing may break, nobody may fall out of the world, and afterwards they can still walk.
 ## SOAK=120 ./test.sh soak  spends two minutes of the game in each place instead of 15 seconds. SEED=2 presses other buttons.
+## PART=near or PART=town or PART=far  goes to only some of the places.
 
 const KEYS: Array[Key] = [KEY_W, KEY_W, KEY_A, KEY_S, KEY_D, KEY_SPACE, KEY_C, KEY_SHIFT, KEY_TAB, KEY_B, KEY_E, KEY_E, KEY_Q, KEY_G, KEY_F, KEY_R, KEY_X, KEY_Z, KEY_J, KEY_H, KEY_T,
 	KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8]
@@ -24,6 +25,7 @@ func run() -> void:
 		each = float(OS.get_environment("SOAK"))
 	if OS.has_environment("SEED"):
 		seed(int(OS.get_environment("SEED")))
+	var part := OS.get_environment("PART")
 	var nodes := 0
 	for mates in [false, true]:
 		if mates:
@@ -31,6 +33,12 @@ func run() -> void:
 			await seconds(1.0)
 			check("a mate comes in", two != null and world.players.size() == 2)
 		await a_full_raft()
+		if part != "" and part != "near":
+			await _further(part)
+			if not mates:
+				nodes = get_tree().get_node_count()
+				_memory("after one round")
+			continue
 		await somewhere("the raft", func() -> Transform3D: return world.home_spot())
 		await somewhere("the beach", _on(&"home", 27.0))
 		await somewhere("the palms", _on(&"home", 6.0))
@@ -51,9 +59,44 @@ func run() -> void:
 				if visits.on_the_way == null or i > 60 * 30 and boat.global_position.distance_to(ship.global_position) < 25.0:
 					break
 			await somewhere("beside a trader", func() -> Transform3D: return world.home_spot())
+		if part == "":
+			await _further("town")
+			await _further("far")
 		if not mates:
 			nodes = get_tree().get_node_count()
+			_memory("after one round")
+	_memory("after two rounds")
 	print("  %d things in the world after one round, %d after two" % [nodes, get_tree().get_node_count()])
+
+
+## The town, and the places further out.
+func _further(part: String) -> void:
+	var town := TownPlace.of(world)
+	var sites := Sites.of(world)
+	if part == "town" and town:
+		var spots := {"the market": Vector3(-48.6, 0.95, 18.6), "the job board": Vector3(-55.4, 0.95, 18.4), "the yard on deck": Vector3(-61.0, 8.8, -2.6), "the Stacks": Vector3(8.0, 14.0, 5.6),
+			"the Hold": Vector3(-6.5, 0.95, -5.0), "the bridge": Vector3(-94.8, 24.4, -0.4)}
+		for title: String in spots:
+			await somewhere(title, func() -> Transform3D: return town.global_transform * Transform3D(Basis.IDENTITY, spots[title]))
+	if part == "far":
+		for one in [[&"light", "Lens"], [&"plane", "Cabin"], [&"pump", "PumpWork"], [&"arch", ""], [&"vanishing", ""]]:
+			await somewhere("the %s" % one[0], func() -> Transform3D: return _at_site(sites, one[0], one[1]))
+		Weather.bring_storm(-20.0, 200.0)
+		await seconds(2.0)
+		await somewhere("the raft in a storm", func() -> Transform3D: return world.home_spot())
+
+
+func _at_site(sites: Sites, id: StringName, title: String) -> Transform3D:
+	var at := sites.spot(id, title).origin if sites and title != "" else Vector3.INF
+	if not at.is_finite() or at == Vector3.ZERO:
+		var middle: Vector2 = Places.ALL[id].at
+		at = Vector3(middle.x + 3.0, 0.5, middle.y + 3.0)
+	return Transform3D(Basis.IDENTITY, at + Vector3(0.5, 0.3, 0.5))
+
+
+func _memory(when: String) -> void:
+	print("  %s: %.0f MB, %d objects, %d nodes outside the world" % [when, Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
+		Performance.get_monitor(Performance.OBJECT_COUNT), Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)])
 
 
 ## One of everything, on a raft that has room for it.

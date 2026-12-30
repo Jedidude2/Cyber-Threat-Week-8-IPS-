@@ -96,7 +96,7 @@ func in_group(which: StringName) -> Array[StringName]:
 
 ## Starts build mode with this piece, or with the last one if you don't say. False if it can't be done here.
 func start(what := kind) -> bool:
-	if player.mode != Player.Mode.WALK or player.carrying or player.ship is Visitor or (player.ship == null and Land.of(player) == null): # nobody builds on a trader's boat
+	if player.mode != Player.Mode.WALK or player.carrying or player.ship is Visitor or player.ship is AdriftBoat or (player.ship == null and Land.of(player) == null): # nobody builds on a trader's boat
 		player.say("Put that down first" if player.carrying else "Stand on your raft or on land to build", 2.5)
 		player.sounds.play("cant", -19.0)
 		return false

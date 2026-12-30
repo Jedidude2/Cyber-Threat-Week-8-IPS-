@@ -1,11 +1,14 @@
 extends Node
 ## The hour, the wind and the rain. It moves the sun and the moon, and tells every kind of paint how much light there is.
 ##
-## Ask it things like:  Weather.hour   Weather.is_night()   Weather.wind_at(x, z)   Weather.rain
+## Ask it things like:  Weather.hour   Weather.is_night()   Weather.wind_at(x, z)   Weather.rain   Weather.storm   Weather.is_foul()
 ## Tests and pictures stand still at the hour they start with, unless they set  Weather.held = false
 
 signal dawn
 signal dusk
+signal storm_coming ## there is one on the horizon
+signal storm_here ## it breaks
+signal storm_over
 
 const KEPT_AS := "weather"
 
@@ -29,6 +32,16 @@ const SQUALL_FAR := 1050.0 ## how far off it is when you first see it, and when 
 const SQUALL_PACE := 6.5 ## metres a second
 const SQUALLS := Vector2(20.0, 42.0) ## hours between one and the next, at the least and at the most
 const ROUGH := 1.5 ## how rough the sea gets under one. See sea.gd
+
+## A storm is far bigger than a squall and comes for the crew wherever they are. All of these are seconds, metres and metres a second.
+const STORM_WIDE := 520.0 ## from the middle of its rain to where the rain ends
+const STORM_PACE := 9.0
+const STORM_WIND := 17.0
+const STORM_SHOWS := 25.0 ## how long its wall of cloud takes to come up over the horizon
+const STORM_CLEARS := 130.0 ## and how long after it the sea takes to lie down again
+const STORM_WARNS := 210.0 ## one that comes by itself can be seen this long before
+const FIRST_STORM := Vector2(26.0, 44.0) ## hours from the first time somebody raises a sail, at the least and at the most
+const STORMS := Vector2(62.0, 104.0) ## and from one to the next
 
 const SKY_TURN := 0.4458 ## how far the first evening's sky is turned, so that its bright side is where the sun is
 const DRIFT := 0.012 ## how much of a whole turn the clouds move in an hour
@@ -69,6 +82,18 @@ const LOOK := {
 }
 const MOONLIGHT := Vector3(0.105, 0.165, 0.260)
 
+## How a storm paints the world once it is overhead, by day and by night. "low" is the pale band under the edge of its cloud.
+const STORM_DAY := {top = "#0d1518", middle = "#202d31", low = "#cfd08c", glow = "#e9e2a6", lit = "#64767a", dark = "#080d10", warm = "#a7aa78", haze = "#6b7965",
+	above = Vector3(0.198, 0.248, 0.244), below = Vector3(0.056, 0.086, 0.092), under = Vector3(0.030, 0.150, 0.165), sea = Vector3(0.45, 0.84, 0.80), shoal = Vector3(0.70, 0.92, 0.86), mirror = 0.80, teal = 0.25}
+const STORM_NIGHT := {top = "#04070b", middle = "#0a1219", low = "#2d4248", glow = "#33474c", lit = "#1b2833", dark = "#020406", warm = "#33474c", haze = "#14222a",
+	above = Vector3(0.024, 0.037, 0.058), below = Vector3(0.009, 0.017, 0.029), under = Vector3(0.006, 0.038, 0.058), sea = Vector3(0.75, 1.0, 1.05), shoal = Vector3(0.8, 0.95, 1.0), mirror = 0.9, teal = 0.25}
+## The light in the last minutes before it, when the sun comes in under the cloud from far away.
+const STRANGE := {top = "#365a5e", middle = "#8aa67e", low = "#efe39a", glow = "#fff3ae", lit = "#e6dfa6", dark = "#5c6f60", warm = "#fbeaa0", haze = "#b2b483",
+	above = Vector3(0.330, 0.372, 0.250), below = Vector3(0.130, 0.190, 0.130), under = Vector3(0.060, 0.300, 0.270), sea = Vector3(0.75, 1.05, 0.85), shoal = Vector3(0.90, 1.05, 0.85), mirror = 1.0, teal = 0.35}
+const STORM_AIR := 0.0030 ## how much thicker the air is in the middle of one
+const CLOUD_FOOT := 170.0 ## metres. How high the underside of its cloud hangs
+const HARD_LIGHT := 0.075 ## seconds that a close bolt throws shadows
+
 ## How far each bank of clouds has grown: hour, evening clouds, fair weather clouds.
 const GROWN := [[0.0, 0.0, 0.74], [3.6, 0.0, 0.62], [4.8, 0.62, 0.25], [5.4, 0.92, 0.0], [6.2, 0.82, 0.0], [7.0, 0.62, 0.15], [8.6, 0.0, 0.70], [10.5, 0.0, 0.95], [15.2, 0.0, 1.0],
 	[16.0, 0.62, 0.45], [16.7, 1.0, 0.0], [18.9, 1.0, 0.0], [19.7, 0.72, 0.15], [20.6, 0.0, 0.66], [24.0, 0.0, 0.74]]
@@ -81,12 +106,18 @@ var rain := 0.0 ## 0 to 1
 var wet := 0.0 ## 0 is dry timber and 1 is soaked through
 var gale := 0.0 ## 0 to 1, how much it blows more than usual
 var squall_near := 0.0 ## 0 when there is no squall about, 1 when it is right over you
+var storm := 0.0 ## how hard a storm is right here, 0 to 1
+var storm_in := INF ## seconds until one breaks. 0 while it lasts, and INF when there is none
+var eerie := 0.0 ## 0 to 1, how strange the light is in the last minute before one
 var held := false ## the clock and the weather stand still, for tests and pictures
 
 var _gone := Vector2.ZERO # how far the gusts have travelled
 var _clock := 0.0
 var _first := true # the first evening
 var _rows: Array[Dictionary] = []
+var _storm_day := {}
+var _storm_night := {}
+var _strange := {}
 var _sun: DirectionalLight3D
 var _above: Environment
 var _below: Environment
@@ -105,10 +136,22 @@ var _bow := 0.0
 var _bow_due := true
 var _until_bolt := 8.0
 var _since_bolt := 99.0
+var _bolt_stays := false # for a picture
 var _bolt_way := 0.0
 var _bolt_shape := 0.0
 var _deep := Vector3.ZERO # the colour of the haze under water, near the top
 var _over := 0.0 # how much of the light the squall's cloud takes
+var _wide := SQUALL_WIDE # how far the rain reaches from the middle of whatever is about
+var _storm_on := false # from the first sight of it until the sea is calm again
+var _storm_t := 0.0 # seconds since it broke. Before that it is less than 0
+var _storm_lasts := 240.0
+var _storm_way := Vector2.RIGHT
+var _storm_told := 0 # which of its three signals have been sent
+var _wall := 0.0 # how far its cloud has come up over the horizon, 0 to 1
+var _next_storm := INF # in hours since the first midnight. None come by themselves before somebody has raised a sail
+var _fair_wind := Vector2(5.0, 2.1) # what it would blow without the storm
+var _bolt_far := 1000.0
+var _washed := 0.0 # how clean the sky is after a storm
 
 
 func _init() -> void:
@@ -120,6 +163,10 @@ func _init() -> void:
 			var v: Variant = LOOK[h][part]
 			row[part] = _plain(Color(v as String)) if v is String else v
 		_rows.append(row)
+	for pair: Array in [[STORM_DAY, _storm_day], [STORM_NIGHT, _storm_night], [STRANGE, _strange]]:
+		for part: String in pair[0]:
+			var v: Variant = pair[0][part]
+			pair[1][part] = _plain(Color(v as String)) if v is String else v
 
 
 func _ready() -> void:
@@ -165,7 +212,7 @@ func gust_at(x: float, z: float) -> float:
 func rain_at(x: float, z: float) -> float:
 	if not _squall_on:
 		return 0.0
-	return _squall_hard * (1.0 - smoothstep(SQUALL_WIDE * 0.7, SQUALL_WIDE, _squall.distance_to(Vector2(x, z))))
+	return _squall_hard * (1.0 - smoothstep(_wide * 0.7, _wide, _squall.distance_to(Vector2(x, z))))
 
 
 ## The water round one pair of eyes. Everyone has their own, because it gets darker and bluer further down.
@@ -190,6 +237,66 @@ func squall_at() -> Vector2:
 	return _squall if _squall_on else Vector2.INF
 
 
+## Weather nobody goes out in by choice.
+func is_foul() -> bool:
+	return rain > 0.35 or squall_near > 0.4 or storm > 0.05 or storm_in < 75.0 or Sea.swell > 0.3 or Sea.roughness > ROUGH * 0.87
+
+
+## Brings a storm: it breaks over the crew in so many seconds, wherever they are by then, and lasts for so many.
+## If there is one already, that one hurries up or goes on for longer. "towards" is the way they have to go in it, so that it
+## doesn't blow in their faces all the way.
+func bring_storm(in_seconds := 120.0, lasts := 240.0, towards := Vector2.ZERO) -> void:
+	in_seconds = maxf(in_seconds, 0.0)
+	lasts = maxf(lasts, 40.0)
+	if _storm_on and _storm_t < _storm_lasts:
+		if _storm_t < 0.0:
+			_storm_t = maxf(_storm_t, -in_seconds)
+			_storm_lasts = maxf(_storm_lasts, lasts)
+		else:
+			_storm_lasts = maxf(_storm_lasts, _storm_t + lasts)
+		return
+	_storm_on = true
+	_storm_t = -in_seconds
+	_storm_lasts = lasts
+	_storm_told = 0
+	_wall = minf(squall_near, 0.6) if _squall_on else 0.0
+	_squall_on = true
+	_squall_leaves = false
+	_storm_way = _fair_wind.normalized() if _fair_wind.length() > 0.1 else Vector2.RIGHT
+	if towards.length() > 0.1:
+		_storm_way = towards
+	_storm_way = Vector2.from_angle(_near(_storm_way.angle(), -0.5, 0.9)) # near enough to the way its waves run
+	_squall_way = _storm_way
+	_bow_due = true
+	_until_bolt = 6.0
+	_run_storm(0.0)
+
+
+## The angle between these two that is closest to this one.
+static func _near(angle: float, from: float, to: float) -> float:
+	var middle := (from + to) / 2.0
+	return middle + clampf(angle_difference(middle, angle), from - middle, to - middle)
+
+
+## Which way the storm goes, x and z. It comes from the other side.
+func storm_way() -> Vector2:
+	return _storm_way
+
+
+## Lets it blow itself out within a minute, if there is one.
+func end_storm() -> void:
+	if _storm_on:
+		if _storm_t < 0.0:
+			_storm_t = 0.0
+		_storm_lasts = minf(_storm_lasts, _storm_t + 15.0)
+
+
+## Somebody has raised a sail for the first time. From now on storms come by themselves, now and then.
+func has_sailed() -> void:
+	if _next_storm == INF:
+		_next_storm = day * 24.0 + hour + randf_range(FIRST_STORM.x, FIRST_STORM.y)
+
+
 ## For sleeping. Time goes on to this hour, today or tomorrow.
 func skip_to(new_hour: float) -> void:
 	new_hour = fposmod(new_hour, 24.0)
@@ -197,6 +304,9 @@ func skip_to(new_hour: float) -> void:
 		day += 1
 	_first = false
 	hour = new_hour
+	if _storm_on: # it has blown over in the meantime
+		_storm_t = _storm_lasts + STORM_CLEARS
+		_run_storm(0.0)
 	_until_stamp = 0.0
 	_paint()
 	_tell()
@@ -222,19 +332,38 @@ func pose(what: String, how: String) -> void:
 			_squall_hard = 1.0
 			var to := _level(v[1]) * v[0]
 			_squall = _here() + Vector2(to.x, to.z)
-		"bolt": # a flash, this way
-			_bolt_way = deg_to_rad(float(how))
-			_bolt_shape = 0.37
-			_since_bolt = 0.02
+		"storm": # storm:-60  is a minute before it breaks, storm:60 a minute after that, and storm:240,240 the end of one that lasts 240 seconds
+			var v := how.split_floats(",")
+			_storm_on = false
+			_fair_wind = wind
+			bring_storm(0.0, v[1] if v.size() > 1 else 240.0)
+			_storm_told = 3
+			_wall = 1.0
+			_storm_t = v[0]
+			_run_storm(0.0, true)
+			wet = smoothstep(0.0, 20.0, _storm_t)
+			_since_bolt = 99.0
+		"bolt": # a flash, this way. bolt:40,300,0.08,0.6  is 300 m off, 0.08 s after it struck and of the shape 0.6
+			var v := how.split_floats(",")
+			_bolt_way = deg_to_rad(v[0])
+			_bolt_far = v[1] if v.size() > 1 else 300.0
+			_since_bolt = v[2] if v.size() > 2 else 0.02
+			_bolt_shape = v[3] if v.size() > 3 else 0.37
+			_bolt_stays = true
 		"bow":
 			_bow = float(how)
-	_storm(0.0)
+	_squalls(0.0)
 	_until_stamp = 0.0
 	_paint()
 
 
 func pack() -> Dictionary:
-	return {"hour": snappedf(hour, 0.01), "day": day, "first": _first, "wind": snappedf(_clock, 1.0), "squall": snappedf(_next_squall, 0.1)}
+	var d := {"hour": snappedf(hour, 0.01), "day": day, "first": _first, "wind": snappedf(_clock, 1.0), "squall": snappedf(_next_squall, 0.1)}
+	if _next_storm != INF:
+		d.next_storm = snappedf(_next_storm, 0.1)
+	if _storm_on:
+		d.storm = {"at": snappedf(_storm_t, 0.1), "lasts": snappedf(_storm_lasts, 0.1), "way": snappedf(_storm_way.angle(), 0.01), "told": _storm_told}
+	return d
 
 
 func unpack(d: Dictionary) -> void:
@@ -250,8 +379,36 @@ func unpack(d: Dictionary) -> void:
 	_bow = 0.0
 	_was_night = is_night()
 	_until_stamp = 0.0
+	_next_storm = _number(d, "next_storm", INF, now + 0.5, now + STORMS.y)
+	_take_up_storm(d.get("storm") if d.get("storm") is Dictionary else {})
 	_blow(0.0)
 	_paint()
+
+
+## Carries on in the middle of the storm there was when the game was saved, or in fair weather.
+func _take_up_storm(d: Dictionary) -> void:
+	_storm_on = false
+	_wide = SQUALL_WIDE
+	storm = 0.0
+	storm_in = INF
+	eerie = 0.0
+	gale = 0.0
+	_over = 0.0
+	_washed = 0.0
+	Sea.swell = 0.0
+	Sea.roughness = 1.0
+	if d.is_empty():
+		return
+	_storm_lasts = _number(d, "lasts", 240.0, 40.0, 1200.0)
+	_storm_t = _number(d, "at", 0.0, -900.0, _storm_lasts + STORM_CLEARS)
+	_storm_way = Vector2.from_angle(_number(d, "way", 0.4, -PI, PI))
+	_storm_told = roundi(_number(d, "told", 0.0, 0.0, 3.0))
+	_squall_way = _storm_way
+	_storm_on = true
+	_squall_on = true
+	_wall = 1.0
+	_run_storm(0.0, true)
+	wet = smoothstep(0.0, 20.0, _storm_t)
 
 
 func _number(d: Dictionary, part: String, usual: float, low: float, high: float) -> float:
@@ -262,11 +419,18 @@ func _number(d: Dictionary, part: String, usual: float, low: float, high: float)
 # ---------------------------------------------------------------- time goes by
 
 func _process(delta: float) -> void:
-	_since_bolt += delta
+	if not _bolt_stays:
+		_since_bolt += delta
+	if _storm_on and held: # one that was asked for goes on, even in a test where the clock stands still
+		_run_storm(delta)
+		wind = _stormy(_fair_wind)
+		_gone += wind * delta * 1.15
 	if not held:
 		_clock += delta
+		if _storm_on:
+			_run_storm(delta)
 		_blow(delta)
-		_storm(delta)
+		_squalls(delta)
 		var pace := 60.0
 		for p: Array in PACE:
 			if hour >= p[0]:
@@ -278,6 +442,8 @@ func _process(delta: float) -> void:
 		if hour >= DUSK or hour < START - 0.01:
 			_first = false
 		_tell()
+	if not _storm_on:
+		_washed = move_toward(_washed, 0.0, delta / 260.0)
 	_until_stamp -= delta
 	_paint()
 
@@ -296,7 +462,10 @@ func _blow(delta: float) -> void:
 	var way := 0.40 + 0.55 * sin(t * 0.0089) + 0.35 * sin(t * 0.0213 + 0.4) * cos(t * 0.0031)
 	var strength := 5.4 + 1.6 * sin(t * 0.0127 + 0.2) + 0.8 * sin(t * 0.031)
 	wind = Vector2.from_angle(way) * clampf(strength, 3.0, 8.0)
-	if gale > 0.0: # it blows out of the squall, and harder
+	_fair_wind = wind
+	if _storm_on:
+		wind = _stormy(wind)
+	elif gale > 0.0: # it blows out of the squall, and harder
 		wind = wind.lerp(_squall_way * (6.5 + 5.5 * gale), minf(gale * 1.4, 1.0))
 	_gone += wind * delta * 1.15
 
@@ -313,9 +482,16 @@ func _here() -> Vector2:
 
 
 ## Brings a squall up over the horizon, over the crew and away.
-func _storm(delta: float) -> void:
+func _squalls(delta: float) -> void:
+	if _storm_on:
+		return
 	var here := _here()
 	if not held:
+		if day * 24.0 + hour > _next_storm:
+			_next_storm = day * 24.0 + hour + (randf_range(STORMS.x, STORMS.y) if _is_fair_for_a_storm() else 1.5)
+			if _next_storm > day * 24.0 + hour + 2.0:
+				bring_storm(STORM_WARNS, randf_range(150.0, 230.0))
+				return
 		if not _squall_on and day * 24.0 + hour > _next_squall:
 			_squall_on = true
 			_squall_leaves = false
@@ -366,10 +542,117 @@ func _strike(here: Vector2) -> void:
 		WorldSounds.play_at(&"thunder", Vector3(there.x, 3.0, there.y) + way * 9.0, loud, randf_range(0.8, 1.05)))
 
 
+# ---------------------------------------------------------------- storms
+
+## Is anybody fit to meet one just now?
+func _is_fair_for_a_storm() -> bool:
+	if day < 3 or _squall_on:
+		return false
+	for n in get_tree().get_nodes_in_group(&"wants_no_storm"): # something that brings its own, or can't do with one
+		if n.has_method(&"wants_no_storm") and n.call(&"wants_no_storm"):
+			return false
+	for who: Player in get_tree().get_nodes_in_group(&"players"):
+		if not who.controls.asleep and who.needs.health > 45.0 and who.mode != Player.Mode.DOWN:
+			return true
+	return false
+
+
+## One step in the life of a storm. "at_once" jumps to how it is at this moment, for pictures and for carrying on a saved game.
+func _run_storm(delta: float, at_once := false) -> void:
+	_storm_t += delta
+	var t := _storm_t
+	var left := _storm_lasts - t # seconds until its rain begins to give out
+	var here := _here()
+	storm = smoothstep(0.0, 16.0, t) * smoothstep(-16.0, 14.0, left)
+	storm_in = maxf(-t, 0.0) if left > -16.0 else INF
+	if _storm_told < 1:
+		_storm_told = 1
+		storm_coming.emit()
+	if _storm_told < 2 and t >= 0.0:
+		_storm_told = 2
+		storm_here.emit()
+	if _storm_told < 3 and left <= -16.0:
+		_storm_told = 3
+		storm_over.emit()
+	if left < -STORM_CLEARS:
+		_storm_on = false
+		_squall_on = false
+		_squall_hard = 0.0
+		_wide = SQUALL_WIDE
+		_over = 0.0
+		eerie = 0.0
+		storm = 0.0
+		Sea.swell = 0.0
+		if not held:
+			_next_squall = maxf(_next_squall, day * 24.0 + hour + SQUALLS.x * 0.5)
+		return
+	_wide = STORM_WIDE
+	_wall = 1.0 if at_once else move_toward(_wall, 1.0, delta / STORM_SHOWS)
+	_squall_hard = smoothstep(0.0, 1.0, _wall)
+	# The edge of its rain comes on at a steady pace, passes over, and the other edge follows when its time is up.
+	var edge := STORM_WIDE * 0.985
+	var along := minf(-edge + (t * STORM_PACE if t < 0.0 else t * 12.0), STORM_WIDE * -0.35)
+	var pace := maxf(5.6, edge * 2.0 / (_storm_lasts + 14.0)) # a short one passes over faster, or its far edge would be here before it breaks
+	along = maxf(along, edge - pace * (left + 14.0) if left > -14.0 else edge - 11.0 * (left + 14.0))
+	_squall = here + _storm_way * along
+	_squall_leaves = left < 20.0
+	squall_near = maxf(smoothstep(-150.0, -20.0, t) * smoothstep(-STORM_CLEARS, -30.0, left) * _squall_hard, 0.02)
+	_over = smoothstep(-75.0, 9.0, t) * smoothstep(-50.0, 10.0, left)
+	eerie = smoothstep(-130.0, -45.0, t) * (1.0 - smoothstep(0.0, 20.0, t))
+	gale = maxf(smoothstep(-22.0, -10.0, t) * 0.45, smoothstep(-6.0, 12.0, t)) * smoothstep(-45.0, 15.0, left)
+	rain = rain_at(here.x, here.y)
+	wet = clampf(wet + (rain * 0.20 if rain > 0.02 else -0.010) * delta, 0.0, 1.0)
+	_washed = smoothstep(10.0, -40.0, left)
+	var swell := smoothstep(-85.0, 35.0, t) * smoothstep(-STORM_CLEARS, 15.0, left)
+	Sea.swell = swell if at_once else move_toward(Sea.swell, swell, delta * 0.03)
+	Sea.roughness = 1.0 if at_once else move_toward(Sea.roughness, 1.0, delta * 0.03)
+	var up := sun_way(hour).y
+	var bow := 1.0 if _squall_leaves and rain < 0.2 and left > -95.0 and up > 0.03 and up < 0.60 else 0.0
+	_bow = move_toward(_bow, bow, delta / 9.0)
+	_until_bolt -= delta
+	if _until_bolt <= 0.0 and t > -70.0 and left > -40.0:
+		_strike_storm()
+
+
+## What a storm makes of the wind: first it drops, then come a few cold gusts, and then all of it.
+func _stormy(fair: Vector2) -> Vector2:
+	var lull := smoothstep(-80.0, -45.0, _storm_t) * (1.0 - smoothstep(-16.0, 0.0, _storm_t))
+	return (fair * (1.0 - 0.65 * lull)).lerp(_storm_way * (8.0 + (STORM_WIND - 8.0) * gale), minf(gale * 1.4, 1.0))
+
+
+## Lightning anywhere round the crew: far off before it breaks, and close once it is over them.
+func _strike_storm() -> void:
+	_until_bolt = lerpf(randf_range(9.0, 16.0), randf_range(3.5, 11.0), storm)
+	var close := storm * randf()
+	_bolt_far = lerpf(randf_range(1100.0, 2600.0), randf_range(170.0, 700.0), close)
+	var front := atan2(-_storm_way.x, _storm_way.y) * (1.0 if _storm_t < _storm_lasts else -1.0)
+	_bolt_way = randf_range(-PI, PI) if storm > 0.5 else front + randf_range(-0.7, 0.7)
+	_bolt_shape = randf()
+	_since_bolt = 0.0
+	_thunder()
+
+
+## Sound takes three seconds for a kilometre.
+func _thunder() -> void:
+	var far := _bolt_far
+	var way := Vector3(sin(_bolt_way), 0.35, -cos(_bolt_way))
+	get_tree().create_timer(maxf(far / 340.0, 0.25), false).timeout.connect(func() -> void:
+		var there := _here()
+		var kind := &"thunder_near" if far < 650.0 else &"thunder_far"
+		if WorldSounds.versions(kind) == 0:
+			kind = &"thunder"
+		WorldSounds.play_at(kind, Vector3(there.x, 3.0, there.y) + way * 9.0, lerpf(0.0, -17.0, clampf((far - 200.0) / 2200.0, 0.0, 1.0)), randf_range(0.82, 1.05)))
+
+
 ## How bright the flash is just now. It flickers twice.
 func _flash() -> float:
 	var t := _since_bolt
 	return maxf(exp(-t * 11.0), 0.7 * exp(-absf(t - 0.17) * 16.0)) if t < 0.8 else 0.0
+
+
+## For a blink a bolt close by is the only light there is, and everything throws a black shadow away from it.
+func _is_hard_light() -> bool:
+	return storm > 0.4 and _since_bolt < HARD_LIGHT and _bolt_far < 750.0 and fmod(_bolt_shape * 0.999 * 7.0, 1.0) >= 0.34 # not one behind the cloud
 
 
 # ---------------------------------------------------------------- light
@@ -444,14 +727,30 @@ func _paint() -> void:
 	var above: Vector3 = now.above
 	var below: Vector3 = now.below
 	var flash := _flash()
-	if _over > 0.0: # a heavy cloud takes the sun and most of the colour
+	if _storm_on:
+		sun_light *= Vector3.ONE.lerp(Vector3(0.92, 0.84, 0.46), _paint_storm(now)) * (1.0 - 0.97 * smoothstep(0.0, 0.8, _over))
+		above = now.above
+		below = now.below
+	elif _over > 0.0: # a heavy cloud takes the sun and most of the colour
 		sun_light *= 1.0 - 0.94 * _over
 		above = above.lerp(Vector3(0.62, 0.70, 0.74) * above.dot(Vector3(0.3, 0.5, 0.2)), _over)
 		below = below.lerp(Vector3(0.66, 0.74, 0.78) * below.dot(Vector3(0.3, 0.5, 0.2)), _over)
 		now.haze = (now.haze as Vector3).lerp(above * 0.95, _over)
 		now.under = (now.under as Vector3) * (1.0 - 0.45 * _over)
+	if _washed > 0.0 and _over < 1.0: # the air is clean after it, and every colour deeper
+		var clean := _washed * (1.0 - _over) * daylight
+		now.top = (now.top as Vector3) * Vector3.ONE.lerp(Vector3(0.62, 0.80, 0.98), clean)
+		now.middle = (now.middle as Vector3) * Vector3.ONE.lerp(Vector3(0.70, 0.94, 1.08), clean)
+		now.haze = (now.haze as Vector3).lerp((now.middle as Vector3) * 0.92, 0.5 * clean)
+		sun_light *= 1.0 + 0.10 * clean
 	if flash > 0.0 and squall_near > 0.0:
-		above += Vector3(0.20, 0.25, 0.34) * flash * squall_near
+		if _is_hard_light():
+			above *= 0.35
+			below *= 0.15
+			way = Vector3(sin(_bolt_way) * 0.88, 0.46, -cos(_bolt_way) * 0.88)
+			sun_light = Vector3(1.55, 1.75, 2.05)
+		else:
+			above += Vector3(0.20, 0.25, 0.34) * flash * squall_near
 	var up := above + sun_light * 0.62 # what a level sea gets
 	if _screen and golden > 0.0:
 		var soft := above + _power(sun_light, 2.2) * 0.6976 * 0.62
@@ -474,7 +773,7 @@ func _paint() -> void:
 	_send(&"cloud_lit", now.lit)
 	_send(&"cloud_dark", now.dark)
 	_send(&"cloud_glow", _four(now.warm, lerpf(0.35, 1.0, smoothstep(-0.16, 0.0, sun_at.y))))
-	var grown := _grown()
+	var grown := _grown() * (1.0 - 0.75 * _washed) * (1.0 - 0.9 * _over * float(_storm_on))
 	_send(&"cloud_grow", Vector4(grown.x, grown.y, 0.0, first))
 	var gone := fposmod(hour - START + 12.0, 24.0) - 12.0
 	_send(&"cloud_turn", Vector4(SKY_TURN + DRIFT * gone, 0.34 + DRIFT * gone, 0.1 + DRIFT * 3.0 * gone, hour * TAU / 24.0))
@@ -492,10 +791,16 @@ func _paint() -> void:
 
 ## The squall as the sky sees it: which way, how high it stands and how much of the horizon it takes up.
 func _send_storm(flash: float) -> void:
+	_send(&"foul", Vector4(storm, Sea.swell, STORM_AIR * storm, eerie))
+	if not _storm_on:
+		_send(&"wall", Vector4(0.0, 0.0, 0.0, _washed))
 	if not _squall_on:
 		_send(&"storm_at", Vector4.ZERO)
 		_send(&"squall", Vector4.ZERO)
 		_send(&"bolt", Vector4(0.0, 0.0, 0.0, _bow))
+		return
+	if _storm_on:
+		_send_big_storm(flash)
 		return
 	var to := _squall - _here()
 	var far := maxf(to.length(), 0.1)
@@ -505,6 +810,35 @@ func _send_storm(flash: float) -> void:
 	_send(&"storm_at", Vector4(to.x / far, to.y / far, high, lerpf(narrow, 0.10, on_top)))
 	_send(&"squall", Vector4(_squall.x, _squall.y, SQUALL_WIDE, _squall_hard))
 	_send(&"bolt", Vector4(_bolt_way, flash, _bolt_shape, _bow))
+
+
+## Turns the colours of this hour into those of a storm, as far as it has come. Gives back how strange the light is.
+func _paint_storm(now: Dictionary) -> float:
+	var strange := eerie * smoothstep(0.1, 0.7, daylight) * (1.0 - _over)
+	var heavy := smoothstep(0.0, 1.0, _over)
+	for part: String in _storm_day:
+		now[part] = lerp(now[part], _strange[part], strange)
+		now[part] = lerp(now[part], lerp(_storm_night[part], _storm_day[part], daylight), heavy)
+	now.spread = lerpf(now.spread, 0.9, maxf(strange, heavy))
+	return strange
+
+
+## The cloud of a storm: which way its near edge lies, and how far off that and the far one are. Below 0 is behind you.
+func _send_big_storm(flash: float) -> void:
+	var left := _storm_lasts - _storm_t
+	var near := (-_storm_t - 6.0) * (STORM_PACE if _storm_t < -6.0 else 13.0) / CLOUD_FOOT
+	var far := (left + 20.0) * 13.0 / CLOUD_FOOT
+	var way := -_storm_way
+	if far < 0.0: # it has gone over, and stands on the other side now
+		way = _storm_way
+		var last := far
+		far = -near
+		near = -last
+	_send(&"storm_at", Vector4(way.x, way.y, 0.0, 0.0))
+	var there := smoothstep(0.0, 1.0, _wall) * (smoothstep(-STORM_CLEARS, -70.0, left) if left < 0.0 else 1.0)
+	_send(&"wall", Vector4(there, near, clampf(far, 0.0, 60.0), _washed))
+	_send(&"squall", Vector4(_squall.x, _squall.y, STORM_WIDE, _squall_hard))
+	_send(&"bolt", Vector4(_bolt_way, flash, _bolt_shape * 0.999 + floorf(clampf(1.15 - _bolt_far / 1400.0, 0.0, 1.0) * 8.0), _bow))
 
 
 func _light_the_world(now: Dictionary, way: Vector3, sun_light: Vector3, golden: float) -> void:
@@ -517,7 +851,7 @@ func _light_the_world(now: Dictionary, way: Vector3, sun_light: Vector3, golden:
 		_above.fog_light_color = _shown(haze)
 	else:
 		_above.fog_light_color = _shown(haze).lerp(Color(0.68, 0.76, 0.74), golden)
-	_above.fog_density = 0.0009 + 0.0060 * rain # the sea works its own out, see ocean.gdshader
+	_above.fog_density = 0.0009 * (1.0 - 0.6 * _washed * (1.0 - rain)) + 0.0060 * rain * (1.0 - 0.75 * storm) + STORM_AIR * storm # the sea works its own out, see ocean.gdshader
 	_above.ambient_light_color = _shown((now.above as Vector3) * 1.6)
 	_deep = (now.under as Vector3) * Vector3(0.026, 0.092, 0.130)
 	_below.background_color = _shown(_deep)

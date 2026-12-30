@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beast_bait.gd" id="1_delxi"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="2_rsthp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/float_cork.obj" id="3_nyio7"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="4_wvuk1"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="5_aimxk"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="6_dqpem"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bright_plate.obj" id="7_4nmx2"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="8_hfvlo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iqm81"]
+size = Vector3(0.34, 0.24, 0.34)
+
+[sub_resource type="MultiMesh" id="MultiMesh_pou5x"]
+mesh = ExtResource("5_aimxk")
+
+[sub_resource type="QuadMesh" id="QuadMesh_t32es"]
+size = Vector2(2, 2)
+
+[node name="BaitPlate" type="RigidBody3D" unique_id=189133435]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_delxi")
+what = &"plate"
+hangs = 1.0
+kind = &"bait_plate"
+title = "bright plate"
+size = Vector3(0.34, 0.24, 0.34)
+density = 0.35
+slows = 0.1
+swims = true
+precious = true
+hookable = true
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=2132355444]
+shape = SubResource("BoxShape3D_iqm81")
+
+[node name="Float" type="MeshInstance3D" parent="." unique_id=1803464241]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+material_override = ExtResource("2_rsthp")
+mesh = ExtResource("3_nyio7")
+
+[node name="Line" type="MultiMeshInstance3D" parent="." unique_id=522936555]
+material_override = ExtResource("4_wvuk1")
+multimesh = SubResource("MultiMesh_pou5x")
+script = ExtResource("6_dqpem")
+
+[node name="Hang" type="Node3D" parent="." unique_id=475639512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+
+[node name="Plate" type="MeshInstance3D" parent="Hang" unique_id=888982145]
+material_override = ExtResource("2_rsthp")
+mesh = ExtResource("7_4nmx2")
+
+[node name="Glint" type="MeshInstance3D" parent="Hang" unique_id=1180215618]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 0, 0, 0)
+material_override = ExtResource("8_hfvlo")
+cast_shadow = 0
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+mesh = SubResource("QuadMesh_t32es")

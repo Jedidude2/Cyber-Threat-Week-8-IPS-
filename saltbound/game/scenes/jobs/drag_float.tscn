@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/drag_float.gd" id="1_rqmhy"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="2_ogyfm"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="3_ivfnw"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="4_wa5ti"]
+[ext_resource type="Material" path="res://materials/buoy.tres" id="5_qhv1c"]
+[ext_resource type="ArrayMesh" path="res://assets/models/buoy.obj" id="6_o50eo"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_nl41e"]
+mesh = ExtResource("3_ivfnw")
+
+[node name="DragFloat" type="Node3D" unique_id=1834897325]
+script = ExtResource("1_rqmhy")
+
+[node name="Line" type="MultiMeshInstance3D" parent="." unique_id=631102905]
+material_override = ExtResource("2_ogyfm")
+multimesh = SubResource("MultiMesh_nl41e")
+script = ExtResource("4_wa5ti")
+
+[node name="Float" type="Node3D" parent="." unique_id=945199193]
+
+[node name="Ball" type="MeshInstance3D" parent="Float" unique_id=1342008162]
+transform = Transform3D(0.42, 0, 0, 0, 0.42, 0, 0, 0, 0.42, 0, -0.14, 0)
+material_override = ExtResource("5_qhv1c")
+mesh = ExtResource("6_o50eo")

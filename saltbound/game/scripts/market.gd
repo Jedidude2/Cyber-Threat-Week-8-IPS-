@@ -21,7 +21,12 @@ const SPECIALS: Dictionary[StringName, Dictionary] = {
 	&"cold_drink": {"name": "Ice cold drink", "price": 4, "says": "Straight out of the ice, down in one go. Gives you 35 water", "picture": &"water"},
 	&"idea": {"name": "An idea", "price": 12, "says": "Something true about the sea that you didn't know yet", "picture": &"seaweed"},
 	&"head_torch_plan": {"name": "Head torch blueprint", "price": 85, "says": "How to make a light for your head out of wires, glass and plastic", "picture": &"wires"},
-	&"spear_gun": {"name": "Spear gun", "price": 240, "says": "Shoots a spear on a line under water", "picture": &"spear"},
+	&"spear_gun": {"name": "Spear gun", "price": 240, "says": "Shoots a spear on a line under water", "picture": &"spear", "tool": true},
+	&"axe": {"name": "Axe", "price": 42, "says": "Fells trees. Tug put the edge on it himself", "picture": &"axe", "tool": true},
+	&"spade": {"name": "Spade", "price": 34, "says": "Digs up what somebody buried", "picture": &"spade", "tool": true},
+	&"rod": {"name": "Fishing rod", "price": 38, "says": "Cast, wait for the bite, then fight it in", "picture": &"rod", "tool": true},
+	&"whisper": {"name": "A whisper", "price": 40, "says": "Where something old is lying that nobody has brought up yet", "picture": &"map"},
+	&"odd_box": {"name": "Box, unopened", "price": 45, "says": "Nobody knows what is in it. Cutter has asked it nicely", "picture": &"locker"},
 }
 
 ## What each of them has aboard: how few and how many, and how likely it is that they have any at all.
@@ -32,6 +37,13 @@ const BRINGS: Dictionary[StringName, Dictionary] = {
 		&"work_gloves": [1, 2, 0.6], &"backpack": [1, 1, 0.8], &"boots": [1, 1, 0.75], &"wetsuit": [1, 1, 0.5], &"life_jacket": [1, 1, 0.6], &"head_torch_plan": [1, 1, 1.0], &"idea": [2, 3, 1.0]},
 	&"boof": {&"metal": [4, 12, 1.0], &"glass": [4, 10, 1.0], &"wires": [4, 10, 1.0], &"rubber": [4, 12, 1.0], &"scrap": [8, 20, 0.8], &"plastic": [8, 20, 0.8],
 		&"welding_helmet": [1, 1, 0.5], &"mesh_gloves": [1, 1, 0.5], &"lift_bag": [1, 2, 0.6], &"head_torch": [1, 1, 0.4], &"spear_gun": [1, 1, 0.7], &"shark_suit": [1, 1, 0.55]},
+	# and the stalls in Container Town, see stall.gd
+	&"nan": {&"cold_drink": [6, 10, 1.0], &"stew": [2, 4, 1.0], &"grilled_fish": [3, 6, 1.0], &"grilled_crab": [1, 3, 0.7], &"smoked_fish": [2, 5, 0.8], &"coconut": [3, 6, 1.0], &"bait": [4, 8, 1.0],
+		&"dried_seaweed": [2, 6, 0.6], &"bandage": [2, 4, 0.9], &"twine": [6, 14, 0.7]},
+	&"tug": {&"metal": [6, 14, 1.0], &"scrap": [10, 24, 1.0], &"wires": [4, 10, 1.0], &"glass": [3, 8, 0.9], &"rubber": [4, 12, 0.9], &"timber": [10, 24, 1.0], &"rope": [8, 20, 1.0],
+		&"axe": [1, 1, 1.0], &"spade": [1, 1, 1.0], &"rod": [1, 1, 0.8], &"work_gloves": [1, 2, 0.8], &"welding_helmet": [1, 1, 0.5], &"lift_bag": [1, 2, 0.7]},
+	&"cutter": {&"whisper": [1, 2, 1.0], &"odd_box": [1, 2, 1.0], &"spear_gun": [1, 1, 0.45], &"wetsuit": [1, 1, 0.5], &"flippers": [1, 1, 0.5], &"dive_mask": [1, 1, 0.5], &"mesh_gloves": [1, 1, 0.5],
+		&"shark_suit": [1, 1, 0.3], &"head_torch": [1, 1, 0.5], &"medal": [1, 1, 0.35], &"gold_ring": [1, 1, 0.25], &"backpack": [1, 1, 0.4]},
 }
 
 ## What they buy, and how keen they are. 1 is the usual third of the price.
@@ -41,8 +53,22 @@ const WANTS: Dictionary[StringName, Dictionary] = {
 		&"old_coin": 1.0, &"shark_tooth": 1.1, &"medal": 1.0, &"gold_ring": 1.0},
 	&"boof": {&"scrap": 1.4, &"metal": 1.3, &"wires": 1.3, &"rubber": 1.2, &"plastic": 1.0, &"glass": 1.2, &"stone": 0.6, &"timber": 0.8, &"tyre_vest": 1.0, &"tyre_guards": 1.0, &"welding_helmet": 1.1,
 		&"old_coin": 1.0, &"medal": 1.2, &"gold_ring": 1.1, &"lift_bag": 1.0},
+	&"nan": {&"raw_fish": 2.0, &"grilled_fish": 1.7, &"smoked_fish": 1.7, &"dried_fish": 1.6, &"crab_meat": 2.0, &"grilled_crab": 1.6, &"seaweed": 1.4, &"dried_seaweed": 1.4, &"coconut": 1.7, &"stew": 1.6, &"charcoal": 1.2},
+	&"tug": {&"scrap": 2.0, &"metal": 1.7, &"wires": 1.7, &"rubber": 1.5, &"glass": 1.5, &"plastic": 1.2, &"timber": 1.2, &"rope": 1.2, &"stone": 1.0, &"charcoal": 1.4, &"welding_helmet": 1.3, &"tyre_guards": 1.2},
+	&"cutter": {&"old_coin": 1.6, &"shark_tooth": 1.5, &"medal": 1.6, &"gold_ring": 1.6, &"head_torch": 1.2, &"dive_mask": 1.2, &"backpack": 1.1},
 }
-const TREASURE: Dictionary[StringName, float] = {&"jasper": 1.0, &"boof": 1.15} ## who buys treasure, and how well they pay
+const FISH: Dictionary[StringName, float] = {&"nola": 1.0, &"nan": 1.3} ## who buys whole fish, and how well they pay
+const TREASURE: Dictionary[StringName, float] = {&"jasper": 1.0, &"boof": 1.15, &"cutter": 1.35} ## who buys treasure, and how well they pay
+const BUYERS: Dictionary[StringName, String] = {&"nola": "Nola, on the trawler", &"jasper": "Jasper, with the patched sail", &"boof": "Boof, on the barge",
+	&"nan": "Nan at the market", &"tug": "Tug under the cranes", &"cutter": "Cutter in the Hold, after dark"} ## as people here call them
+
+## What may be in an unopened box, how likely it is, and what there is to say about it.
+const IN_THE_BOX: Array[Array] = [
+	[20, {&"old_coin": 2}, "Two old coins, wrapped in a bus ticket"], [16, {&"wires": 7}, "Wires. Seven of them, and a note that says sorry"],
+	[14, {&"cloth": 5, &"twine": 3}, "Curtains. Very nearly the right length for something"], [12, {&"shark_tooth": 3}, "Three shark teeth, labelled Tuesday"],
+	[12, {&"smoked_fish": 3}, "Somebody's lunch. Smoked, luckily"], [10, {&"medal": 1}, "A medal, for something with horses"],
+	[10, {&"glass": 6}, "Six panes of glass. Cutter looks as surprised as you are"], [6, {&"gold_ring": 1}, "A gold ring. Inside it says: for the other one"],
+]
 const THIRD := 0.34
 
 ## What they may ask for next time: kind, how many, and what for.
@@ -75,13 +101,13 @@ static func gives(who: StringName, kind: StringName, trust := 0.0) -> int:
 	return maxi(roundi(PRICES.get(kind, 0) * THIRD * keen * (1.0 + 0.15 * trust)), 1) if keen > 0.0 and PRICES.has(kind) else 0
 
 
-## What Nola gives for a fish. Nobody else buys them whole. Heavy ones are worth more, and live ones a good deal more.
+## What Nola or Nan gives for a fish. Nobody else buys them whole. Heavy ones are worth more, and live ones a good deal more.
 static func gives_fish(who: StringName, kind: StringName, kilos: float, alive: bool, trust := 0.0) -> int:
-	if who != &"nola" or not Species.ALL.has(kind):
+	if not FISH.has(who) or not Species.ALL.has(kind):
 		return 0
 	var one := Species.ALL[kind]
 	var big := clampf(pow(maxf(kilos, 0.001) / (one.kilos as Vector3).y, 0.75), 0.35, 4.0)
-	return maxi(roundi(float(one.pays) * big * (1.5 if alive else 1.0) * (1.0 + 0.15 * trust)), 1)
+	return maxi(roundi(float(one.pays) * big * FISH[who] * (1.5 if alive else 1.0) * (1.0 + 0.15 * trust)), 1)
 
 
 static func gives_treasure(who: StringName, what: StringName, trust := 0.0) -> int:
@@ -96,6 +122,19 @@ static func name_of(kind: StringName) -> String:
 	if Treasures.ALL.has(kind):
 		return Treasures.ALL[kind].name
 	return Catalogue.GOODS.get(kind, String(kind).capitalize())
+
+
+## Opens an unopened box: {"goods", "words"}
+static func what_is_in_the_box() -> Dictionary:
+	var all := 0
+	for row in IN_THE_BOX:
+		all += int(row[0])
+	var luck := randi() % all
+	for row in IN_THE_BOX:
+		luck -= int(row[0])
+		if luck < 0:
+			return {"goods": row[1], "words": row[2]}
+	return {"goods": {}, "words": "Nothing. A very well kept nothing"}
 
 
 ## A fresh load for this visit: kind: {"n", "price"}. A few things are hard to get this trip and cost more.

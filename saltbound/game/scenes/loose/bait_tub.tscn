@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beast_bait.gd" id="1_tvpvh"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="2_ldprr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tub.obj" id="3_2ish6"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="4_nxql5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tub_rope.obj" id="5_7ng3w"]
+[ext_resource type="Material" path="res://materials/fish_trevally.tres" id="6_8vrpp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish_trevally.obj" id="7_l7b7a"]
+[ext_resource type="Material" path="res://materials/slick.tres" id="8_8liuk"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/slick.res" id="9_r54nq"]
+[ext_resource type="Script" path="res://scripts/slick.gd" id="10_utphu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b6213"]
+size = Vector3(0.44, 0.34, 0.44)
+
+[node name="BaitTub" type="RigidBody3D" unique_id=1250779962]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_tvpvh")
+kind = &"bait_tub"
+title = "tub of old fish"
+size = Vector3(0.44, 0.34, 0.44)
+density = 0.5
+slows = 0.1
+swims = true
+precious = true
+hookable = true
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=4870723]
+shape = SubResource("BoxShape3D_b6213")
+
+[node name="Tub" type="MeshInstance3D" parent="." unique_id=670187178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+material_override = ExtResource("2_ldprr")
+mesh = ExtResource("3_2ish6")
+
+[node name="Rope" type="MeshInstance3D" parent="." unique_id=1642699055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+material_override = ExtResource("4_nxql5")
+mesh = ExtResource("5_7ng3w")
+
+[node name="Fish0" type="MeshInstance3D" parent="." unique_id=522440857]
+transform = Transform3D(0.5168309, 0.16609222, 0.088312805, 0, 0.25820938, -0.48562118, -0.18811107, 0.45633462, 0.24263746, 0.03, 0.1, -0.03)
+material_override = ExtResource("6_8vrpp")
+mesh = ExtResource("7_l7b7a")
+
+[node name="Fish1" type="MeshInstance3D" parent="." unique_id=1266684631]
+transform = Transform3D(-0.47631398, 0.26434702, 0.07580029, 0, 0.15160057, -0.5286939, -0.27500004, -0.45786238, -0.13128994, -0.05, 0.1, 0.02)
+material_override = ExtResource("6_8vrpp")
+mesh = ExtResource("7_l7b7a")
+
+[node name="Fish2" type="MeshInstance3D" parent="." unique_id=249693022]
+transform = Transform3D(-0.095506474, -0.41492358, -0.34816223, 0, 0.3535332, -0.42132446, 0.5416443, -0.073162206, -0.061390385, 0.02, 0.1, 0.07)
+material_override = ExtResource("6_8vrpp")
+mesh = ExtResource("7_l7b7a")
+
+[node name="Slick" type="MeshInstance3D" parent="." unique_id=236275120]
+material_override = ExtResource("8_8liuk")
+cast_shadow = 0
+custom_aabb = AABB(-0.6, -2, -0.6, 1.2, 4, 1.2)
+mesh = ExtResource("9_r54nq")
+script = ExtResource("10_utphu")
+wide = 5.0
+colour = Color(0.42, 0.2, 0.15, 0.5)

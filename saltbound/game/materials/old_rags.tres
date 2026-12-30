@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/shark.gdshader" id="1_5200j"]
+[ext_resource type="Texture2D" path="res://assets/textures/old_rags.webp" id="2_h8rma"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_5200j")
+shader_parameter/picture = ExtResource("2_h8rma")
+shader_parameter/metres = 5.32
+shader_parameter/nose = -2.3408
+shader_parameter/sway = Vector4(0.01, -0.075, 0.175, 0.9)
+shader_parameter/flutter = 0.25
+shader_parameter/shoulder = Vector3(0.36136, -0.19232, -1.17891)
+shader_parameter/hinge = Vector3(0, -0.12739, -1.862)
+shader_parameter/opens = Vector2(0.80285144, 0.2617994)
+shader_parameter/tooth = 0.04894
+shader_parameter/shine = 0.22
+shader_parameter/swim = 0.0
+shader_parameter/effort = 1.0
+shader_parameter/gape = 0.0
+shader_parameter/sting = 0.0
+shader_parameter/bend = 0.0
+shader_parameter/sweep = 0.0
+shader_parameter/hunch = 0.0
+shader_parameter/limp = 0.0

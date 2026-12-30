@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/clue.gd" id="1_l8atl"]
+[ext_resource type="Script" path="res://scripts/floater.gd" id="2_v562o"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="3_lox2s"]
+[ext_resource type="ArrayMesh" path="res://assets/models/map_roll.obj" id="4_t784r"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="5_nel3j"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cork.obj" id="6_urbbr"]
+[ext_resource type="Material" path="res://materials/map_glass.tres" id="7_obrbe"]
+[ext_resource type="ArrayMesh" path="res://assets/models/map_bottle.obj" id="8_ap4w6"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="9_m3tfl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ywhe4"]
+size = Vector3(1.1, 0.9, 1.1)
+
+[node name="Clue" type="Node3D" unique_id=1047166646]
+script = ExtResource("1_l8atl")
+kind = &"bottle"
+
+[node name="Floats" type="Node3D" parent="." unique_id=58096543]
+script = ExtResource("2_v562o")
+sits_at = 0.04
+
+[node name="Look" type="Node3D" parent="Floats" unique_id=1980081514]
+transform = Transform3D(0.8767423, -1.7975881, 0, 1.7975881, 0.8767423, 0, 0, 0, 2, 0.1, 0, 0)
+
+[node name="Roll" type="MeshInstance3D" parent="Floats/Look" unique_id=1363587928]
+material_override = ExtResource("3_lox2s")
+mesh = ExtResource("4_t784r")
+
+[node name="Cork" type="MeshInstance3D" parent="Floats/Look" unique_id=467556695]
+material_override = ExtResource("5_nel3j")
+mesh = ExtResource("6_urbbr")
+
+[node name="Glass" type="MeshInstance3D" parent="Floats/Look" unique_id=468183257]
+material_override = ExtResource("7_obrbe")
+mesh = ExtResource("8_ap4w6")
+
+[node name="Use" type="Area3D" parent="Floats" unique_id=862927705 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("9_m3tfl")
+of = NodePath("../..")
+
+[node name="Shape" type="CollisionShape3D" parent="Floats/Use" unique_id=2060106176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("BoxShape3D_ywhe4")

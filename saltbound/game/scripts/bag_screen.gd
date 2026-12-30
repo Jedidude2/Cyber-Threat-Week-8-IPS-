@@ -13,7 +13,9 @@ signal closed
 
 const TALL := Vector2(880, 1080) ## the two shapes it is laid out for. On a smaller screen it shrinks
 const LOW := Vector2(1920, 540)
+const BROAD := Vector2(1760, 1080) ## and this one for a page that is broad, where there is room for it
 const TALL_SHEET := Rect2(24, 16, 832, 872)
+const BROAD_SHEET := Rect2(100, 56, 1560, 860)
 const LOW_SHEET := Rect2(400, 10, 1500, 520)
 const HEM := Vector2(52, 50) ## how far in from the edge of the canvas the pages begin
 const TABS := 60.0 ## how high the row of tabs is
@@ -356,18 +358,24 @@ func _corner() -> Vector2:
 
 
 func _fit() -> void:
-	if not make.is_node_ready():
+	if not make.is_node_ready() or size.x < 1.0 or size.y < 1.0:
 		return
 	low = size.x > size.y * 2.3
-	var room := LOW if low else TALL
+	var broad := guest != null and guest.broad and not low and size.x > size.y * 1.3
+	var room := LOW if low else (BROAD if broad else TALL)
 	_shrink = minf(1.0, minf(size.x / room.x, size.y / room.y))
-	var box := LOW_SHEET if low else TALL_SHEET
+	var box := LOW_SHEET if low else (BROAD_SHEET if broad else TALL_SHEET)
+	var own := guest.sheet_for(size / _shrink, low) if guest else Rect2()
+	if own.has_area():
+		box = own
 	sheet.scale = Vector2(_shrink, _shrink)
 	sheet.size = box.size
 	_home = box.position * _shrink
-	if low:
+	if own.has_area():
+		pass # it knows where it wants to be
+	elif low:
 		_home.x = maxf(size.x - (LOW.x - LOW_SHEET.position.x) * _shrink, 0.0)
-	elif size.x < 1300.0: # half a screen: in the middle of it
+	elif size.x < 1300.0 or broad: # half a screen: in the middle of it
 		_home.x = (size.x - box.size.x * _shrink) * 0.5
 	var inner := box.size - HEM * 2.0
 	tabs.position = HEM - Vector2(0, 6)

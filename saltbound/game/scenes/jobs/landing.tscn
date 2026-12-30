@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/landing.gd" id="1_eut7o"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_2l8d6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/deck_a.obj" id="3_gcvj7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/deck_b.obj" id="4_0q8kt"]
+[ext_resource type="ArrayMesh" path="res://assets/models/post_a.obj" id="5_k5m4e"]
+[ext_resource type="Material" path="res://materials/flag.tres" id="6_33x4u"]
+[ext_resource type="ArrayMesh" path="res://assets/models/flag.obj" id="7_2dyri"]
+[ext_resource type="Material" path="res://materials/lantern.tres" id="8_5eyab"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lantern.obj" id="9_qolra"]
+[ext_resource type="Material" path="res://materials/job_glass_dark.tres" id="10_7utuw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lantern_glass.obj" id="11_dp24v"]
+[ext_resource type="Material" path="res://materials/job_glass_lit.tres" id="12_3h8lm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uad42"]
+size = Vector3(0.2, 13, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1hn3a"]
+size = Vector3(0.2, 13, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_km4fc"]
+size = Vector3(0.2, 13, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4vv51"]
+size = Vector3(0.2, 13, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_repvu"]
+size = Vector3(3.1, 0.2, 3.1)
+
+[node name="Landing" type="StaticBody3D" unique_id=1553217304]
+collision_mask = 0
+script = ExtResource("1_eut7o")
+
+[node name="DeckLF" type="MeshInstance3D" parent="." unique_id=1791086398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.62, -0.75)
+material_override = ExtResource("2_2l8d6")
+mesh = ExtResource("3_gcvj7")
+
+[node name="DeckLB" type="MeshInstance3D" parent="." unique_id=1333514636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.62, 0.75)
+material_override = ExtResource("2_2l8d6")
+mesh = ExtResource("4_0q8kt")
+
+[node name="DeckRF" type="MeshInstance3D" parent="." unique_id=1442295529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.62, -0.75)
+material_override = ExtResource("2_2l8d6")
+mesh = ExtResource("4_0q8kt")
+
+[node name="DeckRB" type="MeshInstance3D" parent="." unique_id=1712539032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.62, 0.75)
+material_override = ExtResource("2_2l8d6")
+mesh = ExtResource("3_gcvj7")
+
+[node name="PostLF" type="MeshInstance3D" parent="." unique_id=1413822717]
+transform = Transform3D(1, 0, 0, 0, 3.2, 0, 0, 0, 1, -1.42, 1.02, -1.42)
+material_override = ExtResource("2_2l8d6")
+mesh = ExtResource("5_k5m4e")
+
+[node name="PostLFShape" type="CollisionShape3D" parent="." unique_id=1180801803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, -5.48, -1.42)
+shape = SubResource("BoxShape3D_uad42")
+
+[node name="PostLB" type="MeshInstance3D" parent="." unique_id=57036293]
+transform = Transform3D(1, 0, 0, 0, 3.2, 0, 0, 0, 1, -1.42, 2.12, 1.42)
+material_override = ExtResource("2_2l8d6")
+mesh = ExtResource("5_k5m4e")
+
+[node name="PostLBShape" type="CollisionShape3D" parent="." unique_id=1983696694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, -4.38, 1.42)
+shape = SubResource("BoxShape3D_1hn3a")
+
+[node name="PostRF" type="MeshInstance3D" parent="." unique_id=1166828950]
+transform = Transform3D(1, 0, 0, 0, 3.2, 0, 0, 0, 1, 1.42, 1.02, -1.42)
+material_override = ExtResource("2_2l8d6")
+mesh = ExtResource("5_k5m4e")
+
+[node name="PostRFShape" type="CollisionShape3D" parent="." unique_id=1894766466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, -5.48, -1.42)
+shape = SubResource("BoxShape3D_km4fc")
+
+[node name="PostRB" type="MeshInstance3D" parent="." unique_id=554311966]
+transform = Transform3D(1, 0, 0, 0, 3.2, 0, 0, 0, 1, 1.42, 2.12, 1.42)
+material_override = ExtResource("2_2l8d6")
+mesh = ExtResource("5_k5m4e")
+
+[node name="PostRBShape" type="CollisionShape3D" parent="." unique_id=911952465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, -4.38, 1.42)
+shape = SubResource("BoxShape3D_4vv51")
+
+[node name="Flag" type="MeshInstance3D" parent="." unique_id=1982342844]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -1.42, 2.08, 1.42)
+material_override = ExtResource("6_33x4u")
+mesh = ExtResource("7_2dyri")
+
+[node name="Lantern" type="MeshInstance3D" parent="." unique_id=336571531]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 1.42, 1.98, 1.42)
+material_override = ExtResource("8_5eyab")
+mesh = ExtResource("9_qolra")
+
+[node name="Dark" type="MeshInstance3D" parent="Lantern" unique_id=663959637]
+material_override = ExtResource("10_7utuw")
+cast_shadow = 0
+mesh = ExtResource("11_dp24v")
+
+[node name="Lit" type="MeshInstance3D" parent="Lantern" unique_id=1209364305]
+visible = false
+material_override = ExtResource("12_3h8lm")
+cast_shadow = 0
+mesh = ExtResource("11_dp24v")
+
+[node name="Lamp" type="OmniLight3D" parent="." unique_id=1992867867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 2.22, 1.2)
+visible = false
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 1.6
+omni_range = 7.0
+
+[node name="DeckShape" type="CollisionShape3D" parent="." unique_id=1285559662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+shape = SubResource("BoxShape3D_repvu")

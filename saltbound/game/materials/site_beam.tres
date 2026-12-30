@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/site_beam.gdshader" id="1_n0fvy"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_n0fvy")
+shader_parameter/power = 1.0
+shader_parameter/lamp_colour = Color(1, 0.88, 0.62, 1)

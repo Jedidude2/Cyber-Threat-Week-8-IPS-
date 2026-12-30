@@ -11,6 +11,12 @@ extends SceneTree
 ##   hose:40  gives the player the mouthpiece of the pump, with that many seconds of air in the tank
 ##   thing:pump,0,0,0  puts a thing on the raft: its piece and how it is turned       lift:salvage_crate,0.8  ties lift bags to one and fills them this far
 ##   home:-30,-54,20  puts up a furnished home on the home island there, turned that far. in:1.5,1.6,3:yaw,pitch  then is like me: but measured from it
+##   storm:-60  is a minute before a storm breaks and storm:60 a minute after it      bolt:40,300,0.03,0.6  lightning: which way, metres off, seconds ago, shape
+##   do:supply_run,start  asks the first one in that group to do something. What follows the second comma goes with it
+##   of:town_place:3,1,2:yaw,pitch  is like at: but measured from the first one in that group      radio:some_words  are heard on the radio      page:name  is the page for the ship's name
+##   wave:1.0  lets time pass until a wave stands that high above the eyes in front of them
+##   raft:120,-260,40  puts the raft there with its bow turned that way, and everybody on it. deck:0,2:yaw,pitch  then is like me: but on its deck
+##   town:grown  everything the jobs can add to Container Town is there
 ##   hour:21.5  rain:0.8  wind:x,y  squall:500,30 (metres off, degrees to the right of -z)  bow:1 (a rainbow)  for the weather
 ## Give Godot  --fixed-fps 60  as well: then waiting costs next to nothing, because only the last few frames are drawn.
 
@@ -58,8 +64,12 @@ func _run() -> void:
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			world.get_node("Screen").add_child(label)
 			continue
-		if s[0] in ["hour", "rain", "wind", "squall", "bolt", "bow"]:
+		if s[0] in ["hour", "rain", "wind", "squall", "bolt", "bow", "storm"]:
 			root.get_node("Weather").call("pose", s[0], s[1])
+			if s[0] == "storm":
+				var way: Vector2 = root.get_node("Weather").call("storm_way")
+				print("saved nothing: you look at the storm with a yaw of %.0f" % rad_to_deg(atan2(way.x, way.y)))
+				player.call("say", "", 0.0) # it has only just been told that there is one coming, and that would still be on the screen
 			continue
 		if s[0] == "menu":
 			(world.get("menu") as Control).call("open" if s[1] == "open" else "close")
@@ -72,6 +82,55 @@ func _run() -> void:
 			var way := s[2].split_floats(",")
 			player.call("go_home", Transform3D(Basis(Vector3.UP, deg_to_rad(way[0])), Vector3(at[0], at[1], at[2])))
 			player.set("pitch", deg_to_rad(way[1]))
+			continue
+		if s[0] == "raft":
+			var to := s[1].split_floats(",")
+			var ship := world.get("ship") as Node3D
+			ship.get_node("Anchor").call("unpack", {"x": to[0], "z": to[1], "turn": deg_to_rad(to[2] if to.size() > 2 else 0.0)})
+			for i in 40:
+				await physics_frame
+			continue
+		if s[0] == "do":
+			var what := s[1].split(",")
+			var args: Array = []
+			for a in what.slice(2):
+				args.append(player if a == "me" else (int(a) if a.is_valid_int() else a))
+			get_first_node_in_group(what[0]).callv(what[1], args)
+			await _wait(0.2)
+			continue
+		if s[0] == "of":
+			var from := s[2].split_floats(",")
+			var way := s[3].split_floats(",")
+			var place := (get_first_node_in_group(s[1]) as Node3D).global_transform
+			player.call("go_home", place * Transform3D(Basis(Vector3.UP, deg_to_rad(way[0])), Vector3(from[0], from[1], from[2])))
+			player.set("pitch", deg_to_rad(way[1]))
+			continue
+		if s[0] == "radio":
+			(player.get("hud") as Node).get_node("Radio").call("hear", [s[1].replace("_", " ")])
+			continue
+		if s[0] == "page":
+			load("res://scripts/name_page.gd").call("open_for", player, player, get_first_node_in_group("supply_run"))
+			continue
+		if s[0] == "wave":
+			var sea := root.get_node("Sea")
+			for i in 2400:
+				await physics_frame
+				var eye := (player.get("camera") as Camera3D).global_transform
+				var ahead := -eye.basis.z * Vector3(1, 0, 1)
+				var top := -INF
+				for far: float in [9.0, 13.0, 17.0, 22.0]:
+					var at := eye.origin + ahead.normalized() * far
+					top = maxf(top, sea.call("height_at", at.x, at.z))
+				if top > eye.origin.y + float(s[1]):
+					break
+			continue
+		if s[0] == "deck":
+			var from := s[1].split_floats(",")
+			var way := s[2].split_floats(",")
+			var ship := world.get("ship") as Node3D
+			player.call("go_home", ship.global_transform * Transform3D(Basis(Vector3.UP, deg_to_rad(way[0])), Vector3(from[0], 0.35, from[1])))
+			player.set("pitch", deg_to_rad(way[1]))
+			player.call("say", "", 0.0)
 			continue
 		if s[0] == "at":
 			var from := s[2].split_floats(",")
@@ -105,6 +164,12 @@ func _run() -> void:
 		if s[0] == "body":
 			world.call("_give_a_body", player)
 			free.cull_mask = 0xFFFFF & ~(0b11 << 10)
+			continue
+		if s[0] == "town": # town:grown shows everything the jobs can add to Container Town
+			var grows := get_first_node_in_group(&"town_place").get("grows") as Node3D
+			for n in grows.get_children():
+				get_first_node_in_group(&"town").call("grow", StringName(String(n.name).to_snake_case()))
+			(grows.get("fresh") as Array).clear()
 			continue
 		if s[0] == "thing":
 			var t := s[1].split(",")

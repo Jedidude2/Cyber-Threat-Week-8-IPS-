@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tow_line.gd" id="1_c6vjx"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="2_acs8f"]
+[ext_resource type="ArrayMesh" path="res://assets/models/line_end_rope.obj" id="3_1vl7b"]
+[ext_resource type="Script" path="res://scripts/part_spot.gd" id="4_7shny"]
+[ext_resource type="ArrayMesh" path="res://assets/models/line_fast_rope.obj" id="5_h4xks"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="6_vanwr"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="7_8lp6w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dj2d1"]
+size = Vector3(1.9, 1.7, 1.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pwbff"]
+size = Vector3(0.62, 0.55, 0.62)
+
+[sub_resource type="MultiMesh" id="MultiMesh_d2a31"]
+transform_format = 1
+instance_count = 1
+mesh = ExtResource("6_vanwr")
+buffer = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="TowLine" type="Node3D" unique_id=751666638]
+script = ExtResource("1_c6vjx")
+
+[node name="Coil" type="Node3D" parent="." unique_id=619563108]
+
+[node name="Rope" type="MeshInstance3D" parent="Coil" unique_id=1453367904]
+material_override = ExtResource("2_acs8f")
+mesh = ExtResource("3_1vl7b")
+
+[node name="CoilSpot" type="Area3D" parent="." unique_id=98143331 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_7shny")
+part = &"coil"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="CoilSpot" unique_id=859020556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -0.35)
+shape = SubResource("BoxShape3D_dj2d1")
+
+[node name="Fast" type="Node3D" parent="." unique_id=638253066]
+visible = false
+
+[node name="Turns" type="MeshInstance3D" parent="Fast" unique_id=1312659086]
+material_override = ExtResource("2_acs8f")
+mesh = ExtResource("5_h4xks")
+
+[node name="FastSpot" type="Area3D" parent="." unique_id=2104782200 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_7shny")
+part = &"fast"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="FastSpot" unique_id=166937192]
+shape = SubResource("BoxShape3D_pwbff")
+
+[node name="Rope" type="MultiMeshInstance3D" parent="." unique_id=447360816]
+top_level = true
+multimesh = SubResource("MultiMesh_d2a31")
+script = ExtResource("7_8lp6w")

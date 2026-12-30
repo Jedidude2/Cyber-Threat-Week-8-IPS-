@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/radio_boat.gd" id="1_c383a"]
+[ext_resource type="Material" path="res://materials/boat_wood.tres" id="2_odgqb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dinghy.obj" id="3_ac25k"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="4_w1y73"]
+[ext_resource type="ArrayMesh" path="res://assets/models/outboard.obj" id="5_ex42u"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="6_aglj7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/post_a.obj" id="7_aeih1"]
+[ext_resource type="Material" path="res://materials/lantern.tres" id="8_5tdr4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lantern.obj" id="9_1eay8"]
+
+[node name="RadioBoat" type="Node3D" unique_id=1730593492]
+script = ExtResource("1_c383a")
+
+[node name="Hull" type="MeshInstance3D" parent="." unique_id=1123961092]
+transform = Transform3D(-5.0268095e-08, 0, 1.15, 0, 1.05, 0, -1.15, 0, -5.0268095e-08, 0, -0.2, 0)
+material_override = ExtResource("2_odgqb")
+mesh = ExtResource("3_ac25k")
+
+[node name="Motor" type="MeshInstance3D" parent="." unique_id=126130355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 1.82)
+material_override = ExtResource("4_w1y73")
+mesh = ExtResource("5_ex42u")
+
+[node name="Lamp" type="Node3D" parent="." unique_id=1107269005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, -1.25)
+
+[node name="Pole" type="MeshInstance3D" parent="Lamp" unique_id=1141424955]
+transform = Transform3D(0.45, 0, 0, 0, 0.62, 0, 0, 0, 0.45, 0, 0.12, 0)
+material_override = ExtResource("6_aglj7")
+mesh = ExtResource("7_aeih1")
+
+[node name="Iron" type="MeshInstance3D" parent="Lamp" unique_id=264007304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0.18)
+material_override = ExtResource("8_5tdr4")
+mesh = ExtResource("9_1eay8")
+
+[node name="Light" type="OmniLight3D" parent="Lamp" unique_id=847608756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.34)
+light_color = Color(1, 0.45, 0.26, 1)
+light_energy = 1.5
+omni_range = 11.0

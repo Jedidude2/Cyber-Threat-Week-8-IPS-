@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/rock.gdshader" id="1_xdrs4"]
+[ext_resource type="Texture2D" path="res://assets/textures/sea_rock.webp" id="2_yw15p"]
+[ext_resource type="Texture2D" path="res://assets/textures/sea.png" id="3_kmt26"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xdrs4")
+shader_parameter/picture = ExtResource("2_yw15p")
+shader_parameter/strokes = ExtResource("3_kmt26")
+shader_parameter/tile = 4.2
+shader_parameter/tint = Color(1.75, 1.15, 0.8, 1)
+shader_parameter/white = Color(0.9, 0.89, 0.82, 1)
+shader_parameter/weed = Color(0.3, 0.33, 0.1, 1)
+shader_parameter/shells = Color(0.72, 0.7, 0.62, 1)
+shader_parameter/rust = Color(0.7, 0.46, 0.16, 1)

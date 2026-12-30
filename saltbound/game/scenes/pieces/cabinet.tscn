@@ -1,493 +1,540 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/cabinet.gd" id="1_agjob"]
-[ext_resource type="Material" path="res://materials/cabinet_wood.tres" id="2_fali5"]
-[ext_resource type="ArrayMesh" path="res://assets/models/cabinet_wood.obj" id="3_6gbw5"]
-[ext_resource type="Material" path="res://materials/iron.tres" id="4_q8l6l"]
-[ext_resource type="ArrayMesh" path="res://assets/models/cabinet_iron.obj" id="5_ysc5m"]
-[ext_resource type="Material" path="res://materials/lamp_on.tres" id="6_amxwr"]
-[ext_resource type="ArrayMesh" path="res://assets/models/cabinet_lamp.obj" id="7_pprst"]
-[ext_resource type="ArrayMesh" path="res://assets/models/cabinet_door.obj" id="8_lg6uw"]
-[ext_resource type="Material" path="res://materials/pane.tres" id="9_gsu12"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/cabinet_glass.res" id="10_1bl44"]
-[ext_resource type="Material" path="res://materials/gold.tres" id="11_yb8ft"]
-[ext_resource type="ArrayMesh" path="res://assets/models/cabinet_knob.obj" id="12_3mmc0"]
-[ext_resource type="ArrayMesh" path="res://assets/models/bowl.obj" id="13_koys0"]
-[ext_resource type="ArrayMesh" path="res://assets/models/coin_heap.obj" id="14_q3g50"]
-[ext_resource type="Material" path="res://materials/scuffed.tres" id="15_a5eqv"]
-[ext_resource type="ArrayMesh" path="res://assets/models/shark_tooth.obj" id="16_6m11a"]
-[ext_resource type="ArrayMesh" path="res://assets/models/medal.obj" id="17_3wn4r"]
-[ext_resource type="Material" path="res://materials/fabric.tres" id="18_i1li6"]
-[ext_resource type="ArrayMesh" path="res://assets/models/medal_ribbon.obj" id="19_62vu7"]
-[ext_resource type="ArrayMesh" path="res://assets/models/gold_ring.obj" id="20_p7vt4"]
-[ext_resource type="ArrayMesh" path="res://assets/models/ring_stone.obj" id="21_kl82f"]
-[ext_resource type="Material" path="res://materials/card_clownfish.tres" id="22_jw6cg"]
-[ext_resource type="FontFile" path="res://assets/fonts/marker.woff2" id="23_bs3du"]
-[ext_resource type="Material" path="res://materials/card_butterflyfish.tres" id="24_fdxjw"]
-[ext_resource type="Material" path="res://materials/card_blue_tang.tres" id="25_jcr1o"]
-[ext_resource type="Material" path="res://materials/card_moorish_idol.tres" id="26_a2j51"]
-[ext_resource type="Material" path="res://materials/card_lionfish.tres" id="27_m822o"]
-[ext_resource type="Material" path="res://materials/card_mandarinfish.tres" id="28_a2flu"]
-[ext_resource type="Material" path="res://materials/card_coral_trout.tres" id="29_ihbm8"]
-[ext_resource type="Material" path="res://materials/card_red_emperor.tres" id="30_jwu56"]
-[ext_resource type="Material" path="res://materials/card_trevally.tres" id="31_xgriy"]
-[ext_resource type="Material" path="res://materials/card_barracuda.tres" id="32_y0hhx"]
-[ext_resource type="Material" path="res://materials/card_mahi_mahi.tres" id="33_u1e5m"]
-[ext_resource type="Material" path="res://materials/card_maori_wrasse.tres" id="34_4i1qh"]
-[ext_resource type="ArrayMesh" path="res://assets/models/cabinet_plate.obj" id="35_o14tu"]
-[ext_resource type="Script" path="res://scripts/use_spot.gd" id="36_i8y8l"]
+[ext_resource type="Script" path="res://scripts/cabinet.gd" id="1_ysc5m"]
+[ext_resource type="Material" path="res://materials/cabinet_wood.tres" id="2_amxwr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cabinet_wood.obj" id="3_pprst"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="4_lg6uw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cabinet_iron.obj" id="5_gsu12"]
+[ext_resource type="Material" path="res://materials/lamp_on.tres" id="6_1bl44"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cabinet_lamp.obj" id="7_yb8ft"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cabinet_door.obj" id="8_3mmc0"]
+[ext_resource type="Material" path="res://materials/pane.tres" id="9_koys0"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/cabinet_glass.res" id="10_q3g50"]
+[ext_resource type="Material" path="res://materials/gold.tres" id="11_a5eqv"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cabinet_knob.obj" id="12_6m11a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/medal.obj" id="13_3wn4r"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="14_i1li6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/medal_ribbon.obj" id="15_62vu7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bowl.obj" id="16_p7vt4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/coin_heap.obj" id="17_kl82f"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="18_jw6cg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/shark_tooth.obj" id="19_bs3du"]
+[ext_resource type="ArrayMesh" path="res://assets/models/gold_ring.obj" id="20_fdxjw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/ring_stone.obj" id="21_jcr1o"]
+[ext_resource type="ArrayMesh" path="res://assets/models/old_harpoon.obj" id="22_a2j51"]
+[ext_resource type="ArrayMesh" path="res://assets/models/barracuda_jaw.obj" id="23_m822o"]
+[ext_resource type="ArrayMesh" path="res://assets/models/spoon_bent.obj" id="24_a2flu"]
+[ext_resource type="ArrayMesh" path="res://assets/models/number_tag.obj" id="25_ihbm8"]
+[ext_resource type="Material" path="res://materials/card_clownfish.tres" id="26_jwu56"]
+[ext_resource type="FontFile" path="res://assets/fonts/marker.woff2" id="27_xgriy"]
+[ext_resource type="Material" path="res://materials/card_butterflyfish.tres" id="28_y0hhx"]
+[ext_resource type="Material" path="res://materials/card_blue_tang.tres" id="29_u1e5m"]
+[ext_resource type="Material" path="res://materials/card_moorish_idol.tres" id="30_4i1qh"]
+[ext_resource type="Material" path="res://materials/card_lionfish.tres" id="31_o14tu"]
+[ext_resource type="Material" path="res://materials/card_mandarinfish.tres" id="32_i8y8l"]
+[ext_resource type="Material" path="res://materials/card_coral_trout.tres" id="33_yutib"]
+[ext_resource type="Material" path="res://materials/card_red_emperor.tres" id="34_c4tn1"]
+[ext_resource type="Material" path="res://materials/card_trevally.tres" id="35_goij8"]
+[ext_resource type="Material" path="res://materials/card_barracuda.tres" id="36_7ysmy"]
+[ext_resource type="Material" path="res://materials/card_mahi_mahi.tres" id="37_qvknv"]
+[ext_resource type="Material" path="res://materials/card_maori_wrasse.tres" id="38_m8is8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/cabinet_plate.obj" id="39_up3vi"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="40_j8h8w"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_yutib"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_faxaj"]
 size = Vector2(0.185, 0.165)
 orientation = 2
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_c4tn1"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_1vels"]
 size = Vector3(1.36, 2, 0.47)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_goij8"]
-size = Vector3(1.38, 2, 0.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_omu1x"]
+size = Vector3(1.38, 2.3, 0.5)
 
-[node name="Cabinet" type="Node3D" unique_id=1476705451]
-script = ExtResource("1_agjob")
+[node name="Cabinet" type="Node3D" unique_id=1086867069]
+script = ExtResource("1_ysc5m")
 kind = &"cabinet"
 
-[node name="Wood" type="MeshInstance3D" parent="." unique_id=2089716413]
-material_override = ExtResource("2_fali5")
-mesh = ExtResource("3_6gbw5")
+[node name="Wood" type="MeshInstance3D" parent="." unique_id=1726002847]
+material_override = ExtResource("2_amxwr")
+mesh = ExtResource("3_pprst")
 
-[node name="Iron" type="MeshInstance3D" parent="." unique_id=837148641]
-material_override = ExtResource("4_q8l6l")
-mesh = ExtResource("5_ysc5m")
+[node name="Iron" type="MeshInstance3D" parent="." unique_id=1679869097]
+material_override = ExtResource("4_lg6uw")
+mesh = ExtResource("5_gsu12")
 
-[node name="Lamp" type="MeshInstance3D" parent="." unique_id=563023099]
-material_override = ExtResource("6_amxwr")
-mesh = ExtResource("7_pprst")
+[node name="Lamp" type="MeshInstance3D" parent="." unique_id=1649979519]
+material_override = ExtResource("6_1bl44")
+mesh = ExtResource("7_yb8ft")
 
-[node name="Shelves" type="Node3D" parent="." unique_id=1750942008]
+[node name="Shelves" type="Node3D" parent="." unique_id=831829271]
 
-[node name="LeftDoor" type="Node3D" parent="." unique_id=987165631]
+[node name="LeftDoor" type="Node3D" parent="." unique_id=1960289530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67, 0, -0.273)
 
-[node name="Leaf" type="Node3D" parent="LeftDoor" unique_id=106525380]
+[node name="Leaf" type="Node3D" parent="LeftDoor" unique_id=1377774298]
 
-[node name="Wood" type="MeshInstance3D" parent="LeftDoor/Leaf" unique_id=220322445]
-material_override = ExtResource("2_fali5")
-mesh = ExtResource("8_lg6uw")
+[node name="Wood" type="MeshInstance3D" parent="LeftDoor/Leaf" unique_id=1528547127]
+material_override = ExtResource("2_amxwr")
+mesh = ExtResource("8_3mmc0")
 
-[node name="Glass" type="MeshInstance3D" parent="LeftDoor/Leaf" unique_id=1907713252]
+[node name="Glass" type="MeshInstance3D" parent="LeftDoor/Leaf" unique_id=162218645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052, 0.4, 0)
-material_override = ExtResource("9_gsu12")
+material_override = ExtResource("9_koys0")
 cast_shadow = 0
-mesh = ExtResource("10_1bl44")
+mesh = ExtResource("10_q3g50")
 
-[node name="Knob" type="MeshInstance3D" parent="LeftDoor/Leaf" unique_id=93022790]
-material_override = ExtResource("11_yb8ft")
-mesh = ExtResource("12_3mmc0")
+[node name="Knob" type="MeshInstance3D" parent="LeftDoor/Leaf" unique_id=852021866]
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("12_6m11a")
 
-[node name="RightDoor" type="Node3D" parent="." unique_id=1919753010]
+[node name="RightDoor" type="Node3D" parent="." unique_id=831951766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.67, 0, -0.273)
 
-[node name="Leaf" type="Node3D" parent="RightDoor" unique_id=1554737602]
+[node name="Leaf" type="Node3D" parent="RightDoor" unique_id=857286657]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Wood" type="MeshInstance3D" parent="RightDoor/Leaf" unique_id=359725859]
-material_override = ExtResource("2_fali5")
-mesh = ExtResource("8_lg6uw")
+[node name="Wood" type="MeshInstance3D" parent="RightDoor/Leaf" unique_id=173523458]
+material_override = ExtResource("2_amxwr")
+mesh = ExtResource("8_3mmc0")
 
-[node name="Glass" type="MeshInstance3D" parent="RightDoor/Leaf" unique_id=1105641877]
+[node name="Glass" type="MeshInstance3D" parent="RightDoor/Leaf" unique_id=656842633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052, 0.4, 0)
-material_override = ExtResource("9_gsu12")
+material_override = ExtResource("9_koys0")
 cast_shadow = 0
-mesh = ExtResource("10_1bl44")
+mesh = ExtResource("10_q3g50")
 
-[node name="Knob" type="MeshInstance3D" parent="RightDoor/Leaf" unique_id=249036362]
+[node name="Knob" type="MeshInstance3D" parent="RightDoor/Leaf" unique_id=544338819]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
-material_override = ExtResource("11_yb8ft")
-mesh = ExtResource("12_3mmc0")
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("12_6m11a")
 
-[node name="Coins" type="Node3D" parent="." unique_id=592547297]
+[node name="Harbour" type="Node3D" parent="." unique_id=220762774]
+transform = Transform3D(2, 0, 0, 0, -8.742278e-08, -2, 0, 2, -8.742278e-08, 0, 1.9, -0.255)
+visible = false
+
+[node name="Disc" type="MeshInstance3D" parent="Harbour" unique_id=1807222613]
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("13_3wn4r")
+
+[node name="Ribbon" type="MeshInstance3D" parent="Harbour" unique_id=2123534388]
+material_override = ExtResource("14_i1li6")
+mesh = ExtResource("15_62vu7")
+
+[node name="Coins" type="Node3D" parent="." unique_id=1564384399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.257, -0.47)
 
-[node name="Bowl" type="MeshInstance3D" parent="Coins" unique_id=1912461556]
-material_override = ExtResource("2_fali5")
-mesh = ExtResource("13_koys0")
+[node name="Bowl" type="MeshInstance3D" parent="Coins" unique_id=1996297887]
+material_override = ExtResource("2_amxwr")
+mesh = ExtResource("16_p7vt4")
 
-[node name="Heap" type="MeshInstance3D" parent="Coins" unique_id=1543292940]
+[node name="Heap" type="MeshInstance3D" parent="Coins" unique_id=549367022]
 transform = Transform3D(0.19, 0, 0, 0, 0.42, 0, 0, 0, 0.3, 0, 0.02, 0)
-material_override = ExtResource("11_yb8ft")
-mesh = ExtResource("14_q3g50")
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("17_kl82f")
 
-[node name="Teeth" type="Node3D" parent="." unique_id=1795837312]
+[node name="Teeth" type="Node3D" parent="." unique_id=554354044]
 
-[node name="Tooth1" type="MeshInstance3D" parent="Teeth" unique_id=1566069967]
+[node name="Tooth1" type="MeshInstance3D" parent="Teeth" unique_id=1048228494]
 transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 0.19, 1.262, -0.42)
-material_override = ExtResource("15_a5eqv")
-mesh = ExtResource("16_6m11a")
+material_override = ExtResource("18_jw6cg")
+mesh = ExtResource("19_bs3du")
 
-[node name="Tooth2" type="MeshInstance3D" parent="Teeth" unique_id=1885987287]
+[node name="Tooth2" type="MeshInstance3D" parent="Teeth" unique_id=220388368]
 transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, 0.245, 1.262, -0.42)
-material_override = ExtResource("15_a5eqv")
-mesh = ExtResource("16_6m11a")
+material_override = ExtResource("18_jw6cg")
+mesh = ExtResource("19_bs3du")
 
-[node name="Tooth3" type="MeshInstance3D" parent="Teeth" unique_id=877401101]
+[node name="Tooth3" type="MeshInstance3D" parent="Teeth" unique_id=2093054569]
 transform = Transform3D(0.89879405, 0, 0.43837115, 0, 1, 0, -0.43837115, 0, 0.89879405, 0.3, 1.262, -0.42)
-material_override = ExtResource("15_a5eqv")
-mesh = ExtResource("16_6m11a")
+material_override = ExtResource("18_jw6cg")
+mesh = ExtResource("19_bs3du")
 
-[node name="Tooth4" type="MeshInstance3D" parent="Teeth" unique_id=1613996787]
+[node name="Tooth4" type="MeshInstance3D" parent="Teeth" unique_id=1295071933]
 transform = Transform3D(0.656059, 0, 0.75470954, 0, 1, 0, -0.75470954, 0, 0.656059, 0.19, 1.262, -0.495)
-material_override = ExtResource("15_a5eqv")
-mesh = ExtResource("16_6m11a")
+material_override = ExtResource("18_jw6cg")
+mesh = ExtResource("19_bs3du")
 
-[node name="Tooth5" type="MeshInstance3D" parent="Teeth" unique_id=792685539]
+[node name="Tooth5" type="MeshInstance3D" parent="Teeth" unique_id=1247471598]
 transform = Transform3D(0.30901697, 0, 0.95105654, 0, 1, 0, -0.95105654, 0, 0.30901697, 0.245, 1.262, -0.495)
-material_override = ExtResource("15_a5eqv")
-mesh = ExtResource("16_6m11a")
+material_override = ExtResource("18_jw6cg")
+mesh = ExtResource("19_bs3du")
 
-[node name="Medals" type="Node3D" parent="." unique_id=997637455]
+[node name="Medals" type="Node3D" parent="." unique_id=797562926]
 
-[node name="Medal1" type="Node3D" parent="Medals" unique_id=1914511418]
+[node name="Medal1" type="Node3D" parent="Medals" unique_id=1375603682]
 transform = Transform3D(1, 0, 0, 0, 0.1391731, -0.99026805, 0, 0.99026805, 0.1391731, 0.36, 1.33, -0.675)
 
-[node name="Disc" type="MeshInstance3D" parent="Medals/Medal1" unique_id=1939149073]
-material_override = ExtResource("11_yb8ft")
-mesh = ExtResource("17_3wn4r")
+[node name="Disc" type="MeshInstance3D" parent="Medals/Medal1" unique_id=201122855]
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("13_3wn4r")
 
-[node name="Ribbon" type="MeshInstance3D" parent="Medals/Medal1" unique_id=488844260]
-material_override = ExtResource("18_i1li6")
-mesh = ExtResource("19_62vu7")
+[node name="Ribbon" type="MeshInstance3D" parent="Medals/Medal1" unique_id=1088324440]
+material_override = ExtResource("14_i1li6")
+mesh = ExtResource("15_62vu7")
 
-[node name="Medal2" type="Node3D" parent="Medals" unique_id=1212600793]
+[node name="Medal2" type="Node3D" parent="Medals" unique_id=314820953]
 transform = Transform3D(1, 0, 0, 0, 0.1391731, -0.99026805, 0, 0.99026805, 0.1391731, 0.418, 1.33, -0.675)
 
-[node name="Disc" type="MeshInstance3D" parent="Medals/Medal2" unique_id=838393976]
-material_override = ExtResource("11_yb8ft")
-mesh = ExtResource("17_3wn4r")
+[node name="Disc" type="MeshInstance3D" parent="Medals/Medal2" unique_id=778838265]
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("13_3wn4r")
 
-[node name="Ribbon" type="MeshInstance3D" parent="Medals/Medal2" unique_id=1708333822]
-material_override = ExtResource("18_i1li6")
-mesh = ExtResource("19_62vu7")
+[node name="Ribbon" type="MeshInstance3D" parent="Medals/Medal2" unique_id=227538709]
+material_override = ExtResource("14_i1li6")
+mesh = ExtResource("15_62vu7")
 
-[node name="Medal3" type="Node3D" parent="Medals" unique_id=590720531]
+[node name="Medal3" type="Node3D" parent="Medals" unique_id=1692561649]
 transform = Transform3D(1, 0, 0, 0, 0.1391731, -0.99026805, 0, 0.99026805, 0.1391731, 0.476, 1.33, -0.675)
 
-[node name="Disc" type="MeshInstance3D" parent="Medals/Medal3" unique_id=101527282]
-material_override = ExtResource("11_yb8ft")
-mesh = ExtResource("17_3wn4r")
+[node name="Disc" type="MeshInstance3D" parent="Medals/Medal3" unique_id=1992729809]
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("13_3wn4r")
 
-[node name="Ribbon" type="MeshInstance3D" parent="Medals/Medal3" unique_id=1773540001]
-material_override = ExtResource("18_i1li6")
-mesh = ExtResource("19_62vu7")
+[node name="Ribbon" type="MeshInstance3D" parent="Medals/Medal3" unique_id=429132920]
+material_override = ExtResource("14_i1li6")
+mesh = ExtResource("15_62vu7")
 
-[node name="Medal4" type="Node3D" parent="Medals" unique_id=394717934]
+[node name="Medal4" type="Node3D" parent="Medals" unique_id=1285328817]
 transform = Transform3D(1, 0, 0, 0, 0.1391731, -0.99026805, 0, 0.99026805, 0.1391731, 0.534, 1.33, -0.675)
 
-[node name="Disc" type="MeshInstance3D" parent="Medals/Medal4" unique_id=2108066282]
-material_override = ExtResource("11_yb8ft")
-mesh = ExtResource("17_3wn4r")
+[node name="Disc" type="MeshInstance3D" parent="Medals/Medal4" unique_id=1864162365]
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("13_3wn4r")
 
-[node name="Ribbon" type="MeshInstance3D" parent="Medals/Medal4" unique_id=1694597713]
-material_override = ExtResource("18_i1li6")
-mesh = ExtResource("19_62vu7")
+[node name="Ribbon" type="MeshInstance3D" parent="Medals/Medal4" unique_id=46620738]
+material_override = ExtResource("14_i1li6")
+mesh = ExtResource("15_62vu7")
 
-[node name="Medal5" type="Node3D" parent="Medals" unique_id=51871486]
+[node name="Medal5" type="Node3D" parent="Medals" unique_id=1153334036]
 transform = Transform3D(1, 0, 0, 0, 0.1391731, -0.99026805, 0, 0.99026805, 0.1391731, 0.592, 1.33, -0.675)
 
-[node name="Disc" type="MeshInstance3D" parent="Medals/Medal5" unique_id=146515401]
-material_override = ExtResource("11_yb8ft")
-mesh = ExtResource("17_3wn4r")
+[node name="Disc" type="MeshInstance3D" parent="Medals/Medal5" unique_id=934838340]
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("13_3wn4r")
 
-[node name="Ribbon" type="MeshInstance3D" parent="Medals/Medal5" unique_id=1369922128]
-material_override = ExtResource("18_i1li6")
-mesh = ExtResource("19_62vu7")
+[node name="Ribbon" type="MeshInstance3D" parent="Medals/Medal5" unique_id=899818247]
+material_override = ExtResource("14_i1li6")
+mesh = ExtResource("15_62vu7")
 
-[node name="Rings" type="Node3D" parent="." unique_id=1698190250]
+[node name="Rings" type="Node3D" parent="." unique_id=39559326]
 
-[node name="Ring1" type="Node3D" parent="Rings" unique_id=804274573]
+[node name="Ring1" type="Node3D" parent="Rings" unique_id=1373886846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.268, -0.43)
 
-[node name="Band" type="MeshInstance3D" parent="Rings/Ring1" unique_id=95265269]
-material_override = ExtResource("11_yb8ft")
-mesh = ExtResource("20_p7vt4")
+[node name="Band" type="MeshInstance3D" parent="Rings/Ring1" unique_id=1433646439]
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("20_fdxjw")
 
-[node name="Stone" type="MeshInstance3D" parent="Rings/Ring1" unique_id=1697130075]
-material_override = ExtResource("15_a5eqv")
-mesh = ExtResource("21_kl82f")
+[node name="Stone" type="MeshInstance3D" parent="Rings/Ring1" unique_id=967172957]
+material_override = ExtResource("18_jw6cg")
+mesh = ExtResource("21_jcr1o")
 
-[node name="Ring2" type="Node3D" parent="Rings" unique_id=2133120206]
+[node name="Ring2" type="Node3D" parent="Rings" unique_id=1661564209]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 0.445, 1.268, -0.46)
 
-[node name="Band" type="MeshInstance3D" parent="Rings/Ring2" unique_id=519583905]
-material_override = ExtResource("11_yb8ft")
-mesh = ExtResource("20_p7vt4")
+[node name="Band" type="MeshInstance3D" parent="Rings/Ring2" unique_id=1468159945]
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("20_fdxjw")
 
-[node name="Stone" type="MeshInstance3D" parent="Rings/Ring2" unique_id=1566251949]
-material_override = ExtResource("15_a5eqv")
-mesh = ExtResource("21_kl82f")
+[node name="Stone" type="MeshInstance3D" parent="Rings/Ring2" unique_id=1113348614]
+material_override = ExtResource("18_jw6cg")
+mesh = ExtResource("21_jcr1o")
 
-[node name="Ring3" type="Node3D" parent="Rings" unique_id=2077445621]
+[node name="Ring3" type="Node3D" parent="Rings" unique_id=310998007]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 0.49, 1.268, -0.43)
 
-[node name="Band" type="MeshInstance3D" parent="Rings/Ring3" unique_id=661057626]
-material_override = ExtResource("11_yb8ft")
-mesh = ExtResource("20_p7vt4")
+[node name="Band" type="MeshInstance3D" parent="Rings/Ring3" unique_id=2095736182]
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("20_fdxjw")
 
-[node name="Stone" type="MeshInstance3D" parent="Rings/Ring3" unique_id=114667199]
-material_override = ExtResource("15_a5eqv")
-mesh = ExtResource("21_kl82f")
+[node name="Stone" type="MeshInstance3D" parent="Rings/Ring3" unique_id=1721185128]
+material_override = ExtResource("18_jw6cg")
+mesh = ExtResource("21_jcr1o")
 
-[node name="Ring4" type="Node3D" parent="Rings" unique_id=701348005]
+[node name="Ring4" type="Node3D" parent="Rings" unique_id=984601657]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 0.535, 1.268, -0.46)
 
-[node name="Band" type="MeshInstance3D" parent="Rings/Ring4" unique_id=747322716]
-material_override = ExtResource("11_yb8ft")
-mesh = ExtResource("20_p7vt4")
+[node name="Band" type="MeshInstance3D" parent="Rings/Ring4" unique_id=293995440]
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("20_fdxjw")
 
-[node name="Stone" type="MeshInstance3D" parent="Rings/Ring4" unique_id=913230985]
-material_override = ExtResource("15_a5eqv")
-mesh = ExtResource("21_kl82f")
+[node name="Stone" type="MeshInstance3D" parent="Rings/Ring4" unique_id=2026780899]
+material_override = ExtResource("18_jw6cg")
+mesh = ExtResource("21_jcr1o")
 
-[node name="Ring5" type="Node3D" parent="Rings" unique_id=643652773]
+[node name="Ring5" type="Node3D" parent="Rings" unique_id=326065227]
 transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 0.58, 1.268, -0.43)
 
-[node name="Band" type="MeshInstance3D" parent="Rings/Ring5" unique_id=1933423899]
-material_override = ExtResource("11_yb8ft")
-mesh = ExtResource("20_p7vt4")
+[node name="Band" type="MeshInstance3D" parent="Rings/Ring5" unique_id=163060162]
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("20_fdxjw")
 
-[node name="Stone" type="MeshInstance3D" parent="Rings/Ring5" unique_id=1730467801]
-material_override = ExtResource("15_a5eqv")
-mesh = ExtResource("21_kl82f")
+[node name="Stone" type="MeshInstance3D" parent="Rings/Ring5" unique_id=1448990217]
+material_override = ExtResource("18_jw6cg")
+mesh = ExtResource("21_jcr1o")
 
-[node name="Cards" type="Node3D" parent="." unique_id=269062156]
+[node name="Top" type="Node3D" parent="." unique_id=887361612]
 
-[node name="Clownfish" type="Node3D" parent="Cards" unique_id=561772558]
+[node name="Harpoon" type="Node3D" parent="Top" unique_id=1249370719]
+transform = Transform3D(0.13781868, -0.019369153, 0.99026805, 0.1391731, 0.99026805, 0, -0.9806308, 0.13781868, 0.1391731, -0.02, 2.075, -0.6)
+visible = false
+
+[node name="Iron" type="MeshInstance3D" parent="Top/Harpoon" unique_id=774662211]
+material_override = ExtResource("18_jw6cg")
+mesh = ExtResource("22_a2j51")
+
+[node name="Jaw" type="Node3D" parent="Top" unique_id=1340934998]
+transform = Transform3D(0.9135454, 0.028372513, 0.40574586, 0, 0.9975641, -0.06975647, -0.40673664, 0.0637257, 0.9113201, 0.36, 2.085, -0.42)
+visible = false
+
+[node name="Bone" type="MeshInstance3D" parent="Top/Jaw" unique_id=2061431148]
+material_override = ExtResource("18_jw6cg")
+mesh = ExtResource("23_m822o")
+
+[node name="Spoon" type="MeshInstance3D" parent="Top/Jaw" unique_id=1471969357]
+transform = Transform3D(0.9396926, 0.116977766, 0.3213938, 0, 0.9396926, -0.34202012, -0.34202012, 0.3213938, 0.8830222, 0.062, -0.05, 0.1)
+material_override = ExtResource("18_jw6cg")
+mesh = ExtResource("24_a2flu")
+
+[node name="Tag" type="Node3D" parent="Top" unique_id=545323367]
+transform = Transform3D(0.9781476, 0.19277237, 0.077885106, 0, 0.37460664, -0.92718387, -0.2079117, 0.9069227, 0.3664206, -0.4, 2.055, -0.4)
+visible = false
+
+[node name="Disc" type="MeshInstance3D" parent="Top/Tag" unique_id=1164989167]
+material_override = ExtResource("18_jw6cg")
+mesh = ExtResource("25_ihbm8")
+
+[node name="Cards" type="Node3D" parent="." unique_id=1539852159]
+
+[node name="Clownfish" type="Node3D" parent="Cards" unique_id=1100065764]
 transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, -0.505, 1.795, -0.47)
 
-[node name="Card" type="MeshInstance3D" parent="Cards/Clownfish" unique_id=1124576153]
-material_override = ExtResource("22_jw6cg")
-mesh = SubResource("PlaneMesh_yutib")
+[node name="Card" type="MeshInstance3D" parent="Cards/Clownfish" unique_id=1511714997]
+material_override = ExtResource("26_jwu56")
+mesh = SubResource("PlaneMesh_faxaj")
 
-[node name="Weight" type="Label3D" parent="Cards/Clownfish" unique_id=312452335]
+[node name="Weight" type="Label3D" parent="Cards/Clownfish" unique_id=1416101733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.053, 0.002)
 pixel_size = 0.00083333335
 double_sided = false
 modulate = Color(0.13, 0.07, 0.05, 1)
-font = ExtResource("23_bs3du")
+font = ExtResource("27_xgriy")
 font_size = 48
 outline_size = 0
 
-[node name="Butterflyfish" type="Node3D" parent="Cards" unique_id=592802759]
+[node name="Butterflyfish" type="Node3D" parent="Cards" unique_id=714555371]
 transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, -0.303, 1.795, -0.47)
 
-[node name="Card" type="MeshInstance3D" parent="Cards/Butterflyfish" unique_id=1673732617]
-material_override = ExtResource("24_fdxjw")
-mesh = SubResource("PlaneMesh_yutib")
+[node name="Card" type="MeshInstance3D" parent="Cards/Butterflyfish" unique_id=304180885]
+material_override = ExtResource("28_y0hhx")
+mesh = SubResource("PlaneMesh_faxaj")
 
-[node name="Weight" type="Label3D" parent="Cards/Butterflyfish" unique_id=1095174787]
+[node name="Weight" type="Label3D" parent="Cards/Butterflyfish" unique_id=2120455011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.053, 0.002)
 pixel_size = 0.00083333335
 double_sided = false
 modulate = Color(0.13, 0.07, 0.05, 1)
-font = ExtResource("23_bs3du")
+font = ExtResource("27_xgriy")
 font_size = 48
 outline_size = 0
 
-[node name="BlueTang" type="Node3D" parent="Cards" unique_id=1364722610]
+[node name="BlueTang" type="Node3D" parent="Cards" unique_id=1943744575]
 transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, -0.101, 1.795, -0.47)
 
-[node name="Card" type="MeshInstance3D" parent="Cards/BlueTang" unique_id=1248618292]
-material_override = ExtResource("25_jcr1o")
-mesh = SubResource("PlaneMesh_yutib")
+[node name="Card" type="MeshInstance3D" parent="Cards/BlueTang" unique_id=2007560408]
+material_override = ExtResource("29_u1e5m")
+mesh = SubResource("PlaneMesh_faxaj")
 
-[node name="Weight" type="Label3D" parent="Cards/BlueTang" unique_id=85875306]
+[node name="Weight" type="Label3D" parent="Cards/BlueTang" unique_id=1569975291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.053, 0.002)
 pixel_size = 0.00083333335
 double_sided = false
 modulate = Color(0.13, 0.07, 0.05, 1)
-font = ExtResource("23_bs3du")
+font = ExtResource("27_xgriy")
 font_size = 48
 outline_size = 0
 
-[node name="MoorishIdol" type="Node3D" parent="Cards" unique_id=382541489]
+[node name="MoorishIdol" type="Node3D" parent="Cards" unique_id=1186249783]
 transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0.101, 1.795, -0.47)
 
-[node name="Card" type="MeshInstance3D" parent="Cards/MoorishIdol" unique_id=976188742]
-material_override = ExtResource("26_a2j51")
-mesh = SubResource("PlaneMesh_yutib")
+[node name="Card" type="MeshInstance3D" parent="Cards/MoorishIdol" unique_id=580811564]
+material_override = ExtResource("30_4i1qh")
+mesh = SubResource("PlaneMesh_faxaj")
 
-[node name="Weight" type="Label3D" parent="Cards/MoorishIdol" unique_id=1561399713]
+[node name="Weight" type="Label3D" parent="Cards/MoorishIdol" unique_id=448944465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.053, 0.002)
 pixel_size = 0.00083333335
 double_sided = false
 modulate = Color(0.13, 0.07, 0.05, 1)
-font = ExtResource("23_bs3du")
+font = ExtResource("27_xgriy")
 font_size = 48
 outline_size = 0
 
-[node name="Lionfish" type="Node3D" parent="Cards" unique_id=1059160405]
+[node name="Lionfish" type="Node3D" parent="Cards" unique_id=918241509]
 transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0.303, 1.795, -0.47)
 
-[node name="Card" type="MeshInstance3D" parent="Cards/Lionfish" unique_id=1988366128]
-material_override = ExtResource("27_m822o")
-mesh = SubResource("PlaneMesh_yutib")
+[node name="Card" type="MeshInstance3D" parent="Cards/Lionfish" unique_id=917054]
+material_override = ExtResource("31_o14tu")
+mesh = SubResource("PlaneMesh_faxaj")
 
-[node name="Weight" type="Label3D" parent="Cards/Lionfish" unique_id=147347207]
+[node name="Weight" type="Label3D" parent="Cards/Lionfish" unique_id=2000105920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.053, 0.002)
 pixel_size = 0.00083333335
 double_sided = false
 modulate = Color(0.13, 0.07, 0.05, 1)
-font = ExtResource("23_bs3du")
+font = ExtResource("27_xgriy")
 font_size = 48
 outline_size = 0
 
-[node name="Mandarinfish" type="Node3D" parent="Cards" unique_id=1350272881]
+[node name="Mandarinfish" type="Node3D" parent="Cards" unique_id=707269492]
 transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0.505, 1.795, -0.47)
 
-[node name="Card" type="MeshInstance3D" parent="Cards/Mandarinfish" unique_id=910927692]
-material_override = ExtResource("28_a2flu")
-mesh = SubResource("PlaneMesh_yutib")
+[node name="Card" type="MeshInstance3D" parent="Cards/Mandarinfish" unique_id=2082387853]
+material_override = ExtResource("32_i8y8l")
+mesh = SubResource("PlaneMesh_faxaj")
 
-[node name="Weight" type="Label3D" parent="Cards/Mandarinfish" unique_id=1283605188]
+[node name="Weight" type="Label3D" parent="Cards/Mandarinfish" unique_id=1983208823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.053, 0.002)
 pixel_size = 0.00083333335
 double_sided = false
 modulate = Color(0.13, 0.07, 0.05, 1)
-font = ExtResource("23_bs3du")
+font = ExtResource("27_xgriy")
 font_size = 48
 outline_size = 0
 
-[node name="CoralTrout" type="Node3D" parent="Cards" unique_id=588744234]
+[node name="CoralTrout" type="Node3D" parent="Cards" unique_id=1685421509]
 transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, -0.505, 1.61, -0.424)
 
-[node name="Card" type="MeshInstance3D" parent="Cards/CoralTrout" unique_id=682628457]
-material_override = ExtResource("29_ihbm8")
-mesh = SubResource("PlaneMesh_yutib")
+[node name="Card" type="MeshInstance3D" parent="Cards/CoralTrout" unique_id=2098294981]
+material_override = ExtResource("33_yutib")
+mesh = SubResource("PlaneMesh_faxaj")
 
-[node name="Weight" type="Label3D" parent="Cards/CoralTrout" unique_id=945119347]
+[node name="Weight" type="Label3D" parent="Cards/CoralTrout" unique_id=1574299853]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.053, 0.002)
 pixel_size = 0.00083333335
 double_sided = false
 modulate = Color(0.13, 0.07, 0.05, 1)
-font = ExtResource("23_bs3du")
+font = ExtResource("27_xgriy")
 font_size = 48
 outline_size = 0
 
-[node name="RedEmperor" type="Node3D" parent="Cards" unique_id=945226299]
+[node name="RedEmperor" type="Node3D" parent="Cards" unique_id=267275655]
 transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, -0.303, 1.61, -0.424)
 
-[node name="Card" type="MeshInstance3D" parent="Cards/RedEmperor" unique_id=976294314]
-material_override = ExtResource("30_jwu56")
-mesh = SubResource("PlaneMesh_yutib")
+[node name="Card" type="MeshInstance3D" parent="Cards/RedEmperor" unique_id=379064759]
+material_override = ExtResource("34_c4tn1")
+mesh = SubResource("PlaneMesh_faxaj")
 
-[node name="Weight" type="Label3D" parent="Cards/RedEmperor" unique_id=771135683]
+[node name="Weight" type="Label3D" parent="Cards/RedEmperor" unique_id=1789525922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.053, 0.002)
 pixel_size = 0.00083333335
 double_sided = false
 modulate = Color(0.13, 0.07, 0.05, 1)
-font = ExtResource("23_bs3du")
+font = ExtResource("27_xgriy")
 font_size = 48
 outline_size = 0
 
-[node name="Trevally" type="Node3D" parent="Cards" unique_id=1161558454]
+[node name="Trevally" type="Node3D" parent="Cards" unique_id=639438087]
 transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, -0.101, 1.61, -0.424)
 
-[node name="Card" type="MeshInstance3D" parent="Cards/Trevally" unique_id=814624619]
-material_override = ExtResource("31_xgriy")
-mesh = SubResource("PlaneMesh_yutib")
+[node name="Card" type="MeshInstance3D" parent="Cards/Trevally" unique_id=1290472431]
+material_override = ExtResource("35_goij8")
+mesh = SubResource("PlaneMesh_faxaj")
 
-[node name="Weight" type="Label3D" parent="Cards/Trevally" unique_id=1130433651]
+[node name="Weight" type="Label3D" parent="Cards/Trevally" unique_id=1770851766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.053, 0.002)
 pixel_size = 0.00083333335
 double_sided = false
 modulate = Color(0.13, 0.07, 0.05, 1)
-font = ExtResource("23_bs3du")
+font = ExtResource("27_xgriy")
 font_size = 48
 outline_size = 0
 
-[node name="Barracuda" type="Node3D" parent="Cards" unique_id=1072383168]
+[node name="Barracuda" type="Node3D" parent="Cards" unique_id=757056080]
 transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0.101, 1.61, -0.424)
 
-[node name="Card" type="MeshInstance3D" parent="Cards/Barracuda" unique_id=1169934194]
-material_override = ExtResource("32_y0hhx")
-mesh = SubResource("PlaneMesh_yutib")
+[node name="Card" type="MeshInstance3D" parent="Cards/Barracuda" unique_id=510225002]
+material_override = ExtResource("36_7ysmy")
+mesh = SubResource("PlaneMesh_faxaj")
 
-[node name="Weight" type="Label3D" parent="Cards/Barracuda" unique_id=617216643]
+[node name="Weight" type="Label3D" parent="Cards/Barracuda" unique_id=2138398914]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.053, 0.002)
 pixel_size = 0.00083333335
 double_sided = false
 modulate = Color(0.13, 0.07, 0.05, 1)
-font = ExtResource("23_bs3du")
+font = ExtResource("27_xgriy")
 font_size = 48
 outline_size = 0
 
-[node name="MahiMahi" type="Node3D" parent="Cards" unique_id=1843871055]
+[node name="MahiMahi" type="Node3D" parent="Cards" unique_id=1829820998]
 transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0.303, 1.61, -0.424)
 
-[node name="Card" type="MeshInstance3D" parent="Cards/MahiMahi" unique_id=1412323203]
-material_override = ExtResource("33_u1e5m")
-mesh = SubResource("PlaneMesh_yutib")
+[node name="Card" type="MeshInstance3D" parent="Cards/MahiMahi" unique_id=677239370]
+material_override = ExtResource("37_qvknv")
+mesh = SubResource("PlaneMesh_faxaj")
 
-[node name="Weight" type="Label3D" parent="Cards/MahiMahi" unique_id=887287999]
+[node name="Weight" type="Label3D" parent="Cards/MahiMahi" unique_id=1175682010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.053, 0.002)
 pixel_size = 0.00083333335
 double_sided = false
 modulate = Color(0.13, 0.07, 0.05, 1)
-font = ExtResource("23_bs3du")
+font = ExtResource("27_xgriy")
 font_size = 48
 outline_size = 0
 
-[node name="MaoriWrasse" type="Node3D" parent="Cards" unique_id=1883816798]
+[node name="MaoriWrasse" type="Node3D" parent="Cards" unique_id=763707986]
 transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0.505, 1.61, -0.424)
 
-[node name="Card" type="MeshInstance3D" parent="Cards/MaoriWrasse" unique_id=1394022126]
-material_override = ExtResource("34_4i1qh")
-mesh = SubResource("PlaneMesh_yutib")
+[node name="Card" type="MeshInstance3D" parent="Cards/MaoriWrasse" unique_id=617382503]
+material_override = ExtResource("38_m8is8")
+mesh = SubResource("PlaneMesh_faxaj")
 
-[node name="Weight" type="Label3D" parent="Cards/MaoriWrasse" unique_id=176543969]
+[node name="Weight" type="Label3D" parent="Cards/MaoriWrasse" unique_id=1769291142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.053, 0.002)
 pixel_size = 0.00083333335
 double_sided = false
 modulate = Color(0.13, 0.07, 0.05, 1)
-font = ExtResource("23_bs3du")
+font = ExtResource("27_xgriy")
 font_size = 48
 outline_size = 0
 
-[node name="Plate" type="MeshInstance3D" parent="." unique_id=786411584]
+[node name="Plate" type="MeshInstance3D" parent="." unique_id=1606697373]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.895, -0.249)
 visible = false
-material_override = ExtResource("11_yb8ft")
-mesh = ExtResource("35_o14tu")
+material_override = ExtResource("11_a5eqv")
+mesh = ExtResource("39_up3vi")
 
-[node name="Words" type="Label3D" parent="Plate" unique_id=1580223324]
+[node name="Words" type="Label3D" parent="Plate" unique_id=775724364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.002, 0.007)
 pixel_size = 0.0008125
 double_sided = false
 modulate = Color(0.13, 0.07, 0.05, 1)
 text = "ALL EIGHT"
-font = ExtResource("23_bs3du")
+font = ExtResource("27_xgriy")
 font_size = 64
 outline_size = 0
 
-[node name="Light" type="OmniLight3D" parent="." unique_id=2085228902]
+[node name="Light" type="OmniLight3D" parent="." unique_id=1433227586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, -0.3)
 light_color = Color(1, 0.84, 0.58, 1)
 light_energy = 0.4
 omni_range = 1.7
 omni_attenuation = 1.1
 
-[node name="Solid" type="Node3D" parent="." unique_id=101932171]
+[node name="Solid" type="Node3D" parent="." unique_id=2023756314]
 
-[node name="Box" type="CollisionShape3D" parent="Solid" unique_id=1360702755]
+[node name="Box" type="CollisionShape3D" parent="Solid" unique_id=1517875992]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.505)
-shape = SubResource("BoxShape3D_c4tn1")
+shape = SubResource("BoxShape3D_1vels")
 
-[node name="Use" type="Area3D" parent="." unique_id=157184700 node_paths=PackedStringArray("of")]
+[node name="Use" type="Area3D" parent="." unique_id=1271025203 node_paths=PackedStringArray("of")]
 collision_layer = 8
 collision_mask = 0
 monitoring = false
-script = ExtResource("36_i8y8l")
+script = ExtResource("40_j8h8w")
 of = NodePath("..")
 
-[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=2038499302]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.5)
-shape = SubResource("BoxShape3D_goij8")
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=1481539927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.5)
+shape = SubResource("BoxShape3D_omu1x")

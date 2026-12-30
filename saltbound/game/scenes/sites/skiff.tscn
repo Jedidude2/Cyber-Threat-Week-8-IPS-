@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/site_wood.tres" id="1_17uj6"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/skiff_out_wood.res" id="2_1x34f"]
+[ext_resource type="Material" path="res://materials/site_steel.tres" id="3_5pst7"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/skiff_near_steel.res" id="4_feutb"]
+[ext_resource type="Material" path="res://materials/sea_bed.tres" id="5_vxy6w"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/skiff_ground_sand.res" id="6_qaw30"]
+[ext_resource type="Shape3D" path="res://scenes/sites/skiff_solid_solid.res" id="7_1828n"]
+[ext_resource type="Shape3D" path="res://scenes/sites/skiff_ground_solid.res" id="8_wgodb"]
+[ext_resource type="Script" path="res://scripts/site_thing.gd" id="9_3npt3"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="10_t7xe1"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/kit_box_look_steel.res" id="11_w7dh2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a3cc6"]
+size = Vector3(2.0413, 0.06, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ngm4w"]
+size = Vector3(1.9484, 0.06, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mdboo"]
+size = Vector3(1.45, 0.06, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_68a6x"]
+size = Vector3(0.62, 0.42, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4kwsj"]
+size = Vector3(0.52, 0.3, 0.3)
+
+[node name="Skiff" type="Node3D" unique_id=711559464]
+metadata/site = "skiff"
+
+[node name="OutWood" type="MeshInstance3D" parent="." unique_id=1598799228]
+material_override = ExtResource("1_17uj6")
+visibility_range_end = 90.0
+mesh = ExtResource("2_1x34f")
+
+[node name="NearSteel" type="MeshInstance3D" parent="." unique_id=1854074123]
+material_override = ExtResource("3_5pst7")
+visibility_range_end = 90.0
+mesh = ExtResource("4_feutb")
+
+[node name="GroundSand" type="MeshInstance3D" parent="." unique_id=1371091621]
+material_override = ExtResource("5_vxy6w")
+cast_shadow = 0
+visibility_range_end = 90.0
+mesh = ExtResource("6_qaw30")
+
+[node name="Solid" type="StaticBody3D" parent="." unique_id=46388839]
+collision_mask = 0
+metadata/site = &"skiff"
+
+[node name="SolidBox1" type="CollisionShape3D" parent="Solid" unique_id=63728693]
+transform = Transform3D(0.686999, -0.405045, 0.603301, 0.544639, 0.836628, -0.058503, -0.481042, 0.368772, 0.795365, 0.6178, -10.1634, 1.32)
+shape = SubResource("BoxShape3D_a3cc6")
+
+[node name="SolidBox2" type="CollisionShape3D" parent="Solid" unique_id=1453251718]
+transform = Transform3D(0.686999, -0.405045, 0.603301, 0.544639, 0.836628, -0.058503, -0.481042, 0.368772, 0.795365, -0.7779, -10.0121, -0.5019)
+shape = SubResource("BoxShape3D_ngm4w")
+
+[node name="SolidBox3" type="CollisionShape3D" parent="Solid" unique_id=1546297893]
+transform = Transform3D(0.686999, -0.405045, 0.603301, 0.544639, 0.836628, -0.058503, -0.481042, 0.368772, 0.795365, -1.8809, -9.634, -1.6491)
+shape = SubResource("BoxShape3D_mdboo")
+
+[node name="SolidSheet" type="CollisionShape3D" parent="Solid" unique_id=2010715655]
+shape = ExtResource("7_1828n")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=730788741]
+collision_layer = 17
+collision_mask = 0
+metadata/site = &"skiff"
+
+[node name="GroundSheet" type="CollisionShape3D" parent="Ground" unique_id=863167112]
+shape = ExtResource("8_wgodb")
+
+[node name="Marks" type="Node3D" parent="." unique_id=4930522]
+
+[node name="Goods" type="Marker3D" parent="Marks" unique_id=1293535995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, -10.72, 3.9)
+
+[node name="Locker" type="Marker3D" parent="Marks" unique_id=950488038]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.9, -10.95, -3.4)
+
+[node name="LockerBox" type="Area3D" parent="." unique_id=1767394156]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.9, -10.79, -3.4)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("9_3npt3")
+what = "box from the launch"
+goods = {
+&"plastic": 2,
+&"rope": 2,
+&"scrap": 3
+}
+says = PackedStringArray()
+
+[node name="UseShape" type="CollisionShape3D" parent="LockerBox" unique_id=442200764]
+shape = SubResource("BoxShape3D_68a6x")
+
+[node name="Look" type="Node3D" parent="LockerBox" unique_id=1766205714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+
+[node name="LookSteel" type="MeshInstance3D" parent="LockerBox/Look" unique_id=1963089377]
+material_override = ExtResource("10_t7xe1")
+visibility_range_end = 90.0
+mesh = ExtResource("11_w7dh2")
+
+[node name="Stop" type="StaticBody3D" parent="LockerBox" unique_id=1512789715]
+
+[node name="Box" type="CollisionShape3D" parent="LockerBox/Stop" unique_id=497872204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
+shape = SubResource("BoxShape3D_4kwsj")

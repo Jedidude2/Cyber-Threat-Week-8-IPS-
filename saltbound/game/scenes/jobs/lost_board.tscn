@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lost_board.gd" id="1_gke02"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="2_njic3"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lost_board_scuffed.obj" id="3_c2rm2"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="4_2rl18"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fiu1n"]
+size = Vector3(0.7, 0.8, 1.9)
+
+[node name="LostBoard" type="Node3D" unique_id=1982166037]
+script = ExtResource("1_gke02")
+
+[node name="Look" type="MeshInstance3D" parent="." unique_id=960386781]
+material_override = ExtResource("2_njic3")
+mesh = ExtResource("3_c2rm2")
+
+[node name="Use" type="Area3D" parent="." unique_id=316171865 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_2rl18")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=891862791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("BoxShape3D_fiu1n")

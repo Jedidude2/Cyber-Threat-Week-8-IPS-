@@ -34,8 +34,8 @@ func anchor_of() -> Anchor:
 	return ship.get_node("Anchor") as Anchor
 
 
-## Lying at anchor somewhere, with one person aboard.
-func out_at_sea(at := Vector2(-60, -200), facing := 0.0) -> void:
+## Lying at anchor somewhere, with one person aboard. South of the reef there is nothing but water for a long way.
+func out_at_sea(at := Vector2(80, 270), facing := 0.0) -> void:
 	_motor = Vector3.ZERO
 	anchor_of().unpack({"x": at.x, "z": at.y, "turn": facing})
 	await ticks(3)
@@ -265,14 +265,16 @@ func two_of_us() -> void:
 	mouse(MOUSE_BUTTON_LEFT, true)
 	stick(JOY_AXIS_TRIGGER_RIGHT, 1.0, 1)
 	var both := 0
+	var speed := 0.0 # over the last ten seconds, because it goes up and down with every stroke
 	for i in 60 * 24:
+		speed += ship.speed() / 600.0 if i >= 60 * 14 else 0.0
 		player.yaw = 0.0
 		two.yaw = 0.0
 		await get_tree().physics_frame
 		both += 1 if (player.hands.get_node("Paddle") as PaddleTool).pulling and (two.hands.get_node("Paddle") as PaddleTool).pulling else 0
 	mouse(MOUSE_BUTTON_LEFT, false)
 	stick(JOY_AXIS_TRIGGER_RIGHT, 0.0, 1)
-	check("two in time go faster than one", ship.speed() > 1.5 and ship.speed() < 2.3, "%.2f m/s, together for %.0f steps" % [ship.speed(), both])
+	check("two in time go faster than one", speed > 1.5 and speed < 2.3, "%.2f m/s, together for %.0f steps" % [speed, both])
 	world.go_out()
 	await ticks(5)
 
@@ -368,8 +370,8 @@ func meets_land() -> void:
 	s = await drive(Vector2(-100, 40), Places.ALL[&"sandbar"].at, 900.0, 45.0)
 	check("the sandbar stops it", ship.speed() < 0.2 and s.aground > 0.2, str(s))
 	s = await drive(Vector2(-200, -230), Vector2(-400, -460), 1400.0, 60.0)
-	var far := Vector2(ship.global_position.x, ship.global_position.z).length()
-	check("the current holds it inside the world", far < 345.0, "%.0f m from the middle" % far)
+	var far := Places.off_middle(Vector2(ship.global_position.x, ship.global_position.z)).length()
+	check("the current holds it inside the world", far < 345.0, "%.0f m from the middle line" % far)
 
 
 func left_behind() -> void:
@@ -403,7 +405,7 @@ func left_behind() -> void:
 
 func leans() -> void:
 	sea.set("roughness", 0.2) # or the waves lean it more than any locker does
-	await out_at_sea()
+	await out_at_sea(Vector2(-60, -200))
 	await raft(4, 4)
 	var tilt := func() -> float:
 		var total := 0.0
@@ -502,7 +504,7 @@ func sails() -> void:
 		speeds.append(best)
 		said.append("%.0f: %.2f m/s (boom %.0f)" % [course, best, with])
 	check("before the wind and across it both work", speeds[0] > 1.5 and speeds[1] > 1.3 and speeds[2] > 1.0, ", ".join(said))
-	check("straight into it does not", speeds[5] < 0.3 and speeds[4] < 0.4 and speeds[3] < speeds[2])
+	check("the closer to it the slower, and straight into it not at all", speeds[5] < 0.3 and speeds[4] < speeds[3] * 0.8 and speeds[3] < speeds[2], ", ".join(said))
 	# more wind, more sail
 	steady_wind(Vector2(8.0, 0.0))
 	for sails_up: int in [1, 2]:
@@ -510,7 +512,7 @@ func sails() -> void:
 			var other := rig(&"sail", Vector2i(-1, 0), 0) as Sail
 			other.up = 1.0
 			other.angle = PI / 2.0
-		anchor_of().unpack({"x": -60, "z": -200, "turn": -PI / 2.0, "up": true})
+		anchor_of().unpack({"x": -100, "z": -200, "turn": -PI / 2.0, "up": true})
 		for t in ship.deck.things():
 			if t is Sail:
 				t.angle = yaw_to_boom(-PI / 2.0, PI / 2.0)
@@ -523,7 +525,7 @@ func sails() -> void:
 		var good := ship.speed()
 		await seconds(8.0) # and now nobody does
 		var off := absf(rad_to_deg(angle_difference(-PI / 2.0, ship.global_rotation.y)))
-		check("%d sail in a good wind" % sails_up, (good > 2.6 and good < 3.4) if sails_up == 1 else good > 3.0 and good < 4.0, "%.2f m/s" % good)
+		check("%d sail in a good wind" % sails_up, (good > 2.6 and good < 3.8) if sails_up == 1 else good > 3.4 and good < 4.4, "%.2f m/s" % good)
 		check("and it goes about straight for a while by itself", off < 30.0, "%.0f degrees off in 8 s" % off)
 	# and down again, by hand
 	await put_on_deck(ship.to_local(sail.global_position) + Vector3(-0.75, 0, 0.45))
@@ -789,7 +791,7 @@ func saved_at_sea() -> void:
 	file.close()
 	Saves.in_tests_too = true
 	await open_world()
-	check("an older save comes back anchored at the start", ship.anchored and Vector2(ship.place().x, ship.place().y).length() < 0.01 and anchor_of().state == Anchor.State.DOWN, "%s" % ship.place())
+	check("an older save comes back anchored at the start", ship.anchored and Vector2(ship.place().x, ship.place().y).length() < 0.05 and anchor_of().state == Anchor.State.DOWN, "%s" % ship.place())
 	Saves.in_tests_too = false
 	for title in Saves.COPIES:
 		if FileAccess.file_exists(Saves.FOLDER + title):

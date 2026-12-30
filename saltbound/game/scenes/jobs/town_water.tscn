@@ -1,0 +1,304 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/town_water.gd" id="1_asnfr"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_nbr07"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="3_udeac"]
+[ext_resource type="ArrayMesh" path="res://assets/models/filter_big.obj" id="4_vb8rd"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="5_ma0pl"]
+[ext_resource type="Material" path="res://materials/water.tres" id="6_kl66k"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tub.obj" id="7_l3mx5"]
+[ext_resource type="FontFile" path="res://assets/fonts/marker.woff2" id="8_2d0ej"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="9_n0mc0"]
+[ext_resource type="Material" path="res://materials/bucket.tres" id="10_jr2mx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bucket.obj" id="11_d3cg2"]
+[ext_resource type="Material" path="res://materials/crate_wood.tres" id="12_upjfu"]
+[ext_resource type="Material" path="res://materials/container_teal.tres" id="13_540nx"]
+[ext_resource type="Material" path="res://materials/lantern.tres" id="14_xegb0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lantern.obj" id="15_qool2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_i7hlq"]
+size = Vector3(0.24, 0.34, 0.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jmhsa"]
+size = Vector3(0.24, 0.34, 0.72)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2ulf1"]
+top_radius = 0.045
+bottom_radius = 0.045
+height = 1.5
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ymfhv"]
+top_radius = 0.038
+bottom_radius = 0.038
+height = 0.62
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_531lw"]
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.16
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2mfsp"]
+top_radius = 0.017
+bottom_radius = 0.017
+height = 0.4
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8qi4a"]
+top_radius = 0.175
+bottom_radius = 0.175
+height = 0.02
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_u5sns"]
+size = Vector3(1.86, 0.56, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_584vr"]
+size = Vector3(1.75, 1.15, 0.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qritc"]
+size = Vector3(0.24, 0.34, 0.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pxob6"]
+size = Vector3(0.24, 0.34, 0.72)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xug6n"]
+top_radius = 0.045
+bottom_radius = 0.045
+height = 1.0
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mpg0q"]
+top_radius = 0.066
+bottom_radius = 0.066
+height = 0.12
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_7kk38"]
+size = Vector3(1.1, 0.62, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eaile"]
+size = Vector3(1, 0.36, 0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y086a"]
+size = Vector3(0.13, 2.75, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0dqvx"]
+size = Vector3(0.13, 2.75, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ou8fs"]
+size = Vector3(3.72, 0.215, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v6wa7"]
+size = Vector3(3.72, 0.215, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1cwwo"]
+size = Vector3(3.72, 0.215, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ran0f"]
+size = Vector3(0.16, 2.75, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qsw4n"]
+size = Vector3(0.16, 2.75, 0.16)
+
+[node name="TownWater" type="Node3D" unique_id=1257464058]
+script = ExtResource("1_asnfr")
+
+[node name="Good" type="Node3D" parent="." unique_id=457312263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.35, 0.9, 16.95)
+
+[node name="Block-62" type="MeshInstance3D" parent="Good" unique_id=1920787588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.17, 0)
+material_override = ExtResource("2_nbr07")
+mesh = SubResource("BoxMesh_i7hlq")
+
+[node name="Block2" type="MeshInstance3D" parent="Good" unique_id=1876253497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.17, 0)
+material_override = ExtResource("2_nbr07")
+mesh = SubResource("BoxMesh_jmhsa")
+
+[node name="Body" type="MeshInstance3D" parent="Good" unique_id=1804275991]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.3, 0.745, 0)
+material_override = ExtResource("3_udeac")
+mesh = ExtResource("4_vb8rd")
+
+[node name="Riser" type="MeshInstance3D" parent="Good" unique_id=423083476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.85, 0)
+material_override = ExtResource("5_ma0pl")
+mesh = SubResource("CylinderMesh_2ulf1")
+
+[node name="Along" type="MeshInstance3D" parent="Good" unique_id=1638365740]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.52, 0.745, 0)
+material_override = ExtResource("5_ma0pl")
+mesh = SubResource("CylinderMesh_ymfhv")
+
+[node name="Down" type="MeshInstance3D" parent="Good" unique_id=331362454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.69, 0)
+material_override = ExtResource("5_ma0pl")
+mesh = SubResource("CylinderMesh_531lw")
+
+[node name="Water" type="MeshInstance3D" parent="Good" unique_id=478330876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.42, 0)
+material_override = ExtResource("6_kl66k")
+mesh = SubResource("CylinderMesh_2mfsp")
+
+[node name="Tub" type="MeshInstance3D" parent="Good" unique_id=2021910181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0, 0.02)
+material_override = ExtResource("3_udeac")
+mesh = ExtResource("7_l3mx5")
+
+[node name="Full" type="MeshInstance3D" parent="Good" unique_id=407876697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.255, 0.02)
+material_override = ExtResource("6_kl66k")
+mesh = SubResource("CylinderMesh_8qi4a")
+
+[node name="Tap" type="Marker3D" parent="Good" unique_id=154884058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.6, 0)
+
+[node name="Sheet" type="MeshInstance3D" parent="Good" unique_id=1226243278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 1.62, -0.13)
+material_override = ExtResource("2_nbr07")
+mesh = SubResource("BoxMesh_u5sns")
+
+[node name="Words" type="Label3D" parent="Good" unique_id=809647288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 1.62, -0.11)
+pixel_size = 0.001875
+double_sided = false
+modulate = Color(0.95, 0.93, 0.86, 1)
+text = "CLEAN WATER"
+font = ExtResource("8_2d0ej")
+font_size = 60
+outline_size = 0
+
+[node name="Solid" type="StaticBody3D" parent="Good" unique_id=454548785]
+collision_mask = 0
+
+[node name="Box" type="CollisionShape3D" parent="Good/Solid" unique_id=1973407978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.57, 0)
+shape = SubResource("BoxShape3D_584vr")
+
+[node name="Bad" type="Node3D" parent="." unique_id=512842983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.35, 0.9, 16.95)
+
+[node name="Block-62" type="MeshInstance3D" parent="Bad" unique_id=597936283]
+transform = Transform3D(0.98162717, 0, -0.190809, 0, 1, 0, 0.190809, 0, 0.98162717, -0.62, 0.17, 0)
+material_override = ExtResource("2_nbr07")
+mesh = SubResource("BoxMesh_qritc")
+
+[node name="Block2" type="MeshInstance3D" parent="Bad" unique_id=1766385543]
+transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, 0.02, 0.17, 0)
+material_override = ExtResource("2_nbr07")
+mesh = SubResource("BoxMesh_pxob6")
+
+[node name="Riser" type="MeshInstance3D" parent="Bad" unique_id=2042108644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.05, 0)
+material_override = ExtResource("5_ma0pl")
+mesh = SubResource("CylinderMesh_xug6n")
+
+[node name="Rag" type="MeshInstance3D" parent="Bad" unique_id=492976470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.58, 0)
+material_override = ExtResource("9_n0mc0")
+mesh = SubResource("CylinderMesh_mpg0q")
+
+[node name="Bucket" type="MeshInstance3D" parent="Bad" unique_id=976605927]
+transform = Transform3D(0.90630776, -3.6946464e-08, -0.42261827, 0, -1, 8.742278e-08, -0.42261827, -7.923194e-08, -0.90630776, 0.72, 0.36, 0.1)
+material_override = ExtResource("10_jr2mx")
+mesh = ExtResource("11_d3cg2")
+
+[node name="Sheet" type="MeshInstance3D" parent="Bad" unique_id=1678292419]
+transform = Transform3D(0.9975641, -0.06975647, 0, 0.06975647, 0.9975641, 0, 0, 0, 1, 0.4, 1.42, -0.05)
+material_override = ExtResource("12_upjfu")
+mesh = SubResource("BoxMesh_7kk38")
+
+[node name="Words" type="Label3D" parent="Bad" unique_id=547205327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.42, -0.03)
+pixel_size = 0.00234375
+double_sided = false
+modulate = Color(0.5, 0.08, 0.04, 1)
+text = "NO WATER
+$2 a cup at Nan's
+ask the raft why"
+font = ExtResource("8_2d0ej")
+font_size = 64
+outline_size = 0
+
+[node name="Solid" type="StaticBody3D" parent="Bad" unique_id=1201927013]
+collision_mask = 0
+
+[node name="Box" type="CollisionShape3D" parent="Bad/Solid" unique_id=662967074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.18, 0)
+shape = SubResource("BoxShape3D_eaile")
+
+[node name="Berth" type="Node3D" parent="." unique_id=1713685664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0.9, 25.45)
+
+[node name="PostL" type="MeshInstance3D" parent="Berth" unique_id=194395144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 1.375, 0)
+material_override = ExtResource("2_nbr07")
+mesh = SubResource("BoxMesh_y086a")
+
+[node name="PostR" type="MeshInstance3D" parent="Berth" unique_id=47468357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, 1.375, 0)
+material_override = ExtResource("2_nbr07")
+mesh = SubResource("BoxMesh_0dqvx")
+
+[node name="Plank0" type="MeshInstance3D" parent="Berth" unique_id=514838400]
+transform = Transform3D(0.9999619, -0.008726535, 0, 0.008726535, 0.9999619, 0, 0, 0, 1, -0.02, 2.12, 0)
+material_override = ExtResource("13_540nx")
+mesh = SubResource("BoxMesh_ou8fs")
+
+[node name="Plank1" type="MeshInstance3D" parent="Berth" unique_id=648405655]
+transform = Transform3D(0.9999756, 0.00698126, 0, -0.00698126, 0.9999756, 0, 0, 0, 1, 0, 2.342, 0)
+material_override = ExtResource("13_540nx")
+mesh = SubResource("BoxMesh_v6wa7")
+
+[node name="Plank2" type="MeshInstance3D" parent="Berth" unique_id=1456779966]
+transform = Transform3D(0.9999863, -0.005235964, 0, 0.005235964, 0.9999863, 0, 0, 0, 1, 0.02, 2.564, 0)
+material_override = ExtResource("13_540nx")
+mesh = SubResource("BoxMesh_1cwwo")
+
+[node name="Lantern" type="MeshInstance3D" parent="Berth" unique_id=1685543014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, 2.76, 0)
+material_override = ExtResource("14_xegb0")
+mesh = ExtResource("15_qool2")
+
+[node name="Front" type="Label3D" parent="Berth" unique_id=260750870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.34, 0.032)
+pixel_size = 0.00328125
+double_sided = false
+modulate = Color(0.97, 0.94, 0.84, 1)
+font = ExtResource("8_2d0ej")
+font_size = 128
+outline_size = 0
+
+[node name="Back" type="Label3D" parent="Berth" unique_id=1949869708]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.34, -0.032)
+pixel_size = 0.00328125
+double_sided = false
+modulate = Color(0.97, 0.94, 0.84, 1)
+font = ExtResource("8_2d0ej")
+font_size = 128
+outline_size = 0
+
+[node name="Left" type="StaticBody3D" parent="Berth" unique_id=422133562]
+collision_mask = 0
+
+[node name="Box" type="CollisionShape3D" parent="Berth/Left" unique_id=416400175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 1.375, 0)
+shape = SubResource("BoxShape3D_ran0f")
+
+[node name="Right" type="StaticBody3D" parent="Berth" unique_id=94612941]
+collision_mask = 0
+
+[node name="Box" type="CollisionShape3D" parent="Berth/Right" unique_id=789061015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, 1.375, 0)
+shape = SubResource("BoxShape3D_qsw4n")

@@ -6,14 +6,19 @@ extends Thing
 ## The sail pulls straight out from the boom, on the side away from the wind. Before the wind it wants to stand square
 ## across it, and across the wind at a slant. Pointed into the wind it only flaps. While it is up a board goes down in the
 ## water that lets the raft slide well along the way the mast piece faces, and badly to the sides.
+##
+## Whoever holds the tiller has its rope in hand too, see follow(). Alone on a raft nobody could steer and set the sail.
 
 const BOOM_HIGH := 2.05
 const BOOM_LONG := 1.86
 const TALL := 1.78 ## how far the yard goes up
-const PULL := 60.0 ## newtons in a wind of one metre a second. Twice the wind pulls four times as hard
-const BOARD := 6000.0 ## how hard the board holds
+const PULL := 75.0 ## newtons in a wind of one metre a second. Twice the wind pulls four times as hard
+const MOST := 9000.0 ## newtons. In a storm it spills whatever there is over that, and flogs
+const BOARD := 26000.0 ## how hard the board holds
 const RAISE := 2.5 ## seconds
 const LOWER := 1.0
+const SWINGS := 0.7 ## radians a second that the boom follows the one at the tiller
+const LEAN := 1.36 ## how far it can pull to one side of where the wind goes, in radians, before the cloth begins to flap
 const STEADY := Vector2(4.6, 2.0) ## the wind there is if nothing else says
 
 var up := 0.0 ## 0 is down, 1 is all the way up
@@ -147,8 +152,8 @@ func _physics_process(delta: float) -> void:
 		out = -out
 	if fast > 0.3 and up > 0.05:
 		var off := absf(rad_to_deg(along.angle_to(air))) # 0 is trailing like a flag, 90 is square across the wind
-		full = smoothstep(12.0, 28.0, off) * (1.0 - smoothstep(105.0, 130.0, off))
-		pull = PULL * fast * fast * full * up
+		full = smoothstep(4.0, 11.0, off) * (1.0 - smoothstep(105.0, 130.0, off))
+		pull = minf(PULL * fast * fast * full, MOST) * up
 		var middle := ship.to_global(Vector3(ship.deck.middle.x, 0.0, ship.deck.middle.y))
 		var at := middle.lerp(global_position, 0.1) # it can seldom stand right in the middle, so that hardly turns the raft
 		at.y = global_position.y + 2.9
@@ -156,9 +161,10 @@ func _physics_process(delta: float) -> void:
 		ship.keel(global_basis.z, BOARD * up)
 	var side := signf((_boom.global_basis.z * Vector3(1, 0, 1)).dot(Vector3(out.x, 0.0, out.y)))
 	_fill = lerpf(_fill, side * full * clampf(0.35 + fast * 0.09, 0.0, 1.1), 1.0 - exp(-5.0 * delta))
-	_flap = lerpf(_flap, (1.0 - full) * clampf(fast / 6.0, 0.15, 1.3), 1.0 - exp(-4.0 * delta))
-	if up > 0.3 and full < 0.5 and _until_sound <= 0.0:
-		_until_sound = randf_range(0.45, 0.95)
+	var wild := Weather.gale if up > 0.3 else 0.0 # in a storm it flogs whichever way it stands
+	_flap = lerpf(_flap, maxf((1.0 - full) * clampf(fast / 6.0, 0.15, 1.3), wild * 0.9), 1.0 - exp(-4.0 * delta))
+	if up > 0.3 and (full < 0.5 or wild > 0.6) and _until_sound <= 0.0:
+		_until_sound = randf_range(0.45, 0.95) * (1.0 - 0.5 * wild)
 		WorldSounds.play_at(&"sail_flap", global_position + Vector3.UP * 3.0, -20.0 + fast)
 	_hum.volume_db = lerpf(_hum.volume_db, -80.0 if pull < 50.0 else clampf(-26.0 + pull * 0.007, -26.0, -10.0), 1.0 - exp(-4.0 * delta))
 
@@ -172,6 +178,10 @@ func _work(ship: Ship, delta: float) -> void:
 		if _hauler.holding_on == self and _hauler.controls.held(&"interact") and up < 1.0:
 			up = minf(up + delta / RAISE, 1.0)
 			ship.steered()
+			if up > 0.7:
+				Weather.has_sailed()
+				if Chart.of(self):
+					Chart.of(self).hear_of_town(global_position)
 			if _until_sound <= 0.0:
 				_until_sound = 0.9
 				WorldSounds.play_at(&"sail_up", global_position + Vector3.UP * 2.0, -10.0)
@@ -195,17 +205,56 @@ func _work(ship: Ship, delta: float) -> void:
 		_keep_clear(ship, delta)
 
 
-## The boom comes to rest beside another mast, never in it.
-func _keep_clear(ship: Ship, delta: float) -> void:
-	var poles: Array[Vector3] = [to_local(ship.global_position)]
+## Turns the boom to where it pulls best for somebody who wants to go this way. It goes round the side where no mast is.
+func follow(bow: Vector2, delta: float) -> void:
+	if _walker or up < 0.05:
+		return
+	var air := wind() - piece.deck.ship.velocity
+	if air.length() < 0.3:
+		return
+	var out := air.rotated(clampf(air.angle_to(bow), -LEAN, LEAN))
+	var boom := Vector2(-out.y, out.x).normalized()
+	var trails := boom.dot(air.normalized())
+	if trails < 0.0:
+		boom = -boom
+	var along := global_basis.inverse() * Vector3(boom.x, 0.0, boom.y)
+	var to := atan2(-along.z, along.x)
+	var both := absf(trails) < 0.2 # square across the wind it catches it from either side. Else its end has to point away from it
+	var poles := _poles(piece.deck.ship)
+	var go := 0.0
+	var least := INF
+	for turn_by: float in [angle_difference(angle, to)] + ([angle_difference(angle, to + PI)] if both else []):
+		for way: float in [turn_by, turn_by - signf(turn_by) * TAU]:
+			var cost := absf(way)
+			for pole in poles:
+				var p := fposmod((pole - angle) * signf(way), TAU) # how far on it is, going that way
+				if p < absf(way) + 0.16 or p > TAU - 0.16:
+					cost += 10.0
+			if cost < least:
+				least = cost
+				go = way
+	if absf(go) > 0.04:
+		angle += clampf(go, -SWINGS * delta, SWINGS * delta)
+
+
+## Which way the other masts are that the boom could knock against, as angles like its own.
+func _poles(ship: Ship) -> Array[float]:
+	var out: Array[float] = []
+	var at: Array[Vector3] = [to_local(ship.global_position)]
 	for t in ship.deck.things():
 		if t is Sail and t != self:
-			poles.append(to_local(t.global_position))
-	for p in poles:
+			at.append(to_local(t.global_position))
+	for p in at:
 		var far := Vector2(p.x, p.z).length()
-		if far < 0.3 or far > BOOM_LONG + 0.15:
-			continue
-		var off := angle_difference(atan2(-p.z, p.x), angle)
+		if far > 0.3 and far < BOOM_LONG + 0.15:
+			out.append(atan2(-p.z, p.x))
+	return out
+
+
+## The boom comes to rest beside another mast, never in it.
+func _keep_clear(ship: Ship, delta: float) -> void:
+	for pole in _poles(ship):
+		var off := angle_difference(pole, angle)
 		if absf(off) < 0.16:
 			angle += (0.5 if off >= 0.0 else -0.5) * delta
 

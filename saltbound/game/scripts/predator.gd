@@ -47,6 +47,8 @@ var _smelled := Vector3.INF
 var _until_growl := 0.0
 var _feel := PhysicsShapeQueryParameters3D.new()
 var _said_hello := false
+var _round_it := 0.0 # seconds that it has swum rings round a bait
+var _past := 0.0 # seconds that it still goes straight on, to come at it again
 
 var _beat := 0.0
 var _gape := 0.0
@@ -261,7 +263,7 @@ func _look_about(delta: float) -> void:
 	prey = null
 	for p: Player in get_tree().get_nodes_in_group(&"players"):
 		var far := p.global_position.distance_to(_at) + (0.0 if p == was else 5.0)
-		if p.mode == Player.Mode.SWIM and p.needs.health > 0.0 and far < nearest and suits(p):
+		if p.mode == Player.Mode.SWIM and p.needs.health > 0.0 and far < nearest and suits(p) and not Dangers.is_town_water(p.global_position):
 			nearest = far
 			prey = p
 	if prey == null:
@@ -276,7 +278,10 @@ func _look_about(delta: float) -> void:
 			var all := Dangers.of(self)
 			if all:
 				all.tell(prey, kind)
-	if state in [State.CIRCLE, State.WARN]:
+	if state in [State.CIRCLE, State.WARN] and Dangers.is_town_water(_at): # nothing hunts round the pontoons. It turns back where the calm water begins
+		var town: Vector2 = Places.ALL[&"town"].at
+		_leave(_at.move_toward(Vector3(town.x, _at.y, town.y), 1.0), 9.0, true)
+	elif state in [State.CIRCLE, State.WARN]:
 		if not is_instance_valid(_bait):
 			_bait = Bait.nearest(self, 40.0)
 		if _bait:
@@ -381,7 +386,9 @@ func _hold(delta: float) -> void:
 	_want_gape = 0.22 + 0.18 * sin(_here * 34.0)
 	var want := _chest(prey) - global_basis * (mouth + Vector3(0, 0, 0.12))
 	var step := (want - _at) * (1.0 - exp(-14.0 * delta))
-	_at += step * _room(step)
+	step *= _room(step)
+	if _clear(_at, _at + step): # see _swim()
+		_at += step
 	_yaw += sin(_here * 21.0) * 1.7 * delta
 	_speed = 3.0
 	prey.velocity *= exp(-3.0 * delta)
@@ -395,6 +402,14 @@ func _feed(delta: float) -> void:
 		return
 	var goal := _bait.global_position
 	var gap := (global_transform * mouth).distance_to(goal)
+	_round_it = _round_it + delta if gap < 2.0 and _facing(goal) < 0.7 else maxf(_round_it - delta * 0.3, 0.0)
+	if _round_it > 1.2: # it swims rings round it. On past it, and then straight at it
+		_past = 1.3
+		_round_it = 0.0
+	if _past > 0.0:
+		_past -= delta
+		_swim(_at + _ahead() * 8.0, 4.4, delta)
+		return
 	_swim(goal, lerpf(3.0, 5.5, 1.0 - smoothstep(2.0, 7.0, gap)) * _facing(goal), delta, 3.0)
 	_want_gape = 1.0 - smoothstep(1.0, 2.6, gap)
 	if gap < 0.8:
@@ -463,7 +478,7 @@ func _swim(goal: Vector3, fast: float, delta: float, nimble := 1.0) -> void:
 		want = _dodge
 		nimble = maxf(nimble, 2.6)
 		fast = minf(fast, 3.0)
-	var top := -0.55
+	var top := _top()
 	var low := _seabed + 0.75
 	if _at.y > top - 0.5:
 		want.y = minf(want.y, (top - _at.y) * 0.8)
@@ -475,6 +490,7 @@ func _swim(goal: Vector3, fast: float, delta: float, nimble := 1.0) -> void:
 	_yaw = wrapf(_yaw + _turn * delta, -PI, PI)
 	_pitch = lerpf(_pitch, clampf(asin(clampf(want.y, -1.0, 1.0)), -0.8, 0.8), 1.0 - exp(-2.4 * nimble * delta))
 	_speed = move_toward(_speed, fast, (3.6 if _speed < fast else 4.5) * delta)
+	var was := _at
 	var step := _ahead() * _speed * delta
 	var room := _room(step)
 	_at += step * room
@@ -483,8 +499,18 @@ func _swim(goal: Vector3, fast: float, delta: float, nimble := 1.0) -> void:
 		_until_feel = 0.0
 		var back := -_ahead() * 0.9 * delta
 		_at += back * _room(back)
-	_at.y = clampf(_at.y, minf(low - 0.4, top), top)
+	var high := clampf(_at.y, minf(low - 0.4, top), top)
+	_at.y = high if high < _at.y else move_toward(_at.y, high, 3.0 * delta) # over a ledge, not in one jump
+	if not _clear(was, _at): # a shape that it already touches doesn't stop it, so this has the last word
+		_at = was
+		_speed = minf(_speed, 0.8)
+		_until_feel = 0.0
 	_place()
+
+
+## As high as its middle ever comes.
+func _top() -> float:
+	return -0.55
 
 
 ## Slower while it still has to turn, or it would swim rings round something small.

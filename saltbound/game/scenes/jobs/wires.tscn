@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/wires.gd" id="1_hsshv"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="2_xqr5f"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/wire_box.res" id="3_u8ktm"]
+[ext_resource type="Script" path="res://scripts/wire_end.gd" id="4_h1l4g"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/wire_1.res" id="5_a0ufq"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/wire_long_1.res" id="6_cjk2i"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/wire_2.res" id="7_ngauk"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/wire_long_2.res" id="8_540nc"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/wire_3.res" id="9_vfc8d"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/wire_long_3.res" id="10_iurnj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u1gxi"]
+size = Vector3(0.16, 0.085, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e62mc"]
+size = Vector3(0.16, 0.085, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f18ah"]
+size = Vector3(0.16, 0.085, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lg2bb"]
+size = Vector3(0.16, 0.085, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ijtwq"]
+size = Vector3(0.16, 0.085, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_myukx"]
+size = Vector3(0.16, 0.085, 0.1)
+
+[node name="Wires" type="Node3D" unique_id=283801891]
+script = ExtResource("1_hsshv")
+
+[node name="Back" type="MeshInstance3D" parent="." unique_id=911898682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.03)
+material_override = ExtResource("2_xqr5f")
+mesh = ExtResource("3_u8ktm")
+
+[node name="L1" type="Area3D" parent="." unique_id=943620425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.09, 0.03)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_h1l4g")
+
+[node name="Look" type="MeshInstance3D" parent="L1" unique_id=894510702]
+material_override = ExtResource("2_xqr5f")
+mesh = ExtResource("5_a0ufq")
+
+[node name="Shape" type="CollisionShape3D" parent="L1" unique_id=734307934]
+shape = SubResource("BoxShape3D_u1gxi")
+
+[node name="R1" type="Area3D" parent="." unique_id=1456862720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.09, 0.03)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_h1l4g")
+on_right = true
+
+[node name="Look" type="MeshInstance3D" parent="R1" unique_id=1912574551]
+material_override = ExtResource("2_xqr5f")
+mesh = ExtResource("5_a0ufq")
+
+[node name="Shape" type="CollisionShape3D" parent="R1" unique_id=1603930223]
+shape = SubResource("BoxShape3D_e62mc")
+
+[node name="J1" type="MeshInstance3D" parent="." unique_id=1705849649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+visible = false
+material_override = ExtResource("2_xqr5f")
+mesh = ExtResource("6_cjk2i")
+
+[node name="L2" type="Area3D" parent="." unique_id=1916755908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0, 0.03)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_h1l4g")
+which = 1
+
+[node name="Look" type="MeshInstance3D" parent="L2" unique_id=293248498]
+material_override = ExtResource("2_xqr5f")
+mesh = ExtResource("7_ngauk")
+
+[node name="Shape" type="CollisionShape3D" parent="L2" unique_id=450637180]
+shape = SubResource("BoxShape3D_f18ah")
+
+[node name="R2" type="Area3D" parent="." unique_id=1988207876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0, 0.03)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_h1l4g")
+which = 1
+on_right = true
+
+[node name="Look" type="MeshInstance3D" parent="R2" unique_id=1306308519]
+material_override = ExtResource("2_xqr5f")
+mesh = ExtResource("7_ngauk")
+
+[node name="Shape" type="CollisionShape3D" parent="R2" unique_id=1995668411]
+shape = SubResource("BoxShape3D_lg2bb")
+
+[node name="J2" type="MeshInstance3D" parent="." unique_id=71960308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+visible = false
+material_override = ExtResource("2_xqr5f")
+mesh = ExtResource("8_540nc")
+
+[node name="L3" type="Area3D" parent="." unique_id=342457601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, -0.09, 0.03)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_h1l4g")
+which = 2
+
+[node name="Look" type="MeshInstance3D" parent="L3" unique_id=1509842544]
+material_override = ExtResource("2_xqr5f")
+mesh = ExtResource("9_vfc8d")
+
+[node name="Shape" type="CollisionShape3D" parent="L3" unique_id=2084775721]
+shape = SubResource("BoxShape3D_ijtwq")
+
+[node name="R3" type="Area3D" parent="." unique_id=1893024975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, -0.09, 0.03)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_h1l4g")
+which = 2
+on_right = true
+
+[node name="Look" type="MeshInstance3D" parent="R3" unique_id=15956875]
+material_override = ExtResource("2_xqr5f")
+mesh = ExtResource("9_vfc8d")
+
+[node name="Shape" type="CollisionShape3D" parent="R3" unique_id=422921971]
+shape = SubResource("BoxShape3D_myukx")
+
+[node name="J3" type="MeshInstance3D" parent="." unique_id=1862679591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+visible = false
+material_override = ExtResource("2_xqr5f")
+mesh = ExtResource("10_iurnj")

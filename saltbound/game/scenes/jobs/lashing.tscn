@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/rope.tres" id="1_a3nky"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="2_l5nn7"]
+[ext_resource type="Script" path="res://scripts/lash.gd" id="3_8ubnp"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_cd2hu"]
+transform_format = 1
+instance_count = 1
+mesh = ExtResource("2_l5nn7")
+buffer = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="Lashing" type="MultiMeshInstance3D" unique_id=324165306]
+material_override = ExtResource("1_a3nky")
+multimesh = SubResource("MultiMesh_cd2hu")
+script = ExtResource("3_8ubnp")

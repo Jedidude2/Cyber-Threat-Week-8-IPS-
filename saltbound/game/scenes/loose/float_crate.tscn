@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lost_good.gd" id="1_mlafm"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_xfnbq"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/float_crate_look_wood.res" id="3_5ivu0"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="4_etv4x"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/float_crate_look_steel.res" id="5_p156d"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="6_hc7l4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xjyen"]
+size = Vector3(0.54, 0.4, 0.7)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_s5siu"]
+radius = 0.75
+
+[node name="FloatCrate" type="RigidBody3D" unique_id=1839478387]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_mlafm")
+fragile = true
+rattle = &"glass_rattle"
+kind = &"float_crate"
+title = "crate with the red cross"
+size = Vector3(0.54, 0.4, 0.7)
+density = 0.42
+slows = 0.22
+swims = true
+
+[node name="LookWood" type="MeshInstance3D" parent="." unique_id=544216668]
+material_override = ExtResource("2_xfnbq")
+visibility_range_end = 90.0
+mesh = ExtResource("3_5ivu0")
+
+[node name="LookSteel" type="MeshInstance3D" parent="." unique_id=1537527773]
+material_override = ExtResource("4_etv4x")
+visibility_range_end = 90.0
+mesh = ExtResource("5_p156d")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=195814121]
+shape = SubResource("BoxShape3D_xjyen")
+
+[node name="Use" type="Area3D" parent="." unique_id=2129940803 node_paths=PackedStringArray("of")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_hc7l4")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=555596469]
+shape = SubResource("SphereShape3D_s5siu")

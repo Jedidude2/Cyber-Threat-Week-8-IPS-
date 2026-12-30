@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hunt_sign.gd" id="1_w3c34"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="2_vhn27"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="3_kdpuo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lure_bitten.obj" id="4_mw5wp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tr3fj"]
+size = Vector3(0.7, 0.6, 0.7)
+
+[node name="SignLure" type="Node3D" unique_id=67248467]
+script = ExtResource("1_w3c34")
+title = "bitten lure"
+draft = 0.0
+
+[node name="Use" type="Area3D" parent="." unique_id=1809589503 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_vhn27")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=2084602579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("BoxShape3D_tr3fj")
+
+[node name="Lure" type="MeshInstance3D" parent="." unique_id=2140288045]
+transform = Transform3D(0.5479639, -1.1234926, 0, 1.1234926, 0.5479639, 0, 0, 0, 1.25, 0, 0, 0)
+material_override = ExtResource("3_kdpuo")
+mesh = ExtResource("4_mw5wp")

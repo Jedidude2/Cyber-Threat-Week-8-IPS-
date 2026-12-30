@@ -14,6 +14,7 @@ const LAYERS := 1 | 2 ## the world and ships
 
 @export var streaks: MeshInstance3D
 @export var curtain: MeshInstance3D
+@export var spray: MeshInstance3D ## blown off the crests in a storm
 @export var motes: MeshInstance3D
 @export var island: Node3D
 
@@ -23,6 +24,7 @@ var _map: ImageTexture
 var _next := 0
 var _loops: Dictionary[StringName, AudioStreamPlayer] = {}
 var _covered := 0.0
+var _aboard := 0.0 # on planks, where the rain drums
 var _crickets: AudioStreamPlayer3D
 
 
@@ -31,7 +33,8 @@ func _ready() -> void:
 	_picture = Image.create_from_data(CELLS, CELLS, false, Image.FORMAT_R8, _heights)
 	_map = ImageTexture.create_from_image(_picture)
 	(streaks.material_override as ShaderMaterial).set_shader_parameter(&"roofs", _map)
-	for kind: StringName in [&"rain", &"rain_sea", &"wind_strong"]:
+	(load("res://materials/deck_water.tres") as ShaderMaterial).set_shader_parameter(&"roofs", _map)
+	for kind: StringName in [&"rain", &"rain_sea", &"rain_deck", &"wind_strong", &"storm_wind", &"storm_sea"]:
 		var s := WorldSounds.sound(kind)
 		if s:
 			if s is AudioStreamOggVorbis:
@@ -49,19 +52,27 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var wet := 0.0
 	var dry := 1.0
+	var planks := 0.0
 	for who: Player in get_tree().get_nodes_in_group(&"players"):
 		var eye := who.camera.global_position
 		wet = maxf(wet, Weather.rain_at(eye.x, eye.z))
 		dry = minf(dry, 1.0 if who.eyes_under else 0.0)
+		planks = maxf(planks, 1.0 if who.ship else 0.0)
 		_covered = move_toward(_covered, 1.0 if is_covered(eye) else 0.0, delta * 2.0)
 	streaks.visible = Weather.squall_near > 0.0
 	curtain.visible = Weather.squall_near > 0.0
 	motes.visible = Weather.daylight < 0.5
+	spray.visible = Weather.storm > 0.05
 	if _crickets:
 		_crickets.volume_db = -16.0 + linear_to_db(maxf((1.0 - Weather.daylight) * (1.0 - Weather.rain) * (1.0 - dry), 0.0001))
-	_play(&"rain", wet * (1.0 - dry) * (1.0 - 0.45 * _covered), -14.0)
+	_aboard = move_toward(_aboard, planks, delta * 1.5)
+	var storm := Weather.storm
+	_play(&"rain", wet * (1.0 - dry) * (1.0 - 0.45 * _covered) * (1.0 - 0.4 * _aboard), -14.0)
+	_play(&"rain_deck", wet * (1.0 - dry) * _aboard, -15.0)
 	_play(&"rain_sea", wet * (1.0 - dry) * (1.0 - 0.75 * _covered), -15.0)
-	_play(&"wind_strong", Weather.gale * (1.0 - dry) * (1.0 - 0.6 * _covered), -15.0)
+	_play(&"wind_strong", Weather.gale * (1.0 - dry) * (1.0 - 0.6 * _covered) * (1.0 - 0.7 * storm), -15.0)
+	_play(&"storm_wind", storm * (1.0 - dry) * (1.0 - 0.5 * _covered), -9.0)
+	_play(&"storm_sea", storm * (1.0 - 0.8 * dry) * (1.0 - 0.4 * _covered), -10.0)
 
 
 func _play(kind: StringName, amount: float, full: float) -> void:

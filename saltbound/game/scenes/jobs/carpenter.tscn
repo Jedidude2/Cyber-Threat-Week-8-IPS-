@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/carpenter.gd" id="1_hvfxi"]
+[ext_resource type="Material" path="res://materials/carpenter.tres" id="2_1r28i"]
+[ext_resource type="ArrayMesh" path="res://assets/models/carpenter.obj" id="3_nqx1s"]
+[ext_resource type="Material" path="res://materials/wake_carpenter.tres" id="4_qa8lc"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/beast_wake.res" id="5_00tim"]
+[ext_resource type="Material" path="res://materials/carpenter_worn.tres" id="6_2dtyf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/carpenter_worn.obj" id="7_jb5i1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/carpenter_tag.obj" id="8_lknvc"]
+
+[node name="Carpenter" type="Node3D" unique_id=1816030103]
+script = ExtResource("1_hvfxi")
+called = "The Carpenter"
+grit = 5
+rides = 0.78
+fin_top = 1.36
+handle = Vector3(0, 0.84, -0.7)
+kind = &"hammerhead"
+mouth = Vector3(0, -0.1365, -2.0097)
+nose_at = -2.436
+tail_at = 3.364
+thick = 0.46
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=2056503358]
+material_override = ExtResource("2_1r28i")
+cast_shadow = 0
+custom_aabb = AABB(-2.0753999, -1.9346, -3.6146998, 4.1509, 4.4634, 8.1387)
+mesh = ExtResource("3_nqx1s")
+
+[node name="Wake" type="MeshInstance3D" parent="." unique_id=1305523888]
+transform = Transform3D(1.4, 0, 0, 0, 1, 0, 0, 0, 1.4, 0, 0, -0.42)
+material_override = ExtResource("4_qa8lc")
+cast_shadow = 0
+mesh = ExtResource("5_00tim")
+
+[node name="WornSpines" type="MeshInstance3D" parent="." unique_id=341266823]
+material_override = ExtResource("6_2dtyf")
+cast_shadow = 0
+custom_aabb = AABB(-1.2, -1, -2.6, 2.4, 2.6, 5.4)
+mesh = ExtResource("7_jb5i1")
+
+[node name="WornTag" type="MeshInstance3D" parent="." unique_id=1385138215]
+visible = false
+material_override = ExtResource("6_2dtyf")
+cast_shadow = 0
+custom_aabb = AABB(-1.2, -1, -2.6, 2.4, 2.6, 5.4)
+mesh = ExtResource("8_lknvc")

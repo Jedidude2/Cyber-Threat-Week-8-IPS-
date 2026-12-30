@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/folk.gdshader" id="1_dpgwp"]
+[ext_resource type="Texture2D" path="res://assets/textures/body_gear.webp" id="2_b6gyd"]
+[ext_resource type="Texture2D" path="res://assets/textures/body_skin_b.webp" id="3_qiqnd"]
+[ext_resource type="Texture2D" path="res://assets/textures/body_wear.webp" id="4_j7gd8"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_dpgwp")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/texture_scale = 1.0
+shader_parameter/hatching = 0.5
+shader_parameter/hatch_gap = 0.035
+shader_parameter/shine = 0.0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/cloth = Color(1, 1, 1, 1)
+shader_parameter/leather = Color(1, 1, 1, 1)
+shader_parameter/picture_size = 1.6
+shader_parameter/skin_picture = ExtResource("3_qiqnd")
+shader_parameter/wear_picture = ExtResource("4_j7gd8")
+shader_parameter/gear_picture = ExtResource("2_b6gyd")
+shader_parameter/eyes_at = Vector3(0.2876, 0.3529, 0.2031)
+shader_parameter/mouth_at = Vector2(0.3195, 0.3445)
+shader_parameter/own_skin = Color(0.8, 0.6, 0.45, 1)
+shader_parameter/own_hair = Color(0.2, 0.15, 0.1, 1)
+shader_parameter/own_shirt = Color(0.5, 0.5, 0.5, 1)
+shader_parameter/own_leather = Color(0.4, 0.3, 0.2, 1)
+shader_parameter/own_trousers = Color(0.3, 0.3, 0.3, 1)

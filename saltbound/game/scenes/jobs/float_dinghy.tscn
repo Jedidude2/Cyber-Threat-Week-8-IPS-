@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/adrift_boat.gd" id="1_gn4ac"]
+[ext_resource type="Script" path="res://scripts/boat_deck.gd" id="2_ilgie"]
+[ext_resource type="Material" path="res://materials/boat_wood.tres" id="3_3bh7g"]
+[ext_resource type="ArrayMesh" path="res://assets/models/dinghy.obj" id="4_nxxrk"]
+[ext_resource type="Material" path="res://materials/sea_lid.tres" id="5_p1xaq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_swu20"]
+size = Vector3(1.15, 0.7, 2.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cj1jk"]
+size = Vector3(0.1, 0.95, 2.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_el41h"]
+size = Vector3(0.1, 0.95, 2.7)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gffjv"]
+size = Vector2(1.05, 2.5)
+
+[node name="FloatDinghy" type="AnimatableBody3D" unique_id=1837173819 node_paths=PackedStringArray("deck")]
+collision_layer = 2
+script = ExtResource("1_gn4ac")
+title = "dinghy"
+long = 3.2
+wide = 1.35
+deck_height = 0.05
+rim = 0.45
+kilos = 95.0
+tight = true
+deck = NodePath("Deck")
+bounce = 4.2
+swing = 3.0
+
+[node name="Deck" type="Node3D" parent="." unique_id=1328737611]
+script = ExtResource("2_ilgie")
+
+[node name="Hull" type="MeshInstance3D" parent="." unique_id=1833225023]
+transform = Transform3D(-4.5896957e-08, 0, 1.05, 0, 1.05, 0, -1.05, 0, -4.5896957e-08, 0, -0.06, 0)
+material_override = ExtResource("3_3bh7g")
+mesh = ExtResource("4_nxxrk")
+
+[node name="Floor" type="CollisionShape3D" parent="." unique_id=295416825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0.05)
+shape = SubResource("BoxShape3D_swu20")
+
+[node name="SideLeft" type="CollisionShape3D" parent="." unique_id=365187117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0, 0.05)
+shape = SubResource("BoxShape3D_cj1jk")
+
+[node name="SideRight" type="CollisionShape3D" parent="." unique_id=364425798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0, 0.05)
+shape = SubResource("BoxShape3D_el41h")
+
+[node name="Lid" type="MeshInstance3D" parent="." unique_id=1528321737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.05)
+material_override = ExtResource("5_p1xaq")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_gffjv")
+
+[node name="Seat" type="Marker3D" parent="." unique_id=182858126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.35)

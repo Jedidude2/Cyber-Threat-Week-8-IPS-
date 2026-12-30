@@ -81,7 +81,7 @@ const SOLID := {
 }
 
 const FIRST: Array[String] = ["pieces", "adrift"] ## parts that others build on
-const LAST: Array[String] = ["treasure", "danger", "people", "shark", "craft", "screen"] ## and parts that look at what the others made, or ask them to add to it
+const LAST: Array[String] = ["treasure", "danger", "people", "residents", "shark", "craft", "screen"] ## and parts that look at what the others made, or ask them to add to it
 
 var paint: Dictionary[String, Material] = {}
 var parts: Array[GDScript] = []
@@ -562,7 +562,7 @@ func make_world() -> void:
 	bed_body.name = "SeaBedFloor"
 	bed_body.collision_layer = 1 | 16
 	bed_body.position.y = -11.03
-	bed_body.add_child(box_shape("Shape", Vector3(700, 2, 700), Vector3(0, -1, 0)))
+	bed_body.add_child(box_shape("Shape", Vector3(1400, 2, 1700), Vector3(130, -1, -240))) # wide enough for the sea in places.gd
 	w.add_child(bed_body)
 
 	var island: Node3D = (load("res://scenes/home_island.tscn") as PackedScene).instantiate()

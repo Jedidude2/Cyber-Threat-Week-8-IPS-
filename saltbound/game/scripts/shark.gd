@@ -88,6 +88,8 @@ var _fear := Vector3.ZERO # what it swims away from
 var _fled := 0.0 # for how long it has been doing that
 
 var _bait: Node3D = null
+var _round_it := 0.0 # seconds that it has swum rings round a bait
+var _past := 0.0 # seconds that it still goes straight on, to come at it again
 var _full_until := 0.0 # by its clock
 var _last_meal := -999.0
 var _friendly := false
@@ -365,9 +367,14 @@ func _look_about() -> void:
 	var from := ship.global_position if state == State.AWAY else _at
 	for p: Player in get_tree().get_nodes_in_group(&"players"):
 		var far := p.global_position.distance_to(from)
-		if p.mode == Player.Mode.SWIM and far < nearest and _ground_at(p.global_position) < -DEEP_ENOUGH:
+		if p.mode == Player.Mode.SWIM and far < nearest and _ground_at(p.global_position) < -DEEP_ENOUGH and not Dangers.is_town_water(p.global_position):
 			nearest = far
 			_prey = p
+	if _is_off_limits():
+		if state == State.AWAY:
+			_until = maxf(_until, 12.0)
+		elif not _leaving:
+			_leave_quietly()
 	if state != State.AWAY:
 		_bait = Bait.nearest(self, 48.0)
 		var all := Dangers.of(self)
@@ -383,6 +390,12 @@ func _look_about() -> void:
 			_ground = maxf(_ground, _ground_at(_at + _ahead() * (4.0 + _speed * 0.6) * part))
 		if _ground > -DEEP_ENOUGH:
 			_out_to_sea = _way_out()
+
+
+## It does not follow the raft into the calm water of Container Town, and it gives way to an animal that has a name.
+func _is_off_limits() -> bool:
+	var all := Dangers.of(self)
+	return Dangers.is_town_water(ship.global_position) or (all != null and is_instance_valid(all.kept_for))
 
 
 ## Which way the water gets deep, for when it has come in too far. It would sooner not turn right round.
@@ -646,6 +659,14 @@ func _feed(delta: float) -> void:
 	var goal := _bait.global_position
 	var gap := (global_transform * MOUTH).distance_to(goal)
 	var aside := absf(wrapf(atan2(_at.x - goal.x, _at.z - goal.z) - _yaw, -PI, PI)) # slower while it still has to turn, or it would swim rings round it
+	_round_it = _round_it + delta if gap < 2.2 and aside > 0.7 else maxf(_round_it - delta * 0.3, 0.0)
+	if _round_it > 1.2: # and if it does, it goes on past and comes at it straight
+		_past = 1.3
+		_round_it = 0.0
+	if _past > 0.0:
+		_past -= delta
+		_swim(_at + _ahead() * 8.0, 4.4, maxf(Sea.height_at(goal.x, goal.z) - goal.y, 0.30), delta, 0.6)
+		return
 	_swim(goal, lerpf(3.2, 5.6, 1.0 - smoothstep(2.0, 7.0, gap)) * clampf(1.2 - aside * 0.7, 0.25, 1.0), maxf(Sea.height_at(goal.x, goal.z) - goal.y, 0.30), delta, 2.8)
 	_want_gape = 1.0 - smoothstep(1.2, 3.2, gap)
 	if gap > 0.95:

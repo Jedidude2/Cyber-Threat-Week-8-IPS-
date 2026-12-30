@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cargo.gd" id="1_kjp82"]
+[ext_resource type="Material" path="res://materials/crate_red.tres" id="2_wvkx2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/crate_red.obj" id="3_8vrsm"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="4_wr35e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_25qg1"]
+size = Vector3(0.42, 0.36, 0.58)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tu5fo"]
+radius = 0.84
+
+[node name="CargoLamps" type="RigidBody3D" unique_id=2013042668]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_kjp82")
+fragile = true
+inside = "lamp glass"
+rattle = &"glass_rattle"
+kind = &"cargo_lamps"
+title = "box of lamp glass"
+size = Vector3(0.42, 0.36, 0.58)
+density = 0.35
+slows = 0.12
+
+[node name="CrateRed" type="MeshInstance3D" parent="." unique_id=1754173230]
+transform = Transform3D(1.38, 0, 0, 0, 1.38, 0, 0, 0, 1.38, 0, -0.18, 0)
+material_override = ExtResource("2_wvkx2")
+mesh = ExtResource("3_8vrsm")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1983521917]
+shape = SubResource("BoxShape3D_25qg1")
+
+[node name="Use" type="Area3D" parent="." unique_id=1948190363 node_paths=PackedStringArray("of")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_wr35e")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=375490321]
+shape = SubResource("SphereShape3D_tu5fo")

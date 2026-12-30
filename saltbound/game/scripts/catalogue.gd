@@ -61,6 +61,8 @@ const GOODS: Dictionary[StringName, String] = {
 	&"shark_tooth": "Shark tooth",
 	&"medal": "Medal",
 	&"gold_ring": "Gold ring",
+	# paid for a job
+	&"bait": "Nan's bait",
 }
 
 ## What eating one of these does. Both are out of 100. "sick" is the chance that it was a mistake.

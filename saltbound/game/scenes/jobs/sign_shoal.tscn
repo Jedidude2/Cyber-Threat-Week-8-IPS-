@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hunt_sign.gd" id="1_q2o20"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="2_0buk1"]
+[ext_resource type="Material" path="res://materials/fish_trevally.tres" id="3_eoibg"]
+[ext_resource type="ArrayMesh" path="res://assets/models/fish_trevally.obj" id="4_wsdec"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fprcq"]
+size = Vector3(1.8, 1.8, 1.8)
+
+[node name="SignShoal" type="Node3D" unique_id=735739904]
+script = ExtResource("1_q2o20")
+title = "shoal"
+draft = 1.5
+turns = 1.6
+
+[node name="Use" type="Area3D" parent="." unique_id=2085295324 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_0buk1")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=307531944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_fprcq")
+
+[node name="Fish0" type="MeshInstance3D" parent="." unique_id=773516032]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.2, 0, 0)
+material_override = ExtResource("3_eoibg")
+mesh = ExtResource("4_wsdec")
+
+[node name="Fish1" type="MeshInstance3D" parent="." unique_id=762510392]
+transform = Transform3D(-0.4424363, 0, -0.4052779, 0, 0.6, 0, 0.4052779, 0, -0.4424363, -0.18066145, 0.34708267, 0.16548848)
+material_override = ExtResource("3_eoibg")
+mesh = ExtResource("4_wsdec")
+
+[node name="Fish2" type="MeshInstance3D" parent="." unique_id=2085999074]
+transform = Transform3D(0.052499507, 0, 0.5976988, 0, 0.6, 0, -0.5976988, 0, 0.052499507, 0.025374705, -0.089439385, -0.28888774)
+material_override = ExtResource("3_eoibg")
+mesh = ExtResource("4_wsdec")
+
+[node name="Fish3" type="MeshInstance3D" parent="." unique_id=2053049280]
+transform = Transform3D(0.3650109, 0, -0.47620067, 0, 0.6, 0, 0.47620067, 0, 0.3650109, 0.20379768, -0.32403514, 0.26587874)
+material_override = ExtResource("3_eoibg")
+mesh = ExtResource("4_wsdec")
+
+[node name="Fish4" type="MeshInstance3D" parent="." unique_id=1601370789]
+transform = Transform3D(-0.5908127, 0, 0.104596294, 0, 0.6, 0, -0.104596294, 0, -0.5908127, -0.3741814, 0.17293967, -0.06624418)
+material_override = ExtResource("3_eoibg")
+mesh = ExtResource("4_wsdec")
+
+[node name="Fish5" type="MeshInstance3D" parent="." unique_id=796550120]
+transform = Transform3D(0.5063124, 0, 0.32194376, 0, 0.6, 0, -0.32194376, 0, 0.5063124, 0.35863793, 0.2794705, -0.2280435)
+material_override = ExtResource("3_eoibg")
+mesh = ExtResource("4_wsdec")
+
+[node name="Fish6" type="MeshInstance3D" parent="." unique_id=1601330155]
+transform = Transform3D(-0.1558902, 0, -0.57939476, 0, 0.6, 0, 0.57939476, 0, -0.1558902, -0.12211416, -0.24495614, 0.45385915)
+material_override = ExtResource("3_eoibg")
+mesh = ExtResource("4_wsdec")
+
+[node name="Fish7" type="MeshInstance3D" parent="." unique_id=1523065974]
+transform = Transform3D(-0.27640757, 0, 0.53254, 0, 0.6, 0, -0.53254, 0, -0.27640757, -0.23724948, -0.21634799, -0.45709702)
+material_override = ExtResource("3_eoibg")
+mesh = ExtResource("4_wsdec")
+
+[node name="Fish8" type="MeshInstance3D" parent="." unique_id=938723867]
+transform = Transform3D(0.56353205, 0, -0.2059894, 0, 0.6, 0, 0.2059894, 0, 0.56353205, 0.52596337, 0.30070662, 0.19225636)
+material_override = ExtResource("3_eoibg")
+mesh = ExtResource("4_wsdec")
+
+[node name="Fish9" type="MeshInstance3D" parent="." unique_id=1146708518]
+transform = Transform3D(-0.55468315, 0, -0.2287501, 0, 0.6, 0, 0.2287501, 0, -0.55468315, -0.5593054, 0.1388592, 0.23065655)
+material_override = ExtResource("3_eoibg")
+mesh = ExtResource("4_wsdec")
+
+[node name="Fish10" type="MeshInstance3D" parent="." unique_id=109938685]
+transform = Transform3D(0.25450742, 0, 0.54334706, 0, 0.6, 0, -0.54334706, 0, 0.25450742, 0.27571636, -0.3364891, -0.5886259)
+material_override = ExtResource("3_eoibg")
+mesh = ExtResource("4_wsdec")
+
+[node name="Fish11" type="MeshInstance3D" parent="." unique_id=316880377]
+transform = Transform3D(0.17933898, 0, -0.572571, 0, 0.6, 0, 0.572571, 0, 0.17933898, 0.20773405, -0.05214966, 0.66322815)
+material_override = ExtResource("3_eoibg")
+mesh = ExtResource("4_wsdec")

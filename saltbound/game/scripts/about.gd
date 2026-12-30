@@ -24,6 +24,7 @@ const SAYS: Dictionary[StringName, String] = {
 	&"dried_fish": "Dried in the sun and the wind for nothing. Makes you a little thirsty.",
 	&"crab_meat": "Raw crab is a gamble. Cook it first.",
 	&"grilled_crab": "Worth the pinched fingers.",
+	&"bait": "Nobody asks what is in it. Choose it for your hook, and rarer fish come round for a while.",
 	&"seaweed": "Slimy, salty, and better than nothing.",
 	&"dried_seaweed": "Crisp and salty. It keeps for ever.",
 	&"stew": "Everything in one pot. The best meal there is out here.",

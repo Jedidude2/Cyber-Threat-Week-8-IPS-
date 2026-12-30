@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/slick.gdshader" id="1_cs8cc"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cs8cc")
+shader_parameter/colour = Color(0.3, 0.2, 0.1, 0.7)
+shader_parameter/much = 0.0
+shader_parameter/on_water = 1.0
+shader_parameter/seed = 0.0

@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/shark.gdshader" id="1_o0fg2"]
+[ext_resource type="Texture2D" path="res://assets/textures/carpenter.webp" id="2_xuk8g"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_o0fg2")
+shader_parameter/picture = ExtResource("2_xuk8g")
+shader_parameter/metres = 5.8
+shader_parameter/nose = -2.436
+shader_parameter/sway = Vector4(0.012, -0.085, 0.19, 0.95)
+shader_parameter/flutter = 0.3
+shader_parameter/shoulder = Vector3(0.28238, -0.2117, -1.21626)
+shader_parameter/hinge = Vector3(0, -0.14076, -1.9372)
+shader_parameter/opens = Vector2(0.7679449, 0.17453292)
+shader_parameter/tooth = 0.03596
+shader_parameter/shine = 0.24
+shader_parameter/swim = 0.0
+shader_parameter/effort = 1.0
+shader_parameter/gape = 0.0
+shader_parameter/sting = 0.0
+shader_parameter/bend = 0.0
+shader_parameter/sweep = 0.0
+shader_parameter/hunch = 0.0
+shader_parameter/limp = 0.0

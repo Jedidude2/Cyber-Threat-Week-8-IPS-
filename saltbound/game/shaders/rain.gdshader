@@ -27,7 +27,7 @@ void vertex() {
 	kind = COLOR.g;
 	seen = 0.0;
 	vec3 w = vec3(0.0);
-	if (wet > COLOR.r * 0.97 + 0.01 && eye.y > -0.4) {
+	if (wet * (0.55 + 0.45 * foul.x) > COLOR.r * 0.97 + 0.01 && eye.y > -0.4) { // a squall leaves almost half of them out
 		if (kind < 0.75) {
 			bool close = kind < 0.25;
 			vec3 box = close ? vec3(13.0, 11.0, 13.0) : vec3(46.0, 26.0, 46.0);
@@ -38,7 +38,7 @@ void vertex() {
 			float from = distance(w, eye);
 			float px = 1.35 * from / VIEWPORT_SIZE.y; // the size of a pixel out there
 			vec3 side = normalize(cross(along, w - eye) + vec3(0.00001)) * max(close ? 0.0040 : 0.010, px * 0.85);
-			seen = step(max(roof_at(w.xz), 0.0) + long * 0.5, w.y) * smoothstep(0.5, 1.6, from) * (close ? 0.60 : 0.40) * (1.0 - smoothstep(box.x * 0.40, box.x * 0.5, length(w.xz - eye.xz)));
+			seen = step(max(roof_at(w.xz), 0.0) + long * 0.5, w.y) * smoothstep(0.5, 1.6, from) * (close ? 0.60 : 0.40 + 0.12 * foul.x) * (1.0 - smoothstep(box.x * 0.40, box.x * 0.5, length(w.xz - eye.xz)));
 			w += along * (UV.y - 0.5) * long + side * (UV.x - 0.5) * 2.0;
 		} else {
 			float beat = TIME * 4.2 + COLOR.b * 7.0;

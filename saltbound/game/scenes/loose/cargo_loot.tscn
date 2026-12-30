@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cargo.gd" id="1_hb81l"]
+[ext_resource type="Material" path="res://materials/fabric.tres" id="2_n7046"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sack_cloth.obj" id="3_16b0s"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="4_4c1y1"]
+[ext_resource type="ArrayMesh" path="res://assets/models/sack_rope.obj" id="5_wadfe"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="6_q840m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q26q8"]
+size = Vector3(0.4, 0.34, 0.4)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ui8jt"]
+radius = 0.75
+
+[node name="CargoLoot" type="RigidBody3D" unique_id=2069299907]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_hb81l")
+inside = "stolen goods"
+rattle = &"knock"
+kind = &"cargo_loot"
+title = "bag of stolen goods"
+size = Vector3(0.4, 0.34, 0.4)
+density = 0.5
+slows = 0.1
+
+[node name="Cloth" type="MeshInstance3D" parent="." unique_id=1688753555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+material_override = ExtResource("2_n7046")
+mesh = ExtResource("3_16b0s")
+
+[node name="Rope" type="MeshInstance3D" parent="." unique_id=2097544299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+material_override = ExtResource("4_4c1y1")
+mesh = ExtResource("5_wadfe")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=338701299]
+shape = SubResource("BoxShape3D_q26q8")
+
+[node name="Use" type="Area3D" parent="." unique_id=778890986 node_paths=PackedStringArray("of")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_q840m")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=1485107167]
+shape = SubResource("SphereShape3D_ui8jt")

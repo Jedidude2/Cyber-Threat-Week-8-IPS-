@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/trophy.gd" id="1_oi1ba"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="2_bqotx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/old_harpoon.obj" id="3_ucauo"]
+[ext_resource type="Material" path="res://materials/glint.tres" id="4_8lywi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tk3fd"]
+size = Vector3(0.1, 0.1, 0.7)
+
+[sub_resource type="QuadMesh" id="QuadMesh_n3xtb"]
+size = Vector2(2, 2)
+
+[node name="TrophyHarpoon" type="RigidBody3D" unique_id=101338347]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_oi1ba")
+what = &"harpoon"
+both = true
+held = Vector3(0.05, -0.24, -0.5)
+face = Vector3(0, 90, 12)
+close = Vector3(0, -0.06, -0.55)
+under = 0.03
+kind = &"trophy_harpoon"
+size = Vector3(0.1, 0.1, 0.7)
+density = 0.8
+slows = 0.08
+swims = true
+precious = true
+
+[node name="Look" type="Node3D" parent="." unique_id=229631975]
+
+[node name="OldHarpoon" type="MeshInstance3D" parent="Look" unique_id=1021820515]
+material_override = ExtResource("2_bqotx")
+mesh = ExtResource("3_ucauo")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=332313756]
+shape = SubResource("BoxShape3D_tk3fd")
+
+[node name="Glint" type="MeshInstance3D" parent="." unique_id=1431128757]
+transform = Transform3D(0.90000004, 0, 0, 0, 0.90000004, 0, 0, 0, 0.90000004, 0, 0.04, 0)
+material_override = ExtResource("4_8lywi")
+cast_shadow = 0
+custom_aabb = AABB(-1.5, -1.5, -1.5, 3, 3, 3)
+mesh = SubResource("QuadMesh_n3xtb")

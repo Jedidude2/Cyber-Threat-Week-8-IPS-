@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/adrift_boat.gd" id="1_ao81c"]
+[ext_resource type="Script" path="res://scripts/boat_deck.gd" id="2_dlkng"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="3_kqrma"]
+[ext_resource type="ArrayMesh" path="res://assets/models/upturned_scuffed.obj" id="4_w43du"]
+[ext_resource type="Material" path="res://materials/boat_planks.tres" id="5_e5f1q"]
+[ext_resource type="ArrayMesh" path="res://assets/models/upturned_paint.obj" id="6_jf3hp"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="7_xrucr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/upturned_wood.obj" id="8_fpf4q"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_sknse"]
+points = PackedVector3Array(0.62, 0.05, 1.95, -0.62, 0.05, 1.95, 0.72, 0.05, 0.2, -0.72, 0.05, 0.2, 0.45, 0.05, -1.4, -0.45, 0.05, -1.4, 0.03, -0.1, -2.1, -0.03, -0.1, -2.1, 0.45, 0.34, 1.9, -0.45, 0.34, 1.9, 0.42, 0.42, 0.2, -0.42, 0.42, 0.2, 0.2, 0.38, -1, -0.2, 0.38, -1)
+
+[node name="FloatUpturned" type="AnimatableBody3D" unique_id=1641498598 node_paths=PackedStringArray("deck")]
+collision_layer = 2
+script = ExtResource("1_ao81c")
+title = "upturned"
+long = 4.0
+wide = 1.45
+deck_height = 0.42
+rim = 0.42
+kilos = 130.0
+tight = true
+deck = NodePath("Deck")
+bounce = 4.2
+swing = 3.0
+
+[node name="Deck" type="Node3D" parent="." unique_id=548878124]
+script = ExtResource("2_dlkng")
+
+[node name="Scuffed" type="MeshInstance3D" parent="." unique_id=422298380]
+material_override = ExtResource("3_kqrma")
+mesh = ExtResource("4_w43du")
+
+[node name="Paint" type="MeshInstance3D" parent="." unique_id=355659533]
+material_override = ExtResource("5_e5f1q")
+mesh = ExtResource("6_jf3hp")
+
+[node name="Wood" type="MeshInstance3D" parent="." unique_id=1011443426]
+material_override = ExtResource("7_xrucr")
+mesh = ExtResource("8_fpf4q")
+
+[node name="Hull" type="CollisionShape3D" parent="." unique_id=1463166093]
+shape = SubResource("ConvexPolygonShape3D_sknse")
+
+[node name="Seat" type="Marker3D" parent="." unique_id=486318535]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.04, 1.78)

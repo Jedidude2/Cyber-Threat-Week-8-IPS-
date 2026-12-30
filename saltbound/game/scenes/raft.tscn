@@ -1,44 +1,47 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://scripts/ship.gd" id="1_w2486"]
-[ext_resource type="Script" path="res://scripts/deck.gd" id="2_1csfc"]
-[ext_resource type="PackedScene" path="res://scenes/pieces/floor.tscn" id="3_uibri"]
-[ext_resource type="Script" path="res://scripts/floor_piece.gd" id="4_yg44w"]
-[ext_resource type="Material" path="res://materials/wood.tres" id="5_2nai0"]
-[ext_resource type="ArrayMesh" path="res://assets/models/mast.obj" id="6_ewy5f"]
-[ext_resource type="Material" path="res://materials/rope.tres" id="7_flicy"]
-[ext_resource type="ArrayMesh" path="res://assets/models/mast_rope.obj" id="8_cwqpx"]
-[ext_resource type="Material" path="res://materials/flag.tres" id="9_cxrgu"]
-[ext_resource type="ArrayMesh" path="res://assets/models/flag.obj" id="10_iy6un"]
-[ext_resource type="PackedScene" path="res://scenes/props/lantern.tscn" id="11_2anjn"]
-[ext_resource type="Script" path="res://scripts/lantern.gd" id="12_rbtex"]
-[ext_resource type="Script" path="res://scripts/anchor.gd" id="13_qd8wq"]
-[ext_resource type="ArrayMesh" path="res://assets/models/winch_wood.obj" id="14_fi2e7"]
-[ext_resource type="ArrayMesh" path="res://assets/models/winch_rope.obj" id="15_5m26m"]
-[ext_resource type="Material" path="res://materials/iron.tres" id="16_2nc66"]
-[ext_resource type="ArrayMesh" path="res://assets/models/winch_iron.obj" id="17_b34wy"]
-[ext_resource type="ArrayMesh" path="res://assets/models/drum_wood.obj" id="18_npn2i"]
-[ext_resource type="ArrayMesh" path="res://assets/models/drum_rope.obj" id="19_syjlo"]
-[ext_resource type="Script" path="res://scripts/use_spot.gd" id="20_2h0hl"]
-[ext_resource type="ArrayMesh" path="res://assets/models/anchor_iron.obj" id="21_ssum2"]
-[ext_resource type="ArrayMesh" path="res://assets/models/anchor_wood.obj" id="22_3gyt4"]
-[ext_resource type="ArrayMesh" path="res://assets/models/anchor_rope.obj" id="23_2nq4g"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="24_7riqr"]
-[ext_resource type="Script" path="res://scripts/rope_line.gd" id="25_flmbd"]
-[ext_resource type="Script" path="res://scripts/under_way.gd" id="26_bixvk"]
-[ext_resource type="Material" path="res://materials/hull_foam.tres" id="27_kx5bh"]
+[ext_resource type="Script" path="res://scripts/ship.gd" id="1_yg44w"]
+[ext_resource type="Script" path="res://scripts/deck.gd" id="2_2nai0"]
+[ext_resource type="PackedScene" path="res://scenes/pieces/floor.tscn" id="3_ewy5f"]
+[ext_resource type="Script" path="res://scripts/floor_piece.gd" id="4_flicy"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="5_cwqpx"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mast.obj" id="6_cxrgu"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="7_iy6un"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mast_rope.obj" id="8_2anjn"]
+[ext_resource type="Material" path="res://materials/flag.tres" id="9_rbtex"]
+[ext_resource type="ArrayMesh" path="res://assets/models/flag.obj" id="10_qd8wq"]
+[ext_resource type="PackedScene" path="res://scenes/props/lantern.tscn" id="11_fi2e7"]
+[ext_resource type="Script" path="res://scripts/lantern.gd" id="12_5m26m"]
+[ext_resource type="Script" path="res://scripts/anchor.gd" id="13_2nc66"]
+[ext_resource type="ArrayMesh" path="res://assets/models/winch_wood.obj" id="14_b34wy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/winch_rope.obj" id="15_npn2i"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="16_syjlo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/winch_iron.obj" id="17_2h0hl"]
+[ext_resource type="ArrayMesh" path="res://assets/models/drum_wood.obj" id="18_ssum2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/drum_rope.obj" id="19_3gyt4"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="20_2nq4g"]
+[ext_resource type="ArrayMesh" path="res://assets/models/anchor_iron.obj" id="21_7riqr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/anchor_wood.obj" id="22_flmbd"]
+[ext_resource type="ArrayMesh" path="res://assets/models/anchor_rope.obj" id="23_bixvk"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rope_bit.res" id="24_kx5bh"]
+[ext_resource type="Script" path="res://scripts/rope_line.gd" id="25_f52x1"]
+[ext_resource type="Script" path="res://scripts/under_way.gd" id="26_wyb8m"]
+[ext_resource type="Material" path="res://materials/hull_foam.tres" id="27_6rkw3"]
+[ext_resource type="Script" path="res://scripts/mast_hold.gd" id="28_jynx6"]
+[ext_resource type="Material" path="res://materials/deck_water.tres" id="29_rs04f"]
+[ext_resource type="Script" path="res://scripts/deck_water.gd" id="30_8u210"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_f52x1"]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4krn8"]
 height = 3.0
 radius = 0.075
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_wyb8m"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_jgvmx"]
 size = Vector3(0.95, 0.95, 0.55)
 
-[sub_resource type="MultiMesh" id="MultiMesh_6rkw3"]
-mesh = ExtResource("24_7riqr")
+[sub_resource type="MultiMesh" id="MultiMesh_8mwi1"]
+mesh = ExtResource("24_kx5bh")
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_jynx6"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_1ooq7"]
 _surfaces = [{
 "aabb": AABB(-0.75, 0, -0.74, 1.5, 1e-05, 0.8),
 "attribute_data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAPwAAAAAAAIA/q6oqPgAAAACrqio+AAAAP6uqKj4AAIA/q6qqPgAAAACrqqo+AAAAP6uqqj4AAIA/AAAAPwAAAAAAAAA/AAAAPwAAAD8AAIA/q6oqPwAAAACrqio/AAAAP6uqKj8AAIA/VVVVPwAAAABVVVU/AAAAP1VVVT8AAIA/AACAPwAAAAAAAIA/AAAAPwAAgD8AAIA/"),
@@ -51,130 +54,148 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AABAvwAAAACPwnU9AABAvwAAAAB7FK6+AABAvwAAAACkcD2/AAAAvwAAAACPwnU9AAAAvwAAAAB7FK6+AAAAvwAAAACkcD2/AACAvgAAAACPwnU9AACAvgAAAAB7FK6+AACAvgAAAACkcD2/AAAAAAAAAACPwnU9AAAAAAAAAAB7FK6+AAAAAAAAAACkcD2/AACAPgAAAACPwnU9AACAPgAAAAB7FK6+AACAPgAAAACkcD2/AAAAPwAAAACPwnU9AAAAPwAAAAB7FK6+AAAAPwAAAACkcD2/AABAPwAAAACPwnU9AABAPwAAAAB7FK6+AABAPwAAAACkcD2//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+/")
 }]
 
-[sub_resource type="MultiMesh" id="MultiMesh_rs04f"]
+[sub_resource type="MultiMesh" id="MultiMesh_3ic4k"]
 transform_format = 1
 use_custom_data = true
-mesh = SubResource("ArrayMesh_jynx6")
+mesh = SubResource("ArrayMesh_1ooq7")
 
-[node name="Raft" type="AnimatableBody3D" unique_id=457572265 node_paths=PackedStringArray("deck")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_rbjo8"]
+size = Vector3(0.3, 1.7, 0.3)
+
+[node name="Raft" type="AnimatableBody3D" unique_id=1980347840 node_paths=PackedStringArray("deck")]
 collision_layer = 2
 collision_mask = 0
 sync_to_physics = false
-script = ExtResource("1_w2486")
+script = ExtResource("1_yg44w")
 deck = NodePath("Deck")
 
-[node name="Deck" type="Node3D" parent="." unique_id=798323646]
-script = ExtResource("2_1csfc")
+[node name="Deck" type="Node3D" parent="." unique_id=625527691]
+script = ExtResource("2_2nai0")
 
-[node name="Floor1" type="Node3D" parent="Deck" unique_id=1670415189 instance=ExtResource("3_uibri")]
+[node name="Floor1" type="Node3D" parent="Deck" unique_id=732279907 instance=ExtResource("3_ewy5f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, -0.75)
-script = ExtResource("4_yg44w")
+script = ExtResource("4_flicy")
 
-[node name="Floor2" type="Node3D" parent="Deck" unique_id=1526813685 instance=ExtResource("3_uibri")]
+[node name="Floor2" type="Node3D" parent="Deck" unique_id=209945860 instance=ExtResource("3_ewy5f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, -0.75)
-script = ExtResource("4_yg44w")
+script = ExtResource("4_flicy")
 
-[node name="Floor3" type="Node3D" parent="Deck" unique_id=789777298 instance=ExtResource("3_uibri")]
+[node name="Floor3" type="Node3D" parent="Deck" unique_id=1244998846 instance=ExtResource("3_ewy5f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 0.75)
-script = ExtResource("4_yg44w")
+script = ExtResource("4_flicy")
 
-[node name="Floor4" type="Node3D" parent="Deck" unique_id=388781339 instance=ExtResource("3_uibri")]
+[node name="Floor4" type="Node3D" parent="Deck" unique_id=1508657576 instance=ExtResource("3_ewy5f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0.75)
-script = ExtResource("4_yg44w")
+script = ExtResource("4_flicy")
 
-[node name="Mast" type="Node3D" parent="." unique_id=4910793]
+[node name="Mast" type="Node3D" parent="." unique_id=796540083]
 
-[node name="Pole" type="MeshInstance3D" parent="Mast" unique_id=1868907201]
-material_override = ExtResource("5_2nai0")
-mesh = ExtResource("6_ewy5f")
+[node name="Pole" type="MeshInstance3D" parent="Mast" unique_id=1687136120]
+material_override = ExtResource("5_cwqpx")
+mesh = ExtResource("6_cxrgu")
 
-[node name="Ropes" type="MeshInstance3D" parent="Mast" unique_id=2125377747]
-material_override = ExtResource("7_flicy")
-mesh = ExtResource("8_cwqpx")
+[node name="Ropes" type="MeshInstance3D" parent="Mast" unique_id=1701338711]
+material_override = ExtResource("7_iy6un")
+mesh = ExtResource("8_2anjn")
 
-[node name="Flag" type="MeshInstance3D" parent="Mast" unique_id=1412910102]
+[node name="Flag" type="MeshInstance3D" parent="Mast" unique_id=1636670967]
 transform = Transform3D(0.9135454, 0, -0.40673664, 0, 1, 0, 0.40673664, 0, 0.9135454, 0.03, 3.05, 0)
-material_override = ExtResource("9_cxrgu")
+material_override = ExtResource("9_rbtex")
 cast_shadow = 2
-mesh = ExtResource("10_iy6un")
+mesh = ExtResource("10_qd8wq")
 
-[node name="Lantern" type="Area3D" parent="Mast" unique_id=739103096 node_paths=PackedStringArray("light", "glass") instance=ExtResource("11_2anjn")]
+[node name="Lantern" type="Area3D" parent="Mast" unique_id=1196958493 node_paths=PackedStringArray("light", "glass") instance=ExtResource("11_fi2e7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.975, 0.05)
 collision_layer = 8
 collision_mask = 0
 monitoring = false
-script = ExtResource("12_rbtex")
+script = ExtResource("12_5m26m")
 light = NodePath("Light")
 glass = NodePath("Glass")
 
-[node name="MastShape" type="CollisionShape3D" parent="." unique_id=2109963785]
+[node name="MastShape" type="CollisionShape3D" parent="." unique_id=1719638692]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("CylinderShape3D_f52x1")
+shape = SubResource("CylinderShape3D_4krn8")
 
-[node name="Anchor" type="Node3D" parent="." unique_id=1636279300 node_paths=PackedStringArray("ship")]
-script = ExtResource("13_qd8wq")
+[node name="Anchor" type="Node3D" parent="." unique_id=125673644 node_paths=PackedStringArray("ship")]
+script = ExtResource("13_2nc66")
 ship = NodePath("..")
 
-[node name="Winch" type="Node3D" parent="Anchor" unique_id=1990548577]
+[node name="Winch" type="Node3D" parent="Anchor" unique_id=1646291225]
 
-[node name="WinchWood" type="MeshInstance3D" parent="Anchor/Winch" unique_id=738038349]
-material_override = ExtResource("5_2nai0")
-mesh = ExtResource("14_fi2e7")
+[node name="WinchWood" type="MeshInstance3D" parent="Anchor/Winch" unique_id=565559028]
+material_override = ExtResource("5_cwqpx")
+mesh = ExtResource("14_b34wy")
 
-[node name="WinchRope" type="MeshInstance3D" parent="Anchor/Winch" unique_id=751374840]
-material_override = ExtResource("7_flicy")
-mesh = ExtResource("15_5m26m")
+[node name="WinchRope" type="MeshInstance3D" parent="Anchor/Winch" unique_id=2022653481]
+material_override = ExtResource("7_iy6un")
+mesh = ExtResource("15_npn2i")
 
-[node name="WinchIron" type="MeshInstance3D" parent="Anchor/Winch" unique_id=1082947781]
-material_override = ExtResource("16_2nc66")
-mesh = ExtResource("17_b34wy")
+[node name="WinchIron" type="MeshInstance3D" parent="Anchor/Winch" unique_id=1207817397]
+material_override = ExtResource("16_syjlo")
+mesh = ExtResource("17_2h0hl")
 
-[node name="Drum" type="Node3D" parent="Anchor/Winch" unique_id=1785427852]
+[node name="Drum" type="Node3D" parent="Anchor/Winch" unique_id=1465714567]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, -0.085)
 
-[node name="DrumWood" type="MeshInstance3D" parent="Anchor/Winch/Drum" unique_id=1034570892]
-material_override = ExtResource("5_2nai0")
-mesh = ExtResource("18_npn2i")
+[node name="DrumWood" type="MeshInstance3D" parent="Anchor/Winch/Drum" unique_id=1333527937]
+material_override = ExtResource("5_cwqpx")
+mesh = ExtResource("18_ssum2")
 
-[node name="DrumRope" type="MeshInstance3D" parent="Anchor/Winch/Drum" unique_id=1062954384]
-material_override = ExtResource("7_flicy")
-mesh = ExtResource("19_syjlo")
+[node name="DrumRope" type="MeshInstance3D" parent="Anchor/Winch/Drum" unique_id=1139659907]
+material_override = ExtResource("7_iy6un")
+mesh = ExtResource("19_3gyt4")
 
-[node name="Use" type="Area3D" parent="Anchor/Winch" unique_id=294686129 node_paths=PackedStringArray("of")]
+[node name="Use" type="Area3D" parent="Anchor/Winch" unique_id=901252010 node_paths=PackedStringArray("of")]
 collision_layer = 8
 collision_mask = 0
 monitoring = false
-script = ExtResource("20_2h0hl")
+script = ExtResource("20_2nq4g")
 of = NodePath("../..")
 
-[node name="Shape" type="CollisionShape3D" parent="Anchor/Winch/Use" unique_id=1540981028]
+[node name="Shape" type="CollisionShape3D" parent="Anchor/Winch/Use" unique_id=184062213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.25, -0.17)
-shape = SubResource("BoxShape3D_wyb8m")
+shape = SubResource("BoxShape3D_jgvmx")
 
-[node name="Iron" type="Node3D" parent="Anchor" unique_id=894646828]
+[node name="Iron" type="Node3D" parent="Anchor" unique_id=1261124939]
 
-[node name="AnchorIron" type="MeshInstance3D" parent="Anchor/Iron" unique_id=1111378227]
-material_override = ExtResource("16_2nc66")
-mesh = ExtResource("21_ssum2")
+[node name="AnchorIron" type="MeshInstance3D" parent="Anchor/Iron" unique_id=140570989]
+material_override = ExtResource("16_syjlo")
+mesh = ExtResource("21_7riqr")
 
-[node name="AnchorWood" type="MeshInstance3D" parent="Anchor/Iron" unique_id=1945615251]
-material_override = ExtResource("5_2nai0")
-mesh = ExtResource("22_3gyt4")
+[node name="AnchorWood" type="MeshInstance3D" parent="Anchor/Iron" unique_id=197722737]
+material_override = ExtResource("5_cwqpx")
+mesh = ExtResource("22_flmbd")
 
-[node name="AnchorRope" type="MeshInstance3D" parent="Anchor/Iron" unique_id=1873118751]
-material_override = ExtResource("7_flicy")
-mesh = ExtResource("23_2nq4g")
+[node name="AnchorRope" type="MeshInstance3D" parent="Anchor/Iron" unique_id=541323354]
+material_override = ExtResource("7_iy6un")
+mesh = ExtResource("23_bixvk")
 
-[node name="Line" type="MultiMeshInstance3D" parent="Anchor" unique_id=420578943]
-material_override = ExtResource("7_flicy")
-multimesh = SubResource("MultiMesh_6rkw3")
-script = ExtResource("25_flmbd")
+[node name="Line" type="MultiMeshInstance3D" parent="Anchor" unique_id=1841214038]
+material_override = ExtResource("7_iy6un")
+multimesh = SubResource("MultiMesh_8mwi1")
+script = ExtResource("25_f52x1")
 
-[node name="UnderWay" type="Node3D" parent="." unique_id=994747634 node_paths=PackedStringArray("ship")]
-script = ExtResource("26_bixvk")
+[node name="UnderWay" type="Node3D" parent="." unique_id=1777205422 node_paths=PackedStringArray("ship")]
+script = ExtResource("26_wyb8m")
 ship = NodePath("..")
 
-[node name="Foam" type="MultiMeshInstance3D" parent="UnderWay" unique_id=328250921]
-material_override = ExtResource("27_kx5bh")
+[node name="Foam" type="MultiMeshInstance3D" parent="UnderWay" unique_id=1035112299]
+material_override = ExtResource("27_6rkw3")
 cast_shadow = 0
-multimesh = SubResource("MultiMesh_rs04f")
+multimesh = SubResource("MultiMesh_3ic4k")
+
+[node name="MastHold" type="Area3D" parent="." unique_id=63280126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("28_jynx6")
+
+[node name="Shape" type="CollisionShape3D" parent="MastHold" unique_id=1760768411]
+shape = SubResource("BoxShape3D_rbjo8")
+
+[node name="DeckWater" type="MeshInstance3D" parent="." unique_id=313609911 node_paths=PackedStringArray("ship")]
+material_override = ExtResource("29_rs04f")
+script = ExtResource("30_8u210")
+ship = NodePath("..")

@@ -494,12 +494,10 @@ func _plan() -> void:
 		lane = berth_at - ahead * shorter
 		if chart.open_line(lane, berth_at) > 0.85:
 			break
-	var limit := (SeaChart.HALF - 3) * SeaChart.CELL
 	var line := PackedVector2Array()
-	var from := at
-	if at.length() > limit: # still off the map: straight to its edge
+	var from := SeaChart.way_in(at, _flat(raft.global_position))
+	if from != at: # still off the map: straight to its edge
 		line.append(at)
-		from = at.lerp(_flat(raft.global_position), clampf((at.length() - limit * 0.95) / maxf(at.length(), 1.0), 0.0, 0.95))
 	var clear := 0.0 if off_beach else maxf(raft.deck.half.x, raft.deck.half.y) + GAP + wide + 2.0
 	line.append_array(chart.way(from, lane, _flat(raft.global_position), clear))
 	line.append(berth_at)

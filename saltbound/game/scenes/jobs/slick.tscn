@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/slick.tres" id="1_for80"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/slick.res" id="2_cddvf"]
+[ext_resource type="Script" path="res://scripts/slick.gd" id="3_r4m1i"]
+
+[node name="Slick" type="MeshInstance3D" unique_id=1392994988]
+material_override = ExtResource("1_for80")
+cast_shadow = 0
+custom_aabb = AABB(-0.6, -2, -0.6, 1.2, 4, 1.2)
+mesh = ExtResource("2_cddvf")
+script = ExtResource("3_r4m1i")
+wide = 3.0
+colour = Color(0.16, 0.13, 0.1, 0.62)

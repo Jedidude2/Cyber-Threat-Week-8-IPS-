@@ -24,6 +24,11 @@ WANTED = {  # place: (steady from, steady to, loudest no more than)
     "sand_sprinting": (-37, -29, -25),
     "island_still": (-50, -38, -33),
     "jump_and_land": (-42, -30, -25),
+    "town_day": (-38, -30, -25),
+    "town_walking": (-37, -29, -24),
+    "town_night": (-40, -31, -26),
+    "in_a_storm": (-33, -25, -17),
+    "thunder_above": (-31, -20, -14),
 }
 
 

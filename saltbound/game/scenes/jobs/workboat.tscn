@@ -1,0 +1,206 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/adrift_boat.gd" id="1_bj6ye"]
+[ext_resource type="Script" path="res://scripts/boat_deck.gd" id="2_rhpnp"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="3_2kx7v"]
+[ext_resource type="ArrayMesh" path="res://assets/models/workboat_scuffed.obj" id="4_eedwe"]
+[ext_resource type="Material" path="res://materials/boat_planks.tres" id="5_p468e"]
+[ext_resource type="ArrayMesh" path="res://assets/models/workboat_paint.obj" id="6_wu2pi"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="7_21m12"]
+[ext_resource type="ArrayMesh" path="res://assets/models/workboat_wood.obj" id="8_mfsp2"]
+[ext_resource type="Material" path="res://materials/iron.tres" id="9_61e5h"]
+[ext_resource type="ArrayMesh" path="res://assets/models/workboat_iron.obj" id="10_cxnpb"]
+[ext_resource type="Material" path="res://materials/sea_lid.tres" id="11_56qlb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/workboat_lid_lid.obj" id="12_2375b"]
+[ext_resource type="Material" path="res://materials/bilge.tres" id="13_euukd"]
+[ext_resource type="ArrayMesh" path="res://assets/models/workboat_in_water.obj" id="14_ayfou"]
+[ext_resource type="Script" path="res://scripts/boat_pump.gd" id="15_manlj"]
+[ext_resource type="ArrayMesh" path="res://assets/models/boat_pump_bar_scuffed.obj" id="16_qap5v"]
+[ext_resource type="SphereMesh" path="res://scenes/bits/drops.res" id="17_6m6cv"]
+[ext_resource type="Script" path="res://scripts/bench_spot.gd" id="18_1phoo"]
+[ext_resource type="FontFile" path="res://assets/fonts/marker.woff2" id="19_yh6nx"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fpijg"]
+points = PackedVector3Array(0.94, 0.16, 3.36, -0.94, 0.16, 3.36, 1.16, 0.16, 0.92, -1.16, 0.16, 0.92, 1.02, 0.16, -0.66, -1.02, 0.16, -0.66, 0.55, 0.16, -2.1, -0.55, 0.16, -2.1, 0.03, 0.16, -3.2, -0.03, 0.16, -3.2, 0.75, -0.85, 3.3, -0.75, -0.85, 3.3, 0.85, -0.85, 0.9, -0.85, -0.85, 0.9, 0.55, -0.85, -0.9, -0.55, -0.85, -0.9, 0.03, -0.6, -2.9, -0.03, -0.6, -2.9)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fluyb"]
+points = PackedVector3Array(1.1, 0.76, -0.52, -1.1, 0.76, -0.52, 0.74, 0.97, -1.98, -0.74, 0.97, -1.98, 0.4, 1.12, -2.9, -0.4, 1.12, -2.9, 0.03, 1.24, -3.68, -0.03, 1.24, -3.68, 1, 0, -0.52, -1, 0, -0.52, 0.5, 0, -2, -0.5, 0, -2, 0.02, 0, -3.2, -0.02, 0, -3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_moym2"]
+size = Vector3(0.12, 0.86, 2.4888752)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lvarj"]
+size = Vector3(0.12, 0.88, 1.4727526)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ugifh"]
+size = Vector3(0.12, 0.86, 2.4888752)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tpuh7"]
+size = Vector3(0.12, 0.88, 1.4727526)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uxx4s"]
+size = Vector3(0.12, 0.88, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_74ba4"]
+size = Vector3(1.66, 1.76, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_70wxw"]
+size = Vector3(0.52, 0.56, 0.74)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k6f3q"]
+size = Vector3(1.1, 0.34, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tjb8v"]
+size = Vector3(0.14, 0.52, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dsk5v"]
+size = Vector3(0.34, 0.6, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qp3so"]
+size = Vector3(0.5, 1.1, 0.42)
+
+[node name="Workboat" type="AnimatableBody3D" unique_id=1939422540 node_paths=PackedStringArray("inside", "deck")]
+collision_layer = 2
+script = ExtResource("1_bj6ye")
+title = "fishing boat"
+long = 6.6
+wide = 2.45
+deck_height = 0.16
+kilos = 720.0
+carries = 1150.0
+sinks_by = 0.52
+rest_lean = Vector2(0.035, 0)
+inside = NodePath("Inside")
+floor_low = 0.02
+floor_high = 0.66
+bow = Vector3(0, 1.28, -2.36)
+deck = NodePath("Deck")
+bounce = 3.6
+swing = 3.0
+
+[node name="Deck" type="Node3D" parent="." unique_id=1998665250]
+script = ExtResource("2_rhpnp")
+
+[node name="Scuffed" type="MeshInstance3D" parent="." unique_id=1784745185]
+material_override = ExtResource("3_2kx7v")
+mesh = ExtResource("4_eedwe")
+
+[node name="Paint" type="MeshInstance3D" parent="." unique_id=57075293]
+material_override = ExtResource("5_p468e")
+mesh = ExtResource("6_wu2pi")
+
+[node name="Wood" type="MeshInstance3D" parent="." unique_id=780941518]
+material_override = ExtResource("7_21m12")
+mesh = ExtResource("8_mfsp2")
+
+[node name="Iron" type="MeshInstance3D" parent="." unique_id=1189341371]
+material_override = ExtResource("9_61e5h")
+mesh = ExtResource("10_cxnpb")
+
+[node name="Hull" type="CollisionShape3D" parent="." unique_id=1383358818]
+shape = SubResource("ConvexPolygonShape3D_fpijg")
+
+[node name="Bow" type="CollisionShape3D" parent="." unique_id=634886706]
+shape = SubResource("ConvexPolygonShape3D_fluyb")
+
+[node name="LeftBack" type="CollisionShape3D" parent="." unique_id=323306011]
+transform = Transform3D(-0.99643403, 0, -0.08437547, 0, 1, 0, 0.08437547, 0, -0.99643403, -1.105, 0.43, 2.16)
+shape = SubResource("BoxShape3D_moym2")
+
+[node name="LeftFront" type="CollisionShape3D" parent="." unique_id=1300355136]
+transform = Transform3D(-0.99813104, 0, 0.06110998, 0, 1, 0, -0.06110998, 0, -0.99813104, -1.165, 0.44, 0.185)
+shape = SubResource("BoxShape3D_lvarj")
+
+[node name="RightBack" type="CollisionShape3D" parent="." unique_id=1215516188]
+transform = Transform3D(-0.99643403, 0, 0.08437547, 0, 1, 0, -0.08437547, 0, -0.99643403, 1.105, 0.43, 2.16)
+shape = SubResource("BoxShape3D_ugifh")
+
+[node name="RightFront" type="CollisionShape3D" parent="." unique_id=183223012]
+transform = Transform3D(-0.99813104, 0, -0.06110998, 0, 1, 0, 0.06110998, 0, -0.99813104, 1.165, 0.44, 0.185)
+shape = SubResource("BoxShape3D_tpuh7")
+
+[node name="Stern" type="CollisionShape3D" parent="." unique_id=545469589]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.44, 3.38)
+shape = SubResource("BoxShape3D_uxx4s")
+
+[node name="Cabin" type="CollisionShape3D" parent="." unique_id=890809964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -1.25)
+shape = SubResource("BoxShape3D_74ba4")
+
+[node name="Boxes" type="CollisionShape3D" parent="." unique_id=1640836658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.71, 0.44, 0.34)
+shape = SubResource("BoxShape3D_70wxw")
+
+[node name="Nets" type="CollisionShape3D" parent="." unique_id=427433103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.3, 2.5)
+shape = SubResource("BoxShape3D_k6f3q")
+
+[node name="Post" type="CollisionShape3D" parent="." unique_id=1448768059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, -2.32)
+shape = SubResource("BoxShape3D_tjb8v")
+
+[node name="Motor" type="CollisionShape3D" parent="." unique_id=2037931367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.05, 3.55)
+shape = SubResource("BoxShape3D_dsk5v")
+
+[node name="Lid" type="MeshInstance3D" parent="." unique_id=1257697309]
+material_override = ExtResource("11_56qlb")
+cast_shadow = 0
+mesh = ExtResource("12_2375b")
+
+[node name="Inside" type="MeshInstance3D" parent="." unique_id=1173847189]
+visible = false
+material_override = ExtResource("13_euukd")
+cast_shadow = 0
+mesh = ExtResource("14_ayfou")
+
+[node name="Pump" type="Node3D" parent="." unique_id=164046865 node_paths=PackedStringArray("boat")]
+process_physics_priority = 2
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.78, 0.16, 0.55)
+script = ExtResource("15_manlj")
+boat = NodePath("..")
+
+[node name="Bar" type="Node3D" parent="Pump" unique_id=435778939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+
+[node name="Rod" type="MeshInstance3D" parent="Pump/Bar" unique_id=611917630]
+material_override = ExtResource("3_2kx7v")
+mesh = ExtResource("16_qap5v")
+
+[node name="Gush" type="CPUParticles3D" parent="Pump" unique_id=444615910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.42, 0)
+cast_shadow = 0
+emitting = false
+amount = 14
+lifetime = 0.5
+mesh = ExtResource("17_6m6cv")
+direction = Vector3(1, 0.1, 0)
+spread = 9.0
+gravity = Vector3(0, -8.5, 0)
+initial_velocity_min = 1.1
+initial_velocity_max = 1.7
+scale_amount_min = 0.03
+scale_amount_max = 0.06
+
+[node name="@Area3D@4" type="Area3D" parent="Pump" unique_id=340927856 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("18_1phoo")
+part = &"bar"
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Pump/@Area3D@4" unique_id=2041030012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+shape = SubResource("BoxShape3D_qp3so")
+
+[node name="NameBoard" type="Label3D" parent="." unique_id=1919928973]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.745, -1.996)
+pixel_size = 0.0034
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.16, 0.24, 0.36, 1)
+text = "Marjorie"
+font = ExtResource("19_yh6nx")
+font_size = 64
+outline_size = 0

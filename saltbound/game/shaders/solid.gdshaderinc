@@ -19,6 +19,10 @@ uniform vec4 leather : source_color = vec4(1.0);
 uniform float picture_size = 0.42; // how many metres the picture covers, so pen strokes stay where they are as the skin bends
 #endif
 
+#ifdef FOLK // the people of the town have every colour in the mesh and three pictures under them
+#include "folk.gdshaderinc"
+#endif
+
 #ifdef STOPS_AT_WOOD
 uniform vec4 wood_at = vec4(0.0, 0.0, 1.0, 1000.0); // for the axe, see axe_held.gdshader
 #endif
@@ -55,9 +59,16 @@ void fragment() {
 		discard;
 	}
 #endif
+#ifdef FOLK
+	float folk_glow;
+	vec3 c = folk_paint(UV, UV2, COLOR, folk_glow);
+#else
 	vec3 c = paint_in(texture(picture, UV * texture_scale).rgb) * paint_in(tint.rgb);
+#endif
 #ifdef PEOPLE
+#ifndef FOLK
 	c *= COLOR.r * paint_in(skin.rgb) + COLOR.g * paint_in(cloth.rgb) + COLOR.b * paint_in(leather.rgb) + max(1.0 - COLOR.r - COLOR.g - COLOR.b, 0.0);
+#endif
 	// the pen that draws round everything can't see where one finger lies on another, so ink the edge where the skin turns away
 	float turned = max(dot(NORMAL, VIEW), 0.0);
 	c *= smoothstep(0.7, 1.9, turned / max(fwidth(turned), 0.0001)) * 0.92 + 0.08;
@@ -72,6 +83,9 @@ void fragment() {
 	c *= 1.0 - 0.62 * hatching * shade * ink_hatch(spot, facing, hatch_gap);
 	ALBEDO = paint_out(ink_wet(c, n));
 	ROUGHNESS = 1.0;
+#ifdef FOLK
+	EMISSION = paint_out(vec3(1.0, 0.62, 0.24) * folk_glow);
+#endif
 }
 
 #ifdef HELD

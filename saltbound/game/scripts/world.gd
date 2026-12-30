@@ -337,8 +337,10 @@ func _rest(bunk: Bunk, who: Player) -> void:
 		_resting.clear()
 		_go_dark(other, 0.8)
 	await _go_dark(who, 0.8)
-	var all_night := Weather.is_night() or Weather.hour > 18.0
-	Weather.skip_to(6.2 if all_night else Weather.hour + 3.0)
+	var jobs := Jobs.of(self)
+	var till := jobs.wake_at() if jobs else -1.0 # a job that waits for the dark
+	var all_night := till < 0.0 and (Weather.is_night() or Weather.hour > 18.0)
+	Weather.skip_to(till if till >= 0.0 else (6.2 if all_night else Weather.hour + 3.0))
 	var filled := false
 	var caught := 0
 	for t in Land.all_things(self):
@@ -364,7 +366,7 @@ func _rest(bunk: Bunk, who: Player) -> void:
 		news.append("the bottles on the still are full")
 	if caught > 0:
 		news.append("there is something in the net")
-	var words := ("You slept until the morning" if all_night else "You slept for a few hours and feel better") + ("\nSince then " + " and ".join(news) if not news.is_empty() else "")
+	var words := ("You slept until dark" if till >= 0.0 else ("You slept until the morning" if all_night else "You slept for a few hours and feel better")) + ("\nSince then " + " and ".join(news) if not news.is_empty() else "")
 	if other and is_instance_valid(other) and beds.has(other):
 		other.say(words, 7.0)
 		_wake(other, 0.8)

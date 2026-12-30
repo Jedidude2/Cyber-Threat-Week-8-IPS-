@@ -158,6 +158,13 @@ func let_go_anchor(words := "") -> void:
 			p.say(words, 6.0)
 
 
+## It is up and out of the way at once, for a raft that is made fast at a berth. See mooring.gd.
+func stow() -> void:
+	_stop_hauling()
+	state = State.UP
+	_alone = 0.0
+
+
 func _stop_hauling() -> void:
 	if is_instance_valid(_hauler): # the second player can leave the game at any moment
 		_hauler.let_go()
@@ -230,7 +237,8 @@ func _rise(delta: float) -> void:
 		state = State.UP
 		_alone = 0.0
 		_stop_hauling()
-		ship.set_free()
+		if not ship.moored:
+			ship.set_free()
 		lifted.emit()
 
 
@@ -273,6 +281,8 @@ func _ground_under(at: Vector3) -> float:
 
 ## It hangs there. See that the raft can't be lost.
 func _watch(delta: float) -> void:
+	if ship.moored: # two ropes hold it
+		return
 	var aboard := false
 	for p: Player in get_tree().get_nodes_in_group(&"players"):
 		aboard = aboard or p.ship == ship
@@ -328,4 +338,4 @@ func unpack(d: Dictionary) -> void:
 	_stop_hauling()
 	state = State.UP if up else State.DOWN
 	ship.anchored = not up
-	ship.put_at(Vector2(Saves.number(d, "x", 0.0, -400.0, 400.0), Saves.number(d, "z", 0.0, -400.0, 400.0)), Saves.number(d, "turn", 0.0, -4.0, 4.0))
+	ship.put_at(Vector2(Saves.number(d, "x", 0.0, -900.0, 900.0), Saves.number(d, "z", 0.0, -900.0, 900.0)), Saves.number(d, "turn", 0.0, -4.0, 4.0))

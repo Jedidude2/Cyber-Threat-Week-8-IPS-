@@ -6,6 +6,8 @@ static func paint(b: SceneTree) -> void:
 	b.special("rain", "rain", {})
 	b.special("motes", "motes", {})
 	b.special("squall", "squall", {"strokes": b.tex("sea.png")})
+	b.special("spindrift", "spindrift", {"strokes": b.tex("sea.png")})
+	b.special("deck_water", "deck_water", {"strokes": b.tex("sea.png")})
 
 
 static func place(b: SceneTree, world: Node3D) -> void:
@@ -14,8 +16,9 @@ static func place(b: SceneTree, world: Node3D) -> void:
 	home.set_script(load("res://scripts/rain.gd"))
 	world.add_child(home)
 	home.set("island", world.get_node("Ambience").get("island"))
-	home.set("streaks", _add(home, "Streaks", b.keep(strips([420, 380, 220], 3), "res://scenes/bits/rain.res"), b.paint["rain"]))
+	home.set("streaks", _add(home, "Streaks", b.keep(strips([760, 760, 300], 3), "res://scenes/bits/rain.res"), b.paint["rain"]))
 	home.set("motes", _add(home, "Motes", b.keep(strips([360], 8), "res://scenes/bits/motes.res"), b.paint["motes"]))
+	home.set("spray", _add(home, "Spindrift", b.keep(strips([420], 5), "res://scenes/bits/spindrift.res"), b.paint["spindrift"]))
 	home.set("curtain", _add(home, "Curtain", b.keep(tube(40, 5), "res://scenes/bits/curtain.res"), b.paint["squall"]))
 	(home.get_node("Curtain") as MeshInstance3D).sorting_offset = -400.0 # behind everything else you can see through
 	(world.get("ship") as Node).add_to_group(&"ships", true)

@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cargo.gd" id="1_qlxql"]
+[ext_resource type="Material" path="res://materials/crate_wood.tres" id="2_uobis"]
+[ext_resource type="ArrayMesh" path="res://assets/models/crate_wood.obj" id="3_8r4pi"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="4_fubgj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_niupe"]
+size = Vector3(0.52, 0.46, 1.16)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jxhvk"]
+radius = 1.13
+
+[node name="CargoCrate" type="RigidBody3D" unique_id=394349]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_qlxql")
+heavy = true
+inside = "something heavy"
+rattle = &"knock"
+kind = &"cargo_crate"
+title = "big crate"
+size = Vector3(0.52, 0.46, 1.16)
+density = 0.7
+slows = 0.56
+
+[node name="CrateWood" type="MeshInstance3D" parent="." unique_id=1849410655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23, 0)
+material_override = ExtResource("2_uobis")
+mesh = ExtResource("3_8r4pi")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=560607216]
+shape = SubResource("BoxShape3D_niupe")
+
+[node name="Use" type="Area3D" parent="." unique_id=225330907 node_paths=PackedStringArray("of")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_fubgj")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=779220404]
+shape = SubResource("SphereShape3D_jxhvk")

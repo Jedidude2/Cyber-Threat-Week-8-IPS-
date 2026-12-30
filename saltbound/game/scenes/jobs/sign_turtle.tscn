@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hunt_sign.gd" id="1_o5818"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="2_yitg3"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="3_1s5go"]
+[ext_resource type="ArrayMesh" path="res://assets/models/turtle.obj" id="4_v6llb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u5isu"]
+size = Vector3(1.4, 1, 1.6)
+
+[node name="SignTurtle" type="Node3D" unique_id=1420292764]
+script = ExtResource("1_o5818")
+title = "turtle"
+draft = 0.0
+swims = 0.55
+
+[node name="Use" type="Area3D" parent="." unique_id=373016824 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_yitg3")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=1246113915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("BoxShape3D_u5isu")
+
+[node name="Turtle" type="MeshInstance3D" parent="." unique_id=1104540185]
+material_override = ExtResource("3_1s5go")
+mesh = ExtResource("4_v6llb")

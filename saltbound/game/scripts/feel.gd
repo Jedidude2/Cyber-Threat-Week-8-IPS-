@@ -39,6 +39,7 @@ const PATTERNS: Dictionary[StringName, Array] = {
 	&"pinch": [Vector3(0.0, 0.90, 0.35), Vector3(0.08, 0.90, 0.35), Vector3(0.10, 0.20, 0.0), Vector3(0.25, 0.0, 0.0)],
 	&"bump": [Vector3(0.0, 0.05, 0.20), Vector3(0.05, 0.15, 0.75), Vector3(0.14, 0.08, 0.50), Vector3(0.28, 0.0, 0.0)],
 	&"growl": [Vector3(0.0, 0.0, 0.0), Vector3(0.20, 0.0, 0.28), Vector3(0.45, 0.04, 0.38), Vector3(0.70, 0.0, 0.25), Vector3(1.0, 0.0, 0.0)],
+	&"wave": [Vector3(0.0, 0.05, 0.25), Vector3(0.10, 0.12, 0.80), Vector3(0.22, 0.10, 0.95), Vector3(0.42, 0.06, 0.45), Vector3(0.70, 0.02, 0.15), Vector3(0.90, 0.0, 0.0)], # a wave hits the raft
 	# work
 	&"chop": [Vector3(0.0, 0.75, 1.0), Vector3(0.06, 0.60, 0.90), Vector3(0.09, 0.25, 0.20), Vector3(0.15, 0.30, 0.08), Vector3(0.22, 0.0, 0.0)],
 	&"crack": [Vector3(0.0, 0.90, 0.30), Vector3(0.04, 0.50, 0.20), Vector3(0.06, 0.10, 0.0), Vector3(0.10, 0.80, 0.40), Vector3(0.15, 0.10, 0.05), Vector3(0.19, 0.60, 0.50), Vector3(0.28, 0.0, 0.0)],

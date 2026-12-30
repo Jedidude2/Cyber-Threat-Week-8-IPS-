@@ -22,6 +22,7 @@ const EYES := 1.62 ## how high a player's eyes are when they stand
 var player: Player = null
 var look: Dictionary = Looks.PLAYERS[0]
 var act := &"stand"
+var also := &"" ## something the hands do meanwhile, such as &"wave" while they sit
 var speed := 0.0
 
 var bones: Skeleton3D
@@ -251,7 +252,7 @@ func _follow(delta: float) -> void:
 func _be_somebody(delta: float) -> void:
 	_going = _going.lerp(Vector3(0, 0, -speed) if act == &"walk" else Vector3.ZERO, 1.0 - exp(-6.0 * delta))
 	for a: StringName in [&"carry", &"lean", &"wave", &"offer", &"sit"]:
-		_act_part[a] = _ease(_act_part.get(a, 0.0), float(act == a), 7.0, delta)
+		_act_part[a] = _ease(_act_part.get(a, 0.0), float(act == a or also == a), 7.0, delta)
 	var want := Vector2.ZERO
 	if _stare is Vector3:
 		var p := to_local(_stare) - _eyes
@@ -308,6 +309,11 @@ func _sit_the_back() -> void:
 
 # ---------------------------------------------------------------- legs
 
+## The way up out of the deck, seen from the body.
+func _up_here() -> Vector3:
+	return global_basis.inverse() * _slope
+
+
 ## Metres from one footfall to the next.
 func _step(fast: float) -> float:
 	return clampf(0.34 + 0.21 * fast, 0.4, 1.6)
@@ -344,7 +350,7 @@ func _place_legs() -> void:
 		foot += (way * along + Vector3.UP * (lift + maxf(-tip, 0.0) * 0.10)) * w
 		foot.x -= s * 0.03 * w
 		# standing on a tilting deck
-		var n := global_basis.inverse() * _slope
+		var n := _up_here()
 		foot.y -= (n.x * foot.x + n.z * foot.z) / maxf(n.y, 0.5) * (1.0 - _swims) * (1.0 - _in_air) * (1.0 - _down)
 		foot = foot.lerp(Vector3(s * 0.10, 0.20 + 0.10 * s, -0.10 - 0.14 * s), _in_air)
 		foot = foot.lerp(Vector3(s * 0.12, ankle.y + 0.02, -0.44), sit)

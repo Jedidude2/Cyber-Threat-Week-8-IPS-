@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hunt_sign.gd" id="1_fvp5a"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="2_87emi"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="3_gxnhi"]
+[ext_resource type="ArrayMesh" path="res://assets/models/deck_bitten_1.obj" id="4_w0stt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mycpe"]
+size = Vector3(1.5, 0.6, 1.5)
+
+[node name="SignBoard" type="Node3D" unique_id=1084135921]
+script = ExtResource("1_fvp5a")
+title = "chewed board"
+draft = 0.0
+
+[node name="Use" type="Area3D" parent="." unique_id=1710092136 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_87emi")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=801508576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("BoxShape3D_mycpe")
+
+[node name="Boards" type="MeshInstance3D" parent="." unique_id=64702054]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+material_override = ExtResource("3_gxnhi")
+mesh = ExtResource("4_w0stt")

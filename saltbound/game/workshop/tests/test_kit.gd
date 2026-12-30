@@ -22,7 +22,7 @@ func _ready() -> void:
 
 
 func _start() -> void:
-	seed(12345)
+	seed(int(OS.get_environment("SEED")) if OS.has_environment("SEED") else 12345)
 	var settings := get_node("/root/Settings")
 	settings.set("mouse_speed", 1.0)
 	settings.set("stick_speed", 1.0)

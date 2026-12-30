@@ -4,6 +4,7 @@ extends Node
 
 const KEPT_AS := "salvage"
 ## Where each one lies: what it is, where on the map, and how it is turned in degrees. Two crates lie under the two buoys.
+## A fourth number is how high it is let go, where the bed is higher than the open sea floor.
 const LYING: Dictionary[StringName, Array] = {
 	&"buoy": [&"salvage_crate", Vector2(28.0, -32.5), 25.0],
 	&"far_buoy": [&"salvage_crate", Vector2(57.5, -116.0), 140.0],
@@ -11,6 +12,8 @@ const LYING: Dictionary[StringName, Array] = {
 	&"hold": [&"salvage_crate", Vector2(118.0, -112.0), 200.0],
 	&"reef": [&"strongbox", Vector2(102.0, 52.0), 75.0],
 	&"rocks": [&"ships_anchor", Vector2(62.0, -182.0), 310.0],
+	&"town": [&"strongbox", Vector2(253.8, -418.7), 94.0, -4.0], # in the container that lies off the berths of the town
+	&"town_too": [&"salvage_crate", Vector2(229.0, -397.8), 40.0, -4.3],
 }
 const AGAIN: Array[StringName] = [&"buoy", &"far_buoy", &"hold"] ## where the sea leaves another crate
 const NEXT := 900.0 ## seconds of play until it does
@@ -40,7 +43,7 @@ func _start() -> void:
 func lay(id: StringName) -> Heavy:
 	var d := LYING[id]
 	var at: Vector2 = d[1]
-	return Loose.of(self).drop(d[0], Transform3D(Basis(Vector3.UP, deg_to_rad(d[2])), Vector3(at.x, SeaFloor.DOWN + 1.2, at.y))) as Heavy
+	return Loose.of(self).drop(d[0], Transform3D(Basis(Vector3.UP, deg_to_rad(d[2])), Vector3(at.x, d[3] if d.size() > 3 else SeaFloor.DOWN + 1.2, at.y))) as Heavy
 
 
 func _process(delta: float) -> void:

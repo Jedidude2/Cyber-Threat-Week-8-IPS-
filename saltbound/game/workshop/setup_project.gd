@@ -51,14 +51,16 @@ func _init() -> void:
 		"shader_globals/sea_waves_a": {"type": "mat4", "value": Projection.IDENTITY},
 		"shader_globals/sea_waves_b": {"type": "mat4", "value": Projection.IDENTITY},
 		"shader_globals/sea_shelters": {"type": "mat4", "value": Projection.IDENTITY},
+		"shader_globals/sea_shelters_b": {"type": "mat4", "value": Projection.IDENTITY},
 		"shader_globals/sea_shelter_least": {"type": "vec4", "value": Vector4(1, 1, 1, 1)},
+		"shader_globals/sea_shelter_least_b": {"type": "vec4", "value": Vector4(1, 1, 1, 1)},
 		"shader_globals/swimmers": {"type": "vec4", "value": Vector4(1e5, 1e5, 1e5, 1e5)},
 	}
 	# What scripts/weather.gd tells every kind of paint about the hour. These values only count until it starts.
 	for part: String in ["sun_direction", "light_above", "light_below", "light_under", "light_sun", "sun_at", "moon_at", "sky_top", "sky_middle", "sky_low", "sky_haze",
 			"cloud_lit", "cloud_dark", "sea_tint", "sea_shoal"]:
 		s["shader_globals/" + part] = {"type": "vec3", "value": Vector3(0.5, 0.5, 0.5)}
-	for part: String in ["night", "sky_glow", "cloud_glow", "cloud_grow", "cloud_turn", "storm_at", "bolt", "squall", "sea_mirror", "sea_glint", "wind"]:
+	for part: String in ["night", "sky_glow", "cloud_glow", "cloud_grow", "cloud_turn", "storm_at", "bolt", "squall", "foul", "wall", "sea_mirror", "sea_glint", "wind"]:
 		s["shader_globals/" + part] = {"type": "vec4", "value": Vector4.ZERO}
 	s["shader_globals/flat_light"] = {"type": "float", "value": 0.0}
 	for key: String in s:

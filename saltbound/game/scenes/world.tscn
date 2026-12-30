@@ -1,165 +1,226 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://scripts/world.gd" id="1_7m3dx"]
-[ext_resource type="Environment" path="res://materials/above_water.tres" id="2_vevsf"]
-[ext_resource type="Environment" path="res://materials/below_water.tres" id="3_vuv1g"]
-[ext_resource type="Material" path="res://materials/sea_floor.tres" id="4_tuav7"]
-[ext_resource type="PackedScene" path="res://scenes/home_island.tscn" id="5_cn8kp"]
-[ext_resource type="Material" path="res://materials/town.tres" id="6_e5kln"]
-[ext_resource type="ArrayMesh" path="res://assets/models/town.obj" id="7_t1by1"]
-[ext_resource type="Material" path="res://materials/town_lights.tres" id="8_tq137"]
-[ext_resource type="ArrayMesh" path="res://assets/models/town_lights.obj" id="9_kloan"]
-[ext_resource type="PackedScene" path="res://scenes/raft.tscn" id="10_sonb8"]
-[ext_resource type="Script" path="res://scripts/ship.gd" id="11_fahuw"]
-[ext_resource type="Script" path="res://scripts/floater.gd" id="12_i688p"]
-[ext_resource type="Material" path="res://materials/buoy.tres" id="13_yhtv1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/buoy.obj" id="14_c7mri"]
-[ext_resource type="Script" path="res://scripts/drift.gd" id="15_t2jyq"]
-[ext_resource type="PackedScene" path="res://scenes/shark.tscn" id="16_7n6r0"]
-[ext_resource type="Script" path="res://scripts/shark.gd" id="17_gom0u"]
-[ext_resource type="Material" path="res://materials/sea.tres" id="18_iqfx1"]
-[ext_resource type="Script" path="res://scripts/ocean.gd" id="19_x3v50"]
-[ext_resource type="Material" path="res://materials/ink_outline.tres" id="20_3fb5j"]
-[ext_resource type="Material" path="res://materials/ink_leaves.tres" id="21_sjp3e"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="22_3r8ca"]
-[ext_resource type="Script" path="res://scripts/player.gd" id="23_2xejd"]
-[ext_resource type="Script" path="res://scripts/ambience.gd" id="24_5aihc"]
-[ext_resource type="Script" path="res://scripts/world_sounds.gd" id="25_7echp"]
-[ext_resource type="Script" path="res://scripts/saves.gd" id="26_hg3bl"]
-[ext_resource type="Script" path="res://scripts/crew.gd" id="27_edbjg"]
-[ext_resource type="Script" path="res://scripts/loose.gd" id="28_hl1kq"]
-[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="29_8j4su"]
-[ext_resource type="Script" path="res://scripts/hud.gd" id="30_edwmm"]
-[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="31_cagmf"]
-[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="32_befh3"]
-[ext_resource type="Script" path="res://scripts/seats.gd" id="33_a43o0"]
-[ext_resource type="Script" path="res://scripts/salvage.gd" id="34_qk8ru"]
-[ext_resource type="Script" path="res://scripts/shoals.gd" id="35_mvbsh"]
-[ext_resource type="Material" path="res://materials/shoal.tres" id="36_crjim"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/shoal.res" id="37_mvdav"]
-[ext_resource type="Material" path="res://materials/silver.tres" id="38_pq1gm"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/sprat.res" id="39_6k861"]
-[ext_resource type="Script" path="res://scripts/land.gd" id="40_onucu"]
-[ext_resource type="Script" path="res://scripts/raid.gd" id="41_byr1c"]
-[ext_resource type="PackedScene" path="res://scenes/places/gull_rocks.tscn" id="42_4khmu"]
-[ext_resource type="PackedScene" path="res://scenes/places/sandbar.tscn" id="43_0tnqy"]
-[ext_resource type="PackedScene" path="res://scenes/animals/birds.tscn" id="44_u6w7b"]
-[ext_resource type="Script" path="res://scripts/birds.gd" id="45_so2em"]
-[ext_resource type="ArrayMesh" path="res://scenes/animals/gull.res" id="46_0480k"]
-[ext_resource type="ArrayMesh" path="res://scenes/animals/tern.res" id="47_t6th7"]
-[ext_resource type="ArrayMesh" path="res://scenes/animals/wader.res" id="48_47d22"]
-[ext_resource type="PackedScene" path="res://scenes/animals/crabs.tscn" id="49_pwbvc"]
-[ext_resource type="Script" path="res://scripts/crabs.gd" id="50_3xpef"]
-[ext_resource type="ArrayMesh" path="res://scenes/animals/ghost_crab.res" id="51_wrmdh"]
-[ext_resource type="ArrayMesh" path="res://scenes/animals/rock_crab.res" id="52_wcqvd"]
-[ext_resource type="ArrayMesh" path="res://scenes/animals/hermit_crab.res" id="53_18jt2"]
-[ext_resource type="PackedScene" path="res://scenes/animals/lizards.tscn" id="54_g8w3u"]
-[ext_resource type="Script" path="res://scripts/lizards.gd" id="55_jsaxv"]
-[ext_resource type="ArrayMesh" path="res://scenes/animals/lizard.res" id="56_q6ief"]
-[ext_resource type="PackedScene" path="res://scenes/reef/reef_garden.tscn" id="57_j2dbt"]
-[ext_resource type="Script" path="res://scripts/sea_floor.gd" id="58_pafgt"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/grove_4.tscn" id="59_lr1th"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/heads_2.tscn" id="60_bf6hq"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/heads_7.tscn" id="61_wvi7e"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/meadow_3.tscn" id="62_ns15j"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/rubble_5.tscn" id="63_tenok"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/sponges_6.tscn" id="64_y17lw"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/stones_1.tscn" id="65_dp0gy"]
-[ext_resource type="PackedScene" path="res://scenes/reef/bed/stones_8.tscn" id="66_4p6ea"]
-[ext_resource type="Script" path="res://scripts/rain.gd" id="67_nlld7"]
-[ext_resource type="Material" path="res://materials/rain.tres" id="68_d2675"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/rain.res" id="69_jt1kq"]
-[ext_resource type="Material" path="res://materials/motes.tres" id="70_6qqx6"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/motes.res" id="71_rokwi"]
-[ext_resource type="Material" path="res://materials/squall.tres" id="72_lw1fr"]
-[ext_resource type="ArrayMesh" path="res://scenes/bits/curtain.res" id="73_rc1pa"]
-[ext_resource type="Script" path="res://scripts/plankton.gd" id="74_i0yob"]
-[ext_resource type="Script" path="res://scripts/hunt.gd" id="75_6glxd"]
-[ext_resource type="Script" path="res://scripts/visits.gd" id="76_6ajpc"]
-[ext_resource type="PackedScene" path="res://scenes/traders/trawler.tscn" id="77_gvdqg"]
-[ext_resource type="Script" path="res://scripts/visitor.gd" id="78_y66fn"]
-[ext_resource type="PackedScene" path="res://scenes/traders/catamaran.tscn" id="79_rw8n6"]
-[ext_resource type="PackedScene" path="res://scenes/traders/barge.tscn" id="80_rsf7d"]
-[ext_resource type="PackedScene" path="res://scenes/trees.tscn" id="81_v5ttb"]
-[ext_resource type="Script" path="res://scripts/trees.gd" id="82_cdn11"]
-[ext_resource type="PackedScene" path="res://scenes/wreck/wreck.tscn" id="83_86p1v"]
-[ext_resource type="Script" path="res://scripts/wreck.gd" id="84_oev46"]
-[ext_resource type="Material" path="res://materials/wreck.tres" id="85_bdqdu"]
-[ext_resource type="Material" path="res://materials/wreck_inside.tres" id="86_ui3ty"]
-[ext_resource type="Material" path="res://materials/wreck_name.tres" id="87_l00xf"]
-[ext_resource type="Material" path="res://materials/wreck_pane.tres" id="88_fd7ia"]
-[ext_resource type="Material" path="res://materials/wreck_glass.tres" id="89_gk1it"]
-[ext_resource type="Material" path="res://materials/wreck_daylight.tres" id="90_14gae"]
-[ext_resource type="Material" path="res://materials/wreck_weed.tres" id="91_fma4l"]
-[ext_resource type="Material" path="res://materials/wreck_lamp.tres" id="92_2rjtl"]
-[ext_resource type="Material" path="res://materials/wreck_halo.tres" id="93_yuyu2"]
-[ext_resource type="Material" path="res://materials/wreck_beam.tres" id="94_cpfpx"]
-[ext_resource type="Material" path="res://materials/wreck_bed_in.tres" id="95_26tb0"]
-[ext_resource type="Material" path="res://materials/wreck_desk_in.tres" id="96_4lle5"]
-[ext_resource type="Material" path="res://materials/wreck_radio_in.tres" id="97_c1d6d"]
-[ext_resource type="Material" path="res://materials/wreck_generator_in.tres" id="98_uyqyg"]
-[ext_resource type="Material" path="res://materials/wreck_switchboard_in.tres" id="99_l52mi"]
-[ext_resource type="Material" path="res://materials/wreck_shelves_in.tres" id="100_dmfws"]
-[ext_resource type="Material" path="res://materials/wreck_tools_in.tres" id="101_16fcw"]
-[ext_resource type="Material" path="res://materials/wreck_stove_in.tres" id="102_7v7vh"]
-[ext_resource type="Material" path="res://materials/wreck_stool_in.tres" id="103_4gnmx"]
-[ext_resource type="Material" path="res://materials/wreck_compressor_in.tres" id="104_v0wq5"]
-[ext_resource type="Material" path="res://materials/wreck_suitcase_in.tres" id="105_csw1j"]
-[ext_resource type="Material" path="res://materials/wreck_extinguisher_in.tres" id="106_5wwn7"]
-[ext_resource type="Material" path="res://materials/wreck_army_crate_in.tres" id="107_nkpa0"]
-[ext_resource type="Material" path="res://materials/wreck_barrel_steel_in.tres" id="108_bggw2"]
-[ext_resource type="Material" path="res://materials/wreck_barrel_steel_out.tres" id="109_nk07f"]
-[ext_resource type="Material" path="res://materials/wreck_barrel_red_in.tres" id="110_rnfss"]
-[ext_resource type="Material" path="res://materials/wreck_barrel_red_out.tres" id="111_fdoxh"]
-[ext_resource type="Material" path="res://materials/wreck_crate_wood_in.tres" id="112_8or6s"]
-[ext_resource type="Material" path="res://materials/wreck_crate_wood_out.tres" id="113_oqtd2"]
-[ext_resource type="Material" path="res://materials/wreck_paint_teal_in.tres" id="114_7bs20"]
-[ext_resource type="Material" path="res://materials/wreck_paint_teal_out.tres" id="115_wxkub"]
-[ext_resource type="Material" path="res://materials/wreck_paint_red_in.tres" id="116_fq1he"]
-[ext_resource type="Material" path="res://materials/wreck_paint_red_out.tres" id="117_jk6sh"]
-[ext_resource type="Material" path="res://materials/wreck_paint_yellow_in.tres" id="118_4acvy"]
-[ext_resource type="Material" path="res://materials/wreck_paint_yellow_out.tres" id="119_javbc"]
-[ext_resource type="Material" path="res://materials/wreck_boulder_a_in.tres" id="120_ovula"]
-[ext_resource type="Material" path="res://materials/wreck_boulder_a_out.tres" id="121_5s2ng"]
-[ext_resource type="Material" path="res://materials/wreck_boulder_b_in.tres" id="122_jivnr"]
-[ext_resource type="Material" path="res://materials/wreck_boulder_b_out.tres" id="123_1m3io"]
-[ext_resource type="Material" path="res://materials/wreck_boulder_c_in.tres" id="124_5r2qc"]
-[ext_resource type="Material" path="res://materials/wreck_boulder_c_out.tres" id="125_t6xuv"]
-[ext_resource type="Material" path="res://materials/wreck_tyre_in.tres" id="126_5qthx"]
-[ext_resource type="Material" path="res://materials/wreck_tyre_out.tres" id="127_1f2dn"]
-[ext_resource type="Script" path="res://scripts/treasure_hunt.gd" id="128_dcnsa"]
-[ext_resource type="Script" path="res://scripts/land_map.gd" id="129_xvlpp"]
-[ext_resource type="Resource" path="res://scenes/treasure/land_home.res" id="130_i84rs"]
-[ext_resource type="Resource" path="res://scenes/treasure/land_sandbar.res" id="131_qegb6"]
-[ext_resource type="Resource" path="res://scenes/treasure/land_rocks.res" id="132_otkld"]
-[ext_resource type="PackedScene" path="res://scenes/places/gull_top.tscn" id="133_fbdy5"]
-[ext_resource type="Script" path="res://scripts/dangers.gd" id="134_ptj2x"]
-[ext_resource type="PackedScene" path="res://scenes/danger/tiger_shark.tscn" id="135_yq50p"]
-[ext_resource type="Script" path="res://scripts/tiger_shark.gd" id="136_1h1dj"]
-[ext_resource type="PackedScene" path="res://scenes/danger/bull_shark.tscn" id="137_s3dpc"]
-[ext_resource type="Script" path="res://scripts/bull_shark.gd" id="138_a08km"]
-[ext_resource type="PackedScene" path="res://scenes/danger/hammerhead.tscn" id="139_alaob"]
-[ext_resource type="Script" path="res://scripts/hammerhead.gd" id="140_ilggk"]
-[ext_resource type="Script" path="res://scripts/barracuda.gd" id="141_fp0ld"]
-[ext_resource type="PackedScene" path="res://scenes/danger/triggerfish.tscn" id="142_xvuym"]
-[ext_resource type="Script" path="res://scripts/triggerfish.gd" id="143_t0s8i"]
-[ext_resource type="PackedScene" path="res://scenes/danger/stingray.tscn" id="144_tmgyd"]
-[ext_resource type="Script" path="res://scripts/stingray.gd" id="145_j63l0"]
-[ext_resource type="PackedScene" path="res://scenes/danger/moray.tscn" id="146_e81cq"]
-[ext_resource type="Script" path="res://scripts/moray.gd" id="147_u8l4y"]
-[ext_resource type="PackedScene" path="res://scenes/danger/stonefish.tscn" id="148_4gq8i"]
-[ext_resource type="Script" path="res://scripts/stonefish.gd" id="149_8qls1"]
+[ext_resource type="Script" path="res://scripts/world.gd" id="1_ns15j"]
+[ext_resource type="Environment" path="res://materials/above_water.tres" id="2_tenok"]
+[ext_resource type="Environment" path="res://materials/below_water.tres" id="3_y17lw"]
+[ext_resource type="Material" path="res://materials/sea_floor.tres" id="4_dp0gy"]
+[ext_resource type="PackedScene" path="res://scenes/home_island.tscn" id="5_4p6ea"]
+[ext_resource type="PackedScene" path="res://scenes/raft.tscn" id="6_nlld7"]
+[ext_resource type="Script" path="res://scripts/ship.gd" id="7_d2675"]
+[ext_resource type="Script" path="res://scripts/floater.gd" id="8_jt1kq"]
+[ext_resource type="Material" path="res://materials/buoy.tres" id="9_6qqx6"]
+[ext_resource type="ArrayMesh" path="res://assets/models/buoy.obj" id="10_rokwi"]
+[ext_resource type="Script" path="res://scripts/drift.gd" id="11_lw1fr"]
+[ext_resource type="PackedScene" path="res://scenes/shark.tscn" id="12_rc1pa"]
+[ext_resource type="Script" path="res://scripts/shark.gd" id="13_i0yob"]
+[ext_resource type="Material" path="res://materials/sea.tres" id="14_6glxd"]
+[ext_resource type="Script" path="res://scripts/ocean.gd" id="15_6ajpc"]
+[ext_resource type="Material" path="res://materials/ink_outline.tres" id="16_gvdqg"]
+[ext_resource type="Material" path="res://materials/ink_leaves.tres" id="17_y66fn"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="18_rw8n6"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="19_rsf7d"]
+[ext_resource type="Script" path="res://scripts/ambience.gd" id="20_v5ttb"]
+[ext_resource type="Script" path="res://scripts/world_sounds.gd" id="21_cdn11"]
+[ext_resource type="Script" path="res://scripts/saves.gd" id="22_86p1v"]
+[ext_resource type="Script" path="res://scripts/crew.gd" id="23_oev46"]
+[ext_resource type="Script" path="res://scripts/loose.gd" id="24_bdqdu"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="25_ui3ty"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="26_l00xf"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="27_fd7ia"]
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="28_gk1it"]
+[ext_resource type="Script" path="res://scripts/seats.gd" id="29_14gae"]
+[ext_resource type="Script" path="res://scripts/salvage.gd" id="30_fma4l"]
+[ext_resource type="Script" path="res://scripts/shoals.gd" id="31_2rjtl"]
+[ext_resource type="Material" path="res://materials/shoal.tres" id="32_yuyu2"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/shoal.res" id="33_cpfpx"]
+[ext_resource type="Material" path="res://materials/silver.tres" id="34_26tb0"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/sprat.res" id="35_4lle5"]
+[ext_resource type="Script" path="res://scripts/land.gd" id="36_c1d6d"]
+[ext_resource type="Script" path="res://scripts/raid.gd" id="37_uyqyg"]
+[ext_resource type="Script" path="res://scripts/tales.gd" id="38_l52mi"]
+[ext_resource type="Script" path="res://scripts/night_thieves.gd" id="39_dmfws"]
+[ext_resource type="Script" path="res://scripts/town.gd" id="40_16fcw"]
+[ext_resource type="Script" path="res://scripts/jobs.gd" id="41_7v7vh"]
+[ext_resource type="PackedScene" path="res://scenes/places/gull_rocks.tscn" id="42_4gnmx"]
+[ext_resource type="PackedScene" path="res://scenes/places/sandbar.tscn" id="43_v0wq5"]
+[ext_resource type="PackedScene" path="res://scenes/animals/birds.tscn" id="44_csw1j"]
+[ext_resource type="Script" path="res://scripts/birds.gd" id="45_5wwn7"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/gull.res" id="46_nkpa0"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/tern.res" id="47_bggw2"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/wader.res" id="48_nk07f"]
+[ext_resource type="PackedScene" path="res://scenes/animals/crabs.tscn" id="49_rnfss"]
+[ext_resource type="Script" path="res://scripts/crabs.gd" id="50_fdoxh"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/ghost_crab.res" id="51_8or6s"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/rock_crab.res" id="52_oqtd2"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/hermit_crab.res" id="53_7bs20"]
+[ext_resource type="PackedScene" path="res://scenes/animals/lizards.tscn" id="54_wxkub"]
+[ext_resource type="Script" path="res://scripts/lizards.gd" id="55_fq1he"]
+[ext_resource type="ArrayMesh" path="res://scenes/animals/lizard.res" id="56_jk6sh"]
+[ext_resource type="PackedScene" path="res://scenes/reef/reef_garden.tscn" id="57_4acvy"]
+[ext_resource type="Script" path="res://scripts/sea_floor.gd" id="58_javbc"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/grove_4.tscn" id="59_ovula"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/heads_2.tscn" id="60_5s2ng"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/heads_7.tscn" id="61_jivnr"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/meadow_3.tscn" id="62_1m3io"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/rubble_5.tscn" id="63_5r2qc"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/sponges_6.tscn" id="64_t6xuv"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/stones_1.tscn" id="65_5qthx"]
+[ext_resource type="PackedScene" path="res://scenes/reef/bed/stones_8.tscn" id="66_1f2dn"]
+[ext_resource type="Script" path="res://scripts/sites.gd" id="67_dcnsa"]
+[ext_resource type="PackedScene" path="res://scenes/sites/light.tscn" id="68_xvlpp"]
+[ext_resource type="Script" path="res://scripts/site_light.gd" id="69_i84rs"]
+[ext_resource type="Material" path="res://materials/site_lens.tres" id="70_qegb6"]
+[ext_resource type="Material" path="res://materials/site_lens_glow.tres" id="71_otkld"]
+[ext_resource type="Material" path="res://materials/site_beam.tres" id="72_fbdy5"]
+[ext_resource type="PackedScene" path="res://scenes/sites/plane.tscn" id="73_ptj2x"]
+[ext_resource type="PackedScene" path="res://scenes/sites/pump.tscn" id="74_yq50p"]
+[ext_resource type="PackedScene" path="res://scenes/sites/arch.tscn" id="75_1h1dj"]
+[ext_resource type="PackedScene" path="res://scenes/sites/vanishing.tscn" id="76_s3dpc"]
+[ext_resource type="PackedScene" path="res://scenes/sites/skiff.tscn" id="77_a08km"]
+[ext_resource type="PackedScene" path="res://scenes/sites/container.tscn" id="78_alaob"]
+[ext_resource type="PackedScene" path="res://scenes/sites/bell_buoy.tscn" id="79_ilggk"]
+[ext_resource type="Script" path="res://scripts/bell_buoy.gd" id="80_fp0ld"]
+[ext_resource type="Material" path="res://materials/site_lamp_on.tres" id="81_xvuym"]
+[ext_resource type="Material" path="res://materials/site_lamp_off.tres" id="82_t0s8i"]
+[ext_resource type="Script" path="res://scripts/sketches.gd" id="83_tmgyd"]
+[ext_resource type="Script" path="res://scripts/rain.gd" id="84_j63l0"]
+[ext_resource type="Material" path="res://materials/rain.tres" id="85_e81cq"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/rain.res" id="86_u8l4y"]
+[ext_resource type="Material" path="res://materials/motes.tres" id="87_4gq8i"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/motes.res" id="88_8qls1"]
+[ext_resource type="Material" path="res://materials/spindrift.tres" id="89_mxos3"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/spindrift.res" id="90_l60i8"]
+[ext_resource type="Material" path="res://materials/squall.tres" id="91_ibppe"]
+[ext_resource type="ArrayMesh" path="res://scenes/bits/curtain.res" id="92_wp1vr"]
+[ext_resource type="Script" path="res://scripts/plankton.gd" id="93_x5o0m"]
+[ext_resource type="Script" path="res://scripts/hunt.gd" id="94_j0hqf"]
+[ext_resource type="Script" path="res://scripts/storm_deck.gd" id="95_ojmlm"]
+[ext_resource type="Script" path="res://scripts/supply_run.gd" id="96_g0u5a"]
+[ext_resource type="PackedScene" path="res://scenes/jobs/town_water.tscn" id="97_32n0f"]
+[ext_resource type="Script" path="res://scripts/town_water.gd" id="98_bmexr"]
+[ext_resource type="PackedScene" path="res://scenes/town/town.tscn" id="99_l38vd"]
+[ext_resource type="Script" path="res://scripts/town_place.gd" id="100_rcl0y"]
+[ext_resource type="Script" path="res://scripts/town_sounds.gd" id="101_c7s0o"]
+[ext_resource type="Script" path="res://scripts/visits.gd" id="102_bfigd"]
+[ext_resource type="PackedScene" path="res://scenes/traders/trawler.tscn" id="103_4xxng"]
+[ext_resource type="Script" path="res://scripts/visitor.gd" id="104_2l6w7"]
+[ext_resource type="PackedScene" path="res://scenes/traders/catamaran.tscn" id="105_vvcnj"]
+[ext_resource type="PackedScene" path="res://scenes/traders/barge.tscn" id="106_54e41"]
+[ext_resource type="PackedScene" path="res://scenes/trees.tscn" id="107_7jwy4"]
+[ext_resource type="Script" path="res://scripts/trees.gd" id="108_jf76x"]
+[ext_resource type="Script" path="res://scripts/chart.gd" id="109_y564v"]
+[ext_resource type="PackedScene" path="res://scenes/jobs/job_board.tscn" id="110_7ts71"]
+[ext_resource type="Script" path="res://scripts/job_board.gd" id="111_8dxxk"]
+[ext_resource type="PackedScene" path="res://scenes/wreck/wreck.tscn" id="112_tslen"]
+[ext_resource type="Script" path="res://scripts/wreck.gd" id="113_3a0ea"]
+[ext_resource type="Material" path="res://materials/wreck.tres" id="114_q1wwc"]
+[ext_resource type="Material" path="res://materials/wreck_inside.tres" id="115_fqanv"]
+[ext_resource type="Material" path="res://materials/wreck_name.tres" id="116_a6ur0"]
+[ext_resource type="Material" path="res://materials/wreck_pane.tres" id="117_tavjb"]
+[ext_resource type="Material" path="res://materials/wreck_glass.tres" id="118_hl2ul"]
+[ext_resource type="Material" path="res://materials/wreck_daylight.tres" id="119_8adc3"]
+[ext_resource type="Material" path="res://materials/wreck_weed.tres" id="120_3qvkc"]
+[ext_resource type="Material" path="res://materials/wreck_lamp.tres" id="121_eynr2"]
+[ext_resource type="Material" path="res://materials/wreck_halo.tres" id="122_v8s18"]
+[ext_resource type="Material" path="res://materials/wreck_beam.tres" id="123_si1b4"]
+[ext_resource type="Material" path="res://materials/wreck_bed_in.tres" id="124_sgb7n"]
+[ext_resource type="Material" path="res://materials/wreck_desk_in.tres" id="125_0fou6"]
+[ext_resource type="Material" path="res://materials/wreck_radio_in.tres" id="126_f8kxh"]
+[ext_resource type="Material" path="res://materials/wreck_generator_in.tres" id="127_7snuc"]
+[ext_resource type="Material" path="res://materials/wreck_switchboard_in.tres" id="128_sxb61"]
+[ext_resource type="Material" path="res://materials/wreck_shelves_in.tres" id="129_isr5v"]
+[ext_resource type="Material" path="res://materials/wreck_tools_in.tres" id="130_n45r3"]
+[ext_resource type="Material" path="res://materials/wreck_stove_in.tres" id="131_ebxvj"]
+[ext_resource type="Material" path="res://materials/wreck_stool_in.tres" id="132_2co0d"]
+[ext_resource type="Material" path="res://materials/wreck_compressor_in.tres" id="133_hx5b5"]
+[ext_resource type="Material" path="res://materials/wreck_suitcase_in.tres" id="134_pbrhe"]
+[ext_resource type="Material" path="res://materials/wreck_extinguisher_in.tres" id="135_f741q"]
+[ext_resource type="Material" path="res://materials/wreck_army_crate_in.tres" id="136_m2bod"]
+[ext_resource type="Material" path="res://materials/wreck_barrel_steel_in.tres" id="137_yi6l8"]
+[ext_resource type="Material" path="res://materials/wreck_barrel_steel_out.tres" id="138_t0art"]
+[ext_resource type="Material" path="res://materials/wreck_barrel_red_in.tres" id="139_48xa6"]
+[ext_resource type="Material" path="res://materials/wreck_barrel_red_out.tres" id="140_gk035"]
+[ext_resource type="Material" path="res://materials/wreck_crate_wood_in.tres" id="141_g1s0f"]
+[ext_resource type="Material" path="res://materials/wreck_crate_wood_out.tres" id="142_cnig4"]
+[ext_resource type="Material" path="res://materials/wreck_paint_teal_in.tres" id="143_k7xdo"]
+[ext_resource type="Material" path="res://materials/wreck_paint_teal_out.tres" id="144_tpyjg"]
+[ext_resource type="Material" path="res://materials/wreck_paint_red_in.tres" id="145_6v1my"]
+[ext_resource type="Material" path="res://materials/wreck_paint_red_out.tres" id="146_lbwv4"]
+[ext_resource type="Material" path="res://materials/wreck_paint_yellow_in.tres" id="147_va45s"]
+[ext_resource type="Material" path="res://materials/wreck_paint_yellow_out.tres" id="148_q1o4f"]
+[ext_resource type="Material" path="res://materials/wreck_boulder_a_in.tres" id="149_854xk"]
+[ext_resource type="Material" path="res://materials/wreck_boulder_a_out.tres" id="150_54for"]
+[ext_resource type="Material" path="res://materials/wreck_boulder_b_in.tres" id="151_78ipb"]
+[ext_resource type="Material" path="res://materials/wreck_boulder_b_out.tres" id="152_w0v4s"]
+[ext_resource type="Material" path="res://materials/wreck_boulder_c_in.tres" id="153_13d08"]
+[ext_resource type="Material" path="res://materials/wreck_boulder_c_out.tres" id="154_11713"]
+[ext_resource type="Material" path="res://materials/wreck_tyre_in.tres" id="155_vime1"]
+[ext_resource type="Material" path="res://materials/wreck_tyre_out.tres" id="156_nhlmy"]
+[ext_resource type="Script" path="res://scripts/treasure_hunt.gd" id="157_hsvv1"]
+[ext_resource type="Script" path="res://scripts/land_map.gd" id="158_um8dn"]
+[ext_resource type="Resource" path="res://scenes/treasure/land_home.res" id="159_u45mm"]
+[ext_resource type="Resource" path="res://scenes/treasure/land_sandbar.res" id="160_a1wer"]
+[ext_resource type="Resource" path="res://scenes/treasure/land_rocks.res" id="161_yudof"]
+[ext_resource type="PackedScene" path="res://scenes/places/gull_top.tscn" id="162_n4p0e"]
+[ext_resource type="Script" path="res://scripts/dangers.gd" id="163_6jl0v"]
+[ext_resource type="PackedScene" path="res://scenes/danger/tiger_shark.tscn" id="164_cg263"]
+[ext_resource type="Script" path="res://scripts/tiger_shark.gd" id="165_sdtsq"]
+[ext_resource type="PackedScene" path="res://scenes/danger/bull_shark.tscn" id="166_ud0au"]
+[ext_resource type="Script" path="res://scripts/bull_shark.gd" id="167_trmcl"]
+[ext_resource type="PackedScene" path="res://scenes/danger/hammerhead.tscn" id="168_tl40b"]
+[ext_resource type="Script" path="res://scripts/hammerhead.gd" id="169_re7sn"]
+[ext_resource type="Script" path="res://scripts/barracuda.gd" id="170_feiw2"]
+[ext_resource type="PackedScene" path="res://scenes/danger/triggerfish.tscn" id="171_ic8xt"]
+[ext_resource type="Script" path="res://scripts/triggerfish.gd" id="172_j8eg7"]
+[ext_resource type="PackedScene" path="res://scenes/danger/stingray.tscn" id="173_nds2o"]
+[ext_resource type="Script" path="res://scripts/stingray.gd" id="174_4ahkx"]
+[ext_resource type="PackedScene" path="res://scenes/danger/moray.tscn" id="175_fxdb0"]
+[ext_resource type="Script" path="res://scripts/moray.gd" id="176_bo2cr"]
+[ext_resource type="PackedScene" path="res://scenes/danger/stonefish.tscn" id="177_ivvdd"]
+[ext_resource type="Script" path="res://scripts/stonefish.gd" id="178_bayva"]
+[ext_resource type="Script" path="res://scripts/residents.gd" id="179_ftf0y"]
+[ext_resource type="Script" path="res://scripts/town_law.gd" id="180_vfvb1"]
+[ext_resource type="Script" path="res://scripts/resident.gd" id="181_mp43q"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_nan.tscn" id="182_yod87"]
+[ext_resource type="Script" path="res://scripts/folk.gd" id="183_nln21"]
+[ext_resource type="Script" path="res://scripts/stall.gd" id="184_djspc"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_tug.tscn" id="185_arjty"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_pip.tscn" id="186_c2i4k"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_marrow.tscn" id="187_2htx3"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_cutter.tscn" id="188_oajbr"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_bev.tscn" id="189_p8juv"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_abe.tscn" id="190_3etrw"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_wren.tscn" id="191_qxltr"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_lotte.tscn" id="192_j2kxg"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_fitz.tscn" id="193_u15le"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_pell.tscn" id="194_b162b"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_dags.tscn" id="195_80tdo"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_kit.tscn" id="196_ovame"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_juno.tscn" id="197_dtq6r"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_olive.tscn" id="198_tsves"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_moss.tscn" id="199_btmrb"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_sunny.tscn" id="200_kd6n6"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_coop.tscn" id="201_hjveh"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_ida.tscn" id="202_2hua6"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_wim.tscn" id="203_00g7n"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_harl.tscn" id="204_xviep"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_ren.tscn" id="205_ea44p"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_gus.tscn" id="206_fir5r"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_bram.tscn" id="207_fxenm"]
+[ext_resource type="FontFile" path="res://assets/fonts/marker.woff2" id="208_3a8pg"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_guest_a.tscn" id="209_4oqwi"]
+[ext_resource type="PackedScene" path="res://scenes/people/folk_guest_b.tscn" id="210_uhyin"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_mxos3"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_7aant"]
 size = Vector2(6000, 6000)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_l60i8"]
-size = Vector3(700, 2, 700)
+[sub_resource type="BoxShape3D" id="BoxShape3D_t3d3o"]
+size = Vector3(1400, 2, 1700)
 
-[sub_resource type="QuadMesh" id="QuadMesh_ibppe"]
+[sub_resource type="QuadMesh" id="QuadMesh_fn4ys"]
 size = Vector2(2, 2)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wp1vr"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ohdjs"]
 content_margin_left = 34.0
 content_margin_top = 18.0
 content_margin_right = 38.0
@@ -172,15 +233,175 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.04, 0.05, 0.07, 1)
 
-[sub_resource type="MultiMesh" id="MultiMesh_x5o0m"]
+[sub_resource type="MultiMesh" id="MultiMesh_jygna"]
 transform_format = 1
 custom_aabb = AABB(-200, -5, -200, 400, 10, 400)
 instance_count = 14
-mesh = ExtResource("39_6k861")
+mesh = ExtResource("35_4lle5")
 buffer = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="World" type="Node3D" unique_id=723351036 node_paths=PackedStringArray("player", "ship", "hud", "menu", "drift", "shark", "saves", "sun")]
-script = ExtResource("1_7m3dx")
+[sub_resource type="ArrayMesh" id="ArrayMesh_l3njd"]
+_surfaces = [{
+"aabb": AABB(-0.23, -0.3, 0, 0.46, 0.6, 0.055),
+"attribute_data": PackedByteArray("/////wAAAAAAAAAA/////wAAgD4AAAAA/////wAAAADNzEw+/////wAAgD7NzEw+/////wAAAADNzMw+/////wAAgD7NzMw+/////wAAAACamRk//////wAAgD6amRk//////wAAAADNzEw//////wAAgD7NzEw//////wAAAAAAAIA//////wAAgD4AAIA/"),
+"format": 34359742495,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAQADAAIAAgADAAQAAwAFAAQABAAFAAYABQAHAAYABgAHAAgABwAJAAgACAAJAAoACQALAAoA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("H4VrvpqZmT4AAAAAH4VrPpqZmT4AAAAAH4VrvuxROD7Nr+Y5H4VrPuxROD7Nr+Y5H4Vrvo/CdT3Nr2Y7H4VrPo/CdT3Nr2Y7H4Vrvo/Cdb1VpEI8H4VrPo/Cdb1VpEI8H4VrvuxROL7Nr+Y8H4VrPuxROL7Nr+Y8H4VrvpqZmb6uR2E9H4VrPpqZmb6uR2E9/393gP9/O4D/f3eA/387gP9/Y4H7f7OA/39NgvR/K4H/f/WEzH+Sgv9/q4ahf4GD/3+8igV/0IX/fw2NiH4uh/9/GZIVfUyK/3/MlBV8CYz/f2SX+HrAjf9/ZJf4esCN")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_uuhg1"]
+_surfaces = [{
+"aabb": AABB(-0.23, -0.3, 0, 0.46, 0.6, 0.055),
+"attribute_data": PackedByteArray("/////wAAgD4AAAAA/////wAAAD8AAAAA/////wAAgD7NzEw+/////wAAAD/NzEw+/////wAAgD7NzMw+/////wAAAD/NzMw+/////wAAgD6amRk//////wAAAD+amRk//////wAAgD7NzEw//////wAAAD/NzEw//////wAAgD4AAIA//////wAAAD8AAIA/"),
+"format": 34359742495,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAQADAAIAAgADAAQAAwAFAAQABAAFAAYABQAHAAYABgAHAAgABwAJAAgACAAJAAoACQALAAoA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("H4VrvpqZmT4AAAAAH4VrPpqZmT4AAAAAH4VrvuxROD7Nr+Y5H4VrPuxROD7Nr+Y5H4Vrvo/CdT3Nr2Y7H4VrPo/CdT3Nr2Y7H4Vrvo/Cdb1VpEI8H4VrPo/Cdb1VpEI8H4VrvuxROL7Nr+Y8H4VrPuxROL7Nr+Y8H4VrvpqZmb6uR2E9H4VrPpqZmb6uR2E9/393gP9/O4D/f3eA/387gP9/Y4H7f7OA/39NgvR/K4H/f/WEzH+Sgv9/q4ahf4GD/3+8igV/0IX/fw2NiH4uh/9/GZIVfUyK/3/MlBV8CYz/f2SX+HrAjf9/ZJf4esCN")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_l2tqn"]
+_surfaces = [{
+"aabb": AABB(-0.23, -0.3, 0, 0.46, 0.6, 0.055),
+"attribute_data": PackedByteArray("/////wAAAD8AAAAA/////wAAQD8AAAAA/////wAAAD/NzEw+/////wAAQD/NzEw+/////wAAAD/NzMw+/////wAAQD/NzMw+/////wAAAD+amRk//////wAAQD+amRk//////wAAAD/NzEw//////wAAQD/NzEw//////wAAAD8AAIA//////wAAQD8AAIA/"),
+"format": 34359742495,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAQADAAIAAgADAAQAAwAFAAQABAAFAAYABQAHAAYABgAHAAgABwAJAAgACAAJAAoACQALAAoA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("H4VrvpqZmT4AAAAAH4VrPpqZmT4AAAAAH4VrvuxROD7Nr+Y5H4VrPuxROD7Nr+Y5H4Vrvo/CdT3Nr2Y7H4VrPo/CdT3Nr2Y7H4Vrvo/Cdb1VpEI8H4VrPo/Cdb1VpEI8H4VrvuxROL7Nr+Y8H4VrPuxROL7Nr+Y8H4VrvpqZmb6uR2E9H4VrPpqZmb6uR2E9/393gP9/O4D/f3eA/387gP9/Y4H7f7OA/39NgvR/K4H/f/WEzH+Sgv9/q4ahf4GD/3+8igV/0IX/fw2NiH4uh/9/GZIVfUyK/3/MlBV8CYz/f2SX+HrAjf9/ZJf4esCN")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_sx0w6"]
+_surfaces = [{
+"aabb": AABB(-0.23, -0.3, 0, 0.46, 0.6, 0.055),
+"attribute_data": PackedByteArray("/////wAAQD8AAAAA/////wAAgD8AAAAA/////wAAQD/NzEw+/////wAAgD/NzEw+/////wAAQD/NzMw+/////wAAgD/NzMw+/////wAAQD+amRk//////wAAgD+amRk//////wAAQD/NzEw//////wAAgD/NzEw//////wAAQD8AAIA//////wAAgD8AAIA/"),
+"format": 34359742495,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAQADAAIAAgADAAQAAwAFAAQABAAFAAYABQAHAAYABgAHAAgABwAJAAgACAAJAAoACQALAAoA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("H4VrvpqZmT4AAAAAH4VrPpqZmT4AAAAAH4VrvuxROD7Nr+Y5H4VrPuxROD7Nr+Y5H4Vrvo/CdT3Nr2Y7H4VrPo/CdT3Nr2Y7H4Vrvo/Cdb1VpEI8H4VrPo/Cdb1VpEI8H4VrvuxROL7Nr+Y8H4VrPuxROL7Nr+Y8H4VrvpqZmb6uR2E9H4VrPpqZmb6uR2E9/393gP9/O4D/f3eA/387gP9/Y4H7f7OA/39NgvR/K4H/f/WEzH+Sgv9/q4ahf4GD/3+8igV/0IX/fw2NiH4uh/9/GZIVfUyK/3/MlBV8CYz/f2SX+HrAjf9/ZJf4esCN")
+}]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ij6ga"]
+radius = 0.27
+height = 1.57
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1546e"]
+radius = 0.27
+height = 1.95
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6a7ao"]
+radius = 0.27
+height = 1.37
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tj1dq"]
+radius = 0.27
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0l8md"]
+radius = 0.27
+height = 1.76
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f5wje"]
+radius = 0.27
+height = 1.64
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fuvs4"]
+radius = 0.27
+height = 1.71
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mwmv7"]
+radius = 0.27
+height = 1.57
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2000y"]
+radius = 0.27
+height = 1.61
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_eojme"]
+radius = 0.27
+height = 1.68
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_orxql"]
+radius = 0.27
+height = 1.48
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ff71c"]
+radius = 0.27
+height = 1.75
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2s6tn"]
+radius = 0.27
+height = 1.71
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c1xpe"]
+radius = 0.27
+height = 1.72
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p0xhc"]
+radius = 0.27
+height = 1.67
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u6g5c"]
+radius = 0.27
+height = 1.78
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gay25"]
+radius = 0.27
+height = 1.64
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0m0ye"]
+radius = 0.27
+height = 1.66
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vn5b6"]
+radius = 0.27
+height = 1.71
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fqy6n"]
+radius = 0.27
+height = 1.7
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_asarx"]
+radius = 0.27
+height = 1.63
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xlftt"]
+radius = 0.27
+height = 1.69
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ryka2"]
+radius = 0.27
+height = 1.73
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4nm0x"]
+radius = 0.27
+height = 1.83
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_aff60"]
+radius = 0.27
+height = 1.68
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y22ma"]
+radius = 0.27
+height = 1.64
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qkt0v"]
+radius = 0.27
+height = 1.68
+
+[node name="World" type="Node3D" unique_id=1755895476 node_paths=PackedStringArray("player", "ship", "hud", "menu", "drift", "shark", "saves", "sun")]
+script = ExtResource("1_ns15j")
 player = NodePath("Player")
 ship = NodePath("Raft")
 hud = NodePath("Screen/Hud")
@@ -189,13 +410,13 @@ drift = NodePath("Drift")
 shark = NodePath("Shark")
 saves = NodePath("Saves")
 sun = NodePath("Sun")
-above = ExtResource("2_vevsf")
-below = ExtResource("3_vuv1g")
+above = ExtResource("2_tenok")
+below = ExtResource("3_y17lw")
 
-[node name="Air" type="WorldEnvironment" parent="." unique_id=873365463]
-environment = ExtResource("2_vevsf")
+[node name="Air" type="WorldEnvironment" parent="." unique_id=509077882]
+environment = ExtResource("2_tenok")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=355689132]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=500248880]
 transform = Transform3D(-0.46947154, -0.34499508, 0.81275755, 0, 0.9205048, 0.39073113, -0.88294756, 0.18343714, -0.43215084, 0, 0, 0)
 light_color = Color(1, 0.86, 0.66, 1)
 light_energy = 1.35
@@ -206,262 +427,379 @@ directional_shadow_split_1 = 0.07
 directional_shadow_blend_splits = true
 directional_shadow_max_distance = 90.0
 
-[node name="SeaBed" type="MeshInstance3D" parent="." unique_id=186841065]
+[node name="SeaBed" type="MeshInstance3D" parent="." unique_id=789613477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.03, 0)
-material_override = ExtResource("4_tuav7")
-mesh = SubResource("PlaneMesh_mxos3")
+material_override = ExtResource("4_dp0gy")
+mesh = SubResource("PlaneMesh_7aant")
 
-[node name="SeaBedFloor" type="StaticBody3D" parent="." unique_id=753711971]
+[node name="SeaBedFloor" type="StaticBody3D" parent="." unique_id=19728670]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.03, 0)
 collision_layer = 17
 
-[node name="Shape" type="CollisionShape3D" parent="SeaBedFloor" unique_id=1364464259]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-shape = SubResource("BoxShape3D_l60i8")
+[node name="Shape" type="CollisionShape3D" parent="SeaBedFloor" unique_id=899596231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, -1, -240)
+shape = SubResource("BoxShape3D_t3d3o")
 
-[node name="HomeIsland" type="Node3D" parent="." unique_id=200395209 instance=ExtResource("5_cn8kp")]
+[node name="HomeIsland" type="Node3D" parent="." unique_id=2095949926 instance=ExtResource("5_4p6ea")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0, -50)
 
-[node name="ContainerTown" type="Node3D" parent="." unique_id=1261122536]
-transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, 262, 0, -476)
-
-[node name="Town" type="MeshInstance3D" parent="ContainerTown" unique_id=1131716648]
-material_override = ExtResource("6_e5kln")
-cast_shadow = 0
-mesh = ExtResource("7_t1by1")
-
-[node name="TownLights" type="MeshInstance3D" parent="ContainerTown" unique_id=271531060]
-material_override = ExtResource("8_tq137")
-cast_shadow = 0
-mesh = ExtResource("9_kloan")
-
-[node name="Raft" type="AnimatableBody3D" parent="." unique_id=1458065127 node_paths=PackedStringArray("deck") groups=["ships"] instance=ExtResource("10_sonb8")]
+[node name="Raft" type="AnimatableBody3D" parent="." unique_id=1980347840 node_paths=PackedStringArray("deck") groups=["ships"] instance=ExtResource("6_nlld7")]
 collision_layer = 2
 collision_mask = 0
 sync_to_physics = false
-script = ExtResource("11_fahuw")
+script = ExtResource("7_d2675")
 deck = NodePath("Deck")
 
-[node name="Buoy1" type="Node3D" parent="." unique_id=1298518407]
+[node name="Buoy1" type="Node3D" parent="." unique_id=254677594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -30)
-script = ExtResource("12_i688p")
+script = ExtResource("8_jt1kq")
 sits_at = -0.5
 
-[node name="Picture" type="MeshInstance3D" parent="Buoy1" unique_id=116463687]
+[node name="Picture" type="MeshInstance3D" parent="Buoy1" unique_id=1276896306]
 transform = Transform3D(0.9986295, -0.05233596, 0, 0.05233596, 0.9986295, 0, 0, 0, 1, 0, 0, 0)
-material_override = ExtResource("13_yhtv1")
-mesh = ExtResource("14_c7mri")
+material_override = ExtResource("9_6qqx6")
+mesh = ExtResource("10_rokwi")
 
-[node name="Buoy2" type="Node3D" parent="." unique_id=1606928268]
+[node name="Buoy2" type="Node3D" parent="." unique_id=1162678247]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, -118)
-script = ExtResource("12_i688p")
+script = ExtResource("8_jt1kq")
 sits_at = -0.5
 
-[node name="Picture" type="MeshInstance3D" parent="Buoy2" unique_id=1300158429]
+[node name="Picture" type="MeshInstance3D" parent="Buoy2" unique_id=943649309]
 transform = Transform3D(0.3418118, -0.011936331, 0.9396926, 0.034899496, 0.99939084, 0, -0.9391202, 0.0327948, 0.34202015, 0, 0, 0)
-material_override = ExtResource("13_yhtv1")
-mesh = ExtResource("14_c7mri")
+material_override = ExtResource("9_6qqx6")
+mesh = ExtResource("10_rokwi")
 
-[node name="Drift" type="Node3D" parent="." unique_id=140693747 node_paths=PackedStringArray("ship")]
-script = ExtResource("15_t2jyq")
+[node name="Drift" type="Node3D" parent="." unique_id=1838492589 node_paths=PackedStringArray("ship")]
+script = ExtResource("11_lw1fr")
 ship = NodePath("../Raft")
 
-[node name="Shark" type="Node3D" parent="." unique_id=804756357 node_paths=PackedStringArray("ship") instance=ExtResource("16_7n6r0")]
+[node name="Shark" type="Node3D" parent="." unique_id=2071101728 node_paths=PackedStringArray("ship") instance=ExtResource("12_rc1pa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -8, 30)
-script = ExtResource("17_gom0u")
+script = ExtResource("13_i0yob")
 ship = NodePath("../Raft")
 
-[node name="Ocean" type="MeshInstance3D" parent="." unique_id=1882636599 node_paths=PackedStringArray("ship")]
-material_override = ExtResource("18_iqfx1")
-script = ExtResource("19_x3v50")
+[node name="Ocean" type="MeshInstance3D" parent="." unique_id=1026578633 node_paths=PackedStringArray("ship")]
+material_override = ExtResource("14_6glxd")
+script = ExtResource("15_6ajpc")
 ship = NodePath("../Raft")
 
-[node name="InkOutline" type="MeshInstance3D" parent="." unique_id=1362034724]
-material_override = ExtResource("20_3fb5j")
+[node name="InkOutline" type="MeshInstance3D" parent="." unique_id=211735219]
+material_override = ExtResource("16_gvdqg")
 cast_shadow = 0
 custom_aabb = AABB(-5000, -5000, -5000, 10000, 10000, 10000)
-mesh = SubResource("QuadMesh_ibppe")
+mesh = SubResource("QuadMesh_fn4ys")
 
-[node name="InkLeaves" type="MeshInstance3D" parent="." unique_id=1674343865]
-material_override = ExtResource("21_sjp3e")
+[node name="InkLeaves" type="MeshInstance3D" parent="." unique_id=1842956962]
+material_override = ExtResource("17_y66fn")
 cast_shadow = 0
 custom_aabb = AABB(-5000, -5000, -5000, 10000, 10000, 10000)
-mesh = SubResource("QuadMesh_ibppe")
+mesh = SubResource("QuadMesh_fn4ys")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=999840993 groups=["players"] instance=ExtResource("22_3r8ca")]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=955040304 groups=["players"] instance=ExtResource("18_rw8n6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.5, 0.75)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("23_2xejd")
+script = ExtResource("19_rsf7d")
 
-[node name="Ambience" type="Node" parent="." unique_id=918434957 node_paths=PackedStringArray("player", "ship", "island")]
-script = ExtResource("24_5aihc")
+[node name="Ambience" type="Node" parent="." unique_id=1692395170 node_paths=PackedStringArray("player", "ship", "island")]
+script = ExtResource("20_v5ttb")
 player = NodePath("../Player")
 ship = NodePath("../Raft")
 island = NodePath("../HomeIsland")
 
-[node name="WorldSounds" type="Node" parent="." unique_id=1674649006]
-script = ExtResource("25_7echp")
+[node name="WorldSounds" type="Node" parent="." unique_id=719470643]
+script = ExtResource("21_cdn11")
 
-[node name="Saves" type="Node" parent="." unique_id=209138650 node_paths=PackedStringArray("world")]
-script = ExtResource("26_hg3bl")
+[node name="Saves" type="Node" parent="." unique_id=324709820 node_paths=PackedStringArray("world")]
+script = ExtResource("22_86p1v")
 world = NodePath("..")
 
-[node name="Crew" type="Node" parent="." unique_id=982781614]
-script = ExtResource("27_edbjg")
+[node name="Crew" type="Node" parent="." unique_id=73859587]
+script = ExtResource("23_oev46")
 
-[node name="Loose" type="Node3D" parent="." unique_id=392225592]
-script = ExtResource("28_hl1kq")
+[node name="Loose" type="Node3D" parent="." unique_id=1235358270]
+script = ExtResource("24_bdqdu")
 
-[node name="Screen" type="CanvasLayer" parent="." unique_id=1315353901]
+[node name="Screen" type="CanvasLayer" parent="." unique_id=637064470]
 
-[node name="Hud" type="Control" parent="Screen" unique_id=794214384 node_paths=PackedStringArray("player") instance=ExtResource("29_8j4su")]
+[node name="Hud" type="Control" parent="Screen" unique_id=1720692977 node_paths=PackedStringArray("player") instance=ExtResource("25_ui3ty")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-script = ExtResource("30_edwmm")
+script = ExtResource("26_l00xf")
 player = NodePath("../../Player")
 
-[node name="PauseMenu" type="Control" parent="Screen" unique_id=665906033 instance=ExtResource("31_cagmf")]
+[node name="PauseMenu" type="Control" parent="Screen" unique_id=595985135 instance=ExtResource("27_fd7ia")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("32_befh3")
+script = ExtResource("28_gk1it")
 
-[node name="Seats" type="Control" parent="Screen" unique_id=235926918 node_paths=PackedStringArray("world")]
+[node name="Seats" type="Control" parent="Screen" unique_id=2012639954 node_paths=PackedStringArray("world")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-script = ExtResource("33_a43o0")
+script = ExtResource("29_14gae")
 world = NodePath("../..")
 
-[node name="Shade" type="ColorRect" parent="Screen/Seats" unique_id=319829305]
+[node name="Shade" type="ColorRect" parent="Screen/Seats" unique_id=366790656]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.02, 0.06, 0.08, 0.62)
 
-[node name="Box" type="PanelContainer" parent="Screen/Seats" unique_id=1266157492]
+[node name="Box" type="PanelContainer" parent="Screen/Seats" unique_id=607029244]
 layout_mode = 0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_wp1vr")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ohdjs")
 
-[node name="Rows" type="VBoxContainer" parent="Screen/Seats/Box" unique_id=400610337]
+[node name="Rows" type="VBoxContainer" parent="Screen/Seats/Box" unique_id=406565459]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="CardTitle" type="Label" parent="Screen/Seats/Box/Rows" unique_id=25208315]
+[node name="CardTitle" type="Label" parent="Screen/Seats/Box/Rows" unique_id=1651172622]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
 theme_override_colors/font_color = Color(0.98, 0.72, 0.26, 1)
 
-[node name="CardLines" type="Label" parent="Screen/Seats/Box/Rows" unique_id=1177352650]
+[node name="CardLines" type="Label" parent="Screen/Seats/Box/Rows" unique_id=2130852984]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 
-[node name="Salvage" type="Node" parent="." unique_id=157724956]
-script = ExtResource("34_qk8ru")
+[node name="Salvage" type="Node" parent="." unique_id=1955895859]
+script = ExtResource("30_fma4l")
 
-[node name="Shoals" type="Node3D" parent="." unique_id=1039248575]
-script = ExtResource("35_mvbsh")
+[node name="Shoals" type="Node3D" parent="." unique_id=7803343]
+script = ExtResource("31_2rjtl")
 
-[node name="Foam" type="MeshInstance3D" parent="Shoals" unique_id=394523961]
-material_override = ExtResource("36_crjim")
+[node name="Foam" type="MeshInstance3D" parent="Shoals" unique_id=1409664119]
+material_override = ExtResource("32_yuyu2")
 cast_shadow = 0
-mesh = ExtResource("37_mvdav")
+mesh = ExtResource("33_cpfpx")
 
-[node name="Jumpers" type="MultiMeshInstance3D" parent="Shoals" unique_id=48498917]
-material_override = ExtResource("38_pq1gm")
+[node name="Jumpers" type="MultiMeshInstance3D" parent="Shoals" unique_id=1703212367]
+material_override = ExtResource("34_26tb0")
 cast_shadow = 0
-multimesh = SubResource("MultiMesh_x5o0m")
+multimesh = SubResource("MultiMesh_jygna")
 
-[node name="Buildings" type="Node3D" parent="." unique_id=607685205]
-script = ExtResource("40_onucu")
+[node name="Buildings" type="Node3D" parent="." unique_id=1731383813]
+script = ExtResource("36_c1d6d")
 
-[node name="Raid" type="Node3D" parent="." unique_id=1664712207]
-script = ExtResource("41_byr1c")
+[node name="Raid" type="Node3D" parent="." unique_id=1667397063]
+script = ExtResource("37_uyqyg")
 
-[node name="GullRocks" type="Node3D" parent="." unique_id=1187253379 instance=ExtResource("42_4khmu")]
+[node name="Tales" type="Node" parent="." unique_id=90498098]
+script = ExtResource("38_l52mi")
+
+[node name="NightThieves" type="Node" parent="." unique_id=1178811349]
+script = ExtResource("39_dmfws")
+
+[node name="Town" type="Node" parent="." unique_id=1997152689]
+script = ExtResource("40_16fcw")
+
+[node name="Jobs" type="Node3D" parent="." unique_id=1837347819]
+script = ExtResource("41_7v7vh")
+
+[node name="GullRocks" type="Node3D" parent="." unique_id=2089289950 instance=ExtResource("42_4gnmx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -205)
 
-[node name="Sandbar" type="Node3D" parent="." unique_id=1213028624 instance=ExtResource("43_0tnqy")]
+[node name="Sandbar" type="Node3D" parent="." unique_id=1145891486 instance=ExtResource("43_v0wq5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130, 0, 70)
 
-[node name="Birds" type="Node3D" parent="." unique_id=1234570317 instance=ExtResource("44_u6w7b")]
-script = ExtResource("45_so2em")
-gull = ExtResource("46_0480k")
-tern = ExtResource("47_t6th7")
-wader = ExtResource("48_47d22")
+[node name="Birds" type="Node3D" parent="." unique_id=907093419 instance=ExtResource("44_csw1j")]
+script = ExtResource("45_5wwn7")
+gull = ExtResource("46_nkpa0")
+tern = ExtResource("47_bggw2")
+wader = ExtResource("48_nk07f")
 rock_perches = PackedVector3Array(23.880001, 17.65, -212.33, 26, 17.32, -208.43, 23, 17.61, -209.1, 22.59, 17.61, -211.22, 27.29, 16.84, -211.64, 27.61, 17.4, -211.04, 28.14, 16.68, -211.92, 23.14, 17.53, -209.94, 22.05, 16.5, -209.73, 26.15, 16.82, -212.21, 20.93, 16.16, -211.06, 27.619999, 16.21, -208.57, 24.82, 17.15, -210.07, 21.64, 16.35, -212.67, 24.53, 17.73, -213.26, 23.64, 17.7, -213.19, 25.9, 15.83, -214.32, 28.11, 15.91, -212.72, 21.26, 16.55, -211.75, 28.47, 16.12, -210.52, 22.92, 17.69, -212.05, 24.58, 17.1, -208.4, 26.34, 16.01, -213.53, 28.29, 15.19, -208.21, 25.78, 17.09, -209.88, 25.119999, 16.73, -207.63, 23.64, 13.46, -206.18, 27.67, 15.79, -213.58, 26.41, 17.29, -209.25, 22.2, 13.39, -207.02, 24.66, 17.46, -211.7, 19.95, 13.22, -212.72, 25.93, 16.09, -207.33, 30.32, 12.61, -210.5, 22.4, 16.23, -213.83, 53.89, 12.89, -198.58, 20.21, 12.23, -208.31, 53.21, 12.86, -199.32, 27, 16.11, -207.84, 41.79, 12.11, -210.65, 26.34, 12.48, -206.38, 40.260002, 11.84, -209.08, 43.08, 11.84, -206.28, 27.47, 11.13, -206.14, 30.46, 10.92, -209.47, 30.91, 10.93, -211.94, 44.34, 11.42, -207.57, 40.12, 11.93, -207.97, 34.18, 10.28, -208.67, 34.09, 10.32, -211.37, 20.86, 11.92, -207.66, 40.61, 11.94, -207.2, 38.15, 9.89, -207.47, 39.44, 10.08, -211.22, 41.98, 12.07, -209.32, 40.11, 11.59, -210.48, 35.35, 10.35, -211.83, 36.96, 9.76, -208.81, 33, 10.46, -209.4, 29.04, 12.77, -213.1, 42.66, 12.08, -210.35, 29.71, 10.82, -208.63, 32.4, 10.72, -210.6, 31.4, 10.8, -210.55, 35.56, 9.94, -210.35, 31.48, 10.73, -208.97, 43.2, 11.42, -208.79, 34.11, 10.19, -209.98, 43.47, 11.47, -210.25, 34.88, 10.15, -207.93, 15.1, 6.396904, -196.5, 11.135326, 6.3938713, -194.33392, 13.693687, 6.416176, -198.70511, 15.824146, 6.3781586, -193.46786, 10.716091, 6.402611, -196.99286, 15.047628, 6.4138527, -197.48407, 12.606022, 6.3920517, -193.17737, 12.372442, 6.4045525, -198.67241, 17.307974, 6.4050026, -195.10806, 10.670006, 6.3913918, -195.33292, 14.377202, 6.4232407, -198.37274, 14.598392, 6.38105, -192.9932, 11.180443, 6.405632, -197.8456, 15.149193, 6.403084, -196.86174)
 bar_perches = PackedVector3Array(-123.13, 0.76, 87.56, -123.54, 0.99, 90.020004, -124.56, 0.81, 92.01, -122.16, 0.87, 88.84, -121.95, 0.95, 91.03, -122.47, 0.81, 92.8, -119.69, 0.84, 89.17, -120.229996, 0.98, 91.270004, -121.31, 0.86, 92.53, -117.95, 0.76, 89.66, -119.04, 0.9, 91.95, -118.76, 0.81, 92.95, -116.18, 0.66, 89.75, -117.55, 0.87, 92.5, -116.69, 0.65, 94.2, -114.43, 0.62, 90.18, -115.11, 0.83, 92.57, -114.8, 0.61, 94.29, -112.66, 0.51, 89.9, -112.62, 0.65, 92.47, -113.06, 0.52, 94.13, -111.33, 0.28, 89.36, -111.479996, 0.49, 92.78, -111.85, 0.37, 94.32, -109.62, 0.2, 90.3, -108.91, 0.27, 92.270004, -109.63, 0.27, 94.05, -101.14, 0.12, 91.47, -101.46, 0.3, 88.07, -100.46, 0.39, 90.66, -99.22, 0.19, 90.65)
+arch_perches = PackedVector3Array(-127.31346, 19.58, -231.71342, -132.536, 19.63, -235.00739, -127.900856, 19.45, -233.37398, -129.74205, 19.24, -225.35532, -127.25542, 19.2, -227.16893, -131.38612, 19.72, -229.15962, -129.14737, 19.21, -232.14296, -127.194496, 19.61, -230.62546, -130.47946, 19.33, -233.11766, -127.43656, 19.59, -229.66182, -125.50412, 18.63, -227.43343, -129.25446, 19.31, -233.98215, -128.65013, 19.1, -229.50385, -130.4199, 19.34, -231.90059, -131.35757, 19.35, -233.86873, -129.07634, 19.05, -228.46152, -123.56847, 17.95, -231.42603, -125.452415, 18.51, -234.49028, -125.28492, 17.9, -231.06728, -126.30434, 18.23, -233.3627, -130.67078, 19.65, -226.41548, -125.56759, 18.52, -229.16037, -124.002045, 18.11, -235.53146, -121.95449, 17.89, -230.01027, -127.901146, 19.55, -228.356, -127.344185, 18.78, -234.94724, -134.45045, 17.92, -233.61748, -122.41669, 17.55, -232.1213, -133.7077, 19.51, -234.55829, -129.2077, 18.99, -227.38498, -127.28202, 17.92, -225.83197, -127.087395, 18.35, -236.49661, -126.36106, 18.94, -226.70393, -132.53748, 19.44, -232.13614, -129.55905, 18.96, -235.74727, -122.332726, 18.13, -228.39053, -124.7672, 18.15, -230.05142, -127.99386, 18.5, -236.188, -122.97145, 18.14, -229.38075, -133.00806, 19.45, -233.39752, -131.68062, 19.33, -231.49709, -124.082924, 18.32, -228.23784, -120.387955, 17.27, -234.66843, -131.05771, 16.83, -226.18227, -121.46907, 17.31, -235.2426, -130.05585, 19.2, -234.80403, -124.86463, 17.67, -231.96208, -132.41147, 16.99, -227.68044, -123.36603, 17.64, -236.98764, -125.069824, 18.25, -235.64485, -130.58014, 19.57, -228.35112, -128.9467, 19.02, -226.18828, -124.29278, 18.32, -234.62196, -115.618, 16.82, -233.10078, -118.70262, 17.69, -231.41829, -115.564964, 16.21, -240.29181, -120.76635, 17.46, -230.31161, -116.859436, 17.1, -232.38403, -122.17173, 17.75, -233.8318, -124.74786, 19.14, -227.02345)
 
-[node name="Crabs" type="Node3D" parent="." unique_id=1406751966 instance=ExtResource("49_pwbvc")]
-script = ExtResource("50_3xpef")
-ghost = ExtResource("51_wrmdh")
-rock = ExtResource("52_wcqvd")
-hermit = ExtResource("53_18jt2")
+[node name="Crabs" type="Node3D" parent="." unique_id=1394172089 instance=ExtResource("49_rnfss")]
+script = ExtResource("50_fdoxh")
+ghost = ExtResource("51_8or6s")
+rock = ExtResource("52_oqtd2")
+hermit = ExtResource("53_7bs20")
 holes = PackedVector3Array(-126.399, 0.847, 87.617004, -121.979004, 0.324, 84.449, -139.786, 0.794, 58.951, -130.533, 0.629, 87.742004, -126.349, 0.681, 91.99, -122.294, 0.775, 93.128, -140.819, 0.755, 54.457, -145.071, 0.65, 55.016, -119.492, 0.899, 89.869, -111.696, 0.571, 91.547, -124.422, 0.605, 85.481, -147.534, 0.503, 73.067, -125.59, 0.597, 84.891, -139.926, 0.756, 53.722, -127.97, 0.408, 92.838, -129.985, 0.51, 80.087, -136.552, 0.486, 66.804, -138.201, 0.324, 47.336, -131.685, 0.616, 87.108, -149.454, 0.51, 62.692, -137.352, 0.692, 82.722, -147.566, 0.767, 68.967, -100.282, 0.327, 91.313, -129.246, 0.763, 84.606, -145.699, 0.829, 71.224, -111.823, 0.455, 93.68, -120.981, 0.87, 89.156, -135.788, 0.644, 73.51, -120.742, 0.447, 85.716, -122.403, 0.717, 87.201004, -126.079, 0.757, 86.265, -142.73, 0.365, 80.449, -137.331, 0.699, 70.117, -118.013, 0.384, 86.558, -3.427, 0.952, -40.551, -42.174, 0.483, -69.394, -51.158, 0.877, -64.499, -3.4209995, 0.792, -34.521, -33.969, 0.521, -69.648, -24.668, 0.436, -27.421, -23.793, 0.357, -25.479, -37.711998, 0.832, -40.662, -53.205, 0.721, -52.711998, -15.889, 0.937, -22.774, -47.114998, 0.343, -68.875, -0.8560009, 0.497, -31.823, -4.4309998, 0.738, -25.679, -26.129, 0.449, -72.935, -8.1, 0.524, -45.215, -10.261999, 0.376, -46.452, -9.021999, 0.428, -60.637, -45.405, 0.5, -42.717, -8.389, 0.557, -56.792, -37.303, 0.668, -69.469, -29.578, 0.364, -33.957, -22.254, 0.381, -70.733, -53.124, 0.868, -62.34, -44.901, 0.816, -67.913, -2.6140003, 0.734, -25.685, -56.062, 0.356, -58.523, -47.575, 0.373, -43.122, -9.554001, 0.656, -55.123, -14.429, 0.582, -23.432, -54.493, 0.882, -58.081)
 strolls = PackedVector3Array(-8.927, 0.306, -62.461998, -55.871002, 0.442, -55.144, -47.094, 0.719, -45.79, -2.4960003, 0.669, -40.763, -39.176, 0.224, -37.562, -13.557, 0.678, -65.201996, -47.041, 0.261, -40.537, -34.455, 0.569, -69.515, -139.18599, 0.794, 59.351, -111.096, 0.571, 91.947, -135.952, 0.486, 67.204, -128.646, 0.763, 85.006004)
 
-[node name="Lizards" type="Node3D" parent="." unique_id=196617250 instance=ExtResource("54_g8w3u")]
-script = ExtResource("55_jsaxv")
-mesh = ExtResource("56_q6ief")
+[node name="Lizards" type="Node3D" parent="." unique_id=1887108721 instance=ExtResource("54_wxkub")]
+script = ExtResource("55_fq1he")
+mesh = ExtResource("56_jk6sh")
 
-[node name="ReefGarden" type="Node3D" parent="." unique_id=1822503611 instance=ExtResource("57_j2dbt")]
+[node name="ReefGarden" type="Node3D" parent="." unique_id=1594553078 instance=ExtResource("57_4acvy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 75)
 
-[node name="SeaFloor" type="Node3D" parent="." unique_id=1148838164]
-script = ExtResource("58_pafgt")
-patches = Array[PackedScene]([ExtResource("59_lr1th"), ExtResource("60_bf6hq"), ExtResource("61_wvi7e"), ExtResource("62_ns15j"), ExtResource("63_tenok"), ExtResource("64_y17lw"), ExtResource("65_dp0gy"), ExtResource("66_4p6ea")])
+[node name="SeaFloor" type="Node3D" parent="." unique_id=1654817341]
+script = ExtResource("58_javbc")
+patches = Array[PackedScene]([ExtResource("59_ovula"), ExtResource("60_5s2ng"), ExtResource("61_jivnr"), ExtResource("62_1m3io"), ExtResource("63_5r2qc"), ExtResource("64_t6xuv"), ExtResource("65_5qthx"), ExtResource("66_1f2dn")])
 
-[node name="Rain" type="Node3D" parent="." unique_id=637329742 node_paths=PackedStringArray("streaks", "curtain", "motes", "island")]
-script = ExtResource("67_nlld7")
+[node name="Sites" type="Node3D" parent="." unique_id=140274716]
+script = ExtResource("67_dcnsa")
+
+[node name="Light" type="Node3D" parent="Sites" unique_id=853959732 instance=ExtResource("68_xvlpp")]
+transform = Transform3D(0.83867055, 0, -0.54463905, 0, 1, 0, 0.54463905, 0, 0.83867055, 158, 0, -318)
+script = ExtResource("69_i84rs")
+paints = Array[ShaderMaterial]([ExtResource("70_qegb6"), ExtResource("71_otkld"), ExtResource("72_fbdy5")])
+metadata/site = "light"
+
+[node name="Plane" type="Node3D" parent="Sites" unique_id=1952315125 instance=ExtResource("73_ptj2x")]
+transform = Transform3D(0.54463905, 0, -0.83867055, 0, 1, 0, 0.83867055, 0, 0.54463905, 236, 0, -214)
+metadata/site = "plane"
+
+[node name="Pump" type="Node3D" parent="Sites" unique_id=17005154 instance=ExtResource("74_yq50p")]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 64, 0, -372)
+metadata/site = "pump"
+
+[node name="Arch" type="Node3D" parent="Sites" unique_id=982486622 instance=ExtResource("75_1h1dj")]
+transform = Transform3D(0.89879405, 0, 0.43837115, 0, 1, 0, -0.43837115, 0, 0.89879405, -118, 0, -236)
+metadata/site = "arch"
+
+[node name="Vanishing" type="Node3D" parent="Sites" unique_id=299230090 instance=ExtResource("76_s3dpc")]
+transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, -58, 0, -424)
+metadata/site = "ribs"
+
+[node name="Skiff" type="Node3D" parent="Sites" unique_id=711559464 instance=ExtResource("77_a08km")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 88, 0, -262)
+metadata/site = "skiff"
+
+[node name="Container" type="Node3D" parent="Sites" unique_id=633743134 instance=ExtResource("78_alaob")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -345)
+metadata/site = "container"
+
+[node name="Bell_1" type="Node3D" parent="Sites" unique_id=2018666411 instance=ExtResource("79_ilggk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 0, -196)
+script = ExtResource("80_fp0ld")
+paint_on = ExtResource("81_xvuym")
+paint_off = ExtResource("82_t0s8i")
+follow = 3.0
+tip = 1.5
+drift = 1.2
+spin = 0.012
+
+[node name="Bell_2" type="Node3D" parent="Sites" unique_id=1492867354 instance=ExtResource("79_ilggk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, -252)
+script = ExtResource("80_fp0ld")
+number = 2
+paint_on = ExtResource("81_xvuym")
+paint_off = ExtResource("82_t0s8i")
+follow = 3.0
+tip = 1.5
+drift = 1.2
+spin = -0.01
+
+[node name="Bell_3" type="Node3D" parent="Sites" unique_id=307104805 instance=ExtResource("79_ilggk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186, 0, -306)
+script = ExtResource("80_fp0ld")
+number = 3
+paint_on = ExtResource("81_xvuym")
+paint_off = ExtResource("82_t0s8i")
+follow = 3.0
+tip = 1.5
+drift = 1.2
+spin = 0.012
+
+[node name="Bell_4" type="Node3D" parent="Sites" unique_id=2125213974 instance=ExtResource("79_ilggk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 212, 0, -358)
+script = ExtResource("80_fp0ld")
+number = 4
+paint_on = ExtResource("81_xvuym")
+paint_off = ExtResource("82_t0s8i")
+follow = 3.0
+tip = 1.5
+drift = 1.2
+spin = -0.01
+
+[node name="Bell_5" type="Node3D" parent="Sites" unique_id=477109232 instance=ExtResource("79_ilggk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 246, 0, -404)
+script = ExtResource("80_fp0ld")
+number = 5
+paint_on = ExtResource("81_xvuym")
+paint_off = ExtResource("82_t0s8i")
+follow = 3.0
+tip = 1.5
+drift = 1.2
+spin = 0.012
+
+[node name="Sketches" type="Node" parent="." unique_id=693911843]
+script = ExtResource("83_tmgyd")
+
+[node name="Rain" type="Node3D" parent="." unique_id=1759841156 node_paths=PackedStringArray("streaks", "curtain", "spray", "motes", "island")]
+script = ExtResource("84_j63l0")
 streaks = NodePath("Streaks")
 curtain = NodePath("Curtain")
+spray = NodePath("Spindrift")
 motes = NodePath("Motes")
 island = NodePath("../HomeIsland")
 
-[node name="Streaks" type="MeshInstance3D" parent="Rain" unique_id=693104150]
-material_override = ExtResource("68_d2675")
+[node name="Streaks" type="MeshInstance3D" parent="Rain" unique_id=1191722057]
+material_override = ExtResource("85_e81cq")
 cast_shadow = 0
 custom_aabb = AABB(-5000, -100, -5000, 10000, 600, 10000)
-mesh = ExtResource("69_jt1kq")
+mesh = ExtResource("86_u8l4y")
 
-[node name="Motes" type="MeshInstance3D" parent="Rain" unique_id=1930760990]
-material_override = ExtResource("70_6qqx6")
+[node name="Motes" type="MeshInstance3D" parent="Rain" unique_id=82114625]
+material_override = ExtResource("87_4gq8i")
 cast_shadow = 0
 custom_aabb = AABB(-5000, -100, -5000, 10000, 600, 10000)
-mesh = ExtResource("71_rokwi")
+mesh = ExtResource("88_8qls1")
 
-[node name="Curtain" type="MeshInstance3D" parent="Rain" unique_id=582216452]
+[node name="Spindrift" type="MeshInstance3D" parent="Rain" unique_id=1691096531]
+material_override = ExtResource("89_mxos3")
+cast_shadow = 0
+custom_aabb = AABB(-5000, -100, -5000, 10000, 600, 10000)
+mesh = ExtResource("90_l60i8")
+
+[node name="Curtain" type="MeshInstance3D" parent="Rain" unique_id=304122622]
 sorting_offset = -400.0
-material_override = ExtResource("72_lw1fr")
+material_override = ExtResource("91_ibppe")
 cast_shadow = 0
 custom_aabb = AABB(-5000, -100, -5000, 10000, 600, 10000)
-mesh = ExtResource("73_rc1pa")
+mesh = ExtResource("92_wp1vr")
 
-[node name="Plankton" type="Node3D" parent="." unique_id=1138347058]
-script = ExtResource("74_i0yob")
+[node name="Plankton" type="Node3D" parent="." unique_id=891790625]
+script = ExtResource("93_x5o0m")
 
-[node name="Hunt" type="Node3D" parent="." unique_id=482055980]
-script = ExtResource("75_6glxd")
+[node name="Hunt" type="Node3D" parent="." unique_id=66042923]
+script = ExtResource("94_j0hqf")
 
-[node name="Traders" type="Node3D" parent="." unique_id=620714130]
-script = ExtResource("76_6ajpc")
+[node name="StormDeck" type="Node3D" parent="." unique_id=1614402515]
+script = ExtResource("95_ojmlm")
 
-[node name="Trawler" type="AnimatableBody3D" parent="Traders" unique_id=2039907629 node_paths=PackedStringArray("boat_lamps", "boat_wake", "boat_smoke", "deck") instance=ExtResource("77_gvdqg")]
+[node name="SupplyRun" type="Node3D" parent="." unique_id=2121428835]
+script = ExtResource("96_g0u5a")
+
+[node name="TownWater" type="Node3D" parent="SupplyRun" unique_id=1257464058 instance=ExtResource("97_32n0f")]
+script = ExtResource("98_bmexr")
+
+[node name="TownPlace" type="Node3D" parent="." unique_id=1409073078 instance=ExtResource("99_l38vd")]
+transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, 262, 0, -476)
+script = ExtResource("100_rcl0y")
+way_names = PackedStringArray("ashore", "plaza", "board", "nan", "fishmonger", "west", "lift", "slip", "slip_end", "foot", "row", "row_mid", "own", "gate", "hold_door", "hold_in", "hold_mid", "cutter", "corner", "jetty", "jetty_end", "east", "lockers", "east_end", "pier", "pier_end", "t1_a", "t1_b", "t1_c", "t1_end", "t2_a", "t2_b", "t3", "deck", "yard", "tug", "deck_lift", "house", "by_stacks", "street_w", "d_foot", "street", "street_e", "side_e", "garden", "garden_in", "garden_mid", "s4_a", "s4_b", "s4_d", "s4_c", "over", "s5_a", "s5_b", "pip", "pip_door", "pip_in", "pip_bed", "b3", "b4_in", "b4", "b5_in", "b5", "b6_in", "b6", "b7_in", "b7", "b8_in", "b8", "b9_in", "b9", "wing", "marrow_door", "marrow", "marrow_in", "wing_end", "bridge_lift")
+way_points = PackedVector3Array(-54, 0.9, 27.4, -54, 0.9, 22.5, -55.4, 0.9, 18.8, -48.6, 0.9, 21.4, -61.3, 0.9, 21, -68, 0.9, 21.4, -76, 0.9, 21.4, -84, 0.9, 19.5, -95, 0.9, 19, -45.6, 0.9, 20.4, -43, 0.9, 22.6, -30, 0.9, 23, -27, 0.9, 25.2, -15.5, 0.9, 22.6, -12, 0.9, 17.4, -12, 0.9, 12, -8.5, 0.9, 2, -6.5, 0.9, -3.6, -6.2, 0.9, 23.2, -6, 0.9, 26, -5.6, 0.9, 42.5, -1.5, 0.9, 19, 5.4, 0.9, 18.6, 12.8, 0.9, 20.2, -36.6, 0.9, 26.6, -36.6, 0.9, 37, -40.8, 3.5, 20, -24.6, 3.5, 19.6, -24.8, 3.5, 17.3, -19, 3.5, 18.8, -30, 6.1, 17.3, -35.2, 6.1, 17.2, -40.2, 8.7, 17.1, -40.2, 8.7, 14.4, -52, 8.7, 8, -61, 8.7, -1.8, -76, 8.7, 14.4, -83, 8.7, 9.6, -25.6, 8.7, 14.4, -25.4, 8.7, 8.6, -23.2, 8.7, 7.2, -10, 8.7, 8.8, 14.6, 8.7, 8.6, 15, 8.7, 14.4, 30.2, 8.7, 14.4, 30.2, 8.7, 8.7, 30.2, 8.7, 11, -18.2, 11.3, 7, -14, 11.3, 5.4, -6.6, 11.3, 5.4, -6.6, 11.3, 6.8, -14, 11.3, 11.6, -1.6, 13.9, 6.9, 0.4, 13.9, 5.4, 8, 13.9, 5.5, 2.7, 13.9, 5.4, 2.7, 13.9, 3.4, 6, 13.9, 3.4, -86.2, 8.7, 8.6, -86.2, 11.3, 3.7, -84.75, 11.3, 3.7, -84.75, 13.9, 8.5, -86.2, 13.9, 8.5, -86.2, 16.5, 3.7, -84.75, 16.5, 3.7, -84.75, 19.1, 8.5, -86.2, 19.1, 8.5, -86.2, 21.7, 3.7, -84.75, 21.7, 3.7, -84.75, 24.3, 8.5, -86.2, 24.3, 8.5, -90, 24.3, 9.2, -92.05, 24.3, 8, -92.2, 24.3, -1.2, -92.05, 24.3, 5.6, -90, 24.3, 17.9, -78.6, 24.3, 17.95)
+way_links = PackedInt32Array(1, 0, 2, 1, 3, 1, 4, 1, 5, 4, 6, 5, 7, 6, 8, 7, 9, 3, 10, 3, 10, 9, 11, 10, 12, 11, 13, 11, 13, 12, 14, 13, 15, 14, 16, 15, 17, 16, 18, 13, 19, 18, 20, 19, 21, 13, 22, 21, 23, 22, 24, 11, 25, 24, 26, 9, 27, 26, 28, 27, 29, 27, 30, 28, 31, 30, 32, 31, 33, 32, 34, 33, 35, 34, 36, 34, 37, 36, 38, 33, 39, 38, 40, 39, 41, 39, 42, 41, 43, 38, 43, 42, 44, 43, 45, 46, 46, 44, 47, 40, 48, 47, 49, 48, 50, 49, 51, 48, 52, 50, 53, 52, 54, 53, 55, 53, 55, 54, 56, 55, 57, 56, 58, 37, 59, 58, 60, 59, 61, 60, 62, 61, 63, 62, 64, 63, 65, 64, 66, 65, 67, 66, 68, 67, 69, 68, 70, 69, 71, 70, 72, 71, 73, 74, 74, 72, 75, 71, 76, 75)
+floors = Array[Rect2]([Rect2(-98, 16, 16, 5.5), Rect2(-82, 16, 18, 9.5), Rect2(-64, 16, 20, 12), Rect2(-44, 16, 26, 10), Rect2(-18, 16, 14, 8.5), Rect2(-8, 24.5, 3.6, 19.5), Rect2(-4, 16, 18, 5), Rect2(-38, 26, 2.8, 12)])
+
+[node name="TownSounds" type="Node3D" parent="." unique_id=1425909244]
+script = ExtResource("101_c7s0o")
+
+[node name="Traders" type="Node3D" parent="." unique_id=1140461822]
+script = ExtResource("102_bfigd")
+
+[node name="Trawler" type="AnimatableBody3D" parent="Traders" unique_id=558850862 node_paths=PackedStringArray("boat_lamps", "boat_wake", "boat_smoke", "deck") instance=ExtResource("103_4xxng")]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("78_y66fn")
+script = ExtResource("104_2l6w7")
 long = 10.5
 wide = 3.5
 boat_lamps = NodePath("Lamps")
@@ -470,10 +808,10 @@ boat_smoke = NodePath("Smoke")
 engine_at = Vector3(0, 0.6, -1)
 deck = NodePath("Deck")
 
-[node name="Catamaran" type="AnimatableBody3D" parent="Traders" unique_id=750025525 node_paths=PackedStringArray("boat_lamps", "boat_wake", "boat_sail", "deck") instance=ExtResource("79_rw8n6")]
+[node name="Catamaran" type="AnimatableBody3D" parent="Traders" unique_id=713511891 node_paths=PackedStringArray("boat_lamps", "boat_wake", "boat_sail", "deck") instance=ExtResource("105_vvcnj")]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("78_y66fn")
+script = ExtResource("104_2l6w7")
 long = 9.3
 wide = 4.7
 deck_height = 0.72
@@ -484,10 +822,10 @@ engine_at = Vector3(0, 0.4, 3.4)
 engine_loud = -26.0
 deck = NodePath("Deck")
 
-[node name="Barge" type="AnimatableBody3D" parent="Traders" unique_id=1476039222 node_paths=PackedStringArray("boat_lamps", "boat_wake", "boat_smoke", "boat_engine", "deck") instance=ExtResource("80_rsf7d")]
+[node name="Barge" type="AnimatableBody3D" parent="Traders" unique_id=1639271425 node_paths=PackedStringArray("boat_lamps", "boat_wake", "boat_smoke", "boat_engine", "deck") instance=ExtResource("106_54e41")]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("78_y66fn")
+script = ExtResource("104_2l6w7")
 long = 11.2
 wide = 4.4
 deck_height = 0.55
@@ -500,110 +838,793 @@ engine_loud = -7.0
 engine_pitch = 0.82
 deck = NodePath("Deck")
 
-[node name="Trees" type="Node3D" parent="." unique_id=1958079703 instance=ExtResource("81_v5ttb")]
-script = ExtResource("82_cdn11")
+[node name="Trees" type="Node3D" parent="." unique_id=1504882861 instance=ExtResource("107_7jwy4")]
+script = ExtResource("108_jf76x")
 
-[node name="Wreck" type="Node3D" parent="." unique_id=1676217846 instance=ExtResource("83_86p1v")]
+[node name="Chart" type="Node" parent="." unique_id=280083921]
+script = ExtResource("109_y564v")
+
+[node name="JobBoard" type="StaticBody3D" parent="." unique_id=829458415 instance=ExtResource("110_7ts71")]
+collision_mask = 0
+script = ExtResource("111_8dxxk")
+sheets = Array[Mesh]([SubResource("ArrayMesh_l3njd"), SubResource("ArrayMesh_uuhg1"), SubResource("ArrayMesh_l2tqn"), SubResource("ArrayMesh_sx0w6")])
+
+[node name="Wreck" type="Node3D" parent="." unique_id=1593759640 instance=ExtResource("112_tslen")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, -78)
-script = ExtResource("84_oev46")
+script = ExtResource("113_3a0ea")
 cable = 98.02005846972234
 ends = PackedFloat32Array(0.1749227, 0.51883227, 0.70855266, 1)
 lamps = PackedVector4Array(0.92, 11.55, -7.68, 0.078149214, 0.72, 12.01, -9.6, 0.10360372, 0.52, 9.55, -12.45, 0.14369518, 0.74, 9.56, -14.35, 0.16372345, 0.74, 9.56, -17.35, 0.19850576, 0, 9.56, -19.9, 0.23049454, -3.18, 9.56, -19.7, 0.26563904, -3.18, 6.1, -17.6, 0.31094706, -3.18, 3.2, -14.6, 0.35351998, 0, 1.79, -17, 0.4288281, 4.54, 3.85, -15.45, 0.5053189, 4.68, 5, -16.6, 0.5592966, 2.6, 3.55, -19.63, 0.61397564, 4.94, 4.5, -21.6, 0.65211004, 4.94, 4.45, -24.2, 0.6786401, 4.86, 6.3, -28.6, 0.7324098, 3.12, 7.7, -27.4, 0.76498777, 3.4, 8.66, -24.1, 0.799702, 3.62, 9.65, -20.32, 0.8634936, 3.64, 11.9, -20.34, 0.88645357, 4.54, 13.25, -18, 0.91539985, 4.54, 13.32, -15.4, 0.94193465, 3.4, 14.64, -12.36, 0.9853616, 2.6, 11.76, -2, 0.012, -3.2, 9.62, -12.6, 0.1949227, 3, 9.62, -13.8, 0.1829227, 3, 9.62, -18.8, 0.2249227, -2.6, 12.03, -16.8, 0.108452074, -1.9, 6.93, -9.6, 0.49883226, 0.2, 6.93, -13.4, 0.48883227, 3.6, 6.93, -11, 0.50683224)
-paints = Array[ShaderMaterial]([ExtResource("85_bdqdu"), ExtResource("86_ui3ty"), ExtResource("87_l00xf"), ExtResource("88_fd7ia"), ExtResource("89_gk1it"), ExtResource("90_14gae"), ExtResource("91_fma4l"), ExtResource("92_2rjtl"), ExtResource("93_yuyu2"), ExtResource("94_cpfpx"), ExtResource("95_26tb0"), ExtResource("96_4lle5"), ExtResource("97_c1d6d"), ExtResource("98_uyqyg"), ExtResource("99_l52mi"), ExtResource("100_dmfws"), ExtResource("101_16fcw"), ExtResource("102_7v7vh"), ExtResource("103_4gnmx"), ExtResource("104_v0wq5"), ExtResource("105_csw1j"), ExtResource("106_5wwn7"), ExtResource("107_nkpa0"), ExtResource("108_bggw2"), ExtResource("109_nk07f"), ExtResource("110_rnfss"), ExtResource("111_fdoxh"), ExtResource("112_8or6s"), ExtResource("113_oqtd2"), ExtResource("114_7bs20"), ExtResource("115_wxkub"), ExtResource("116_fq1he"), ExtResource("117_jk6sh"), ExtResource("118_4acvy"), ExtResource("119_javbc"), ExtResource("120_ovula"), ExtResource("121_5s2ng"), ExtResource("122_jivnr"), ExtResource("123_1m3io"), ExtResource("124_5r2qc"), ExtResource("125_t6xuv"), ExtResource("126_5qthx"), ExtResource("127_1f2dn")])
+paints = Array[ShaderMaterial]([ExtResource("114_q1wwc"), ExtResource("115_fqanv"), ExtResource("116_a6ur0"), ExtResource("117_tavjb"), ExtResource("118_hl2ul"), ExtResource("119_8adc3"), ExtResource("120_3qvkc"), ExtResource("121_eynr2"), ExtResource("122_v8s18"), ExtResource("123_si1b4"), ExtResource("124_sgb7n"), ExtResource("125_0fou6"), ExtResource("126_f8kxh"), ExtResource("127_7snuc"), ExtResource("128_sxb61"), ExtResource("129_isr5v"), ExtResource("130_n45r3"), ExtResource("131_ebxvj"), ExtResource("132_2co0d"), ExtResource("133_hx5b5"), ExtResource("134_pbrhe"), ExtResource("135_f741q"), ExtResource("136_m2bod"), ExtResource("137_yi6l8"), ExtResource("138_t0art"), ExtResource("139_48xa6"), ExtResource("140_gk035"), ExtResource("141_g1s0f"), ExtResource("142_cnig4"), ExtResource("143_k7xdo"), ExtResource("144_tpyjg"), ExtResource("145_6v1my"), ExtResource("146_lbwv4"), ExtResource("147_va45s"), ExtResource("148_q1o4f"), ExtResource("149_854xk"), ExtResource("150_54for"), ExtResource("151_78ipb"), ExtResource("152_w0v4s"), ExtResource("153_13d08"), ExtResource("154_11713"), ExtResource("155_vime1"), ExtResource("156_nhlmy")])
 fallen = Transform3D(0.9986295, -0.05233596, 0, 0.051691618, 0.98633474, 0.15643448, -0.008187149, -0.15622008, 0.98768836, 2.62, 2.48, -20.42)
 fuse_at = Transform3D(-0.08715577, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715577, 2.9, 1.36, -24)
 
-[node name="TreasureHunt" type="Node3D" parent="." unique_id=1201169276]
-script = ExtResource("128_dcnsa")
-lands = Array[ExtResource("129_xvlpp")]([ExtResource("130_i84rs"), ExtResource("131_qegb6"), ExtResource("132_otkld")])
+[node name="TreasureHunt" type="Node3D" parent="." unique_id=1027737875]
+script = ExtResource("157_hsvv1")
+lands = Array[ExtResource("158_um8dn")]([ExtResource("159_u45mm"), ExtResource("160_a1wer"), ExtResource("161_yudof")])
 
-[node name="GullTop" type="Node3D" parent="." unique_id=1453194744 instance=ExtResource("133_fbdy5")]
+[node name="GullTop" type="Node3D" parent="." unique_id=1185896008 instance=ExtResource("162_n4p0e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -205)
 
-[node name="Dangers" type="Node3D" parent="." unique_id=1046672610]
-script = ExtResource("134_ptj2x")
+[node name="Dangers" type="Node3D" parent="." unique_id=823674583]
+script = ExtResource("163_6jl0v")
 
-[node name="TigerShark" type="Node3D" parent="Dangers" unique_id=1372150537 instance=ExtResource("135_yq50p")]
-script = ExtResource("136_1h1dj")
+[node name="TigerShark" type="Node3D" parent="Dangers" unique_id=125619421 instance=ExtResource("164_cg263")]
+script = ExtResource("165_sdtsq")
 mouth = Vector3(0, -0.0989, -1.4459)
 nose_at = -1.672
 tail_at = 2.128
 thick = 0.36
 
-[node name="BullShark" type="Node3D" parent="Dangers" unique_id=1431491372 instance=ExtResource("137_s3dpc")]
-script = ExtResource("138_a08km")
+[node name="BullShark" type="Node3D" parent="Dangers" unique_id=556315829 instance=ExtResource("166_ud0au")]
+script = ExtResource("167_trmcl")
 kind = &"bull_shark"
 mouth = Vector3(0, -0.0776, -0.9646)
 nose_at = -1.144
 tail_at = 1.4560000000000002
 thick = 0.28
 
-[node name="Hammerhead" type="Node3D" parent="Dangers" unique_id=1107776631 instance=ExtResource("139_alaob")]
-script = ExtResource("140_ilggk")
+[node name="Hammerhead" type="Node3D" parent="Dangers" unique_id=201385659 instance=ExtResource("168_tl40b")]
+script = ExtResource("169_re7sn")
 kind = &"hammerhead"
 mouth = Vector3(0, -0.0941, -1.386)
 nose_at = -1.68
 tail_at = 2.3200000000000003
 
-[node name="Barracuda" type="Node3D" parent="Dangers" unique_id=64458423]
-script = ExtResource("141_fp0ld")
+[node name="Barracuda" type="Node3D" parent="Dangers" unique_id=2066620056]
+script = ExtResource("170_feiw2")
 
-[node name="TriggerfishNestSpot1" type="Node3D" parent="Dangers" unique_id=582438057 instance=ExtResource("142_xvuym")]
+[node name="TriggerfishNestSpot1" type="Node3D" parent="Dangers" unique_id=1723118282 instance=ExtResource("171_ic8xt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.8, -7.13, 71.1)
-script = ExtResource("143_t0s8i")
+script = ExtResource("172_j8eg7")
 
-[node name="StingrayRaySpot1" type="Node3D" parent="Dangers" unique_id=359420147 instance=ExtResource("144_tmgyd")]
+[node name="StingrayRaySpot1" type="Node3D" parent="Dangers" unique_id=850626789 instance=ExtResource("173_nds2o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.4, -7.13, 75.6)
-script = ExtResource("145_j63l0")
+script = ExtResource("174_4ahkx")
 
-[node name="StingrayRaySpot2" type="Node3D" parent="Dangers" unique_id=12433767 instance=ExtResource("144_tmgyd")]
+[node name="StingrayRaySpot2" type="Node3D" parent="Dangers" unique_id=692416879 instance=ExtResource("173_nds2o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.397, -11, 68.944)
-script = ExtResource("145_j63l0")
+script = ExtResource("174_4ahkx")
 
-[node name="StingrayRaySpot3" type="Node3D" parent="Dangers" unique_id=1482454288 instance=ExtResource("144_tmgyd")]
+[node name="StingrayRaySpot3" type="Node3D" parent="Dangers" unique_id=1386990074 instance=ExtResource("173_nds2o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.817, -11, 98.386)
-script = ExtResource("145_j63l0")
+script = ExtResource("174_4ahkx")
 
-[node name="MorayEelHole1" type="Node3D" parent="Dangers" unique_id=857262134 instance=ExtResource("146_e81cq")]
+[node name="MorayEelHole1" type="Node3D" parent="Dangers" unique_id=1838888329 instance=ExtResource("175_fxdb0")]
 transform = Transform3D(0.94905216, 0.00014849634, -0.315119, 0, 0.9999999, 0.0004712389, 0.31511903, -0.0004472303, 0.94905204, 80.901, -7.114, 62.336)
-script = ExtResource("147_u8l4y")
+script = ExtResource("176_bo2cr")
 
-[node name="MorayEelHole2" type="Node3D" parent="Dangers" unique_id=878606957 instance=ExtResource("146_e81cq")]
+[node name="MorayEelHole2" type="Node3D" parent="Dangers" unique_id=1202210262 instance=ExtResource("175_fxdb0")]
 transform = Transform3D(0.97534233, 0.0002850403, -0.22069725, 0, 0.99999917, 0.0012915434, 0.22069743, -0.0012596969, 0.9753415, 59.669, -4.896, 87.194)
-script = ExtResource("147_u8l4y")
+script = ExtResource("176_bo2cr")
 
-[node name="MorayEelHole3" type="Node3D" parent="Dangers" unique_id=1619598916 instance=ExtResource("146_e81cq")]
+[node name="MorayEelHole3" type="Node3D" parent="Dangers" unique_id=233987304 instance=ExtResource("175_fxdb0")]
 transform = Transform3D(0.03202137, 0.0026166483, -0.99948376, 0, 0.9999966, 0.0026179908, 0.99948716, -8.3831656e-05, 0.03202126, 75.181, -6.376, 88.323)
-script = ExtResource("147_u8l4y")
+script = ExtResource("176_bo2cr")
 
-[node name="StonefishStoneSpot1" type="Node3D" parent="Dangers" unique_id=1247108897 instance=ExtResource("148_4gq8i")]
+[node name="StonefishStoneSpot1" type="Node3D" parent="Dangers" unique_id=1349530997 instance=ExtResource("177_ivvdd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.101, -4.848, 88.175)
-script = ExtResource("149_8qls1")
+script = ExtResource("178_bayva")
 
-[node name="StonefishStoneSpot2" type="Node3D" parent="Dangers" unique_id=848775259 instance=ExtResource("148_4gq8i")]
+[node name="StonefishStoneSpot2" type="Node3D" parent="Dangers" unique_id=1134544617 instance=ExtResource("177_ivvdd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.484, -5.268, 82.669)
-script = ExtResource("149_8qls1")
+script = ExtResource("178_bayva")
 
-[node name="StonefishStoneSpot3" type="Node3D" parent="Dangers" unique_id=1492029685 instance=ExtResource("148_4gq8i")]
+[node name="StonefishStoneSpot3" type="Node3D" parent="Dangers" unique_id=1900247072 instance=ExtResource("177_ivvdd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.619, -5.122, 71.427)
-script = ExtResource("149_8qls1")
+script = ExtResource("178_bayva")
 
-[node name="StingraySandbar14" type="Node3D" parent="Dangers" unique_id=615689744 instance=ExtResource("144_tmgyd")]
+[node name="StingraySandbar14" type="Node3D" parent="Dangers" unique_id=25776248 instance=ExtResource("173_nds2o")]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -118, -2, 86)
-script = ExtResource("145_j63l0")
+script = ExtResource("174_4ahkx")
 shallow = 1.0
 
-[node name="StingraySandbar15" type="Node3D" parent="Dangers" unique_id=757602805 instance=ExtResource("144_tmgyd")]
+[node name="StingraySandbar15" type="Node3D" parent="Dangers" unique_id=771083013 instance=ExtResource("173_nds2o")]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -144, -2, 58)
-script = ExtResource("145_j63l0")
+script = ExtResource("174_4ahkx")
 shallow = 1.9
 
-[node name="StingraySandbar16" type="Node3D" parent="Dangers" unique_id=135088452 instance=ExtResource("144_tmgyd")]
+[node name="StingraySandbar16" type="Node3D" parent="Dangers" unique_id=871886765 instance=ExtResource("173_nds2o")]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -127, -2, 50)
-script = ExtResource("145_j63l0")
+script = ExtResource("174_4ahkx")
 shallow = 2.6
 
-[node name="StonefishSandbar17" type="Node3D" parent="Dangers" unique_id=407442966 instance=ExtResource("148_4gq8i")]
+[node name="StonefishSandbar17" type="Node3D" parent="Dangers" unique_id=1010368152 instance=ExtResource("177_ivvdd")]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -137, -2, 83)
-script = ExtResource("149_8qls1")
+script = ExtResource("178_bayva")
 shallow = 0.8
+
+[node name="Residents" type="Node3D" parent="." unique_id=102395443]
+script = ExtResource("179_ftf0y")
+
+[node name="Law" type="Node3D" parent="Residents" unique_id=120538732]
+script = ExtResource("180_vfvb1")
+
+[node name="Nan" type="AnimatableBody3D" parent="Residents" unique_id=972338436 node_paths=PackedStringArray("figure", "stall")]
+script = ExtResource("181_mp43q")
+figure = NodePath("Figure")
+stall = NodePath("Stall")
+at = PackedStringArray("", "")
+words = PackedStringArray()
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Nan" unique_id=1650809016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.785, 0)
+shape = SubResource("CapsuleShape3D_ij6ga")
+
+[node name="Figure" type="Node3D" parent="Residents/Nan" unique_id=1118760066 instance=ExtResource("182_yod87")]
+script = ExtResource("183_nln21")
+tall = 1.57
+eyes = Vector3(0, 1.4705, -0.1334)
+moves_for = {
+&"day": &"stir",
+&"leaves_things": false,
+&"night": &"stir",
+&"talk": &"talk_left"
+}
+fixed = true
+
+[node name="Stall" type="Node3D" parent="Residents/Nan" unique_id=1861168064 node_paths=PackedStringArray("them")]
+script = ExtResource("184_djspc")
+them = NodePath("..")
+kind = &"nan"
+stands = PackedVector3Array()
+facings = PackedFloat32Array()
+
+[node name="Tug" type="AnimatableBody3D" parent="Residents" unique_id=399469324 node_paths=PackedStringArray("figure", "stall")]
+script = ExtResource("181_mp43q")
+who_is = &"tug"
+title = "Tug"
+figure = NodePath("Figure")
+stall = NodePath("Stall")
+at = PackedStringArray("", "")
+words = PackedStringArray()
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Tug" unique_id=556714714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+shape = SubResource("CapsuleShape3D_1546e")
+
+[node name="Figure" type="Node3D" parent="Residents/Tug" unique_id=420401043 instance=ExtResource("185_arjty")]
+script = ExtResource("183_nln21")
+tall = 1.95
+eyes = Vector3(0, 1.8237, -0.155)
+moves_for = {
+&"day": &"hammer",
+&"leaves_things": true,
+&"night": &"hips",
+&"talk": &"talk_left"
+}
+fixed = true
+
+[node name="Stall" type="Node3D" parent="Residents/Tug" unique_id=624903821 node_paths=PackedStringArray("them")]
+script = ExtResource("184_djspc")
+them = NodePath("..")
+kind = &"tug"
+stands = PackedVector3Array()
+facings = PackedFloat32Array()
+
+[node name="Pip" type="AnimatableBody3D" parent="Residents" unique_id=987725525 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"pip"
+title = "Pip"
+figure = NodePath("Figure")
+at = PackedStringArray("", "")
+words = PackedStringArray()
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Pip" unique_id=1272226345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.685, 0)
+shape = SubResource("CapsuleShape3D_6a7ao")
+
+[node name="Figure" type="Node3D" parent="Residents/Pip" unique_id=581035096 instance=ExtResource("186_c2i4k")]
+script = ExtResource("183_nln21")
+tall = 1.37
+eyes = Vector3(0, 1.2307, -0.1297)
+moves_for = {
+&"day": &"draw",
+&"leaves_things": false,
+&"night": &"draw",
+&"talk": &"draw"
+}
+
+[node name="Marrow" type="AnimatableBody3D" parent="Residents" unique_id=1625631205 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"marrow"
+title = "Ines Marrow"
+figure = NodePath("Figure")
+at = PackedStringArray("", "")
+words = PackedStringArray()
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Marrow" unique_id=116060906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_tj1dq")
+
+[node name="Figure" type="Node3D" parent="Residents/Marrow" unique_id=1554341758 instance=ExtResource("187_2htx3")]
+script = ExtResource("183_nln21")
+tall = 1.8
+eyes = Vector3(0, 1.6844, -0.1417)
+moves_for = {
+&"day": &"behind",
+&"leaves_things": false,
+&"night": &"behind",
+&"talk": &"talk"
+}
+
+[node name="Cutter" type="AnimatableBody3D" parent="Residents" unique_id=662201696 node_paths=PackedStringArray("figure", "stall")]
+script = ExtResource("181_mp43q")
+who_is = &"cutter"
+title = "Cutter"
+figure = NodePath("Figure")
+stall = NodePath("Stall")
+at = PackedStringArray("", "")
+words = PackedStringArray()
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Cutter" unique_id=13322500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+shape = SubResource("CapsuleShape3D_0l8md")
+
+[node name="Figure" type="Node3D" parent="Residents/Cutter" unique_id=1303643049 instance=ExtResource("188_oajbr")]
+script = ExtResource("183_nln21")
+tall = 1.76
+eyes = Vector3(0, 1.6439, -0.1372)
+moves_for = {
+&"day": &"rub",
+&"leaves_things": false,
+&"night": &"rub",
+&"talk": &"talk_more"
+}
+fixed = true
+
+[node name="Stall" type="Node3D" parent="Residents/Cutter" unique_id=1541342918 node_paths=PackedStringArray("them")]
+script = ExtResource("184_djspc")
+them = NodePath("..")
+kind = &"cutter"
+stands = PackedVector3Array()
+facings = PackedFloat32Array()
+
+[node name="Bev" type="AnimatableBody3D" parent="Residents" unique_id=806375564 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"bev"
+title = "Bev"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_01", "")
+words = PackedStringArray("Everything here has one careful owner. The sea.", "That one\'s a lamp. Or it was in a lamp. It\'s next to a lamp.", "You break it, you\'ve bought it. You buy it, it\'s probably broken.", "I had two of those this morning. Now I\'ve got half.", "Sorry love. Stall\'s shut to you. It\'s shut with me standing in it.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Bev" unique_id=436540077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+shape = SubResource("CapsuleShape3D_f5wje")
+
+[node name="Figure" type="Node3D" parent="Residents/Bev" unique_id=1098653815 instance=ExtResource("189_p8juv")]
+script = ExtResource("183_nln21")
+tall = 1.64
+eyes = Vector3(0, 1.535, -0.1318)
+moves_for = {
+&"stand": &"sell",
+&"talk": &"talk"
+}
+
+[node name="Abe" type="AnimatableBody3D" parent="Residents" unique_id=1269360636 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"abe"
+title = "Abe"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_02", "")
+words = PackedStringArray("I only came for a rope. That was eleven years ago.", "Did I leave the stove on? I left in a storm. I think it\'s out.", "I\'ve narrowed it down to that rope, or the other rope.", "If anyone asks, I\'m just about to leave.", "I\'m not getting mixed up in it. I only came for a rope.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Abe" unique_id=753736397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.855, 0)
+shape = SubResource("CapsuleShape3D_fuvs4")
+
+[node name="Figure" type="Node3D" parent="Residents/Abe" unique_id=792819807 instance=ExtResource("190_3etrw")]
+script = ExtResource("183_nln21")
+tall = 1.71
+eyes = Vector3(0, 1.6066, -0.1369)
+moves_for = {
+&"stand": &"think",
+&"talk": &"talk"
+}
+
+[node name="Wren" type="AnimatableBody3D" parent="Residents" unique_id=887233483 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"wren"
+title = "Wren"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_03", "")
+words = PackedStringArray("Never pay the first price. Never pay the second either, but smile at it.", "She said nine. I said four. We\'ve been here since breakfast.", "Is that your raft? I\'d have got it for less.", "Feel that. No, don\'t feel it, you\'ve bought it if you feel it.", "I\'ve got nothing to say to you, and it\'s still a bargain.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Wren" unique_id=1173039265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.785, 0)
+shape = SubResource("CapsuleShape3D_mwmv7")
+
+[node name="Figure" type="Node3D" parent="Residents/Wren" unique_id=551394756 instance=ExtResource("191_qxltr")]
+script = ExtResource("183_nln21")
+tall = 1.57
+eyes = Vector3(0, 1.4736, -0.1282)
+moves_for = {
+&"stand": &"shop",
+&"talk": &"talk"
+}
+
+[node name="Lotte" type="AnimatableBody3D" parent="Residents" unique_id=2017936056 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"lotte"
+title = "Lotte"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_16", "")
+can_do = Array[StringName]([&"work"])
+words = PackedStringArray("Tomatoes. In a bathtub. On a ship. Say it with me, it helps.", "Don\'t lean on the beans. They\'re leaning on you.", "Somebody waters mine at night. I\'m not complaining. I\'m just taller than I thought I\'d be about it.", "Everything grows here if you shout at the gulls.", "The beans don\'t like shouting. Neither do I. Off you go.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Lotte" unique_id=1771986586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.805, 0)
+shape = SubResource("CapsuleShape3D_2000y")
+
+[node name="Figure" type="Node3D" parent="Residents/Lotte" unique_id=684319580 instance=ExtResource("192_j2kxg")]
+script = ExtResource("183_nln21")
+tall = 1.61
+eyes = Vector3(0, 1.5043, -0.1299)
+moves_for = {
+&"talk": &"talk_left",
+&"work": &"dig"
+}
+
+[node name="Fitz" type="AnimatableBody3D" parent="Residents" unique_id=1535662538 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"fitz"
+title = "Fitz"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_05", "")
+can_do = Array[StringName]([&"sit"])
+words = PackedStringArray("Mm. On watch.", "Not asleep. Listening. With everything shut.", "Wake me if something happens. Not something small.", "Hhhnnk.", "Mm. No. Banned. Zzz.")
+asleep_there = true
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Fitz" unique_id=1886519961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+shape = SubResource("CapsuleShape3D_eojme")
+
+[node name="Figure" type="Node3D" parent="Residents/Fitz" unique_id=1690227226 instance=ExtResource("193_u15le")]
+script = ExtResource("183_nln21")
+eyes = Vector3(0, 1.5751, -0.134)
+moves_for = {
+&"sit": &"sleep"
+}
+fixed = true
+
+[node name="Pell" type="AnimatableBody3D" parent="Residents" unique_id=1807549437 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"pell"
+title = "Mrs Pell"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_06", "Crowd_06")
+can_do = Array[StringName]([&"sit"])
+words = PackedStringArray("He\'s got the seven. Look at him having the seven.", "I\'ve been cheating since the reef. He hasn\'t said a thing. I think he\'s too polite.", "Sit down if you\'ve got money. Stand up if you\'ve got sense.", "My eyes aren\'t what they were. That\'s why he reads me his cards.", "I\'d deal you in, dear, but somebody dealt you out.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Pell" unique_id=1725472956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+shape = SubResource("CapsuleShape3D_orxql")
+
+[node name="Figure" type="Node3D" parent="Residents/Pell" unique_id=476215001 instance=ExtResource("194_b162b")]
+script = ExtResource("183_nln21")
+tall = 1.48
+eyes = Vector3(0, 1.3614, -0.1181)
+moves_for = {
+&"sit": &"cards"
+}
+fixed = true
+
+[node name="Dags" type="AnimatableBody3D" parent="Residents" unique_id=1393586580 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"dags"
+title = "Dags"
+figure = NodePath("Figure")
+at = PackedStringArray("", "")
+can_do = Array[StringName]([])
+words = PackedStringArray("She owes me a boat. A whole boat. It\'s written down somewhere. She has it.", "Don\'t tell her I\'ve got the seven.", "I\'m letting her win. For nine years now.", "What\'s trumps? No, don\'t tell me. I\'ll know when it hurts.", "Not now. I\'m losing, and you\'re banned. It\'s a bad day for both of us.")
+sits_with = &"pell"
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Dags" unique_id=1592773477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_ff71c")
+
+[node name="Figure" type="Node3D" parent="Residents/Dags" unique_id=1910568789 instance=ExtResource("195_80tdo")]
+script = ExtResource("183_nln21")
+tall = 1.75
+eyes = Vector3(0, 1.6381, -0.1402)
+moves_for = {
+&"sit": &"cards"
+}
+fixed = true
+
+[node name="Kit" type="AnimatableBody3D" parent="Residents" unique_id=1738795406 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"kit"
+title = "Kit"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_07", "Crowd_08")
+can_do = Array[StringName]([&"lean"])
+words = PackedStringArray("I\'m not doing nothing. I\'m keeping this rail company.", "Tug says I can have a hammer when I can say what it\'s for.", "I counted the gulls. There\'s one more than yesterday. I\'m keeping an eye on him.", "Nice raft. Does it always go round like that?", "I\'m not meant to talk to you. It\'s the first rule I\'ve ever liked.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Kit" unique_id=477913831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.855, 0)
+shape = SubResource("CapsuleShape3D_2s6tn")
+
+[node name="Figure" type="Node3D" parent="Residents/Kit" unique_id=1482400516 instance=ExtResource("196_ovame")]
+script = ExtResource("183_nln21")
+tall = 1.71
+eyes = Vector3(0, 1.6066, -0.1367)
+moves_for = {
+&"lean": &"rail"
+}
+
+[node name="Juno" type="AnimatableBody3D" parent="Residents" unique_id=566741503 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"juno"
+title = "Juno"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_04", "Crowd_04")
+can_do = Array[StringName]([&"stand", &"lean"])
+words = PackedStringArray("Radios work better at night. So do I.", "There\'s a station that only plays rain. I think it\'s a window.", "Shh. Listen. No, it\'s gone. It was a good one too.", "The voice on the radio knows my name. I\'ve never told it my name.", "I heard about you. On the radio. It wasn\'t the nice station.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Juno" unique_id=715429478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+shape = SubResource("CapsuleShape3D_c1xpe")
+
+[node name="Figure" type="Node3D" parent="Residents/Juno" unique_id=571849546 instance=ExtResource("197_dtq6r")]
+script = ExtResource("183_nln21")
+tall = 1.72
+eyes = Vector3(0, 1.6118, -0.1401)
+moves_for = {
+&"lean": &"rail",
+&"stand": &"think",
+&"talk": &"talk"
+}
+
+[node name="Olive" type="AnimatableBody3D" parent="Residents" unique_id=292010472 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"olive"
+title = "Olive"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_09", "")
+can_do = Array[StringName]([&"sweep"])
+words = PackedStringArray("I\'ve just done that bit.", "You\'ve got sand on you. Now I\'ve got sand on me.", "I sweep it into the sea. The sea brings it back. We\'ve an understanding.", "Lift your feet. Both. One after the other\'s fine.", "You\'re not on my floor. I don\'t know what that is standing there.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Olive" unique_id=1575865030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.835, 0)
+shape = SubResource("CapsuleShape3D_p0xhc")
+
+[node name="Figure" type="Node3D" parent="Residents/Olive" unique_id=774238588 instance=ExtResource("198_tsves")]
+script = ExtResource("183_nln21")
+tall = 1.67
+eyes = Vector3(0, 1.5657, -0.137)
+moves_for = {
+&"sweep": &"sweep",
+&"talk": &"talk"
+}
+
+[node name="Moss" type="AnimatableBody3D" parent="Residents" unique_id=1364055533 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"moss"
+title = "Moss"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_11", "")
+can_do = Array[StringName]([&"carry"])
+words = PackedStringArray("Behind you. In front of you. I\'m coming round.", "I don\'t know what\'s in it. It\'s heavy, so it\'s either important or it\'s Tug\'s.", "This goes to that end. Then somebody wants it at this end.", "Can\'t wave. Hands full. This is me waving.", "Mind out. No, properly. Out.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Moss" unique_id=46384548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89, 0)
+shape = SubResource("CapsuleShape3D_u6g5c")
+
+[node name="Figure" type="Node3D" parent="Residents/Moss" unique_id=1834018298 instance=ExtResource("199_btmrb")]
+script = ExtResource("183_nln21")
+tall = 1.78
+eyes = Vector3(0, 1.6696, -0.1411)
+moves_for = {
+&"carry": &"carry"
+}
+
+[node name="Sunny" type="AnimatableBody3D" parent="Residents" unique_id=1907352969 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"sunny"
+title = "Sunny"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_12", "")
+can_do = Array[StringName]([&"carry"])
+words = PackedStringArray("La la la, mind the plank, la la.", "Moss does it slower. Moss also doesn\'t drop things. We each have a gift.", "Fifteen trips before lunch. I made up a song for each. They\'re all about lunch.", "Good day for it! I don\'t know what. Just it.", "I had a song about you. I\'ve had to change the words.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Sunny" unique_id=1265225227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+shape = SubResource("CapsuleShape3D_gay25")
+
+[node name="Figure" type="Node3D" parent="Residents/Sunny" unique_id=1255447978 instance=ExtResource("200_kd6n6")]
+script = ExtResource("183_nln21")
+tall = 1.64
+eyes = Vector3(0, 1.535, -0.1345)
+moves_for = {
+&"carry": &"carry"
+}
+
+[node name="Coop" type="AnimatableBody3D" parent="Residents" unique_id=70008038 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"coop"
+title = "Coop"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_13", "Crowd_13")
+can_do = Array[StringName]([&"fish"])
+words = PackedStringArray("They\'re not biting. They\'re looking at it, though.", "Thirty years I\'ve fished off this end. I\'ve met every fish. We don\'t discuss it.", "Ida had four before breakfast. It\'s the hat. I\'ve told her it\'s the hat.", "Quiet. That one was thinking about it.", "You\'ve scared them. You scare everybody. Go and scare something out there.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Coop" unique_id=1938274390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("CapsuleShape3D_0m0ye")
+
+[node name="Figure" type="Node3D" parent="Residents/Coop" unique_id=1177856080 instance=ExtResource("201_hjveh")]
+script = ExtResource("183_nln21")
+tall = 1.66
+eyes = Vector3(0, 1.5593, -0.1325)
+moves_for = {
+&"fish": &"fish"
+}
+
+[node name="Ida" type="AnimatableBody3D" parent="Residents" unique_id=33720099 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"ida"
+title = "Ida"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_14", "")
+can_do = Array[StringName]([&"fish"])
+words = PackedStringArray("It isn\'t the hat. Don\'t tell him.", "Look where the birds are, then look under them. That\'s it. That\'s the secret.", "He\'s got no hook on. I\'ve never had the heart.", "Dusk is best. Everything\'s hungry at dusk. Mind your toes.", "I throw the small ones back. You could learn something from that.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Ida" unique_id=999790560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.855, 0)
+shape = SubResource("CapsuleShape3D_vn5b6")
+
+[node name="Figure" type="Node3D" parent="Residents/Ida" unique_id=1793243607 instance=ExtResource("202_2hua6")]
+script = ExtResource("183_nln21")
+tall = 1.71
+eyes = Vector3(0, 1.5964, -0.1389)
+moves_for = {
+&"fish": &"fish"
+}
+
+[node name="Wim" type="AnimatableBody3D" parent="Residents" unique_id=1440167607 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"wim"
+title = "Wim"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_15", "")
+can_do = Array[StringName]([&"work"])
+words = PackedStringArray("What? WHAT? Hammering.", "It was straight when I started.", "Tug hits it once. I hit it forty times. Same nail.", "I can fix that. I can\'t fix it the same.", "I\'ve a hammer and I\'m not cross. Keep it that way.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Wim" unique_id=675821645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_fqy6n")
+
+[node name="Figure" type="Node3D" parent="Residents/Wim" unique_id=8555300 instance=ExtResource("203_00g7n")]
+script = ExtResource("183_nln21")
+tall = 1.7
+eyes = Vector3(0, 1.5908, -0.1345)
+moves_for = {
+&"talk": &"talk_left",
+&"work": &"hammer"
+}
+fixed = true
+
+[node name="Harl" type="AnimatableBody3D" parent="Residents" unique_id=2060685785 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"harl"
+title = "Harl"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_10", "")
+can_do = Array[StringName]([&"sit", &"work", &"sweep"])
+words = PackedStringArray("In, over, pull. In, over, pull. You were going to ask.", "A net\'s just a lot of holes tied together. So\'s a town.", "Something big went through this one. Didn\'t even slow down.", "My father mended this net. It\'s all new string since. Still his net.", "Some holes you can mend. Come back in the morning.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Harl" unique_id=950096429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.815, 0)
+shape = SubResource("CapsuleShape3D_asarx")
+
+[node name="Figure" type="Node3D" parent="Residents/Harl" unique_id=2111972087 instance=ExtResource("204_xviep")]
+script = ExtResource("183_nln21")
+tall = 1.63
+eyes = Vector3(0, 1.5278, -0.1287)
+moves_for = {
+&"sit": &"mend",
+&"sweep": &"mend",
+&"work": &"mend"
+}
+fixed = true
+
+[node name="Ren" type="AnimatableBody3D" parent="Residents" unique_id=1126490464 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"ren"
+title = "Ren"
+figure = NodePath("Figure")
+at = PackedStringArray("Crowd_17", "")
+can_do = Array[StringName]([&"stand", &"sweep"])
+words = PackedStringArray("That\'s Marrow\'s sheet. Yes, she sleeps. I was surprised too.", "Two socks. Never the same two. I\'ve stopped asking.", "Wind\'s going round. It\'ll be dry by four, or in the sea by three.", "Tug\'s got one shirt. I wash it when he\'s in it.", "You can hang about somewhere else. This line\'s full.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Ren" unique_id=402944960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.845, 0)
+shape = SubResource("CapsuleShape3D_xlftt")
+
+[node name="Figure" type="Node3D" parent="Residents/Ren" unique_id=487317866 instance=ExtResource("205_ea44p")]
+script = ExtResource("183_nln21")
+tall = 1.69
+eyes = Vector3(0, 1.5811, -0.1389)
+moves_for = {
+&"stand": &"wash",
+&"sweep": &"wash",
+&"talk": &"talk_more"
+}
+fixed = true
+
+[node name="Gus" type="AnimatableBody3D" parent="Residents" unique_id=79711420 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"gus"
+title = "Gus"
+figure = NodePath("Figure")
+at = PackedStringArray("", "Crowd_18")
+can_do = Array[StringName]([&"lean", &"stand"])
+words = PackedStringArray("It\'s tea. Mostly.", "Best part of the day, this. Everyone\'s asleep and nobody\'s right.", "You hear the hull talking? She says it\'s half past something.", "I had a raft once. It had me, if I\'m honest.", "I\'d offer you some, but I\'d have to be speaking to you.")
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Gus" unique_id=136974486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.865, 0)
+shape = SubResource("CapsuleShape3D_ryka2")
+
+[node name="Figure" type="Node3D" parent="Residents/Gus" unique_id=279886345 instance=ExtResource("206_fir5r")]
+script = ExtResource("183_nln21")
+tall = 1.73
+eyes = Vector3(0, 1.6223, -0.1391)
+moves_for = {
+&"lean": &"drink",
+&"stand": &"drink",
+&"talk": &"talk"
+}
+
+[node name="Bram" type="AnimatableBody3D" parent="Residents" unique_id=1409148687 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"bram"
+title = "Bram"
+figure = NodePath("Figure")
+at = PackedStringArray("", "")
+can_do = Array[StringName]([])
+words = PackedStringArray("All\'s well. I\'ve checked twice, so it\'s very well.", "Evening. Nothing drawn, nothing thrown, nobody wet. That\'s the whole job.", "I heard a splash on my last round. It was me.", "The lamp isn\'t so I can see. It\'s so they can see me coming, and stop.", "You\'re off the docks until six. I\'ve got a list. You\'re the list.")
+is_watch = true
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Bram" unique_id=524325511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.915, 0)
+shape = SubResource("CapsuleShape3D_4nm0x")
+
+[node name="Figure" type="Node3D" parent="Residents/Bram" unique_id=623326542 instance=ExtResource("207_fxenm")]
+script = ExtResource("183_nln21")
+tall = 1.83
+eyes = Vector3(0, 1.7168, -0.1469)
+moves_for = {
+&"day": &"lamp",
+&"night": &"lamp"
+}
+
+[node name="Name1" type="Label3D" parent="Residents" unique_id=1846789483]
+visible = false
+pixel_size = 0.001171875
+billboard = 1
+double_sided = false
+modulate = Color(0.96, 0.92, 0.8, 1)
+outline_modulate = Color(0.06, 0.06, 0.08, 1)
+font = ExtResource("208_3a8pg")
+font_size = 64
+outline_size = 18
+
+[node name="Name2" type="Label3D" parent="Residents" unique_id=358384909]
+visible = false
+pixel_size = 0.001171875
+billboard = 1
+double_sided = false
+modulate = Color(0.96, 0.92, 0.8, 1)
+outline_modulate = Color(0.06, 0.06, 0.08, 1)
+font = ExtResource("208_3a8pg")
+font_size = 64
+outline_size = 18
+
+[node name="Name3" type="Label3D" parent="Residents" unique_id=462418897]
+visible = false
+pixel_size = 0.001171875
+billboard = 1
+double_sided = false
+modulate = Color(0.96, 0.92, 0.8, 1)
+outline_modulate = Color(0.06, 0.06, 0.08, 1)
+font = ExtResource("208_3a8pg")
+font_size = 64
+outline_size = 18
+
+[node name="Name4" type="Label3D" parent="Residents" unique_id=403862223]
+visible = false
+pixel_size = 0.001171875
+billboard = 1
+double_sided = false
+modulate = Color(0.96, 0.92, 0.8, 1)
+outline_modulate = Color(0.06, 0.06, 0.08, 1)
+font = ExtResource("208_3a8pg")
+font_size = 64
+outline_size = 18
+
+[node name="Mark" type="Label3D" parent="Residents" unique_id=83618311]
+visible = false
+pixel_size = 0.0065625
+billboard = 1
+double_sided = false
+modulate = Color(0.98, 0.76, 0.2, 1)
+outline_modulate = Color(0.06, 0.06, 0.08, 1)
+font = ExtResource("208_3a8pg")
+font_size = 64
+outline_size = 22
+
+[node name="Guest1" type="AnimatableBody3D" parent="Residents" unique_id=446082645 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"guest_1"
+title = "somebody new"
+figure = NodePath("Figure")
+at = PackedStringArray("", "")
+words = PackedStringArray("You pulled me out. I\'m not going to go on about it. Thank you. Thank you.", "They gave me a hammock and a job. I count the buckets.", "Everybody here waves. I\'d forgotten waving.", "Not today. They\'re cross with you, and I only just got here.")
+is_guest = true
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Guest1" unique_id=900499423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+shape = SubResource("CapsuleShape3D_aff60")
+
+[node name="Figure" type="Node3D" parent="Residents/Guest1" unique_id=1401188961 instance=ExtResource("209_4oqwi")]
+script = ExtResource("183_nln21")
+eyes = Vector3(0, 1.5751, -0.1342)
+guest = true
+
+[node name="Guest2" type="AnimatableBody3D" parent="Residents" unique_id=158356602 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"guest_2"
+title = "somebody new"
+figure = NodePath("Figure")
+at = PackedStringArray("", "")
+words = PackedStringArray("You pulled me out. I\'m not going to go on about it. Thank you. Thank you.", "They gave me a hammock and a job. I count the buckets.", "Everybody here waves. I\'d forgotten waving.", "Not today. They\'re cross with you, and I only just got here.")
+is_guest = true
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Guest2" unique_id=1695183014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+shape = SubResource("CapsuleShape3D_y22ma")
+
+[node name="Figure" type="Node3D" parent="Residents/Guest2" unique_id=87477753 instance=ExtResource("210_uhyin")]
+script = ExtResource("183_nln21")
+tall = 1.64
+eyes = Vector3(0, 1.535, -0.1336)
+guest = true
+
+[node name="Guest3" type="AnimatableBody3D" parent="Residents" unique_id=134671305 node_paths=PackedStringArray("figure")]
+script = ExtResource("181_mp43q")
+who_is = &"guest_3"
+title = "somebody new"
+figure = NodePath("Figure")
+at = PackedStringArray("", "")
+words = PackedStringArray("You pulled me out. I\'m not going to go on about it. Thank you. Thank you.", "They gave me a hammock and a job. I count the buckets.", "Everybody here waves. I\'d forgotten waving.", "Not today. They\'re cross with you, and I only just got here.")
+is_guest = true
+
+[node name="Shape" type="CollisionShape3D" parent="Residents/Guest3" unique_id=490015952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+shape = SubResource("CapsuleShape3D_qkt0v")
+
+[node name="Figure" type="Node3D" parent="Residents/Guest3" unique_id=1064209590 instance=ExtResource("209_4oqwi")]
+script = ExtResource("183_nln21")
+eyes = Vector3(0, 1.5751, -0.1342)
+guest = true

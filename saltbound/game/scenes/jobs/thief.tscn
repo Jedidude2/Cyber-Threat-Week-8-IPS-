@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/thief.gd" id="1_dj4as"]
+[ext_resource type="Material" path="res://materials/lantern.tres" id="2_pju37"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lantern.obj" id="3_y5wek"]
+[ext_resource type="Material" path="res://materials/lantern_glass.tres" id="4_jsv2r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/lantern_glass.obj" id="5_ayttm"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="6_opys1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k8xwt"]
+size = Vector3(0.75, 1.85, 0.75)
+
+[node name="Thief" type="Node3D" unique_id=1103073110]
+script = ExtResource("1_dj4as")
+worn = {
+&"body": &"work_shirt",
+&"feet": &"boots",
+&"head": &"cap",
+&"legs": &"work_trousers"
+}
+
+[node name="Lamp" type="Node3D" parent="." unique_id=188148382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.78, -0.24)
+
+[node name="Iron" type="MeshInstance3D" parent="Lamp" unique_id=1091500290]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, -0.24, 0)
+material_override = ExtResource("2_pju37")
+mesh = ExtResource("3_y5wek")
+
+[node name="Glass" type="MeshInstance3D" parent="Lamp" unique_id=484231134]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, -0.24, 0)
+material_override = ExtResource("4_jsv2r")
+mesh = ExtResource("5_ayttm")
+
+[node name="Light" type="OmniLight3D" parent="Lamp" unique_id=644523356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -0.12)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 0.55
+omni_range = 3.0
+
+[node name="Use" type="Area3D" parent="." unique_id=175127189 node_paths=PackedStringArray("of")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_opys1")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=313313038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+shape = SubResource("BoxShape3D_k8xwt")

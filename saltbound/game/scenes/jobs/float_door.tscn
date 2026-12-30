@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/adrift_boat.gd" id="1_cv6ag"]
+[ext_resource type="Script" path="res://scripts/boat_deck.gd" id="2_d6we0"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="3_4v3fc"]
+[ext_resource type="ArrayMesh" path="res://assets/models/drum_raft_rope.obj" id="4_iyyge"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="5_qcqy5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/drum_raft_wood.obj" id="6_dqiwq"]
+[ext_resource type="Material" path="res://materials/barrel_blue.tres" id="7_jqq8y"]
+[ext_resource type="ArrayMesh" path="res://assets/models/barrel_blue.obj" id="8_vpm12"]
+[ext_resource type="Material" path="res://materials/boat_planks.tres" id="9_inyld"]
+[ext_resource type="ArrayMesh" path="res://assets/models/door.obj" id="10_co4b6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8o6sk"]
+size = Vector3(0.92, 0.42, 2)
+
+[node name="FloatDoor" type="AnimatableBody3D" unique_id=181205399 node_paths=PackedStringArray("deck")]
+collision_layer = 2
+script = ExtResource("1_cv6ag")
+title = "drum raft"
+long = 2.05
+wide = 1.0
+deck_height = 0.45
+rim = 0.45
+kilos = 80.0
+tight = true
+deck = NodePath("Deck")
+bounce = 4.2
+swing = 3.0
+
+[node name="Deck" type="Node3D" parent="." unique_id=2012388388]
+script = ExtResource("2_d6we0")
+
+[node name="Rope" type="MeshInstance3D" parent="." unique_id=886374621]
+material_override = ExtResource("3_4v3fc")
+mesh = ExtResource("4_iyyge")
+
+[node name="Wood" type="MeshInstance3D" parent="." unique_id=1501085692]
+material_override = ExtResource("5_qcqy5")
+mesh = ExtResource("6_dqiwq")
+
+[node name="Drum1" type="MeshInstance3D" parent="." unique_id=118167029]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.12, -0.62)
+material_override = ExtResource("7_jqq8y")
+mesh = ExtResource("8_vpm12")
+
+[node name="Drum2" type="MeshInstance3D" parent="." unique_id=535304405]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.12, 0.62)
+material_override = ExtResource("7_jqq8y")
+mesh = ExtResource("8_vpm12")
+
+[node name="Door" type="MeshInstance3D" parent="." unique_id=1965692869]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.4506, 0.43030006, 1.0247)
+material_override = ExtResource("9_inyld")
+mesh = ExtResource("10_co4b6")
+
+[node name="Top" type="CollisionShape3D" parent="." unique_id=1220970706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+shape = SubResource("BoxShape3D_8o6sk")
+
+[node name="Seat" type="Marker3D" parent="." unique_id=1270597728]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.18, 0.03, 0.12)

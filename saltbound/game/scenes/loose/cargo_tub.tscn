@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cargo.gd" id="1_rhjlq"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="2_egf48"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tub.obj" id="3_27575"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="4_4d27r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tub_rope.obj" id="5_ljh6c"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="6_6qvdv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p583u"]
+size = Vector3(0.62, 0.42, 0.62)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fu6q4"]
+radius = 0.86
+
+[node name="CargoTub" type="RigidBody3D" unique_id=838023200]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_rhjlq")
+heavy = true
+inside = "crabs"
+rattle = &"knock"
+kind = &"cargo_tub"
+title = "tub of live crabs"
+size = Vector3(0.62, 0.42, 0.62)
+density = 0.7
+slows = 0.54
+
+[node name="Tub" type="MeshInstance3D" parent="." unique_id=821205651]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, -0.21, 0)
+material_override = ExtResource("2_egf48")
+mesh = ExtResource("3_27575")
+
+[node name="TubRope" type="MeshInstance3D" parent="." unique_id=777034797]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, -0.21, 0)
+material_override = ExtResource("4_4d27r")
+mesh = ExtResource("5_ljh6c")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=2024821044]
+shape = SubResource("BoxShape3D_p583u")
+
+[node name="Use" type="Area3D" parent="." unique_id=2070196731 node_paths=PackedStringArray("of")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_6qvdv")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=1716204628]
+shape = SubResource("SphereShape3D_fu6q4")

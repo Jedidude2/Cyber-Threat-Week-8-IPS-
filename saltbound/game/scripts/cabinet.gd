@@ -16,9 +16,12 @@ const PLACES: Dictionary[StringName, Array] = {
 }
 const SHELVES: Array[float] = [0.36, 0.955, 1.255]
 const MIDDLE := -0.50 ## of a shelf, from back to front
+## On top there is room for what is left of a hunt, see trophy.gd
+const TOP: Dictionary[StringName, Vector3] = {&"harpoon": Vector3(-0.02, 2.075, -0.60), &"jaw": Vector3(0.36, 2.085, -0.42), &"tag": Vector3(-0.40, 2.055, -0.40)}
 const LEANS: Array[StringName] = [&"old_dagger", &"pocket_watch"] ## these lie against a little stand
 
 var treasure: Array[StringName] = [] ## what is in it
+var trophies: Array[StringName] = [] ## and on top of it
 var goods := {} ## coins and other small things
 
 var _models := {} # name: Node3D, the thing itself or its outline
@@ -39,8 +42,11 @@ func _ready() -> void:
 
 ## It comes apart. The coins go in the pockets of whoever did it, and the treasures are left standing there.
 func _exit_tree() -> void:
-	if not is_queued_for_deletion() or has_meta(&"put_away") or treasure.is_empty() or Loose.of(self) == null:
+	if not is_queued_for_deletion() or has_meta(&"put_away") or Loose.of(self) == null:
 		return
+	for id in trophies:
+		Loose.of(self).drop.call_deferred(StringName("trophy_" + id), global_transform.translated_local(TOP[id] + Vector3.UP * 0.1))
+	trophies.clear()
 	for id in treasure:
 		var at := global_transform * _place(id)
 		Loose.of(self).drop.call_deferred(StringName("treasure_" + id), at.translated(Vector3.UP * 0.1))
@@ -52,7 +58,8 @@ func contents() -> Dictionary:
 
 
 func pack() -> Dictionary:
-	return {"treasure": treasure.map(func(id: StringName) -> String: return String(id)), "goods": goods.duplicate()}
+	return {"treasure": treasure.map(func(id: StringName) -> String: return String(id)), "goods": goods.duplicate(),
+		"trophies": trophies.map(func(id: StringName) -> String: return String(id))}
 
 
 func unpack(d: Dictionary) -> void:
@@ -60,6 +67,10 @@ func unpack(d: Dictionary) -> void:
 	for id: Variant in Saves.list(d, "treasure"):
 		if id is String and PLACES.has(StringName(id)) and not treasure.has(StringName(id)):
 			treasure.append(StringName(id))
+	trophies.clear()
+	for id: Variant in Saves.list(d, "trophies"):
+		if id is String and TOP.has(StringName(id)) and not trophies.has(StringName(id)):
+			trophies.append(StringName(id))
 	goods = Saves.clean_goods(Saves.part(d, "goods"), MOST)
 	for kind: StringName in goods.keys():
 		if kind not in SMALL:
@@ -103,6 +114,9 @@ func _show() -> void:
 		holder.add_child(look)
 		$Shelves.add_child(holder)
 		_models[id] = holder
+	_show_harbour()
+	for id: StringName in TOP:
+		($Top.get_node(NodePath(String(id).to_pascal_case())) as Node3D).visible = trophies.has(id)
 	($Coins as Node3D).visible = goods.get(&"old_coin", 0) > 0
 	for i in 5:
 		($Teeth.get_child(i) as Node3D).visible = goods.get(&"shark_tooth", 0) > i
@@ -131,6 +145,12 @@ func _show_records() -> void:
 		(card.get_node(^"Weight") as Label3D).text = Species.in_words(best.best) if known else ""
 
 
+## The medal that the harbour gives only once hangs over the doors. See supply_run.gd.
+func _show_harbour() -> void:
+	var town := Town.of(self)
+	($Harbour as Node3D).visible = town != null and town.berth
+
+
 # ---------------------------------------------------------------- using it
 
 ## What somebody is looking at: a treasure, &"small" for the dishes, a kind of fish on a card, or nothing.
@@ -140,6 +160,11 @@ func looked_at(who: Player) -> StringName:
 	var most := 0.90
 	for id: StringName in PLACES:
 		var near := (global_transform * _place(id).origin - eyes.origin).normalized().dot(-eyes.basis.z)
+		if near > most:
+			most = near
+			best = id
+	for id in trophies:
+		var near := (global_transform * TOP[id] - eyes.origin).normalized().dot(-eyes.basis.z)
 		if near > most:
 			most = near
 			best = id
@@ -167,11 +192,17 @@ func _in_pockets(who: Player) -> Dictionary:
 
 func prompt(who: Player) -> String:
 	var thing := who.carrying
+	if thing is Trophy:
+		if (thing as Trophy).wanted_by != 0:
+			return "Show it in the town first"
+		return "Put %s on top" % thing.title if not trophies.has((thing as Trophy).what) else "There is one up there already"
 	if thing is TreasureItem:
 		return "Put the %s in its place" % thing.title
 	if thing:
 		return ""
 	var at := looked_at(who)
+	if trophies.has(at):
+		return "Take it down.  %s. %s" % [Trophy.ALL[at].name, Trophy.ALL[at].line]
 	if treasure.has(at):
 		return "Take the %s out" % String(Treasures.ALL[at].name).to_lower()
 	var some := _in_pockets(who)
@@ -189,6 +220,9 @@ func prompt(who: Player) -> String:
 
 func use(who: Player) -> void:
 	var thing := who.carrying
+	if thing is Trophy:
+		_put_on_top(thing as Trophy, who)
+		return
 	if thing is TreasureItem:
 		var id := (thing as TreasureItem).what
 		if treasure.has(id) or not PLACES.has(id):
@@ -206,6 +240,11 @@ func use(who: Player) -> void:
 	if thing:
 		return
 	var at := looked_at(who)
+	if trophies.has(at):
+		trophies.erase(at)
+		_show()
+		who.take_up(Loose.of(who).drop(StringName("trophy_" + at), global_transform.translated_local(TOP[at])))
+		return
 	if treasure.has(at):
 		take_out(at, who)
 		return
@@ -221,6 +260,20 @@ func use(who: Player) -> void:
 		goods = who.pockets.add_all(goods)
 		who.sounds.play("coins", -12.0)
 		_show()
+
+
+## What is left of a hunt goes on top, once the one who asked for it has seen it.
+func _put_on_top(it: Trophy, who: Player) -> void:
+	if it.wanted_by != 0 or trophies.has(it.what) or not TOP.has(it.what):
+		return
+	who.hand_over()
+	trophies.append(it.what)
+	it.queue_free()
+	_show()
+	who.sounds.play("stow", -14.0)
+	who.controls.rumble(0.15, 0.1, 0.08)
+	if trophies.size() == TOP.size():
+		who.say("All three of them. Nobody will believe you without these", 5.0)
 
 
 func put_in(id: StringName) -> void:
@@ -239,6 +292,7 @@ func _process(delta: float) -> void:
 	_until_look -= delta
 	if _until_look <= 0.0:
 		_until_look = 0.2
+		_show_harbour()
 		var front := global_transform * Vector3(0.0, 0.0, 0.35)
 		var near := get_tree().get_nodes_in_group(&"players").any(func(p: Player) -> bool: return p.global_position.distance_to(front) < NEAR)
 		if near != _someone:

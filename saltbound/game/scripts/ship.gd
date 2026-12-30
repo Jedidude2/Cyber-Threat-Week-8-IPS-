@@ -12,7 +12,7 @@ extends AnimatableBody3D
 signal bumped(at: Vector3, speed: float) ## it ran into something hard, this fast
 signal moved_far ## it has been put somewhere else altogether, such as where it was saved
 
-const WORLD_END := 330.0 ## metres from the middle of the world. The current turns the raft back here
+const WORLD_END := Places.END ## metres from the middle of the sea. The current turns the raft back here, see places.gd
 const DRAFT := 0.22 ## how deep it lies in the water
 const WET := 1.5 ## the water it drags along makes it this much harder to start and stop
 const PIECE := 85.0 ## kilos of one floor piece
@@ -28,6 +28,7 @@ const LEAN_MOST := 0.15 ## however much weight is on one side, it never leans mo
 @export var swing := 1.0 ## how much it wanders about its anchor
 
 var anchored := true ## the anchor is down. Use hold_here() and set_free() to change it
+var moored := false ## it lies at a berth with its ropes out, and hardly stirs. See mooring.gd
 var velocity := Vector2.ZERO ## metres a second in the world, x and z, of its middle
 var spin := 0.0 ## how fast it turns, in radians a second. Above 0 is to the left
 var since_steered := 0.0 ## seconds since anyone paddled, trimmed a sail or held the tiller
@@ -45,6 +46,7 @@ var _height := 0.0
 var _height_speed := 0.0
 var _tilt := Vector2.ZERO # x leans the right side up, y leans the stern up
 var _tilt_speed := Vector2.ZERO
+var _last_want := Vector3.INF # the height and the tilt it was after in the step before
 var _load := Vector3.ZERO # weight aboard that moves about: x and z are where, y is how much
 var _cargo := Vector3.ZERO # and what stands still
 var _aboard := 0.0 # kilos of people and loose things, from the step before
@@ -205,9 +207,21 @@ func set_free() -> void:
 	since_steered = 0.0
 
 
+## The ropes of a berth hold it here: this is where the mast goes, and the way it points. See mooring.gd.
+func lie_at(at: Vector2, facing: float) -> void:
+	anchored = true
+	_home = at
+	_home_yaw = facing
+
+
+## From the mast to the middle of the deck, if it pointed this way.
+func deck_middle_turned(facing: float) -> Vector3:
+	return Basis(Vector3.UP, facing) * Vector3(deck.middle.x, 0.0, deck.middle.y)
+
+
 ## Puts it somewhere else altogether, lying still. "at" is where the mast goes.
 func put_at(at: Vector2, facing: float) -> void:
-	_spot = at.limit_length(WORLD_END + 40.0) if at.is_finite() else Vector2.ZERO
+	_spot = Places.inside(at, 40.0) if at.is_finite() else Vector2.ZERO
 	_yaw = facing if is_finite(facing) else 0.0
 	_home = _spot
 	_home_yaw = _yaw
@@ -237,6 +251,7 @@ func place() -> Vector3:
 func deck_changed() -> void:
 	var step := deck.middle - _middle
 	_middle = deck.middle
+	_last_want = Vector3.INF
 	_height += _tilt.dot(step)
 	_height_speed += _tilt_speed.dot(step)
 	velocity += _whirl(step.rotated(-_yaw))
@@ -325,12 +340,12 @@ static func _torque(from_middle: Vector2, force: Vector2) -> float:
 
 func _wander() -> Vector2:
 	var t := _clock * swing
-	return Vector2(sin(t * 0.23) * 0.32 + sin(t * 0.61) * 0.10, cos(t * 0.19) * 0.36) * swing * _slack
+	return Vector2(sin(t * 0.23) * 0.32 + sin(t * 0.61) * 0.10, cos(t * 0.19) * 0.36) * swing * _slack * (0.1 if moored else 1.0)
 
 
 func _wander_yaw() -> float:
 	var t := _clock * swing
-	return (sin(t * 0.13) * 0.055 + sin(t * 0.071 + 1.3) * 0.035) * swing * _slack
+	return (sin(t * 0.13) * 0.055 + sin(t * 0.071 + 1.3) * 0.035) * swing * _slack * (0.1 if moored else 1.0)
 
 
 ## What the current and the wind do to anything that floats here, in metres a second. A raft with its anchor up goes along with it.
@@ -342,13 +357,17 @@ func _stream() -> Vector2:
 	if _drift == null or not is_instance_valid(_drift):
 		_drift = Drift.of(self)
 	var open := 0.4 + 0.6 * smoothstep(0.35, 0.9, Sea.calm_at(at.x, at.y) / maxf(Sea.roughness, 0.1)) # the current is weak where land shelters the water
+	open *= 1.0 - Places.harbour(at) # and there is none at the berths, or nobody could come alongside
 	if _drift:
 		out += _drift.flow_at(at) * 0.3 * open
 	if _weather:
 		out += (_weather.get(&"wind") as Vector2) * 0.015 * open
-	var far := at.length()
+	if Sea.swell > 0.05: # big waves carry it to and fro
+		out += Sea.flow_at(at.x, at.y) * 0.8 * smoothstep(0.05, 0.5, Sea.swell)
+	var off := Places.off_middle(at)
+	var far := off.length()
 	if far > WORLD_END - 30.0:
-		out -= at / far * (far - WORLD_END + 30.0) * 0.12
+		out -= off / far * (far - WORLD_END + 30.0) * 0.12
 	return out
 
 
@@ -404,7 +423,7 @@ func _be_held_back(kilos: float, turning: float, delta: float) -> void:
 
 ## Nothing is out there, so near the end of the world the current brings it round.
 func _turn_back(delta: float) -> void:
-	var at := _centre()
+	var at := Places.off_middle(_centre())
 	var far := at.length()
 	if far < WORLD_END - 25.0:
 		_said_edge = _said_edge and far > WORLD_END - 60.0
@@ -568,17 +587,21 @@ func _float(delta: float) -> void:
 	var stiff := Vector2(maxf(deck.half.x / 1.5, 1.0), maxf(deck.half.y / 1.5, 1.0)) * area * 380.0
 	_list = (Vector2(all.x, all.z) / stiff).limit_length(LEAN_MOST)
 	var want_height := mean + ride_height - minf(all.y / (area * 420.0), 0.16)
-	var want_tilt := lean - _list
+	var want_tilt := lean * (1.0 - 0.28 * smoothstep(0.05, 0.5, Sea.swell)) - _list # it cuts through the steepest of a storm
 
 	if delta <= 0.0:
 		_height = want_height
 		_tilt = want_tilt
 	else:
-		# A spring that settles without ringing.
-		_height_speed += ((want_height - _height) * bounce * bounce - _height_speed * bounce * 2.0 * 0.85) * delta
+		# A spring that settles without ringing. On a big swell it goes along with the water, or it would come late for every wave.
+		var heed := smoothstep(0.05, 0.5, Sea.swell) if _last_want.is_finite() else 0.0
+		var rises := clampf((want_height - _last_want.x) / delta, -6.0, 6.0) * heed if heed > 0.0 else 0.0
+		var tips := (Vector2(want_tilt.x - _last_want.y, want_tilt.y - _last_want.z) / delta).limit_length(1.2) * heed if heed > 0.0 else Vector2.ZERO
+		_height_speed += ((want_height - _height) * bounce * bounce - (_height_speed - rises) * bounce * 2.0 * 0.85) * delta
 		_height += _height_speed * delta
-		_tilt_speed += ((want_tilt - _tilt) * bounce * bounce - _tilt_speed * bounce * 2.0 * 0.85) * delta
+		_tilt_speed += ((want_tilt - _tilt) * bounce * bounce - (_tilt_speed - tips) * bounce * 2.0 * 0.85) * delta
 		_tilt += _tilt_speed * delta
+	_last_want = Vector3(want_height, want_tilt.x, want_tilt.y)
 
 	var lean_basis := Basis(Vector3.RIGHT, -atan(_tilt.y)) * Basis(Vector3.BACK, atan(_tilt.x))
 	var stance := turn * lean_basis

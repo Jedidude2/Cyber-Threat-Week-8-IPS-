@@ -17,15 +17,32 @@ const SIZE := Vector2(5.0, 70.0) ## how big an ordinary sound is and how far off
 ## Big things carry further.
 const BIG: Dictionary[StringName, Vector2] = {
 	&"thunder": Vector2(80.0, 1200.0), &"boat_horn": Vector2(28.0, 400.0), &"ship_bell": Vector2(8.0, 140.0),
-	&"tree_fall": Vector2(13.0, 180.0), &"tree_crack": Vector2(9.0, 130.0), &"tree_creak": Vector2(6.0, 90.0), &"thud_big": Vector2(8.0, 110.0),
+	&"tree_fall": Vector2(13.0, 180.0), &"tree_crack": Vector2(9.0, 130.0), &"tree_creak": Vector2(6.0, 90.0), &"thud_big": Vector2(9.0, 130.0),
 	&"anvil": Vector2(6.0, 100.0), &"metal_door": Vector2(6.0, 90.0), &"generator_start": Vector2(6.0, 90.0), &"growl_low": Vector2(8.0, 90.0),
+	&"thunder_near": Vector2(12.0, 1500.0), &"thunder_far": Vector2(12.0, 2500.0), &"buoy_bell": Vector2(16.0, 320.0), &"fog_horn": Vector2(40.0, 900.0),
+	&"flare": Vector2(18.0, 400.0), &"flare_pop": Vector2(45.0, 900.0), &"whistle": Vector2(14.0, 220.0), &"crowd_cheer": Vector2(10.0, 140.0), &"steam": Vector2(9.0, 130.0),
+	&"hammering": Vector2(8.0, 130.0), &"crane_stop": Vector2(7.0, 110.0), &"gate_iron": Vector2(7.0, 110.0), &"crate_smash": Vector2(8.0, 120.0), &"spark_big": Vector2(7.0, 100.0), &"boat_bump": Vector2(6.0, 90.0),
+	&"tune": Vector2(7.0, 110.0),
 }
+## A sound gets louder the closer you are to it, up to 3 decibels over the file. These stop earlier, so that nothing in town
+## or on a boat shouts into your ear.
+const LOUDEST: Dictionary[StringName, float] = {
+	&"thunder_near": 2.0, &"thunder_far": 0.0, &"buoy_bell": -4.0, &"fog_horn": -7.0, &"whistle": -8.0, &"flare": -2.0, &"flare_pop": -2.0, &"crowd_cheer": -5.0,
+	&"crane_stop": -7.0, &"lift_bell": -8.0, &"gate_iron": -6.0, &"mooring": -5.0, &"rope_tie": -7.0, &"rope_slip": -7.0, &"bail": -5.0, &"pump_hand": -5.0,
+	&"crate_slide": -5.0, &"valve_turn": -5.0, &"spanner": -6.0, &"steam": -5.0, &"spark_big": -4.0, &"hiss_out": -5.0, &"hammering": -8.0, &"locker_rattle": -6.0,
+	&"footsteps_run": -6.0, &"kettle": -8.0, &"cat": -8.0, &"tune": -8.0,
+	&"outboard": -8.0, &"crane_motor": -14.0, &"fire_smoke": -8.0, &"water_in": -12.0, &"radio_static": -8.0, # and these are loops
+}
+## These two only have a loop. Whoever plays them once gets a short piece instead.
+const ONCE: Dictionary[StringName, StringName] = {&"accordion": &"tune", &"radio_static": &"radio_call"}
+## Loops that start in the middle of play. They are read at the start with the short ones, so that nothing waits for them then.
+const EARLY: Array[String] = ["outboard", "water_in", "fire_smoke", "crane_motor", "radio_static"]
 ## Water leaves these alone: they were made for ears under water, or they belong to the book, the bag and your own body.
 const CLEAR: Array[StringName] = [
 	&"bubbles", &"breath_in", &"gasp", &"heartbeat", &"hurt", &"eat", &"drink", &"tug", &"growl_low", &"bite_snap", &"sting",
 	&"band_stretch", &"spear_shot", &"spear_hit_fish", &"spear_hit_rock", &"line_zip",
 	&"tick", &"page", &"undo", &"cant", &"done", &"craft", &"pop", &"stow", &"new_catch", &"coins", &"ready", &"bag_open", &"bag_close",
-	&"item_move", &"item_put", &"wear", &"wear_heavy",
+	&"item_move", &"item_put", &"wear", &"wear_heavy", &"page_talk", &"coins_bag", &"sketch", &"lie_reveal", &"radio_click", &"radio_call",
 ]
 
 static var _one: WorldSounds
@@ -60,6 +77,7 @@ func _exit_tree() -> void:
 
 
 func _ready() -> void:
+	_waiting.assign(EARLY)
 	for kind in _count():
 		for i in _counts[kind]:
 			_waiting.append("%s_%d" % [kind, i + 1])
@@ -126,6 +144,7 @@ static func sound(title: String) -> AudioStream:
 
 
 static func play_at(kind: StringName, where: Vector3, loud := -12.0, pitch := 1.0) -> void:
+	kind = ONCE.get(kind, kind)
 	if _one == null or versions(kind) == 0:
 		return
 	var i := next_voice(_one._over)
@@ -135,6 +154,7 @@ static func play_at(kind: StringName, where: Vector3, loud := -12.0, pitch := 1.
 	v.global_position = where
 	v.unit_size = BIG.get(kind, SIZE).x
 	v.max_distance = BIG.get(kind, SIZE).y
+	v.max_db = LOUDEST.get(kind, 3.0)
 	v.volume_db = loud + randf_range(-1.5, 0.5)
 	v.pitch_scale = pitch * randf_range(0.94, 1.06)
 	v.play()
@@ -171,6 +191,7 @@ static func loop(kind: StringName, on: Node3D, loud := -14.0, size := 4.0, reach
 	v.bus = WORLD
 	v.unit_size = size
 	v.max_distance = reach
+	v.max_db = LOUDEST.get(kind, 3.0)
 	v.volume_db = loud
 	v.stream = sound(kind)
 	if v.stream is AudioStreamOggVorbis:

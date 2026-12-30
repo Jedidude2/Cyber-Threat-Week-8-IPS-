@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/spindrift.gdshader" id="1_66tn5"]
+[ext_resource type="Texture2D" path="res://assets/textures/sea.png" id="2_jdyrh"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_66tn5")
+shader_parameter/strokes = ExtResource("2_jdyrh")

@@ -32,6 +32,7 @@ const FLOCKS: Array[Dictionary] = [
 	{"place": &"sandbar", "birds": [3, 6, 5], "wide": Vector2(14, 34), "high": Vector2(5, 14)},
 	{"place": &"home", "birds": [4, 2, 5], "wide": Vector2(26, 44), "high": Vector2(9, 20)},
 	{"place": &"wreck", "birds": [4, 0, 0], "wide": Vector2(24, 44), "high": Vector2(12, 24)},
+	{"place": &"arch", "birds": [8, 3, 0], "wide": Vector2(24, 40), "high": Vector2(14, 28)},
 	{"place": &"", "birds": [3, 2, 0], "wide": Vector2(9, 16), "high": Vector2(6, 12)}, # these go where they are called, and drop in on the raft
 ]
 
@@ -40,6 +41,7 @@ const FLOCKS: Array[Dictionary] = [
 @export var wader: Mesh
 @export var rock_perches := PackedVector3Array() ## good places to stand on Gull rocks, in the world
 @export var bar_perches := PackedVector3Array() ## and on the sandbar
+@export var arch_perches := PackedVector3Array() ## and on the arch
 
 
 class Flock:
@@ -110,6 +112,7 @@ var _all: Array[Bird] = []
 var _people: Array[Person] = []
 var _drawn: Array[MultiMesh] = [] # three close up, then three far off
 var _clock := 0.0
+var _fled := false # from a storm
 var _frame := 0
 var _turn := 0
 var _until_visit := 35.0
@@ -135,7 +138,7 @@ func _ready() -> void:
 		f.wide = plan.wide
 		f.high = plan.high
 		f.until_call = randf_range(2.0, 8.0)
-		f.perches = rock_perches if f.place == &"rocks" else (bar_perches if f.place == &"sandbar" else PackedVector3Array())
+		f.perches = {&"rocks": rock_perches, &"sandbar": bar_perches, &"arch": arch_perches}.get(f.place, PackedVector3Array())
 		_flocks.append(f)
 		for kind in 3:
 			for i: int in plan.birds[kind]:
@@ -254,6 +257,7 @@ func _process(delta: float) -> void:
 	_clock += delta
 	_frame += 1
 	_see_people()
+	_flee_the_storm()
 	for f in _flocks:
 		_wake(f)
 	var many := [0, 0, 0, 0, 0, 0]
@@ -829,7 +833,31 @@ func _tend(f: Flock, delta: float) -> void:
 				b.clock = randf_range(1.0, 6.0)
 
 
+## Birds know. A minute and a half before a storm breaks they all go up and away with the wind, and nobody sees them until it is over.
+func _flee_the_storm() -> void:
+	var foul := Weather.storm > 0.0 or Weather.storm_in < 95.0
+	if foul == _fled:
+		return
+	_fled = foul
+	var way := Weather.storm_way()
+	for b in _all:
+		if not b.out or not b.flock.awake:
+			continue
+		if foul:
+			if b.doing in [Doing.STAND, Doing.WALK]:
+				_take_off(b, b.at - Vector3(way.x, 0.0, way.y) * 4.0)
+			b.doing = Doing.FLY
+			b.on = null
+			b.head_for = atan2(-way.x, -way.y) + randf_range(-0.35, 0.35)
+			b.hurry = randf_range(38.0, 48.0)
+		else:
+			b.hurry = 0.0
+
+
 func _wake(f: Flock) -> void:
+	if Weather.storm > 0.0 or Weather.storm_in < 48.0:
+		f.awake = false
+		return
 	if f.place == &"":
 		f.awake = true
 		return

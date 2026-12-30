@@ -34,6 +34,7 @@ var _message_time := 0.0
 var _hurt := 0.0
 var _tools_time := 0.0
 var _goal_time := 0.0
+var _goal_words := ""
 var _usual: Dictionary[Control, Array] = {} # where things are on a whole screen, once they have been moved
 
 var room: Vector2: ## how much space there is on this screen, in the units everything is laid out in
@@ -143,6 +144,7 @@ func _arrange() -> void:
 		_put(c, was[0], was[1])
 	message.autowrap_mode = TextServer.AUTOWRAP_OFF
 	hints.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_show_goal.call_deferred()
 	if is_narrow():
 		_move(goal, Vector4(0, 0, 1, 0), Rect2(32, 26, -64, 56))
 		_move(message, Vector4(0, 0, 1, 0), Rect2(40, 200, -80, 60))
@@ -198,7 +200,7 @@ func _on_looking_at(thing: Node) -> void:
 
 
 func _show_use() -> void:
-	var words: String = _thing.call(&"prompt", player)
+	var words := StormDeck.words_for(_thing, player, _thing.call(&"prompt", player))
 	use_label.visible = words != ""
 	use_label.text = "[%s]  %s" % [player.controls.button_name(&"interact"), words]
 
@@ -214,13 +216,29 @@ func _show_tools() -> void:
 
 func _show_goal() -> void:
 	var g := player.goals
-	var words := goal.get_node("Lines/Words") as Label
-	if words.text != g.now or g.ticked:
+	if _goal_words != g.now or g.ticked:
 		_goal_time = 2.0
+	_goal_words = g.now
 	goal.visible = g.now != ""
-	words.text = g.now
-	(goal.get_node("Lines/How") as Label).text = g.how
+	var room := size.x - goal.position.x - 90.0
+	_one_line(goal.get_node("Lines/Words") as Label, g.now, 34, room if is_narrow() else minf(room, size.x * 0.5 - 420.0)) # the compass is beside it
+	_one_line(goal.get_node("Lines/How") as Label, g.how, 29, room if is_narrow() else minf(room, size.x * 0.5 - 60.0))
 	(goal.get_node("Tick") as TickBox).ticked = g.ticked
+
+
+## Puts words into a label in one line: smaller if it has to be, and without the last sentence if even that is too long.
+func _one_line(label: Label, text: String, usual: int, space: float) -> void:
+	var font := label.get_theme_font(&"font")
+	var big := usual
+	while true:
+		big = usual
+		while big > usual * 3 / 4 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x > space:
+			big -= 1
+		if not text.contains(". ") or font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x <= space:
+			break
+		text = text.left(text.rfind(". "))
+	label.add_theme_font_size_override(&"font_size", big)
+	label.text = text
 
 
 func _refresh() -> void:

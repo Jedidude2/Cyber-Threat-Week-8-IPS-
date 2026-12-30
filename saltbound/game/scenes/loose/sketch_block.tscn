@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/sketch_block.gd" id="1_a8xvv"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_rasgd"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/sketch_block_look_wood.res" id="3_eu1nv"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="4_1onfp"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/sketch_block_look_steel.res" id="5_2wpk7"]
+[ext_resource type="Material" path="res://materials/sketch_paper.tres" id="6_v3vnj"]
+[ext_resource type="ArrayMesh" path="res://scenes/sites/sketch_block_paper_paper.res" id="7_u7xgo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cjkx1"]
+size = Vector3(0.38, 0.29, 0.05)
+
+[node name="SketchBlock" type="RigidBody3D" unique_id=1265040304]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_a8xvv")
+kind = &"sketch_block"
+title = "drawing block"
+size = Vector3(0.38, 0.29, 0.05)
+density = 0.5
+slows = 0.04
+swims = true
+
+[node name="LookWood" type="MeshInstance3D" parent="." unique_id=1350620377]
+material_override = ExtResource("2_rasgd")
+visibility_range_end = 90.0
+mesh = ExtResource("3_eu1nv")
+
+[node name="LookSteel" type="MeshInstance3D" parent="." unique_id=5956823]
+material_override = ExtResource("4_1onfp")
+visibility_range_end = 90.0
+mesh = ExtResource("5_2wpk7")
+
+[node name="PaperPaper" type="MeshInstance3D" parent="." unique_id=1982956323]
+material_override = ExtResource("6_v3vnj")
+visibility_range_end = 40.0
+mesh = ExtResource("7_u7xgo")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1115663916]
+shape = SubResource("BoxShape3D_cjkx1")

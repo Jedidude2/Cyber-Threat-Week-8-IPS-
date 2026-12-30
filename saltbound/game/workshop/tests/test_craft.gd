@@ -1233,10 +1233,8 @@ func mashing(pad: bool) -> void:
 	let_go()
 	await ticks(5)
 	var solids := 0
-	for cell in ship.deck.floors:
-		var t := ship.deck.floors[cell].thing
-		if t:
-			solids += t.solids.size()
+	for t in ship.deck.things(): # small ones share a floor, four to a piece
+		solids += t.solids.size()
 	var loose := ship.find_children("*", "CollisionShape3D", false, false).filter(func(s: Node) -> bool: return not s in ship.deck._shapes and not s.has_meta(&"of_a_house")).size() - solids
 	check("45 seconds of mashing %s breaks nothing" % ("a controller" if pad else "the keys"), odd.is_empty() and opened > 60 and built > 60,
 			"%d steps in the list, %d building, up to %d pieces  %s" % [opened, built, most, odd.slice(0, 3)])

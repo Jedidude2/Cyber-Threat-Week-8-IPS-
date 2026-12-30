@@ -14,6 +14,7 @@ func _init() -> void:
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute(FOLDER)
+	seed(7) # so that what happens now and then happens at the same moments every time
 	AudioServer.add_bus_effect(0, _tape)
 	get_node("/root/Settings").set("volume", 0.7)
 	get_node("/root/Settings").call("apply")
@@ -53,6 +54,25 @@ func run() -> void:
 			for i in 3:
 				await tap(KEY_SPACE)
 				await seconds(0.9))
+	var weather := get_node("/root/Weather")
+	if part in ["all", "town"]:
+		var town := TownPlace.of(player)
+		player.go_home(Transform3D(Basis.IDENTITY, town.to_global(Vector3(-54.0, 0.95, 20.0))))
+		weather.call("pose", "hour", "11.0")
+		await seconds(2.0)
+		await record("town_day", 14.0)
+		await record("town_walking", 6.0, _pace_the_deck)
+		weather.call("pose", "hour", "21.5")
+		await seconds(2.0)
+		await record("town_night", 14.0)
+	if part in ["all", "storm"]:
+		await raft(4, 4)
+		await put_on_deck(Vector3(-1.0, 0, 1.4))
+		weather.call("pose", "storm", "60")
+		await seconds(3.0)
+		await record("in_a_storm", 10.0)
+		await record("thunder_above", 6.0, func() -> void:
+			WorldSounds.play_at(&"thunder_near", player.global_position + Vector3(4.0, 4.0, -6.0), 0.0))
 
 
 ## Records while something happens.

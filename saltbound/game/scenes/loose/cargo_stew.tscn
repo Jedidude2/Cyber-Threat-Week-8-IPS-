@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cargo.gd" id="1_2w4ri"]
+[ext_resource type="Material" path="res://materials/scuffed.tres" id="2_ojt8b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tub.obj" id="3_16h80"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="4_f3gio"]
+[ext_resource type="ArrayMesh" path="res://assets/models/tub_rope.obj" id="5_cyg3c"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="6_gkcub"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_revhi"]
+size = Vector3(0.44, 0.34, 0.44)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nrrb4"]
+radius = 0.77
+
+[node name="CargoStew" type="RigidBody3D" unique_id=110225654]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_2w4ri")
+fragile = true
+inside = "stew"
+rattle = &"splash_small"
+kind = &"cargo_stew"
+title = "pot of stew"
+size = Vector3(0.44, 0.34, 0.44)
+density = 0.55
+slows = 0.14
+
+[node name="Tub" type="MeshInstance3D" parent="." unique_id=61630017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+material_override = ExtResource("2_ojt8b")
+mesh = ExtResource("3_16h80")
+
+[node name="TubRope" type="MeshInstance3D" parent="." unique_id=957858560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+material_override = ExtResource("4_f3gio")
+mesh = ExtResource("5_cyg3c")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=160726666]
+shape = SubResource("BoxShape3D_revhi")
+
+[node name="Use" type="Area3D" parent="." unique_id=544499110 node_paths=PackedStringArray("of")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_gkcub")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=672329647]
+shape = SubResource("SphereShape3D_nrrb4")

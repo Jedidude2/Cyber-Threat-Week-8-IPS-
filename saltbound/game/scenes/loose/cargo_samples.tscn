@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cargo.gd" id="1_iyft8"]
+[ext_resource type="Material" path="res://materials/bucket.tres" id="2_2tl1f"]
+[ext_resource type="ArrayMesh" path="res://assets/models/bucket.obj" id="3_ng2p6"]
+[ext_resource type="Material" path="res://materials/goods.tres" id="4_i83tb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/heap_of_sand.obj" id="5_n6gir"]
+[ext_resource type="Script" path="res://scripts/use_spot.gd" id="6_wdjwi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_05fu2"]
+size = Vector3(0.36, 0.38, 0.36)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_trgtp"]
+radius = 0.73
+
+[node name="CargoSamples" type="RigidBody3D" unique_id=510243633]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_iyft8")
+inside = "mud, weed and something with legs"
+rattle = &"splash_small"
+kind = &"cargo_samples"
+title = "bucket of samples"
+size = Vector3(0.36, 0.38, 0.36)
+density = 0.55
+slows = 0.08
+
+[node name="Bucket" type="MeshInstance3D" parent="." unique_id=852979284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19, 0)
+material_override = ExtResource("2_2tl1f")
+mesh = ExtResource("3_ng2p6")
+
+[node name="Mud" type="MeshInstance3D" parent="." unique_id=1185712462]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0.03, 0)
+material_override = ExtResource("4_i83tb")
+mesh = ExtResource("5_n6gir")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=604939920]
+shape = SubResource("BoxShape3D_05fu2")
+
+[node name="Use" type="Area3D" parent="." unique_id=588347125 node_paths=PackedStringArray("of")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_wdjwi")
+of = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="Use" unique_id=853962373]
+shape = SubResource("SphereShape3D_trgtp")

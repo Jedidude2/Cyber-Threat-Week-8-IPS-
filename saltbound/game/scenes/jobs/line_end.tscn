@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/line_end.gd" id="1_fo7sn"]
+[ext_resource type="Material" path="res://materials/rope.tres" id="2_lefmr"]
+[ext_resource type="ArrayMesh" path="res://assets/models/line_end_rope.obj" id="3_kf8pl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bprpa"]
+size = Vector3(0.4, 0.14, 0.48)
+
+[node name="LineEnd" type="RigidBody3D" unique_id=1125918696]
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_fo7sn")
+kind = &"line_end"
+title = "end of the line"
+size = Vector3(0.42, 0.16, 0.5)
+density = 0.5
+slows = 0.12
+swims = true
+
+[node name="Rope" type="MeshInstance3D" parent="." unique_id=1000118357]
+material_override = ExtResource("2_lefmr")
+mesh = ExtResource("3_kf8pl")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=150160842]
+shape = SubResource("BoxShape3D_bprpa")

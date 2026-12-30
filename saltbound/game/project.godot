@@ -1262,3 +1262,19 @@ swimmers={
 "type": "vec4",
 "value": Vector4(100000, 100000, 100000, 100000)
 }
+sea_shelters_b={
+"type": "mat4",
+"value": Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+}
+sea_shelter_least_b={
+"type": "vec4",
+"value": Vector4(1, 1, 1, 1)
+}
+foul={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+wall={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
